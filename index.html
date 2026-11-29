@@ -3590,7 +3590,7 @@ async function cloudPull(){const sb=CL.sb,uid=CL.user.id;
     const fk='yy-cloud-dev-'+uid,first=!localStorage.getItem(fk);localStorage.setItem(fk,'1');
     if(first&&gr&&gr.data){const diff=GEARK.some(k=>gr.data[k]&&gr.data[k]!==localStorage.getItem(k));
       let wiped=false;try{wiped=!!sessionStorage.getItem('yy-wiped');sessionStorage.removeItem('yy-wiped')}catch(e){}
-      if(diff&&(wiped||await askChoice('雲端有你的裝備','要換成雲端上的裝備嗎？這支手機目前的裝備會被取代。',[['yes','換成雲端的'],['no','保留這支手機的']])==='yes')){for(const k of GEARK)if(gr.data[k])localStorage.setItem(k,gr.data[k]);CL.gearSent=JSON.stringify(gr.data);say('裝備從雲端載入了。');setTimeout(()=>location.reload(),1200)}}
+      if(diff){/* 跟遊戲一樣：登入後以帳號（雲端）的資料為準，不問 */for(const k of GEARK)if(gr.data[k])localStorage.setItem(k,gr.data[k]);CL.gearSent=JSON.stringify(gr.data);setTimeout(()=>location.reload(),300)}}
   }finally{CL.pulling=false}}
 async function cloudPushAll(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw=LDB.raw(),up=[],keys=Object.keys(raw);
   for(const k of keys){const r=raw[k];const row=rowOf(k,r),s=JSON.stringify(row);if(force||CL.sent[k]!==s)up.push([k,row,s])}
@@ -3649,9 +3649,9 @@ function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av
 const avUrl=v=>typeof v==='string'&&/^https:\/\/lh3\.googleusercontent\.com\/[^\s"'<>]+$/.test(v)?v:'';
 const cleanNick=v=>String(v||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff<>]/g,'').trim().slice(0,20);
 function nickOpen(){if(!CL.user||document.getElementById('nickS'))return;const uid=CL.user.id,w=document.createElement('div');w.className='help';w.id='nickS';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','nickT');
-  w.innerHTML='<div class="hcard mcard"><p class="mkick">歡迎上山</p><h2 id="nickT">幫自己取個山友暱稱</h2><p>這是別人在月岳裡看到的名字，取什麼都可以。</p>'+
-    '<label class="nickf"><span>暱稱</span><input id="nickI" maxlength="20" autocomplete="nickname" placeholder="例如：小凱、阿嬤愛爬山"></label>'+
-    '<label class="mesw"><span><b>讓山友看到我</b><small>「也爬過這座山」裡會出現你的暱稱和等級，不會出現軌跡和照片。之後可以在右上角頭像裡改。</small></span><input type="checkbox" id="nickPub" checked><i aria-hidden="true"></i></label>'+
+  w.innerHTML='<div class="hcard mcard"><h2 id="nickT">取個暱稱</h2>'+
+    '<label class="nickf"><span class="sr">暱稱</span><input id="nickI" maxlength="20" autocomplete="nickname" placeholder="例如：小凱"></label>'+
+    '<label class="mesw"><span><b>讓山友看到我</b></span><input type="checkbox" id="nickPub" checked><i aria-hidden="true"></i></label>'+
     '<button type="button" class="dbtn" id="nickOk" disabled>好了</button></div>';
   document.body.appendChild(w);try{$('toast').classList.add('hide')}catch(e){}const inp=w.querySelector('#nickI'),ok=w.querySelector('#nickOk');setTimeout(()=>inp.focus(),80);
   inp.oninput=()=>{ok.disabled=!cleanNick(inp.value)};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
