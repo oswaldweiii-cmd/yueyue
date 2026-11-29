@@ -1,5 +1,5 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v8';
+const V='yy-v9';
 const CORE=['./','index.html','lit.jpg','veil.jpg',
 "manifest.webmanifest","legal.html","icon-180.png","icon-192.png","icon-512.png",
 "tiles/index.json",
@@ -120,9 +120,11 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),ms))]);
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   // 頁面：先試網路（3 秒內），拿不到就用手機裡的版本 → 有網路時永遠是最新版
-  if(r.mode==='navigate'||(u.origin===location.origin&&/\/(index\.html)?$/.test(u.pathname))){
-    e.respondWith((async()=>{const c=await caches.open(V);try{const res=await timeout(fetch(r),3000);if(res.ok)c.put('index.html',res.clone());return res}
-      catch(err){return (await c.match('index.html'))||(await c.match('./'))||Response.error()}})());return}
+  // 只有 App 本體存成 index.html；其他頁面（例如隱私權政策）各存各的，不會蓋掉 App
+  const app=u.origin===location.origin&&/\/(index\.html)?$/.test(u.pathname);
+  if(r.mode==='navigate'||app){const key=app?'index.html':u.origin+u.pathname;
+    e.respondWith((async()=>{const c=await caches.open(V);try{const res=await timeout(fetch(r),3000);if(res.ok&&u.origin===location.origin)c.put(key,res.clone());return res}
+      catch(err){return (await c.match(key,{ignoreSearch:true}))||(app?await c.match('./'):null)||(await c.match('index.html'))||Response.error()}})());return}
   // 其他：地圖圖磚、圖片、3D 程式庫、字體 → 先用手機裡的，沒有才上網抓並存起來
   const cacheable=u.origin===location.origin||/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
   if(!cacheable)return;
