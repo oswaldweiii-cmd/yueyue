@@ -1,5 +1,5 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v3';
+const V='yy-v4';
 const CORE=['./','index.html','lit.jpg','veil.jpg',
 "tiles/index.json",
 "tiles/l0_4.jpg",
@@ -111,7 +111,9 @@ const EXT=['https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;
 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js'];
-self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(CORE);
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
+  // 頁面本體一定要存好；地圖圖磚一張一張存，單張失敗不會讓整個離線安裝失敗（之後用到時會再補）
+  const isTile=u=>/(^|\/)tiles\/l/.test(u),must=CORE.filter(u=>!isTile(u)),tiles=CORE.filter(isTile);await c.addAll(must);await Promise.allSettled(tiles.map(u=>c.add(u)));
   await Promise.allSettled(EXT.map(u=>c.add(new Request(u,{mode:'cors'}))));self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V)await caches.delete(k);await self.clients.claim()})())});
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),ms))]);
