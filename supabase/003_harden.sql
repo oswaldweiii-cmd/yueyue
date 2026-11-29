@@ -19,7 +19,7 @@ alter table public.profiles add constraint profiles_avatar_google
   check (avatar_url is null or avatar_url ~ '^https://lh3\.googleusercontent\.com/[^\s"''<>]+$');
 alter table public.profiles drop constraint if exists profiles_nick_chars;
 alter table public.profiles add constraint profiles_nick_chars
-  check (nickname !~ '[<>\u0000-\u001f​-‏‪-‮⁠-⁯﻿]');
+  check (nickname !~ '[<>[:cntrl:]​-‏‪-‮⁠-⁯﻿]');
 alter table public.profiles drop constraint if exists profiles_level_range;
 alter table public.profiles add constraint profiles_level_range
   check (level between 1 and 99 and xp between 0 and 1000000);
@@ -80,6 +80,10 @@ grant select on public.peak_climbers to authenticated;
 update storage.buckets set file_size_limit = 5242880, allowed_mime_types = array['image/jpeg','image/webp']
   where id = 'photos';
 
+-- 8. 收掉預設多給的權限（TRUNCATE／REFERENCES／TRIGGER），未登入的人對資料表什麼都不能做 ------------
+revoke truncate, references, trigger on public.profiles, public.climbs, public.trips, public.gear from anon, authenticated;
+revoke all on public.climbs, public.trips, public.gear from anon;
+
 -- 檢查：執行完應該看到 anon 對 profiles 沒有任何權限
-select grantee, privilege_type from information_schema.role_table_grants
-  where table_schema = 'public' and table_name = 'profiles' order by grantee, privilege_type;
+select table_name, grantee, string_agg(privilege_type, ',' order by privilege_type) from information_schema.role_table_grants
+  where table_schema = 'public' and grantee in ('anon','authenticated') group by 1,2 order by 1,2;
