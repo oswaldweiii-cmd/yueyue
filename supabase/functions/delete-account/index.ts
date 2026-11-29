@@ -1,6 +1,7 @@
 // 月岳：刪除帳號（使用者自己按的）
 // 1. 用使用者的登入憑證確認是誰  2. 刪掉他雲端照片空間裡的檔案  3. 刪掉帳號（資料表會跟著一起刪）
-// 需要的金鑰由 Supabase 自動提供（SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY），程式碼裡沒有任何金鑰。
+// 需要的金鑰由 Supabase 自動提供（SUPABASE_URL、SUPABASE_SECRET_KEYS），程式碼裡沒有任何金鑰。
+// 部署時請關掉「Verify JWT」：瀏覽器的預檢請求沒有登入憑證，身分改由下面的 getUser 檢查。
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const ALLOW = ['https://oswaldweiii-cmd.github.io'];
@@ -21,7 +22,11 @@ Deno.serve(async (req) => {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return out(401, { error: 'login' });
 
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  // 新版金鑰放在 SUPABASE_SECRET_KEYS（JSON），舊版是 SUPABASE_SERVICE_ROLE_KEY；都由 Supabase 自動提供
+  let key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+  try { const ks = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}'); key = ks['default'] || Object.values(ks)[0] as string || key; } catch (_) { /* 用舊版的 */ }
+  if (!key) return out(500, { error: 'config' });
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: u, error: ue } = await admin.auth.getUser(token);
