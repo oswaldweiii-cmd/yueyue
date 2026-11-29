@@ -1284,6 +1284,7 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .dverify{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}.dverify .vstep{align-self:stretch}.dverify .dnote{text-align:left;line-height:1.6}.dverify b,.mcard b{font-weight:700;color:var(--gold)}.dverify b.ag,.mcard b.ag{color:#D5DDE6}
 .dverify [hidden],.vstep:empty{display:none}.vstep{display:flex;flex-direction:column;gap:6px}.vmsg{margin:0;font:400 14px/1.6 var(--body);color:#C8D3E2}.vmsg.ok{font:500 18px/1.4 var(--display);color:#8FD3A8}.vmsg.bad{color:#F2A37B}
 .dmedal{margin:0;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.dcnote{margin:10px 0 0;font:400 14px/1.6 var(--body);color:#F2A37B;text-align:center}
+.dhist{margin:8px auto 0;padding:0 20px;max-width:420px;text-align:left}.dhist li>span{white-space:nowrap}.dhist .dk{text-align:center;margin:0 0 6px}.dhist ul{list-style:none;margin:0;padding:0}.dhist li{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid rgba(200,211,226,.14);font:400 14px/1.4 var(--body);color:#C8D3E2}.dhist li.best{color:#eef1ec}.dhd{font-family:var(--display);font-variant-numeric:tabular-nums;min-width:92px}.dhm{font-size:11px;letter-spacing:.32em}.dhm.m-gps{color:#F4C152}.dhm.m-checkin{color:#D5DDE6}.dhm.m-self{color:#8FA3BD}.dhk{flex:1;text-align:right;color:#8FA3BD;font-size:11px;letter-spacing:.08em}.dhx{min-height:44px;padding:0 4px;background:none;border:0;color:#8FA3BD;font:400 11px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ddel{display:block;margin:10px auto 0;min-height:44px;padding:0 8px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.dmedal.ag{color:#D5DDE6}
 .mcard .mkick{margin:0 0 6px;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.mcard>p{line-height:1.7}.mcard .dbtn{margin-top:18px}
 .mlater{display:block;margin:8px auto 0;min-height:44px;padding:0 16px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px}
@@ -2554,6 +2555,8 @@ const CINE=(()=>{
 function cineStart(plan,lv){if(!SFX.on)return null;const c=sfxCtx();if(!c||c.state!=='running')return null;try{return CINE.start(c,{plan,lv})}catch(e){return null}}
 /* ---------- 登頂成就：地圖上飛過去 → 點亮 → 蓋章 → 結算卡 ---------- */
 function snapG(){return{xp:G.xp,lv:G.lv,n:G.n,xn:G.xn,sn:G.sn}}
+function histList(r){const all=[r,...r.hist],dt=a=>a.date?a.date.replace(/-/g,'.'):'日期不明';
+  return '<div class="dhist"><p class="dk">爬過 '+all.length+' 次・章取最好的一次</p><ul>'+all.map((a,j)=>'<li'+(j?'':' class="best"')+'><span class="dhd">'+dt(a)+'</span><span class="dhm m-'+a.verified+'">'+MEDALN[a.verified]+'</span><span class="dhk">'+(+a.distanceKm?(+a.distanceKm).toFixed(1)+' 公里':'')+'</span>'+(DBH?'<button type="button" class="dhx" data-hi="'+(j-1)+'" aria-label="刪除 '+dt(a)+' 這一次">刪除</button>':'')+'</li>').join('')+'</ul></div>'}
 function celebrate(ps,prev){
   ps=(ps||[]).filter(Boolean);if(!ps.length)return;
   const p=ps.slice().sort((a,b)=>(a.set==='bai'?0:1)-(b.set==='bai'?0:1))[0],bai=p.set==='bai',r=bai?RECS[p.rank]:REC(p);if(!r)return;
@@ -2602,7 +2605,7 @@ function renderDPage(p){
   // hero: name, status, and the climb up to this summit
   const d=r?(r.date||'').split('-'):null,vf=r?medalTxt(r):'';
   h+='<div class="dhero'+(r?' day':'')+'">'+heroProfile(p,r)+'<div class="dtitle ed">'+edName(p.name)+'<div class="dmeta"><p class="dk">'+(bai?'百岳・第 '+p.rank+' 高':sh?'小山':'小百岳・第 '+p.no+' 號')+'</p><p class="dnum">'+fmt(p.h)+'<small>m</small></p><p class="dk">海拔</p>'+
-    '</div></div></div>'+'<div class="dseam">'+(r?dStamp(p,r)+'<p class="dmedal'+(r.verified==='checkin'?' ag':r.verified==='self'?' un':'')+'">'+medalTxt(r)+'</p>'+(r.cloudNote?'<p class="dcnote">雲端驗證沒有通過：'+esc(r.cloudNote)+'。先記成補登。</p>':'')+(DBH?'<button type="button" class="ddel" id="xDel">記錯了？刪除這筆紀錄</button>':''):'<p class="dstat2 '+(bai?st:'ok')+'"><i></i>'+(bai?ST_TXT[st]:'還沒去過')+'</p>')+'</div>';
+    '</div></div></div>'+'<div class="dseam">'+(r?dStamp(p,r)+'<p class="dmedal'+(r.verified==='checkin'?' ag':r.verified==='self'?' un':'')+'">'+medalTxt(r)+'</p>'+(r.cloudNote?'<p class="dcnote">雲端驗證沒有通過：'+esc(r.cloudNote)+'。先記成補登。</p>':'')+(DBH&&!(r.hist&&r.hist.length)?'<button type="button" class="ddel" id="xDel">記錯了？刪除這筆紀錄</button>':''):'<p class="dstat2 '+(bai?st:'ok')+'"><i></i>'+(bai?ST_TXT[st]:'還沒去過')+'</p>')+'</div>'+(r&&r.hist&&r.hist.length?histList(r):'');
   // three key numbers
   const kpi=[];
   if(bai)kpi.push(['難度',p.grade+'<u>/ 5</u>']);else kpi.push([sh?'小山':'小百岳',sh?esc(p.route):'第 '+p.no+' 號']);
@@ -2666,7 +2669,11 @@ function renderDPage(p){
 function wireDPage(p){
   const bai=p.set==='bai',key=bai?p.rank:(p.set==='shan'?'s':'x')+p.no,r=bai?RECS[p.rank]:REC(p),xp=bai?XP_BY_GRADE[p.grade]:p.set==='shan'?XP_SHAN:XP_XIAO;
   {const ub=$('upPh'),ui=$('upIn');if(ub&&ui){ub.onclick=()=>ui.click();ui.onchange=()=>{const f=ui.files&&ui.files[0];if(f)uploadPhoto(key,f,ub)}}}
-  {const b=$('xDel');if(b)b.onclick=async()=>{const bak=Object.assign({},(bai?RECS[p.rank]:REC(p))&&LDB.raw()[key]);if(await askChoice('刪除 '+p.name+' 的紀錄？','刪掉之後，地圖上這座山會變回沒爬過，點數也會扣回來。'+(r&&r.verified!=='self'?'要再拿回這個章，得重新上傳軌跡或到山頂打卡。':''),[['no','先不要'],['yes','刪除']])!=='yes')return;b.disabled=true;try{await DBH.doc('climbs/'+key).delete(true);undoToast('已刪除 '+p.name,async()=>{await DBH.doc('climbs/'+key).set(bak);say(p.name+' 回來了')},()=>{if(bak.photoId)IDB.del(bak.photoId).catch(()=>{});if(bak.thumbId)IDB.del(bak.thumbId).catch(()=>{});phGone(bak)})}catch(e){b.disabled=false;say('刪除失敗，請再試一次。',true)}}}
+  {const b=$('xDel'),cur=LDB.raw()[key],H=cur&&cur.hist||[];const fin=bak=>()=>{if(bak.photoId)IDB.del(bak.photoId).catch(()=>{});if(bak.thumbId)IDB.del(bak.thumbId).catch(()=>{});phGone(bak)};
+  if(b)b.onclick=async()=>{const bak=Object.assign({},(bai?RECS[p.rank]:REC(p))&&LDB.raw()[key]);if(await askChoice('刪除 '+p.name+' 的紀錄？','刪掉之後，地圖上這座山會變回沒爬過，點數也會扣回來。'+(r&&r.verified!=='self'?'要再拿回這個章，得重新上傳軌跡或到山頂打卡。':''),[['no','先不要'],['yes','刪除']])!=='yes')return;b.disabled=true;try{await DBH.doc('climbs/'+key).delete(true);undoToast('已刪除 '+p.name,async()=>{await DBH.doc('climbs/'+key).set(bak);say(p.name+' 回來了')},fin(bak))}catch(e){b.disabled=false;say('刪除失敗，請再試一次。',true)}};
+  document.querySelectorAll('.dhx').forEach(x=>x.onclick=async()=>{const c=LDB.raw()[key];if(!c||!c.hist)return;const j=+x.dataset.hi,top=j<0,a=top?histOf(c):c.hist[j];if(!a)return;const dt=a.date?a.date.replace(/-/g,'.'):'日期不明';
+    if(await askChoice('刪除 '+dt+' 這一次？',top?'其他 '+c.hist.length+' 次都還在，章會改成剩下最好的那一次。':'只刪這一次，其他紀錄和章都不變。',[['no','先不要'],['yes','刪除']])!=='yes')return;const bak=JSON.parse(JSON.stringify(c)),h=c.hist.filter((_,i)=>i!==j);
+    try{await DBH.doc('climbs/'+key).set(top?packAsc(metaOf(c),c.hist.map(histOf)):Object.assign({},c,{hist:h.length?h:undefined}));undoToast('已刪除 '+dt+' 這一次',async()=>{await DBH.doc('climbs/'+key).set(bak);say('那一次回來了')},fin(a))}catch(e){say('刪除失敗，請再試一次。',true)}})}
   {const g=$('vGpx');if(g)g.onclick=()=>pickGPX(f=>importGPX(f,p))}
   wireCheckin(p,key);wireTrip(p);
   const b=$('toMap');if(b)b.onclick=()=>{const rk=S.sel;setTab('map');requestAnimationFrame(()=>{resize();focusPeak(byRank[rk])})};
@@ -2947,7 +2954,7 @@ function s2Count(){const els=[...document.querySelectorAll('.s2kpi b')];const va
 function renderChar(){
   const ab=abilities(),a=LV[G.lv-1]||0,b=LV[G.lv],n=G.n,top=b==null||n>=P.length,fr=top?1:clamp((G.xp-a)/(b-a),0,1);
   const list=Object.keys(RECS).map(k=>({p:byRank[k],r:RECS[k]})).sort((x,y)=>String(y.r.date||'').localeCompare(String(x.r.date||''))||x.p.rank-y.p.rank);
-  const all=[...Object.values(RECS),...Object.values(XRECS),...Object.values(SRECS)],trips=(()=>{const seen=new Set();return all.filter(x=>{if(!(+x.distanceKm))return true;const k=x.tripKey||((x.source||'')+'|'+x.distanceKm+'|'+(x.durationMin||''));if(seen.has(k))return false;seen.add(k);return true})})(),sum=f=>trips.reduce((s,x)=>s+(+x[f]||0),0),km=sum('distanceKm'),gain=sum('gainM'),mins=sum('durationMin');
+  const all=[...Object.values(RECS),...Object.values(XRECS),...Object.values(SRECS)],allA=all.flatMap(x=>[x,...(x.hist||[])]),trips=(()=>{const seen=new Set();return allA.filter(x=>{if(!(+x.distanceKm))return true;const k=x.tripKey||((x.source||'')+'|'+x.distanceKm+'|'+(x.durationMin||''));if(seen.has(k))return false;seen.add(k);return true})})(),sum=f=>trips.reduce((s,x)=>s+(+x[f]||0),0),km=sum('distanceKm'),gain=sum('gainM'),mins=sum('durationMin');
   let h='<div class="dp sp2">'+[[8,12],[22,58],[71,9],[88,31],[46,22],[13,78],[64,66],[93,84],[33,90]].map(([x,y],i)=>'<i class="s2tw" style="left:'+x+'%;top:'+y+'%;--d:'+(3.6+i*.7).toFixed(1)+'s;--o:-'+i*.9+'s"></i>').join('')+'<i class="s2shoot"></i>';
   // summary
   h+='<div class="s2top"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="overflow:visible"><circle class="s2glow" cx="28" cy="28" r="28" fill="#F4E3B4"/><circle cx="28" cy="28" r="22" fill="#24344E"/><path d="'+moonPath(28,28,22,n/100)+'" fill="#F4E3B4"/></svg>'+
@@ -3092,6 +3099,24 @@ async function exportBackup(){
     try{localStorage.setItem(BKEY,String(Date.now()))}catch(e){}say('備份好了：'+name+'。記得存到 iCloud 雲碟。');renderChar();return true}
   catch(e){if(e&&e.name==='AbortError')return false;say('備份沒有完成，請再試一次。',true);return false}
 }
+// 同一座山可以爬好幾次：最好的那一次當主紀錄（決定章和點數），其他的放進 hist（新的在前）
+const MEDALV={gps:3,checkin:2,self:1};
+function histOf(r){const o=Object.assign({},r);for(const k of ['hist','cloud','cloudNote','name','rank','set','no'])delete o[k];return o}
+const MEDALN={gps:'金章',checkin:'銀章',self:'補登'},CARRY=['photo','photoId','thumb','thumbId','photoPath','thumbPath','note'];
+const ascSort=all=>all.sort((a,b)=>(MEDALV[b.verified]||0)-(MEDALV[a.verified]||0)||(b.date||'').localeCompare(a.date||''));
+const metaOf=o=>{const m={name:o.name};for(const k of ['rank','set','no'])if(o[k]!=null)m[k]=o[k];return m};
+function packAsc(meta,all){ascSort(all);const hist=all.slice(1).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,30);return Object.assign({},all[0],meta,hist.length?{hist}:{hist:undefined})}
+// 回傳 new（第一次）、up（章變好了）、again（又爬了一次，章不變）、dup（同一次，已經記過）
+async function addAscent(key,rec){const old=LDB.raw()[key];
+  if(!old){await LDB.doc('climbs/'+key).set(rec);return 'new'}
+  if(rec.verified==='self'&&!rec.date)return 'dup'; // 補登：這座山已經有紀錄了
+  let all=[histOf(old),...(old.hist||[]).map(histOf)];rec=histOf(rec);
+  const ph=all.filter(a=>a.verified==='self'&&!a.date&&!a.track); // 沒日期的補登只是「爬過」的標記，有真的紀錄就讓位
+  all=all.filter(a=>!ph.includes(a));for(const a of ph)for(const k of CARRY)if(a[k]&&!rec[k])rec[k]=a[k];
+  const i=rec.date?all.findIndex(a=>a.date===rec.date):-1;
+  if(i>=0){const a=all[i];if((MEDALV[rec.verified]||0)<=(MEDALV[a.verified]||0))return 'dup';for(const k of CARRY)if(a[k]&&!rec[k])rec[k]=a[k];all[i]=rec}else all.push(rec);
+  const nx=packAsc(metaOf(old),all);await LDB.doc('climbs/'+key).set(nx);
+  return (MEDALV[nx.verified]||0)>(MEDALV[old.verified]||0)||i>=0||ph.length&&all.length===1?'up':'again'}
 function cleanClimb(k,r){if(!RPK.test(k)||!r||typeof r!=='object')return null;const o={};
   for(const [a,v] of Object.entries(r)){if(v==null)continue;
     if(['distanceKm','gainM','maxEle','durationMin','summitD','rank','no'].includes(a)){if(Number.isFinite(+v))o[a]=+v}
@@ -3101,6 +3126,7 @@ function cleanClimb(k,r){if(!RPK.test(k)||!r||typeof r!=='object')return null;co
     else if(a==='photoId'||a==='thumbId'){if(RID.test(String(v)))o[a]=String(v)}
     else if(a==='track'){if(typeof v==='string')o.track=v.slice(0,120000)}
     else if(a==='checkin'){if(typeof v==='object')o.checkin={lat:+v.lat||0,lon:+v.lon||0,acc:+v.acc||0,d:+v.d||0,t:+v.t||0}}
+    else if(a==='hist'){if(Array.isArray(v)){const h=v.slice(0,30).map(x=>cleanClimb(k,Object.assign({},x,{hist:undefined}))).filter(Boolean).map(histOf);if(h.length)o.hist=h}}
     else if(typeof v==='string')o[a]=v.slice(0,a==='note'?4000:200)
     else if(typeof v==='boolean')o[a]=v}
   if(!o.verified)o.verified='self'; // 舊版備份沒有章別：先當補登，才看得到
@@ -3156,9 +3182,8 @@ async function gpxCore(file,only,ask){
   if(!found.length)return{why:miss.length?miss[0].why:'這條軌跡沒有經過任何百岳、小百岳或小山的山頂（50 公尺內）。'};
   const step=Math.max(1,Math.ceil(g.T.length/1500)),track=[];for(let i=0;i<g.T.length;i+=step){const p=g.T[i];track.push([p[0].toFixed(5),p[1].toFixed(5),isFinite(p[2])?Math.round(p[2]):0,g.t0&&isFinite(p[3])?((p[3]-g.t0)/60000).toFixed(1):'0',g.K[i].toFixed(2)].join(','))}
   const raw=LDB.raw(),add=[],skip=[];
-  // 已經是銀章的，用軌跡直接升成金章；已經是金章的才算重複
-  for(const f of found){const o=raw[f.key];if(o&&o.verified==='gps'){skip.push(f);continue}add.push(f)}
-  if(ask&&skip.length&&confirm(skip.map(f=>f.p.name).join('、')+' 已經有紀錄了。要用這條軌跡取代嗎？'))add.push(...skip);
+  // 已經有紀錄的山：同一條軌跡才算重複；不同天的另一趟，記成「又爬了一次」
+  for(const f of found)add.push(f);
   const out=[];
   const tripKey=(g.t0?String(g.t0):'')+'|'+g.km.toFixed(2)+'|'+g.T.length; // 同一條軌跡登好幾座山：里程只算一次
   for(const f of add){const st=g.T[f.i][3],ms=isFinite(st)?st:(g.t0||Date.now()),tw=new Date(ms+8*3600e3), // 一律用台灣時間
@@ -3167,22 +3192,24 @@ async function gpxCore(file,only,ask){
     const rec={name:f.p.name,date:day,summitTime:hh,distanceKm:+g.km.toFixed(1),track:track.join(';'),source:'GPX：'+file.name,tripKey,verified:'gps',summitD:Math.round(f.d),style:g.loop?'來回':'縱走'};
     if(g.gain!=null)rec.gainM=g.gain;if(g.maxE!=null)rec.maxEle=g.maxE;if(g.dur!=null)rec.durationMin=g.dur;
     if(f.p.set==='xiao'||f.p.set==='shan'){rec.set=f.p.set;rec.no=f.p.no}else rec.rank=f.p.rank;
-    const old=raw[f.key];if(old){for(const k of ['photo','photoId','thumb','thumbId','note'])if(old[k])rec[k]=old[k]}
-    await LDB.doc('climbs/'+f.key).set(rec);out.push({p:f.p,fresh:!(old&&isVerified(old))})}
+    const old=raw[f.key],res=await addAscent(f.key,rec);if(res==='dup'){skip.push(f);continue}
+    out.push({p:f.p,fresh:res==='new'||res==='up'&&!(old&&isVerified(old)),up:res==='up',again:res==='again'})}
   return{ok:out,skip:skip.filter(f=>!add.includes(f)),other};
 }
 async function importGPX(file,only){const prevG=snapG(),r=await gpxCore(file,only,true);
   if(r.why){say(r.why,true);return}
   const fresh=r.ok.filter(x=>x.fresh).map(x=>byRank[x.p.rank]||x.p),nm=r.ok.map(x=>x.p.name).join('、');
   if(r.other){const sk=r.skip.map(x=>x.p.name).join('、');say('這條軌跡是 '+(nm||sk)+'，不是 '+only.name+'。'+(fresh.length?'已經幫你記在 '+nm+'。':'那座已經有紀錄了。'),!fresh.length);if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),2200);return}
-  if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),120);else if(r.ok.length)say('已更新：'+nm);else say('沒有新增紀錄。')}
+  const ag=r.ok.filter(x=>x.again).map(x=>x.p.name).join('、');
+  if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),120);else if(ag)say('又爬了一次 '+ag+'，記進這座山的紀錄了。');else if(r.ok.length)say('已更新：'+nm);else say('這條軌跡已經記過了。')}
 async function importMany(files){const prevG=snapG(),ok=[],bad=[],dup=[];let i=0;
   for(const f of files){i++;say('匯入中… '+i+' / '+files.length);const r=await gpxCore(f,null,false);if(r.why)bad.push([f.name,r.why]);else{ok.push(...r.ok);r.skip.forEach(x=>dup.push(x.p.name))}}
   toast.classList.add('hide');
   const fresh=ok.filter(x=>x.fresh).map(x=>byRank[x.p.rank]||x.p),m=$('gsum');
   $('gsumT').textContent=fresh.length?'解鎖 '+fresh.length+' 座':'沒有新的登頂';
   $('gsumB').innerHTML=(fresh.length?'<p class="gsok">'+fresh.map(p=>esc(p.name)).join('、')+'</p>':'')+
-    (dup.length?'<p class="gsdup">已經有紀錄、沒有重複記：'+esc([...new Set(dup)].join('、'))+'</p>':'')+
+    (ok.some(x=>x.again)?'<p class="gsdup">又爬了一次：'+esc([...new Set(ok.filter(x=>x.again).map(x=>x.p.name))].join('、'))+'</p>':'')+
+    (dup.length?'<p class="gsdup">同一趟已經記過，沒有重複記：'+esc([...new Set(dup)].join('、'))+'</p>':'')+
     (bad.length?'<p class="gsk">沒通過 '+bad.length+' 個檔案</p><ul class="gsbad">'+bad.map(([n,w])=>'<li><b>'+esc(n)+'</b><span>'+esc(w)+'</span></li>').join('')+'</ul>':'');
   m.hidden=false;try{$('gsumOk').focus({preventScroll:true})}catch(e){}
   $('gsumOk').onclick=()=>{m.hidden=true;if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),120)}}
@@ -3260,7 +3287,7 @@ function wireCheckin(p,key){ // 長按蓄力：按住的這 1.6 秒同時在定�
     if(p.set==='bai')rec.rank=p.rank;else{rec.set=p.set;rec.no=p.no}
     // 先把照片存好，成功了才記章（照片壞掉就不發章）
     const prevG=snapG();try{if(s){s.disabled=true;s.textContent='存照片中…'}const big=await shrink(f,1600,false),th=await shrink(f,240,true),a=await ASSETS.upload(big),t=await ASSETS.upload(th);
-      await DBH.doc('climbs/'+key).set(Object.assign(rec,{photo:a.url,photoId:a.id,thumb:t.url,thumbId:t.id}));setTimeout(()=>celebrate([byRank[p.rank]||p],prevG),120)}
+      const res=await addAscent(key,Object.assign(rec,{photo:a.url,photoId:a.id,thumb:t.url,thumbId:t.id}));if(res==='again')say('又爬了一次 '+p.name+'！照片記進這座山的紀錄了。');else if(res==='dup')say('今天已經在 '+p.name+' 打過卡了。');else setTimeout(()=>celebrate([byRank[p.rank]||p],prevG),120)}
     catch(e){if(s){s.disabled=false;s.textContent='拍三角點'}say('這張照片存不起來，換一張再拍一次。',true)}};
 }
 /* ---------- 行程：日期＋一座或多座山。只存手機，格式照雲端設計（第二階段直接上 Supabase） ---------- */
@@ -3558,12 +3585,13 @@ const peakOfKey=k=>/^x\d+$/.test(k)?byNo[+k.slice(1)]:/^s\d+$/.test(k)?SH[+k.sli
 function rowOf(k,r){const v=r.verified;return{user_id:CL.user.id,peak_key:k,verified:v==='self'?'self':'pending',claim:v==='gps'||v==='checkin'?v:null,
   climbed_on:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:null,summit_time:r.summitTime||null,distance_km:r.distanceKm!=null?+r.distanceKm:null,gain_m:r.gainM!=null?Math.round(r.gainM):null,
   max_ele:r.maxEle!=null?Math.round(r.maxEle):null,duration_min:r.durationMin!=null?Math.round(r.durationMin):null,summit_d:r.summitD!=null?Math.round(r.summitD):null,
-  style:r.style||null,source:r.source||null,track:r.track||null,checkin:r.checkin||null,note:r.note||null,photo_path:r.photoPath||null,thumb_path:r.thumbPath||null}}
+  style:r.style||null,source:r.source||null,track:r.track||null,checkin:r.checkin||null,note:r.note||null,photo_path:r.photoPath||null,thumb_path:r.thumbPath||null,history:r.hist&&r.hist.length?r.hist.map(h=>{const o=Object.assign({},h);delete o.track;delete o.photo;delete o.thumb;delete o.photoId;delete o.thumbId;return o}):null}}
 function recOf(row,old){const p=peakOfKey(row.peak_key);if(!p)return null;const rej=row.verified==='pending'&&row.verify_note&&row.verify_note!=='等照片上傳'; /* 雲端驗證沒過：以雲端為準，降成補登並說明原因 */
   const v=row.verified==='gps'||row.verified==='checkin'?row.verified:row.verified==='pending'&&!rej?(row.claim||'self'):'self';
   const r=Object.assign({},old||{},{name:p.name,date:row.climbed_on||'',verified:v});
   const m={summit_time:'summitTime',distance_km:'distanceKm',gain_m:'gainM',max_ele:'maxEle',duration_min:'durationMin',summit_d:'summitD',style:'style',source:'source',track:'track',checkin:'checkin',note:'note',photo_path:'photoPath',thumb_path:'thumbPath'};
   for(const [a,b] of Object.entries(m))if(row[a]!=null)r[b]=row[a];
+  if(Array.isArray(row.history)&&row.history.length){const oh=(old&&old.hist)||[],cl=cleanClimb(row.peak_key,{verified:'self',hist:row.history});r.hist=((cl&&cl.hist)||[]).map(h=>{const m=oh.find(x=>x.date===h.date&&x.verified===h.verified);if(m)for(const k of ['track','photo','thumb','photoId','thumbId'])if(m[k]&&!h[k])h[k]=m[k];return h})}else delete r.hist;
   if(p.set==='xiao'||p.set==='shan'){r.set=p.set;r.no=p.no}else r.rank=p.rank;if(row.verified==='pending')r.cloud='pending';else delete r.cloud;if(rej)r.cloudNote=String(row.verify_note).slice(0,80);else delete r.cloudNote;return r}
 const RANKV={gps:3,checkin:2,self:1};
 // 照片：存一份到雲端（私人空間，只有自己看得到），換手機登入會載回來
@@ -3573,16 +3601,20 @@ async function cloudPhotos(){if(!CL.user||!CL.sb||CL.phBusy)return;CL.phBusy=tru
     let L=[];try{L=JSON.parse(localStorage.getItem('yy-delph')||'[]')}catch(e){}L=L.filter(p=>typeof p==='string'&&p.startsWith(uid+'/'));
     if(L.length){const {error}=await st.remove(L);if(!error)localStorage.removeItem('yy-delph')}
     // 2. 手機有、雲端還沒有的照片 → 上傳
-    for(const [k,r] of Object.entries(LDB.raw())){if(!r.photoId||r.photoPath)continue;
-      const big=await IDB.get(r.photoId).catch(()=>null);if(!big)continue;const th=r.thumbId?await IDB.get(r.thumbId).catch(()=>null):null,t=Date.now().toString(36),pp=uid+'/'+k+'-'+t+'.jpg',tp=uid+'/'+k+'-'+t+'-s.jpg';
+    // 每一次登頂的照片都算（主紀錄＋之前的每一次）；寫回時用照片編號找回是哪一次
+    const each=()=>Object.entries(LDB.raw()).flatMap(([k,r])=>[[k,r,-1],...(r.hist||[]).map((h,j)=>[k,h,j])]);
+    const put=async(k,match,up)=>{const cur=LDB.raw()[k];if(!cur)return;if(match(cur)){await LDB.doc('climbs/'+k).update(up);return}
+      const h=(cur.hist||[]).map(x=>match(x)?Object.assign({},x,up):x);if(h.some((x,i)=>x!==cur.hist[i]))await LDB.doc('climbs/'+k).update({hist:h})};
+    for(const [k,r] of each()){if(!r.photoId||r.photoPath)continue;
+      const big=await IDB.get(r.photoId).catch(()=>null);if(!big)continue;const th=r.thumbId?await IDB.get(r.thumbId).catch(()=>null):null,t=Date.now().toString(36)+Math.random().toString(36).slice(2,4),pp=uid+'/'+k+'-'+t+'.jpg',tp=uid+'/'+k+'-'+t+'-s.jpg';
       const a=await st.upload(pp,big,{contentType:'image/jpeg',upsert:false});if(a.error)continue;
       if(th){const b=await st.upload(tp,th,{contentType:'image/jpeg',upsert:false});if(b.error){await st.remove([pp]);continue}}
-      const cur=LDB.raw()[k];if(cur&&cur.photoId===r.photoId)await LDB.doc('climbs/'+k).update({photoPath:pp,thumbPath:th?tp:null})}
+      await put(k,x=>x.photoId===r.photoId,{photoPath:pp,thumbPath:th?tp:null})}
     // 3. 雲端有、手機沒有的照片 → 下載回來
-    for(const [k,r] of Object.entries(LDB.raw())){if(!r.photoPath||r.photoId)continue;if(!String(r.photoPath).startsWith(uid+'/'))continue;
+    for(const [k,r] of each()){if(!r.photoPath||r.photoId)continue;if(!String(r.photoPath).startsWith(uid+'/'))continue;
       const a=await st.download(r.photoPath);if(a.error||!a.data)continue;const id='ph'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await IDB.put(id,a.data);PH[id]=URL.createObjectURL(a.data);const up={photoId:id};
       if(r.thumbPath){const b=await st.download(r.thumbPath);if(!b.error&&b.data){const tid=id+'s';await IDB.put(tid,b.data);PH[tid]=URL.createObjectURL(b.data);up.thumbId=tid}}
-      await LDB.doc('climbs/'+k).update(up)}
+      await put(k,x=>x.photoPath===r.photoPath&&!x.photoId,up)}
   }catch(e){}finally{CL.phBusy=false}}
 // 雲端上確定有的紀錄／行程（存在手機）：用來分辨「別台刪掉的」和「這台新建的」，刪掉的才不會跑回來
 const synced=(kind,set)=>{const k='yy-'+kind+'-'+(CL.user&&CL.user.id);if(set){try{localStorage.setItem(k,JSON.stringify([...set]))}catch(e){}return set}try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
