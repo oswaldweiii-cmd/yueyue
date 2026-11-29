@@ -1283,7 +1283,8 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .tstep{display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(200,211,226,.4)}.tstep button{width:44px;height:44px;background:none;border:0;color:var(--gold);font:400 24px/1 var(--display)}.tstep output{min-width:44px;text-align:center;font:600 18px var(--display)}
 .dverify{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}.dverify .vstep{align-self:stretch}.dverify .dnote{text-align:left;line-height:1.6}.dverify b,.mcard b{font-weight:700;color:var(--gold)}.dverify b.ag,.mcard b.ag{color:#D5DDE6}
 .dverify [hidden],.vstep:empty{display:none}.vstep{display:flex;flex-direction:column;gap:6px}.vmsg{margin:0;font:400 14px/1.6 var(--body);color:#C8D3E2}.vmsg.ok{font:500 18px/1.4 var(--display);color:#8FD3A8}.vmsg.bad{color:#F2A37B}
-.dmedal{margin:0;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.ddel{display:block;margin:10px auto 0;min-height:44px;padding:0 8px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.dmedal.ag{color:#D5DDE6}
+.dmedal{margin:0;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.dcnote{margin:10px 0 0;font:400 14px/1.6 var(--body);color:#F2A37B;text-align:center}
+.ddel{display:block;margin:10px auto 0;min-height:44px;padding:0 8px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.dmedal.ag{color:#D5DDE6}
 .mcard .mkick{margin:0 0 6px;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.mcard>p{line-height:1.7}.mcard .dbtn{margin-top:18px}
 .mlater{display:block;margin:8px auto 0;min-height:44px;padding:0 16px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px}
 .dman{margin-top:4px}.dman>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font:500 18px var(--body);color:#C8D3E2;text-decoration:underline;text-underline-offset:4px}
@@ -2601,7 +2602,7 @@ function renderDPage(p){
   // hero: name, status, and the climb up to this summit
   const d=r?(r.date||'').split('-'):null,vf=r?medalTxt(r):'';
   h+='<div class="dhero'+(r?' day':'')+'">'+heroProfile(p,r)+'<div class="dtitle ed">'+edName(p.name)+'<div class="dmeta"><p class="dk">'+(bai?'百岳・第 '+p.rank+' 高':sh?'小山':'小百岳・第 '+p.no+' 號')+'</p><p class="dnum">'+fmt(p.h)+'<small>m</small></p><p class="dk">海拔</p>'+
-    '</div></div></div>'+'<div class="dseam">'+(r?dStamp(p,r)+'<p class="dmedal'+(r.verified==='checkin'?' ag':r.verified==='self'?' un':'')+'">'+medalTxt(r)+'</p>'+(DBH?'<button type="button" class="ddel" id="xDel">記錯了？刪除這筆紀錄</button>':''):'<p class="dstat2 '+(bai?st:'ok')+'"><i></i>'+(bai?ST_TXT[st]:'還沒去過')+'</p>')+'</div>';
+    '</div></div></div>'+'<div class="dseam">'+(r?dStamp(p,r)+'<p class="dmedal'+(r.verified==='checkin'?' ag':r.verified==='self'?' un':'')+'">'+medalTxt(r)+'</p>'+(r.cloudNote?'<p class="dcnote">雲端驗證沒有通過：'+esc(r.cloudNote)+'。先記成補登。</p>':'')+(DBH?'<button type="button" class="ddel" id="xDel">記錯了？刪除這筆紀錄</button>':''):'<p class="dstat2 '+(bai?st:'ok')+'"><i></i>'+(bai?ST_TXT[st]:'還沒去過')+'</p>')+'</div>';
   // three key numbers
   const kpi=[];
   if(bai)kpi.push(['難度',p.grade+'<u>/ 5</u>']);else kpi.push([sh?'小山':'小百岳',sh?esc(p.route):'第 '+p.no+' 號']);
@@ -3558,11 +3559,12 @@ function rowOf(k,r){const v=r.verified;return{user_id:CL.user.id,peak_key:k,veri
   climbed_on:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:null,summit_time:r.summitTime||null,distance_km:r.distanceKm!=null?+r.distanceKm:null,gain_m:r.gainM!=null?Math.round(r.gainM):null,
   max_ele:r.maxEle!=null?Math.round(r.maxEle):null,duration_min:r.durationMin!=null?Math.round(r.durationMin):null,summit_d:r.summitD!=null?Math.round(r.summitD):null,
   style:r.style||null,source:r.source||null,track:r.track||null,checkin:r.checkin||null,note:r.note||null,photo_path:r.photoPath||null,thumb_path:r.thumbPath||null}}
-function recOf(row,old){const p=peakOfKey(row.peak_key);if(!p)return null;const v=row.verified==='gps'||row.verified==='checkin'?row.verified:row.verified==='pending'?(row.claim||'self'):'self';
+function recOf(row,old){const p=peakOfKey(row.peak_key);if(!p)return null;const rej=row.verified==='pending'&&row.verify_note&&row.verify_note!=='等照片上傳'; /* 雲端驗證沒過：以雲端為準，降成補登並說明原因 */
+  const v=row.verified==='gps'||row.verified==='checkin'?row.verified:row.verified==='pending'&&!rej?(row.claim||'self'):'self';
   const r=Object.assign({},old||{},{name:p.name,date:row.climbed_on||'',verified:v});
   const m={summit_time:'summitTime',distance_km:'distanceKm',gain_m:'gainM',max_ele:'maxEle',duration_min:'durationMin',summit_d:'summitD',style:'style',source:'source',track:'track',checkin:'checkin',note:'note',photo_path:'photoPath',thumb_path:'thumbPath'};
   for(const [a,b] of Object.entries(m))if(row[a]!=null)r[b]=row[a];
-  if(p.set==='xiao'||p.set==='shan'){r.set=p.set;r.no=p.no}else r.rank=p.rank;if(row.verified==='pending')r.cloud='pending';else delete r.cloud;return r}
+  if(p.set==='xiao'||p.set==='shan'){r.set=p.set;r.no=p.no}else r.rank=p.rank;if(row.verified==='pending')r.cloud='pending';else delete r.cloud;if(rej)r.cloudNote=String(row.verify_note).slice(0,80);else delete r.cloudNote;return r}
 const RANKV={gps:3,checkin:2,self:1};
 // 照片：存一份到雲端（私人空間，只有自己看得到），換手機登入會載回來
 function phGone(r){if(!r||!r.photoPath)return;try{const L=JSON.parse(localStorage.getItem('yy-delph')||'[]');L.push(r.photoPath);if(r.thumbPath)L.push(r.thumbPath);localStorage.setItem('yy-delph',JSON.stringify(L.slice(-200)))}catch(e){}if(CL.user){clearTimeout(CL.phT);CL.phT=setTimeout(cloudPhotos,1500)}}
@@ -3651,7 +3653,6 @@ async function cloudPushAll(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw
     const {data:rt}=await sb.from('trips').select('id').eq('user_id',CL.user.id);const keep=new Set(trips.map(t=>t.id)),del=(rt||[]).map(r=>r.id).filter(id=>!keep.has(id));if(del.length)await sb.from('trips').delete().eq('user_id',CL.user.id).in('id',del);CL.tripSent=ts;synced('tsynced',keep)}
   const gd={};for(const k of GEARK){const v=localStorage.getItem(k);if(v)gd[k]=v}const gs=JSON.stringify(gd);
   if(Object.keys(gd).length&&(force||CL.gearSent!==gs)){const {error}=await sb.from('gear').upsert({user_id:CL.user.id,data:gd});if(error)throw error;CL.gearSent=gs}
-  const ps=G.lv+'|'+G.xp;if(force||CL.profSent!==ps){await sb.from('profiles').update({level:G.lv,xp:Math.round(G.xp)}).eq('id',CL.user.id);CL.profSent=ps}
 }
 function cloudQueue(delay){if(!CL.user||CL.pulling)return;clearTimeout(CL.phT);CL.phT=setTimeout(cloudPhotos,4000);clearTimeout(CL.timer);CL.timer=setTimeout(async()=>{if(!navigator.onLine){CL.state='wait';cloudUI();return}
   if(!CL.pulled){cloudLogin();return}
