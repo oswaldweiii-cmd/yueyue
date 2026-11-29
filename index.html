@@ -1284,6 +1284,7 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .dverify{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}.dverify .vstep{align-self:stretch}.dverify .dnote{text-align:left;line-height:1.6}.dverify b,.mcard b{font-weight:700;color:var(--gold)}.dverify b.ag,.mcard b.ag{color:#D5DDE6}
 .dverify [hidden],.vstep:empty{display:none}.vstep{display:flex;flex-direction:column;gap:6px}.vmsg{margin:0;font:400 14px/1.6 var(--body);color:#C8D3E2}.vmsg.ok{font:500 18px/1.4 var(--display);color:#8FD3A8}.vmsg.bad{color:#F2A37B}
 .dmedal{margin:0;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.dcnote{margin:10px 0 0;font:400 14px/1.6 var(--body);color:#F2A37B;text-align:center}
+.dagain{margin:22px 0 0;font:400 14px/1.7 var(--body);color:#C8D3E2;text-align:center}
 .dhist{margin:8px auto 0;padding:0 20px;max-width:420px;text-align:left}.dhist li>span{white-space:nowrap}.dhist .dk{text-align:center;margin:0 0 6px}.dhist ul{list-style:none;margin:0;padding:0}.dhist li{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid rgba(200,211,226,.14);font:400 14px/1.4 var(--body);color:#C8D3E2}.dhist li.best{color:#eef1ec}.dhd{font-family:var(--display);font-variant-numeric:tabular-nums;min-width:92px}.dhm{font-size:11px;letter-spacing:.32em}.dhm.m-gps{color:#F4C152}.dhm.m-checkin{color:#D5DDE6}.dhm.m-self{color:#8FA3BD}.dhk{flex:1;text-align:right;color:#8FA3BD;font-size:11px;letter-spacing:.08em}.dhx{min-height:44px;padding:0 4px;background:none;border:0;color:#8FA3BD;font:400 11px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ddel{display:block;margin:10px auto 0;min-height:44px;padding:0 8px;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.dmedal.ag{color:#D5DDE6}
 .mcard .mkick{margin:0 0 6px;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--gold)}.mcard>p{line-height:1.7}.mcard .dbtn{margin-top:18px}
@@ -2586,7 +2587,7 @@ function celeCard(p,r,prev,ps){
   const from=prev&&!lvUp?clamp((prev.xp-a)/((b||1)-a),0,1):0,to=top?1:clamp((G.xp-a)/(b-a),0,1);
   const lines=[];
   if(bai)lines.push(['月亮','圓了 '+Math.max(1,G.n)+'%','百岳 '+G.n+' / 100']);
-  if(bai){const t=mainRoute(p,r),hs=t?(t.rsk||t.ch||[]).map(c=>c[0]).filter(n=>/山莊|山屋/.test(n)):[];if(hs[0])lines.push(['山屋',esc(hs[0])+' 已開放','帳號上線後可以進去'])}
+  if(bai){const t=mainRoute(p,r),hs=t?(t.rsk||t.ch||[]).map(c=>c[0]).filter(n=>/山莊|山屋/.test(n)):[];if(hs[0])lines.push(['山屋',esc(hs[0])+' 已開放','看同一間山屋的山友，功能還在做'])}
   if(bai)BADGES.forEach(([nm,rs])=>{if(rs.includes(p.rank)){const d=rs.filter(x=>RECS[x]).length;lines.push(['成就',nm+' '+d+' / '+rs.length,d===rs.length?'全部集滿！':'再 '+(rs.length-d)+' 座'])}});
   if(bai&&NXT[0])lines.push(['下一關',esc(NXT[0].name),'難度 '+NXT[0].grade+' / 5']);
   if(ps.length>1){const src=x=>{const q=(!x.set||x.set==='bai')?RECS[x.rank]:REC(x);return q&&q.source||''},s0=src(p),one=!!s0&&ps.every(x=>src(x)===s0);lines.push([one?'同一趟':'這次也',ps.filter(x=>x!==p).map(x=>esc(x.name)).join('、'),'也一起點亮了'])}
@@ -2618,10 +2619,11 @@ function renderDPage(p){
   else h+='<p>'+(bai?reason(p):sh?'不上鎖，出發前先確認路況和交通。':'郊山暖身，不上鎖，隨時可以去。')+'</p>';
   if(!r)h+=tripBlock(p);
   if(r&&!isVerified(r)&&DBH)h+='<p class="dupg">這座是補登，還沒驗證。補傳當時的軌跡，或下次在山頂打卡，就升級成金章／銀章，經驗值拿滿。</p>';
-  if((!r||!isVerified(r))&&DBH)h+='<div class="dverify"><div class="hold" id="vHold"><button type="button" class="holdb" id="vChk" aria-label="山頂打卡，按住直到金圈填滿">'+
+  if(r&&isVerified(r)&&DBH)h+='<p class="dagain">又爬了一次？到山頂按住打卡，或上傳這次的 GPX，會記成第 '+(1+(r.hist?r.hist.length:0)+1)+' 次。</p>';
+  if(DBH)h+='<div class="dverify"><div class="hold" id="vHold"><button type="button" class="holdb" id="vChk" aria-label="山頂打卡，按住直到金圈填滿">'+
     '<svg class="holdr" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" class="hr0"/><circle cx="66" cy="66" r="62" class="hr1" id="vRing"/></svg>'+
     '<b>山頂打卡</b><small id="vHint">按住</small></button></div><div class="vstep" id="vStep" aria-live="polite"></div>'+
-    '<button type="button" class="dlinkb" id="vGpx">已經爬過？<u>上傳當時的 GPX</u></button><input type="file" id="vCam" accept="image/*" capture="environment" hidden></div>';
+    '<button type="button" class="dlinkb" id="vGpx">'+(r&&isVerified(r)?'<u>上傳這次的 GPX</u>':'已經爬過？<u>上傳當時的 GPX</u>')+'</button><input type="file" id="vCam" accept="image/*" capture="environment" hidden></div>';
   h+='</div>';
   // route
   h+='<section class="s2sec"><div class="s2hd"><h3>路線</h3><span>'+(t?esc(t.n):'整理中')+'</span></div>';
@@ -2677,7 +2679,7 @@ function wireDPage(p){
   {const g=$('vGpx');if(g)g.onclick=()=>pickGPX(f=>importGPX(f,p))}
   wireCheckin(p,key);wireTrip(p);
   const b=$('toMap');if(b)b.onclick=()=>{const rk=S.sel;setTab('map');requestAnimationFrame(()=>{resize();focusPeak(byRank[rk])})};
-  const hb=$('dHut');if(hb)hb.onclick=()=>say(r?'山屋會在帳號功能上線後開放，到時候就能看到同一間山屋的山友。':'先登頂這座山，就能進入這間山屋。');
+  const hb=$('dHut');if(hb)hb.onclick=()=>say(r?'看同一間山屋的山友，這個功能還在做，做好會通知你。':'先登頂這座山，就能進入這間山屋。');
 }
 function renderSheet(){
   const p=byRank[S.sel];if(!p)return;if(p.set!=='bai'){sheet.classList.toggle('done',!!REC(p));sheet.classList.add('dpage');$('sheetBody').innerHTML=renderDPage(p);wireDPage(p);return}const st=statusOf(p),r=RECS[p.rank],sug=SUGGEST_LV[p.grade],isNext=NXT[0]&&NXT[0].rank===p.rank;
@@ -3148,7 +3150,15 @@ function undoToast(msg,onUndo,onDone){const old=document.getElementById('undoT')
   t.querySelector('button').onclick=async()=>{if(done)return;done=true;clearTimeout(tm);t.remove();await onUndo()}}
 // 第一次記下紀錄後：教他把月岳加到主畫面（iPhone 不加的話，Safari 久沒開可能會清掉網站資料）
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function homeGuide(force){if(standalone())return;if(!force){try{if(localStorage.getItem('yy-a2hs'))return;localStorage.setItem('yy-a2hs','1')}catch(e){return}}
+const INAPP=(()=>{const u=navigator.userAgent||'';return /\bLine\//i.test(u)?'LINE':/FBAN|FBAV|FB_IAB|FBIOS/.test(u)?'Facebook':/Instagram/.test(u)?'Instagram':/MicroMessenger/i.test(u)?'微信':''})();
+const plainUrl=()=>location.origin+location.pathname;
+// LINE 支援在網址加上 openExternalBrowser=1，直接跳到手機的瀏覽器；其他 App 只能請使用者自己換
+if(INAPP==='LINE'&&!/openExternalBrowser=1/.test(location.search)){try{location.replace(plainUrl()+'?openExternalBrowser=1'+location.hash)}catch(e){}}
+async function inappAsk(){const android=/Android/i.test(navigator.userAgent),ios=/iPhone|iPad/i.test(navigator.userAgent);
+  const v=await askChoice('請用'+(ios?' Safari ':android?' Chrome ':'手機的瀏覽器')+'打開月岳','你現在是在 '+INAPP+' 裡面開的。這裡不能用 Google 登入，紀錄也會留在 '+INAPP+' 裡，換手機就找不回來。'+(ios?'點右上或右下的「⋯」，選「用瀏覽器開啟」。':'點右上角的「⋮」，選「用瀏覽器開啟」。'),[['copy','複製網址'],...(android?[['chrome','用 Chrome 打開']]:[]),['ok','知道了']]);
+  if(v==='copy'){try{await navigator.clipboard.writeText(plainUrl());say('網址複製好了，貼到'+(ios?' Safari ':' Chrome ')+'就能打開。')}catch(e){say(plainUrl())}}
+  if(v==='chrome')location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}
+function homeGuide(force){if(standalone()||INAPP)return;if(!force){try{if(localStorage.getItem('yy-a2hs'))return;localStorage.setItem('yy-a2hs','1')}catch(e){return}}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const steps=ios?['按下方的<b>分享</b>按鈕（方框加向上箭頭）','往下滑，選<b>加入主畫面</b>','右上角按<b>新增</b>']:['按右上角的<b>⋮</b>','選<b>加到主畫面</b>或<b>安裝應用程式</b>','按<b>安裝</b>'];
   const w=document.createElement('div');w.className='help';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
@@ -3273,7 +3283,7 @@ function wireCheckin(p,key){ // 長按蓄力：按住的這 1.6 秒同時在定�
     if(res.err){fail(res.err);return}const pos=res.pos,v=verifyCheckin(pos,p);if(!v.ok){fail(v.why,roast(v,p));return}
     fix={lat:+pos.coords.latitude.toFixed(6),lon:+pos.coords.longitude.toFixed(6),acc:Math.round(pos.coords.accuracy),d:Math.round(v.d),t:Date.now()};
     box.classList.remove('charging','wait');box.classList.add('done');buzz([20,40,80]);
-    setTimeout(()=>{box.hidden=true;st.innerHTML='<div class="medal" aria-hidden="true">'+MEDAL_AG+'</div><p class="vmsg ok">你在山頂 '+fix.d+' 公尺內</p><p class="vmsg">最後一步：拍一張三角點，銀章就是你的。</p><button type="button" class="dbtn" id="vShot">拍三角點</button>';
+    setTimeout(()=>{box.hidden=true;st.innerHTML='<div class="medal" aria-hidden="true">'+MEDAL_AG+'</div><p class="vmsg ok">你在山頂 '+fix.d+' 公尺內</p><p class="vmsg">'+((LDB.raw()[key]&&isVerified(LDB.raw()[key]))?'最後一步：拍一張三角點，記下這一次。':'最後一步：拍一張三角點，銀章就是你的。')+'</p><button type="button" class="dbtn" id="vShot">拍三角點</button>';
       $('vShot').onclick=()=>{if(Date.now()-fix.t>VR.photoMin*6e4){fix=null;full=false;st.innerHTML='';box.hidden=false;box.classList.remove('done');setP(0);hint.textContent='按住';say('定位太久了，請重新打卡。',true);return}cam.click()}},380)}
   b._auto=pos=>{if(fix)return;full=true;res={pos};box.classList.add('wait');settle()};
   b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
@@ -3578,7 +3588,7 @@ const pickGPX=fn=>pickFiles(fs=>fs.length===1?fn(fs[0]):importMany(fs));
 function pickFile(accept,fn){const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>{const f=i.files&&i.files[0];if(f)fn(f)};i.click()}
 /* ---------- 雲端（第二階段）：Google 登入、紀錄／行程／裝備同步。手機資料永遠先存本機，有網路再同步 ---------- */
 const SB_URL='https://vqaacvacjlzecfuaoges.supabase.co',SB_KEY='sb_publishable_XIPCTwkt125tlm8pJFdOmg_kklZrgjg',SB_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js';
-const CL={sb:null,user:null,profile:null,state:'off',last:0,pulling:false,sent:{},timer:0,gearSent:''};
+const CL={sb:null,user:null,profile:null,state:'off',last:0,pulling:false,sent:{},bad:new Set(),timer:0,gearSent:''};
 const GEARK=['yueyue.gear.v1','yueyue.kits.v1','yueyue.body.v1'];
 function sbLoad(){return new Promise(res=>{if(window.supabase)return res(true);const s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=()=>res(!!window.supabase);s.onerror=()=>res(false);document.head.appendChild(s)})}
 const peakOfKey=k=>/^x\d+$/.test(k)?byNo[+k.slice(1)]:/^s\d+$/.test(k)?SH[+k.slice(1)-1]:byRank[+k];
@@ -3670,12 +3680,12 @@ async function cloudPull(){const sb=CL.sb,uid=CL.user.id;
   }finally{CL.pulling=false}}
 async function cloudPushAll(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw=LDB.raw(),up=[],keys=Object.keys(raw);
   for(const k of keys){const r=raw[k];const row=rowOf(k,r),s=JSON.stringify(row);if(force||CL.sent[k]!==s)up.push([k,row,s])}
-  // 雲端已經是金章／銀章的不能由手機改（權限會擋），跳過
-  if(up.length){const {data:cur}=await sb.from('climbs').select('peak_key,verified').eq('user_id',CL.user.id).in('peak_key',up.map(x=>x[0]));
-    const locked=new Set((cur||[]).filter(c=>c.verified==='gps'||c.verified==='checkin').map(c=>c.peak_key));
-    const rows=up.filter(x=>!locked.has(x[0]));
-    if(rows.length){const {error}=await sb.from('climbs').upsert(rows.map(x=>x[1]),{onConflict:'user_id,peak_key'});if(error)throw error}
-    up.forEach(x=>CL.sent[x[0]]=x[2]);const sy=synced('csynced');rows.forEach(x=>sy.add(x[0]));synced('csynced',sy)}
+  // 已經有章的山也照傳（雲端會用同一份證據重新驗證，章不會掉）；整批失敗時改一筆一筆傳，壞掉的那筆不擋其他筆
+  if(up.length){const ok=[],sy=synced('csynced'),put=rows=>sb.from('climbs').upsert(rows.map(x=>x[1]),{onConflict:'user_id,peak_key'});
+    let {error}=await put(up);if(!error)ok.push(...up);
+    else{if(!error.code)throw error; // 沒有錯誤碼＝網路問題，整批晚點再試
+      for(const x of up){const r=await put([x]);if(!r.error){ok.push(x);CL.bad.delete(x[0])}else if(r.error.code){CL.bad.add(x[0]);CL.sent[x[0]]=x[2]}else throw r.error}}
+    ok.forEach(x=>{CL.sent[x[0]]=x[2];sy.add(x[0]);CL.bad.delete(x[0])});synced('csynced',sy)}
   // 手機刪掉的，雲端也刪
   {const sy=synced('csynced'),gone=[...new Set([...Object.keys(CL.sent),...sy])].filter(k=>!raw[k]);
     if(gone.length){const {error}=await sb.from('climbs').delete().eq('user_id',CL.user.id).in('peak_key',gone);if(error)throw error;gone.forEach(k=>{delete CL.sent[k];sy.delete(k)});synced('csynced',sy)}}
@@ -3691,24 +3701,24 @@ function cloudQueue(delay){if(!CL.user||CL.pulling)return;clearTimeout(CL.phT);C
   CL.state='sync';cloudUI();try{await cloudPushAll(false);CL.state='ok';CL.last=Date.now();CL.retry=0}catch(e){CL.state='err';CL.retry=Math.min((CL.retry||0)+1,6);cloudQueue(15000*2**(CL.retry-1))}cloudUI()},delay||1500)} // 失敗時自動重試（15 秒起，越來越慢）
 window.addEventListener('online',()=>cloudQueue());
 setInterval(()=>{if(CL.user){const gd=GEARK.map(k=>localStorage.getItem(k)||'').join('|');if(gd!==CL.gearPeek){CL.gearPeek=gd;cloudQueue()}}},10000);
-async function cloudSignIn(){S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
+async function cloudSignIn(){if(INAPP){inappAsk();return}S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
   const {data,error}=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error||!data||!data.url){S.leaving=false;say('登入失敗'+(error?'：'+error.message:'，請再試一次。'),true);return}location.assign(data.url)}
 async function cloudSignOut(wipe){if(!CL.sb)return;try{await CL.sb.auth.signOut({scope:'local'})}catch(e){}try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}CL.user=null;CL.profile=null;CL.state='off';cloudUI();try{renderChar()}catch(e){}const m=$('meS');if(m)m.hidden=true;if(wipe){await wipeLocal();say('登出了，這支手機上的紀錄也清掉了。');setTimeout(()=>location.reload(),900);return}say('登出了。換別的帳號登入時，會先問你這支手機上的紀錄要怎麼處理。')}
 function cloudBlock(){const st=CL.state,u=CL.user,pf=CL.profile;
   if(!u)return '<div class="acct"><p class="dk">帳號</p><p class="acsay">登入後，紀錄、照片、行程和裝備都會存到雲端，換手機登入就回來。</p><button type="button" class="gbtn" id="acIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button></div>';
   const name=(pf&&pf.nickname)||(u.user_metadata&&u.user_metadata.name)||'山友',av=avUrl((pf&&pf.avatar_url)||(u.user_metadata&&u.user_metadata.avatar_url));
-  const tx=st==='sync'?'同步中…':st==='ok'?'已同步':st==='wait'?'沒有網路，等一下會自動同步':st==='err'?'同步失敗，等一下會再試':'';
+  const tx=st==='sync'?'同步中…':st==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步'):st==='wait'?'沒有網路，等一下會自動同步':st==='err'?'同步失敗，等一下會再試':'';
   return '<div class="acct on"><p class="dk">帳號</p><div class="acme">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i></i>')+'<div><b>'+esc(name)+'</b><span class="acst '+st+'">'+tx+'</span></div><button type="button" class="acout" id="acOut">帳號設定</button></div></div>'}
 function loginOpen(why){const m=$('loginS');if(!m)return;$('loginT').textContent=why==='first'?'第一座，存起來':'登入月岳';$('loginB').textContent=why==='first'?'登入後，這座山會存到雲端，換手機登入就回來。':'紀錄和照片存到雲端，換手機登入就回來。';m.hidden=false;try{$('loginGo').focus({preventScroll:true})}catch(e){}}
 {const m=$('loginS');$('loginGo').onclick=()=>{S.leaving=true;m.hidden=true;cloudSignIn()}; /* 要跳去 Google 登入了：返回鍵處理先停，不然會把跳轉取消掉 */$('loginX').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true})}
 $('meBtn').onclick=()=>{if(CL.user)meOpen();else loginOpen()};
 function meOpen(){try{$('toast').classList.add('hide')}catch(e){}const m=$('meS'),u=CL.user,pf=CL.profile||{},av=avUrl(pf.avatar_url||(u.user_metadata&&u.user_metadata.avatar_url)),raw=LDB.raw();
   const cnt={gps:0,checkin:0,self:0};Object.values(raw).forEach(r=>{if(cnt[r.verified]!=null)cnt[r.verified]++});
-  const st=CL.state==='sync'?'同步中…':CL.state==='ok'?'已同步':CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
+  const st=CL.state==='sync'?'同步中…':CL.state==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步'):CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
   $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'<button type="button" class="mered" id="meNick">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
     '<div class="mecnt"><div><b class="au">'+cnt.gps+'</b><span>金章</span></div><div><b class="ag">'+cnt.checkin+'</b><span>銀章</span></div><div><b class="un">'+cnt.self+'</b><span>補登</span></div></div>'+
     '<p class="mest '+CL.state+'">'+st+'</p>'+
-    '<label class="mesw"><span><b>讓山友看到我</b><small>「也爬過這座山」裡會出現你的暱稱和等級，不會出現軌跡和照片</small></span><input type="checkbox" id="mePub"'+(pf.is_public!==false?' checked':'')+'><i aria-hidden="true"></i></label>'+
+    '<label class="mesw"><span><b>讓山友看到我</b><small>打開後，「也爬過這座山」會出現你的暱稱、大頭貼、等級、章別和登頂年月。軌跡、照片、定位不會公開。</small></span><input type="checkbox" id="mePub"'+(pf.is_public===true?' checked':'')+'><i aria-hidden="true"></i></label>'+
     '<div class="meact"><button type="button" class="meout" id="meOut">登出</button></div>'+
     '<p class="mefoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><button type="button" id="meDel">刪除帳號</button></p>';
   $('meIn').insertAdjacentHTML('afterbegin','<button type="button" class="mex" id="meX" aria-label="關閉">×</button>');
@@ -3740,7 +3750,7 @@ const cleanNick=v=>String(v||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202
 function nickOpen(edit){if(!CL.user||document.getElementById('nickS'))return;const uid=CL.user.id,w=document.createElement('div');w.className='help';w.id='nickS';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','nickT');
   w.innerHTML='<div class="hcard mcard"><h2 id="nickT">取個暱稱</h2>'+
     '<label class="nickf"><span class="sr">暱稱</span><input id="nickI" maxlength="20" autocomplete="nickname" placeholder="例如：小凱"></label>'+
-    '<label class="mesw"><span><b>讓山友看到我</b></span><input type="checkbox" id="nickPub" checked><i aria-hidden="true"></i></label>'+
+    '<label class="mesw"><span><b>讓山友看到我</b><small>打開後，「也爬過這座山」會出現你的暱稱、大頭貼、等級、章別和登頂年月。軌跡、照片、定位不會公開。</small></span><input type="checkbox" id="nickPub"'+(CL.profile&&CL.profile.is_public===true?' checked':'')+'><i aria-hidden="true"></i></label>'+
     '<button type="button" class="dbtn" id="nickOk" disabled>好了</button></div>';
   document.body.appendChild(w);try{$('toast').classList.add('hide')}catch(e){}const inp=w.querySelector('#nickI'),ok=w.querySelector('#nickOk');if(edit){const cur=(CL.profile&&CL.profile.nickname)||'';if(cur&&cur!=='山友')inp.value=cur;ok.disabled=!cleanNick(inp.value);w.querySelector('#nickPub').checked=!CL.profile||CL.profile.is_public!==false}setTimeout(()=>inp.focus(),80);
   inp.oninput=()=>{const v=cleanNick(inp.value);ok.disabled=!v||BADNICK.test(v);ok.textContent=v&&BADNICK.test(v)?'這個暱稱不能用':'好了'};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
@@ -3753,6 +3763,7 @@ async function load(){
   try{const all=await IDB.all();for(const [k,v] of Object.entries(all))PH[k]=URL.createObjectURL(v)}catch(e){}
   DBH=LDB;ASSETS=LASSETS;
   LDB.collection('climbs').onSnapshot(snap=>applySnapshot(snap));
+  if(INAPP)setTimeout(()=>{try{if(sessionStorage.getItem('yy-inapp'))return;sessionStorage.setItem('yy-inapp','1')}catch(e){}inappAsk()},1800); // 從 LINE／FB／IG 點進來：請他換瀏覽器
   LDB.collection('climbs').onSnapshot(()=>{cloudQueue();if(!standalone()&&Object.keys(LDB.raw()).length&&!S.a2hsT){let n=0;S.a2hsT=setInterval(()=>{if(++n>40){clearInterval(S.a2hsT);return}if(document.querySelector('.cele,[role=dialog]:not([hidden])')||S.sel!=null)return;clearInterval(S.a2hsT);homeGuide()},3000)}});cloudInit();
   if(localStorage.getItem(MKEY))backupNag();else setTimeout(migrateNag,600);
 }
