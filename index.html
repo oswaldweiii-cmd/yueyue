@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
+<meta name="yy-ver" content="2026.11.29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1256,6 +1257,9 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .mecard{position:relative}.mex{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;background:none;border:0;color:#8FA3BD;font:300 28px/1 var(--display);cursor:pointer}.mex:hover{color:var(--ink)}
 .mewipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:6px 0 4px;font:400 14px/1.5 var(--body);color:#C8D3E2;cursor:pointer}.mewipe input{width:20px;height:20px;accent-color:#5E9E78}.mewipe small{flex-basis:100%;padding-left:28px;font:400 11px var(--body);color:#8FA3BD}
 .nickf{display:block;margin:18px 0 4px}.nickf span{display:block;font:500 11px var(--body);letter-spacing:.32em;color:#8FA3BD}.nickf input{width:100%;margin-top:6px;padding:8px 0;border:0;border-bottom:1.5px solid rgba(200,211,226,.35);background:none;color:var(--ink);font:600 18px var(--display);outline:none}.nickf input:focus{border-bottom-color:var(--gold)}#nickOk{margin-top:20px;width:100%}#nickOk:disabled{opacity:.45}
+.lterms{margin:14px 0 0;font:400 11px/1.7 var(--body);color:#8FA3BD;text-align:center}.lterms a{color:#C8D3E2}
+.mefoot,.dfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:14px 0 0}.mefoot a,.mefoot button,.dfoot a{min-height:44px;display:inline-flex;align-items:center;padding:0;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}#meDel{color:#B98A7A}
+.mered{margin-left:10px;min-height:32px;padding:0 6px;vertical-align:middle;background:none;border:0;color:var(--gold);font:500 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .askb{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:20px}.askb .dbtn{margin:0}
 .meact{display:flex;flex-wrap:wrap;justify-content:center;margin-top:24px;padding-top:8px;border-top:1px solid rgba(200,211,226,.12)}.meout{min-height:44px;width:100%;padding:0;text-align:center;background:none;border:0;color:#8FA3BD;font:400 14px var(--body);letter-spacing:.1em;cursor:pointer}.meout.sure{color:#F2A37B;font-weight:700}
 .mcard .mbig{font:600 18px/1.6 var(--display);color:var(--ink)}
@@ -1643,6 +1647,7 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
       <p class="mbig" id="loginB">紀錄和照片存到雲端，換手機登入就回來。</p>
       <p>之後還能看到，誰也爬過同一座山。</p>
       <button type="button" class="gbtn" id="loginGo"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button>
+      <p class="lterms">登入即表示你同意<a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a>和<a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a>。</p>
       <button type="button" class="mlater" id="loginX">之後再說</button>
     </div>
   </div>
@@ -2903,7 +2908,8 @@ function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
   const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
   return '<div class="dsec"><div id="acct">'+cloudBlock()+'</div><h3 class="dh">我的紀錄</h3><p class="dsay">共 '+n+' 筆紀錄，'+(CL.user?'已同步到雲端，換手機登入就會回來。':'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在備份到 iCloud 雲碟。</b>':'')+'</p>'+
     '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 50 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。</p>'+
-    '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div></div>'}
+    '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div>'+
+    '<p class="dfoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a></p></div>'}
 function statTrail(fr){const W=334,pts=[];for(let i=0;i<=40;i++){const x=i/40*W;pts.push([x,52-30*Math.pow(i/40,1.4)+3*Math.sin(i/40*9)])}
   const k=Math.round(clamp(fr,0,1)*40),d=pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),dn=pts.slice(0,k+1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),me=pts[k];
   return '<svg class="strail" viewBox="-8 -18 '+(W+16)+' 84" aria-hidden="true"><polyline points="'+d+'" fill="none" stroke="#8FA3BD" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round"/>'+
@@ -3663,35 +3669,49 @@ function cloudBlock(){const st=CL.state,u=CL.user,pf=CL.profile;
 function loginOpen(why){const m=$('loginS');if(!m)return;$('loginT').textContent=why==='first'?'第一座，存起來':'登入月岳';$('loginB').textContent=why==='first'?'登入後，這座山會存到雲端，換手機登入就回來。':'紀錄和照片存到雲端，換手機登入就回來。';m.hidden=false;try{$('loginGo').focus({preventScroll:true})}catch(e){}}
 {const m=$('loginS');$('loginGo').onclick=()=>{S.leaving=true;m.hidden=true;cloudSignIn()}; /* 要跳去 Google 登入了：返回鍵處理先停，不然會把跳轉取消掉 */$('loginX').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true})}
 $('meBtn').onclick=()=>{if(CL.user)meOpen();else loginOpen()};
-function meOpen(){const m=$('meS'),u=CL.user,pf=CL.profile||{},av=avUrl(pf.avatar_url||(u.user_metadata&&u.user_metadata.avatar_url)),raw=LDB.raw();
+function meOpen(){try{$('toast').classList.add('hide')}catch(e){}const m=$('meS'),u=CL.user,pf=CL.profile||{},av=avUrl(pf.avatar_url||(u.user_metadata&&u.user_metadata.avatar_url)),raw=LDB.raw();
   const cnt={gps:0,checkin:0,self:0};Object.values(raw).forEach(r=>{if(cnt[r.verified]!=null)cnt[r.verified]++});
   const st=CL.state==='sync'?'同步中…':CL.state==='ok'?'已同步':CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
-  $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'</h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
+  $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'<button type="button" class="mered" id="meNick">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
     '<div class="mecnt"><div><b class="au">'+cnt.gps+'</b><span>金章</span></div><div><b class="ag">'+cnt.checkin+'</b><span>銀章</span></div><div><b class="un">'+cnt.self+'</b><span>補登</span></div></div>'+
     '<p class="mest '+CL.state+'">'+st+'</p>'+
     '<label class="mesw"><span><b>讓山友看到我</b><small>「也爬過這座山」裡會出現你的暱稱和等級，不會出現軌跡和照片</small></span><input type="checkbox" id="mePub"'+(pf.is_public!==false?' checked':'')+'><i aria-hidden="true"></i></label>'+
-    '<div class="meact"><button type="button" class="meout" id="meOut">登出</button></div>';
+    '<div class="meact"><button type="button" class="meout" id="meOut">登出</button></div>'+
+    '<p class="mefoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><button type="button" id="meDel">刪除帳號</button></p>';
   $('meIn').insertAdjacentHTML('afterbegin','<button type="button" class="mex" id="meX" aria-label="關閉">×</button>');
   m.hidden=false;try{$('meX').focus({preventScroll:true})}catch(e){}
   $('meX').onclick=()=>{m.hidden=true};
   $('mePub').onchange=async e=>{const v=e.target.checked;try{const {error}=await CL.sb.from('profiles').update({is_public:v}).eq('id',u.id);if(error)throw error;if(CL.profile)CL.profile.is_public=v;say(v?'山友看得到你了':'已隱藏，山友看不到你')}catch(err){e.target.checked=!v;say('沒改成功，請再試一次。',true)}};
-  const o=$('meOut');o.onclick=()=>{if(o.dataset.sure){cloudSignOut(false);return}o.dataset.sure='1';o.textContent='確定登出？再按一次';o.classList.add('sure');setTimeout(()=>{if(o.isConnected){delete o.dataset.sure;o.textContent='登出';o.classList.remove('sure')}},4000)}}
+  $('meDel').onclick=delAccount;$('meNick').onclick=()=>{m.hidden=true;nickOpen(true)};const o=$('meOut');o.onclick=()=>{if(o.dataset.sure){cloudSignOut(false);return}o.dataset.sure='1';o.textContent='確定登出？再按一次';o.classList.add('sure');setTimeout(()=>{if(o.isConnected){delete o.dataset.sure;o.textContent='登出';o.classList.remove('sure')}},4000)}}
 {const m=$('meS');m.addEventListener('click',e=>{if(e.target===m)m.hidden=true})}
 function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av=u&&avUrl((pf&&pf.avatar_url)||(u.user_metadata&&u.user_metadata.avatar_url));
   b.classList.toggle('in',!!u);b.setAttribute('aria-label',u?'我的帳號：'+((pf&&pf.nickname)||'山友')+(CL.state==='err'?'，同步失敗':''):'登入');
   b.innerHTML=u?(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+(CL.state==='sync'?'<b class="mesync" aria-hidden="true"></b>':CL.state==='err'||CL.state==='wait'?'<b class="mewarn" aria-hidden="true"></b>':''):'<i class="mei"></i><span>登入</span>'}
+// 回報問題：打開信件，自動附上版本與手機資訊（不含紀錄內容）
+const REPORT='yueyue.mountain@gmail.com';
+function reportUrl(){const ver=(document.querySelector('meta[name=yy-ver]')||{}).content||'';const b='請描述遇到的問題（可以附上截圖）：\n\n\n——以下是自動附上的資訊，方便我們找問題——\n版本：'+ver+'\n裝置：'+navigator.userAgent+'\n畫面：'+innerWidth+'×'+innerHeight+'\n加到主畫面：'+(standalone()?'是':'否')+'\n登入：'+(CL.user?'是':'否');
+  return 'mailto:'+REPORT+'?subject='+encodeURIComponent('月岳問題回報')+'&body='+encodeURIComponent(b)}
+// 刪除帳號：雲端的帳號、紀錄、照片、行程、裝備全部刪除，手機上的也清掉
+async function delAccount(){if(!CL.user||!CL.sb)return;if(!navigator.onLine){say('刪除帳號需要網路，等有網路再試。',true);return}
+  if(await askChoice('刪除帳號？','你的帳號、所有登頂紀錄、軌跡、照片、行程和裝備都會永久刪除，沒有辦法復原。',[['no','先不要'],['yes','繼續刪除']])!=='yes')return;
+  if(await askChoice('最後確認','真的要永久刪除月岳帳號嗎？',[['no','不刪了'],['yes','永久刪除']])!=='yes')return;
+  say('刪除中…');try{const {data,error}=await CL.sb.functions.invoke('delete-account',{method:'POST'});if(error||!data||!data.ok)throw error||new Error('fail');
+    try{await CL.sb.auth.signOut({scope:'local'})}catch(e){}await wipeLocal();try{localStorage.removeItem('yy-owner')}catch(e){}say('帳號已刪除。謝謝你用過月岳。');setTimeout(()=>location.reload(),1500)}
+  catch(e){say('刪除失敗，請再試一次，或來信 '+REPORT+'。',true)}}
+// 暱稱不能用的字（冒充官方、髒話）
+const BADNICK=/月岳官方|官方|管理員|客服|admin|幹你|幹妳|操你|肏|靠北|靠杯|雞巴|機掰|屌你|婊|賤人|他媽|你媽|妳媽|強姦|fuck|shit|bitch|cunt|dick|nigg/i;
 // 第一次登入：自己取暱稱，並決定要不要讓山友看到（不直接公開 Google 本名）
 // 頭像只接受 Google 的網址，別的網址不載入（避免被拿來追蹤）
 const avUrl=v=>typeof v==='string'&&/^https:\/\/lh3\.googleusercontent\.com\/[^\s"'<>]+$/.test(v)?v:'';
 const cleanNick=v=>String(v||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff<>]/g,'').trim().slice(0,20);
-function nickOpen(){if(!CL.user||document.getElementById('nickS'))return;const uid=CL.user.id,w=document.createElement('div');w.className='help';w.id='nickS';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','nickT');
+function nickOpen(edit){if(!CL.user||document.getElementById('nickS'))return;const uid=CL.user.id,w=document.createElement('div');w.className='help';w.id='nickS';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','nickT');
   w.innerHTML='<div class="hcard mcard"><h2 id="nickT">取個暱稱</h2>'+
     '<label class="nickf"><span class="sr">暱稱</span><input id="nickI" maxlength="20" autocomplete="nickname" placeholder="例如：小凱"></label>'+
     '<label class="mesw"><span><b>讓山友看到我</b></span><input type="checkbox" id="nickPub" checked><i aria-hidden="true"></i></label>'+
     '<button type="button" class="dbtn" id="nickOk" disabled>好了</button></div>';
-  document.body.appendChild(w);try{$('toast').classList.add('hide')}catch(e){}const inp=w.querySelector('#nickI'),ok=w.querySelector('#nickOk');setTimeout(()=>inp.focus(),80);
-  inp.oninput=()=>{ok.disabled=!cleanNick(inp.value)};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
-  ok.onclick=async()=>{const nick=cleanNick(inp.value),pub=w.querySelector('#nickPub').checked;if(!nick)return;ok.disabled=true;ok.textContent='存檔中…';
+  document.body.appendChild(w);try{$('toast').classList.add('hide')}catch(e){}const inp=w.querySelector('#nickI'),ok=w.querySelector('#nickOk');if(edit){const cur=(CL.profile&&CL.profile.nickname)||'';if(cur&&cur!=='山友')inp.value=cur;ok.disabled=!cleanNick(inp.value);w.querySelector('#nickPub').checked=!CL.profile||CL.profile.is_public!==false}setTimeout(()=>inp.focus(),80);
+  inp.oninput=()=>{const v=cleanNick(inp.value);ok.disabled=!v||BADNICK.test(v);ok.textContent=v&&BADNICK.test(v)?'這個暱稱不能用':'好了'};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
+  ok.onclick=async()=>{const nick=cleanNick(inp.value),pub=w.querySelector('#nickPub').checked;if(!nick||BADNICK.test(nick))return;ok.disabled=true;ok.textContent='存檔中…';
     try{const {error}=await CL.sb.from('profiles').update({nickname:nick,is_public:pub}).eq('id',uid);if(error)throw error;CL.profile=Object.assign(CL.profile||{},{nickname:nick,is_public:pub});
       localStorage.setItem('yy-nick-'+uid,'1');w.remove();cloudUI();say('好的，'+nick+'。')}
     catch(e){ok.disabled=false;ok.textContent='好了';say('沒存成功，請再試一次。',true)}}}
