@@ -957,6 +957,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
 @media (prefers-reduced-motion:reduce){.rdt{animation:none}}
 
 .hdsky .st{animation:ytTw var(--d,5s) ease-in-out var(--o,0s) infinite}
+html.zz *,html.zz *::before,html.zz *::after{animation-play-state:paused!important} /* 省電：放著不動 20 秒就停下星星、雲、流星，一碰就繼續 */
 .hdsky svg g{animation:ytDrift 180s ease-in-out infinite alternate}
 @keyframes ytTw{0%,100%{opacity:var(--a,.6)}50%{opacity:.08}}
 @keyframes ytDrift{from{transform:translate(-14px,0)}to{transform:translate(14px,4px)}}
@@ -1937,7 +1938,8 @@ function buildNext(){
   if(!a.length)a=P.filter(p=>!RECS[p.rank]).sort((x,y)=>x.grade-y.grade||y.rank-x.rank).slice(0,3);
   const ok=a.filter(p=>statusOf(p)==='ok');NXT=ok.concat(a.filter(p=>statusOf(p)!=='ok'));
 }
-const xw=r=>r&&r.verified==='self'?SELF_W:1,SELF_W=.3;
+// 點數：補登拿全額；有證據的加分（金章 +50%、銀章 +25%）。伺服器 yy_recalc 用同一套
+const XW={gps:1.5,checkin:1.25,self:1},xw=r=>r&&XW[r.verified]||1;
 function derive(){const ks=Object.keys(RECS);G.n=ks.length;G.xn=Object.keys(XRECS).length;G.sn=Object.keys(SRECS).length;G.xpX=Math.round(Object.values(XRECS).reduce((s,r)=>s+xw(r)*XP_XIAO,0));G.xpS=Math.round(Object.values(SRECS).reduce((s,r)=>s+xw(r)*XP_SHAN,0));G.xp=Math.round(ks.reduce((s,k)=>s+xw(RECS[k])*XP_BY_GRADE[byRank[k].grade],0))+G.xpX+G.xpS;G.xpB=G.xp-G.xpX-G.xpS;G.lv=levelOf(G.xp);buildNext()}
 // score 0-100 per ability, plus the real measurement behind it and how the scale is set
 function abilities(){
@@ -1962,7 +1964,7 @@ function chState(g){const all=P.filter(p=>p.grade===g),dn=all.filter(p=>RECS[p.r
 function reason(p){
   const st=statusOf(p),s=SUGGEST_LV[p.grade],r=RECS[p.rank];
   if(S.atTop===p.rank&&st!=='done')return'你人在山頂了，往下按住打卡，拿這座的銀章。';
-  if(st==='done')return'這一關已經拿下'+(r&&r.date?'（'+esc(r.date)+'）':'')+'，獲得 +'+Math.round(xw(r)*XP_BY_GRADE[p.grade])+' 點'+(r&&r.verified==='self'?'（補登 30%，補傳軌跡可拿滿 '+XP_BY_GRADE[p.grade]+' 點）':'')+'。';
+  if(st==='done')return'這一關已經拿下'+(r&&r.date?'（'+esc(r.date)+'）':'')+'，獲得 +'+Math.round(xw(r)*XP_BY_GRADE[p.grade])+' 點'+(r&&r.verified==='self'?'（補傳當時的軌跡升金章，再多 '+Math.round(.5*XP_BY_GRADE[p.grade])+' 點）':'')+'。';
   if(st==='ok')return G.lv>=s?'你的等級夠了，可以排進行程。':'你已經登頂過難度 '+provedGrade()+' 的山，這一關的難度你走得來。';
   return'離建議等級還差 '+(s-G.lv)+' 級，再 '+fmt(LV[s-1]-G.xp)+' XP。'+(st==='far'?'先把前面的章節走完。':'體能和經驗要再準備。');
 }
@@ -2180,7 +2182,7 @@ function drawWaves(sec){
     m.setTransform(r,0,0,r,M*r,M*r);m.lineJoin='round';m.strokeStyle='#000';[[230,.22],[180,.45],[130,.75],[90,1]].forEach(([w,a])=>{m.globalAlpha=a;m.lineWidth=w;m.stroke(landPath)});m.globalAlpha=1;m.fillStyle='#000';m.fill(landPath);wvMask.M=M}
   wx.globalAlpha=1;wx.globalCompositeOperation='destination-out';wx.drawImage(wvMask,-wvMask.M,-wvMask.M,W+2*wvMask.M,H+2*wvMask.M);wx.globalCompositeOperation='source-over';
 }
-function startStars(){if(stRaf||reduceMotion())return;const loop=t=>{stRaf=0;if(document.hidden||!PIPS.length||!wrap.offsetParent||(!isDesk()&&S.tab!=='map'))return;if(t-stLast>=90){stLast=t;drawStars(t)}stRaf=requestAnimationFrame(loop)};stRaf=requestAnimationFrame(loop)}
+function startStars(){if(stRaf||reduceMotion())return;const loop=t=>{stRaf=0;if(document.hidden||document.documentElement.classList.contains('zz')||!PIPS.length||!wrap.offsetParent||(!isDesk()&&S.tab!=='map'))return;if(t-stLast>=90){stLast=t;drawStars(t)}stRaf=requestAnimationFrame(loop)};stRaf=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)startStars()});
 /* clustering: peaks closer than a thumb merge into one counter; tap it to zoom in */
 let clusters=[],clusterK=0,clusterSig='';
@@ -2558,7 +2560,7 @@ function cineStart(plan,lv){if(!SFX.on)return null;const c=sfxCtx();if(!c||c.sta
 function snapG(){return{xp:G.xp,lv:G.lv,n:G.n,xn:G.xn,sn:G.sn}}
 function histList(r){const all=[r,...r.hist],dt=a=>a.date?a.date.replace(/-/g,'.'):'日期不明';
   return '<div class="dhist"><p class="dk">爬過 '+all.length+' 次・章取最好的一次</p><ul>'+all.map((a,j)=>'<li'+(j?'':' class="best"')+'><span class="dhd">'+dt(a)+'</span><span class="dhm m-'+a.verified+'">'+MEDALN[a.verified]+'</span><span class="dhk">'+(+a.distanceKm?(+a.distanceKm).toFixed(1)+' 公里':'')+'</span>'+(DBH?'<button type="button" class="dhx" data-hi="'+(j-1)+'" aria-label="刪除 '+dt(a)+' 這一次">刪除</button>':'')+'</li>').join('')+'</ul></div>'}
-function celebrate(ps,prev){
+function celebrate(ps,prev){window.__wake&&window.__wake();
   ps=(ps||[]).filter(Boolean);if(!ps.length)return;
   const p=ps.slice().sort((a,b)=>(a.set==='bai'?0:1)-(b.set==='bai'?0:1))[0],bai=p.set==='bai',r=bai?RECS[p.rank]:REC(p);if(!r)return;
   if(S.sel!=null)closeSheet();if(S.tab!=='map')setTab('map');if(S.set!==p.set)setSet(p.set,true);
@@ -2618,7 +2620,7 @@ function renderDPage(p){
   if(r){const bits=[];if(+r.distanceKm)bits.push('走了 '+(+r.distanceKm).toFixed(1)+' 公里');if(+r.durationMin)bits.push('花了 '+durTxt(+r.durationMin));h+='<p>'+(bits.length?'你那次'+bits.join('，')+'。':(r.date?'你在 '+esc(r.date)+' ':'你')+'登頂了這座山。')+'</p>'}
   else h+='<p>'+(bai?reason(p):sh?'不上鎖，出發前先確認路況和交通。':'郊山暖身，不上鎖，隨時可以去。')+'</p>';
   if(!r)h+=tripBlock(p);
-  if(r&&!isVerified(r)&&DBH)h+='<p class="dupg">這座是補登，還沒驗證。補傳當時的軌跡，或下次在山頂打卡，就升級成金章／銀章，經驗值拿滿。</p>';
+  if(r&&!isVerified(r)&&DBH)h+='<p class="dupg">這座是補登，還沒驗證。補傳當時的軌跡，或下次在山頂打卡，就升級成金章／銀章，點數多 25–50%。</p>';
   if(r&&isVerified(r)&&DBH)h+='<p class="dagain">又爬了一次？到山頂按住打卡，或上傳這次的 GPX，會記成第 '+(1+(r.hist?r.hist.length:0)+1)+' 次。</p>';
   if(DBH)h+='<div class="dverify"><div class="hold" id="vHold"><button type="button" class="holdb" id="vChk" aria-label="山頂打卡，按住直到金圈填滿">'+
     '<svg class="holdr" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" class="hr0"/><circle cx="66" cy="66" r="62" class="hr1" id="vRing"/></svg>'+
@@ -3044,7 +3046,7 @@ window.addEventListener('hashchange',readHash);
 
 /* ---------- data ---------- */
 const toast=$('toast');let toastT=0;
-function say(msg,err){const hp=document.getElementById('help');if(hp&&!hp.hidden&&!err){S.pend=msg;return}S.msg=msg;toast.textContent=msg;toast.classList.toggle('err',!!err);
+function say(msg,err){window.__wake&&window.__wake();const hp=document.getElementById('help');if(hp&&!hp.hidden&&!err){S.pend=msg;return}S.msg=msg;toast.textContent=msg;toast.classList.toggle('err',!!err);
   // 有對話框或全頁面板開著時，提示改到畫面上方，不蓋住按鈕
   toast.classList.toggle('top',!!document.querySelector('[role=dialog]:not([hidden]):not(#gbag):not(#gedit)')||document.body.classList.contains('bagopen')||(S.sel!=null&&!isDesk()));
   toast.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.add('hide'),err?7000:Math.max(3200,String(msg).length*160))}
@@ -3190,7 +3192,11 @@ async function gpxCore(file,only,ask){
   let {found,miss}=scan(only?[only]:[...P,...XB,...SH]),other=false;
   if(only&&!found.length){const r2=scan([...P,...XB,...SH]);if(r2.found.length){found=r2.found;other=true}}
   if(!found.length)return{why:miss.length?miss[0].why:'這條軌跡沒有經過任何百岳、小百岳或小山的山頂（50 公尺內）。'};
-  const step=Math.max(1,Math.ceil(g.T.length/1500)),track=[];for(let i=0;i<g.T.length;i+=step){const p=g.T[i];track.push([p[0].toFixed(5),p[1].toFixed(5),isFinite(p[2])?Math.round(p[2]):0,g.t0&&isFinite(p[3])?((p[3]-g.t0)/60000).toFixed(1):'0',g.K[i].toFixed(2)].join(','))}
+  // 精簡軌跡：路上每隔幾點留一點，但登頂的山頂周圍 300 公尺內每一點都留（不然最靠近山頂的那點可能被丟掉，雲端就驗不過）
+  const keep=new Set(),step=Math.max(1,Math.ceil(g.T.length/1500));for(let i=0;i<g.T.length;i+=step)keep.add(i);keep.add(g.T.length-1);
+  for(const f of found){keep.add(f.i);for(let i=0;i<g.T.length;i++)if(hav(f.p.lat,f.p.lon,g.T[i][0],g.T[i][1])<=VR.nearR)keep.add(i)}
+  let idx=[...keep].sort((a,b)=>a-b);if(idx.length>2900){const must=new Set(found.map(f=>f.i)),k=Math.ceil(idx.length/2900);idx=idx.filter((i,j)=>must.has(i)||j%k===0)}
+  const track=[];for(const i of idx){const p=g.T[i];track.push([p[0].toFixed(5),p[1].toFixed(5),isFinite(p[2])?Math.round(p[2]):0,g.t0&&isFinite(p[3])?((p[3]-g.t0)/60000).toFixed(1):'0',g.K[i].toFixed(2)].join(','))}
   const raw=LDB.raw(),add=[],skip=[];
   // 已經有紀錄的山：同一條軌跡才算重複；不同天的另一趟，記成「又爬了一次」
   for(const f of found)add.push(f);
@@ -3224,13 +3230,13 @@ async function importMany(files){const prevG=snapG(),ok=[],bad=[],dup=[];let i=0
   m.hidden=false;try{$('gsumOk').focus({preventScroll:true})}catch(e){}
   $('gsumOk').onclick=()=>{m.hidden=true;if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),120)}}
 /* ---------- 登頂驗證：只有兩種算數。都是純函式，之後可原封搬到後台 ---------- */
-const VR={gpsR:50,nearR:300,chkR:120,chkAcc:60,maxKmh:20,avgKmh:12,eleTol:250,photoMin:30};
+const VR={gpsR:100,nearR:300,chkR:120,chkAcc:60,maxKmh:20,avgKmh:12,eleTol:250,photoMin:30};
 const isVerified=v=>!!v&&(v.verified==='gps'||v.verified==='checkin');
 const medalTxt=r=>r.verified==='gps'?'金章・軌跡登頂':r.verified==='checkin'?'銀章・現地打卡':'補登・未驗證';
 function verifyTrack(g,p){ // 金章：真的走過，而且走到山頂
   let best=1e9,bi=0;for(let i=0;i<g.T.length;i++){const d=hav(p.lat,p.lon,g.T[i][0],g.T[i][1]);if(d<best){best=d;bi=i}}
   const near=best<=VR.nearR,no=why=>({ok:false,near,d:best,why});
-  if(best>VR.gpsR)return no('軌跡離'+p.name+'山頂最近 '+Math.round(best)+' 公尺，要在 50 公尺內才算登頂。');
+  if(best>VR.gpsR)return no('軌跡離'+p.name+'山頂最近 '+Math.round(best)+' 公尺，要在 '+VR.gpsR+' 公尺內才算登頂。');
   if(!g.t0)return no('這個檔案沒有時間紀錄，像是規劃好的路線，不是實際走過的軌跡。');
   if(g.t0>Date.now()+864e5)return no('軌跡的時間在未來，檔案可能有問題。');
   if(g.dur&&g.km/(g.dur/60)>VR.avgKmh)return no('整趟平均時速 '+(g.km/(g.dur/60)).toFixed(0)+' 公里，比走路快太多，像是騎車或開車。');
@@ -3636,7 +3642,7 @@ function askChoice(title,body,opts){return new Promise(res=>{const w=document.cr
 async function wipeLocal(){const keep=new Set(['baiyue.guide','yy-verify-v1','yy-offline','yy-gear-base-v1']);
   try{for(const k of Object.keys(localStorage))if(/^(yueyue\.|yy-|baiyue\.)/.test(k)&&!keep.has(k))localStorage.removeItem(k)}catch(e){}
   await new Promise(r=>{try{const q=indexedDB.deleteDatabase('yueyue');q.onsuccess=q.onerror=q.onblocked=()=>r()}catch(e){r()}})}
-const hasLocal=()=>Object.keys(LDB.raw()).length>0||TRIPS.length>0;
+const hasLocal=()=>Object.keys(LDB.raw()).length>0||TRIPS.length>0||['yueyue.gear.v1','yueyue.kits.v1','yueyue.pack.v1'].some(k=>{try{return localStorage.getItem(k)!=null}catch(e){return false}}); /* 裝備也算：共用手機時不要把前一個人的裝備併進來 */
 async function cloudInit(){
   if(location.protocol==='file:')return;
   const ok=await sbLoad();if(!ok){CL.state='offline';return}
@@ -3703,7 +3709,7 @@ window.addEventListener('online',()=>cloudQueue());
 setInterval(()=>{if(CL.user){const gd=GEARK.map(k=>localStorage.getItem(k)||'').join('|');if(gd!==CL.gearPeek){CL.gearPeek=gd;cloudQueue()}}},10000);
 async function cloudSignIn(){if(INAPP){inappAsk();return}S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
   const {data,error}=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error||!data||!data.url){S.leaving=false;say('登入失敗'+(error?'：'+error.message:'，請再試一次。'),true);return}location.assign(data.url)}
-async function cloudSignOut(wipe){if(!CL.sb)return;try{await CL.sb.auth.signOut({scope:'local'})}catch(e){}try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}CL.user=null;CL.profile=null;CL.state='off';cloudUI();try{renderChar()}catch(e){}const m=$('meS');if(m)m.hidden=true;if(wipe){await wipeLocal();say('登出了，這支手機上的紀錄也清掉了。');setTimeout(()=>location.reload(),900);return}say('登出了。換別的帳號登入時，會先問你這支手機上的紀錄要怎麼處理。')}
+async function cloudSignOut(wipe){if(!CL.sb)return;try{const r=navigator.onLine?await CL.sb.auth.signOut():null;if(!r||r.error)await CL.sb.auth.signOut({scope:'local'})}catch(e){try{await CL.sb.auth.signOut({scope:'local'})}catch(_){}} /* 有網路：所有裝置一起登出 */try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}CL.user=null;CL.profile=null;CL.state='off';cloudUI();try{renderChar()}catch(e){}const m=$('meS');if(m)m.hidden=true;if(wipe){await wipeLocal();say('登出了，這支手機上的紀錄也清掉了。');setTimeout(()=>location.reload(),900);return}say('登出了。換別的帳號登入時，會先問你這支手機上的紀錄要怎麼處理。')}
 function cloudBlock(){const st=CL.state,u=CL.user,pf=CL.profile;
   if(!u)return '<div class="acct"><p class="dk">帳號</p><p class="acsay">登入後，紀錄、照片、行程和裝備都會存到雲端，換手機登入就回來。</p><button type="button" class="gbtn" id="acIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button></div>';
   const name=(pf&&pf.nickname)||(u.user_metadata&&u.user_metadata.name)||'山友',av=avUrl((pf&&pf.avatar_url)||(u.user_metadata&&u.user_metadata.avatar_url));
@@ -3742,6 +3748,7 @@ async function delAccount(){if(!CL.user||!CL.sb)return;if(!navigator.onLine){say
     try{await CL.sb.auth.signOut({scope:'local'})}catch(e){}await wipeLocal();try{localStorage.removeItem('yy-owner')}catch(e){}say('帳號已刪除。謝謝你用過月岳。');setTimeout(()=>location.reload(),1500)}
   catch(e){say('刪除失敗，請再試一次，或來信 '+REPORT+'。',true)}}
 // 暱稱不能用的字（冒充官方、髒話）
+const nickKey=v=>String(v).normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,''),badNick=v=>BADNICK.test(nickKey(v)); // 全形字、中間加空白或符號也擋
 const BADNICK=/月岳官方|官方|管理員|客服|admin|幹你|幹妳|操你|肏|靠北|靠杯|雞巴|機掰|屌你|婊|賤人|他媽|你媽|妳媽|強姦|fuck|shit|bitch|cunt|dick|nigg/i;
 // 第一次登入：自己取暱稱，並決定要不要讓山友看到（不直接公開 Google 本名）
 // 頭像只接受 Google 的網址，別的網址不載入（避免被拿來追蹤）
@@ -3753,8 +3760,8 @@ function nickOpen(edit){if(!CL.user||document.getElementById('nickS'))return;con
     '<label class="mesw"><span><b>讓山友看到我</b><small>打開後，「也爬過這座山」會出現你的暱稱、大頭貼、等級、章別和登頂年月。軌跡、照片、定位不會公開。</small></span><input type="checkbox" id="nickPub"'+(CL.profile&&CL.profile.is_public===true?' checked':'')+'><i aria-hidden="true"></i></label>'+
     '<button type="button" class="dbtn" id="nickOk" disabled>好了</button></div>';
   document.body.appendChild(w);try{$('toast').classList.add('hide')}catch(e){}const inp=w.querySelector('#nickI'),ok=w.querySelector('#nickOk');if(edit){const cur=(CL.profile&&CL.profile.nickname)||'';if(cur&&cur!=='山友')inp.value=cur;ok.disabled=!cleanNick(inp.value);w.querySelector('#nickPub').checked=!CL.profile||CL.profile.is_public!==false}setTimeout(()=>inp.focus(),80);
-  inp.oninput=()=>{const v=cleanNick(inp.value);ok.disabled=!v||BADNICK.test(v);ok.textContent=v&&BADNICK.test(v)?'這個暱稱不能用':'好了'};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
-  ok.onclick=async()=>{const nick=cleanNick(inp.value),pub=w.querySelector('#nickPub').checked;if(!nick||BADNICK.test(nick))return;ok.disabled=true;ok.textContent='存檔中…';
+  inp.oninput=()=>{const v=cleanNick(inp.value);ok.disabled=!v||badNick(v);ok.textContent=v&&badNick(v)?'這個暱稱不能用':'好了'};inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};
+  ok.onclick=async()=>{const nick=cleanNick(inp.value),pub=w.querySelector('#nickPub').checked;if(!nick||badNick(nick))return;ok.disabled=true;ok.textContent='存檔中…';
     try{const {error}=await CL.sb.from('profiles').update({nickname:nick,is_public:pub}).eq('id',uid);if(error)throw error;CL.profile=Object.assign(CL.profile||{},{nickname:nick,is_public:pub});
       localStorage.setItem('yy-nick-'+uid,'1');w.remove();cloudUI();say('好的，'+nick+'。')}
     catch(e){ok.disabled=false;ok.textContent='好了';say('沒存成功，請再試一次。',true)}}}
@@ -3763,6 +3770,9 @@ async function load(){
   try{const all=await IDB.all();for(const [k,v] of Object.entries(all))PH[k]=URL.createObjectURL(v)}catch(e){}
   DBH=LDB;ASSETS=LASSETS;
   LDB.collection('climbs').onSnapshot(snap=>applySnapshot(snap));
+  {let zt=0;const de=document.documentElement,wake=()=>{de.classList.remove('zz');clearTimeout(zt);zt=setTimeout(()=>de.classList.add('zz'),20000);window.__gearWake&&window.__gearWake();try{startStars()}catch(e){}};
+    ['pointerdown','touchstart','keydown','wheel','scroll','change','focusin'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));window.__wake=wake;
+    document.addEventListener('visibilitychange',()=>document.hidden?de.classList.add('zz'):wake());wake()} // 省電
   if(INAPP)setTimeout(()=>{try{if(sessionStorage.getItem('yy-inapp'))return;sessionStorage.setItem('yy-inapp','1')}catch(e){}inappAsk()},1800); // 從 LINE／FB／IG 點進來：請他換瀏覽器
   LDB.collection('climbs').onSnapshot(()=>{cloudQueue();if(!standalone()&&Object.keys(LDB.raw()).length&&!S.a2hsT){let n=0;S.a2hsT=setInterval(()=>{if(++n>40){clearInterval(S.a2hsT);return}if(document.querySelector('.cele,[role=dialog]:not([hidden])')||S.sel!=null)return;clearInterval(S.a2hsT);homeGuide()},3000)}});cloudInit();
   if(localStorage.getItem(MKEY))backupNag();else setTimeout(migrateNag,600);
@@ -4433,11 +4443,12 @@ const ghDone=()=>{if(gh.hidden)return;gh.classList.add('bye');setTimeout(()=>gh.
 gh.textContent=matchMedia('(hover:hover)').matches?'拖曳旋轉・滑到身上看穿了什麼':'左右拖曳轉一圈・點身上看穿了什麼';
 new ResizeObserver(()=>{renderer.setSize(W(),H());frame()}).observe(stage);
 const clock=new THREE.Clock();
-let acc=0;const loop=()=>{acc+=clock.getDelta();if(acc<1/30)return;const dt=Math.min(acc,0.05),t=clock.elapsedTime;acc=0;animate(t,dt);controls.update();if(hoverPt)place();renderer.render(scene,cam)};
+let acc=0,lastIn=performance.now();window.__gearWake=()=>{lastIn=performance.now();if(running&&inView&&!looping){looping=true;clock.getDelta();renderer.setAnimationLoop(loop)}};
+const loop=()=>{acc+=clock.getDelta();const idle=performance.now()-lastIn;if(idle>20000){looping=false;renderer.setAnimationLoop(null);return}if(acc<(idle>8000?1/8:1/30))return;const dt=Math.min(acc,0.05),t=clock.elapsedTime;acc=0;animate(t,dt);controls.update();if(hoverPt)place();renderer.render(scene,cam)};
 document.getElementById('gload').classList.add('done');
 // stop drawing while the character is scrolled out of view
-let inView=true,running=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(running)renderer.setAnimationLoop(inView?loop:null)}).observe(stage);
-return{start(){running=true;clock.getDelta();renderer.setSize(W(),H());frame();renderer.setAnimationLoop(inView?loop:null)},stop(){running=false;renderer.setAnimationLoop(null);hideTip()}};
+let inView=true,running=false,looping=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(running){looping=inView;renderer.setAnimationLoop(inView?loop:null)}}).observe(stage);
+return{start(){running=true;lastIn=performance.now();clock.getDelta();renderer.setSize(W(),H());frame();looping=inView;renderer.setAnimationLoop(inView?loop:null)},stop(){running=false;looping=false;renderer.setAnimationLoop(null);hideTip()}};
 
 }
 </script>
