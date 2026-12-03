@@ -3151,7 +3151,8 @@ function undoToast(msg,onUndo,onDone){const old=document.getElementById('undoT')
   const fin=()=>{if(done)return;done=true;t.remove();onDone&&onDone()};t._fin=fin;const tm=setTimeout(fin,10000);
   t.querySelector('button').onclick=async()=>{if(done)return;done=true;clearTimeout(tm);t.remove();await onUndo()}}
 // 第一次記下紀錄後：教他把月岳加到主畫面（iPhone 不加的話，Safari 久沒開可能會清掉網站資料）
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); /* 在 iPhone App 裡 */
+const standalone=()=>NATIVE||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const INAPP=(()=>{const u=navigator.userAgent||'';return /\bLine\//i.test(u)?'LINE':/FBAN|FBAV|FB_IAB|FBIOS/.test(u)?'Facebook':/Instagram/.test(u)?'Instagram':/MicroMessenger/i.test(u)?'微信':''})();
 const plainUrl=()=>location.origin+location.pathname;
 // LINE 支援在網址加上 openExternalBrowser=1，直接跳到手機的瀏覽器；其他 App 只能請使用者自己換
@@ -3707,7 +3708,7 @@ function cloudQueue(delay){if(!CL.user||CL.pulling)return;clearTimeout(CL.phT);C
   CL.state='sync';cloudUI();try{await cloudPushAll(false);CL.state='ok';CL.last=Date.now();CL.retry=0}catch(e){CL.state='err';CL.retry=Math.min((CL.retry||0)+1,6);cloudQueue(15000*2**(CL.retry-1))}cloudUI()},delay||1500)} // 失敗時自動重試（15 秒起，越來越慢）
 window.addEventListener('online',()=>cloudQueue());
 setInterval(()=>{if(CL.user){const gd=GEARK.map(k=>localStorage.getItem(k)||'').join('|');if(gd!==CL.gearPeek){CL.gearPeek=gd;cloudQueue()}}},10000);
-async function cloudSignIn(){if(INAPP){inappAsk();return}S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
+async function cloudSignIn(){if(NATIVE){say('App 版的登入還在做，想同步到雲端先用網頁版登入。');return}if(INAPP){inappAsk();return}S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
   const {data,error}=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error||!data||!data.url){S.leaving=false;say('登入失敗'+(error?'：'+error.message:'，請再試一次。'),true);return}location.assign(data.url)}
 async function cloudSignOut(wipe){if(!CL.sb)return;try{const r=navigator.onLine?await CL.sb.auth.signOut():null;if(!r||r.error)await CL.sb.auth.signOut({scope:'local'})}catch(e){try{await CL.sb.auth.signOut({scope:'local'})}catch(_){}} /* 有網路：所有裝置一起登出 */try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}CL.user=null;CL.profile=null;CL.state='off';cloudUI();try{renderChar()}catch(e){}const m=$('meS');if(m)m.hidden=true;if(wipe){await wipeLocal();say('登出了，這支手機上的紀錄也清掉了。');setTimeout(()=>location.reload(),900);return}say('登出了。換別的帳號登入時，會先問你這支手機上的紀錄要怎麼處理。')}
 function cloudBlock(){const st=CL.state,u=CL.user,pf=CL.profile;
@@ -3813,7 +3814,7 @@ setTimeout(()=>{try{buildTerrain();for(const k in RECS)if(T.reveal[k]==null)T.re
 load();
 window.YY={IDB,shrink,say};
 /* 離線模式：存進手機，山上沒網路也能打開 */
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
   // 有新版本：新的快取裝好、接手後，提示點一下更新（跟遊戲的「有新版本」一樣）
   const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||S.updShown)return;S.updShown=true;
     const t=document.createElement('div');t.className='undot upd';t.setAttribute('role','status');t.innerHTML='<span>月岳有新版本</span><button type="button">更新</button>';document.body.appendChild(t);t.querySelector('button').onclick=()=>location.reload()});

@@ -1,0 +1,17 @@
+{
+  "name": "yueyue-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "月岳 iPhone App（Capacitor 包裝，內容來自上層的網頁版）",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}
