@@ -1,0 +1,13 @@
+{
+	"appId": "io.github.oswaldweiiicmd.yueyue",
+	"appName": "月岳",
+	"webDir": "www",
+	"ios": {
+		"contentInset": "never",
+		"backgroundColor": "#0B1626"
+	},
+	"server": {
+		"iosScheme": "capacitor"
+	},
+	"packageClassList": []
+}
