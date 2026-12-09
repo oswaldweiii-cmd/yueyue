@@ -3657,7 +3657,7 @@ async function cloudLogin(){const uid=CL.user.id,owner=localStorage.getItem('yy-
   localStorage.setItem('yy-owner',uid);
   CL.state='sync';cloudUI();try{const bk=JSON.parse(sessionStorage.getItem('yy-back')||'null');if(bk){sessionStorage.removeItem('yy-back');if(bk.tab&&bk.tab!==S.tab)setTab(bk.tab)}}catch(e){}
   try{await cloudPull();CL.pulled=true;await cloudPushAll(false);setTimeout(cloudPhotos,1500);CL.state='ok';CL.last=Date.now();
-    if(!localStorage.getItem('yy-nick-'+uid))setTimeout(nickOpen,600);
+    if(!localStorage.getItem('yy-nick-'+uid)){const nk=CL.profile&&CL.profile.nickname;if(nk&&nk!=='山友')localStorage.setItem('yy-nick-'+uid,'1');else setTimeout(nickOpen,600)} /* 在別的裝置取過暱稱就不再問 */
     if(!localStorage.getItem('yy-cloud-hi')){localStorage.setItem('yy-cloud-hi','1');say('登入了。紀錄、照片、行程和裝備都會存到雲端，換手機登入就回來。')}}
   catch(e){CL.state='err';CL.retry=Math.min((CL.retry||0)+1,6);clearTimeout(CL.timer);CL.timer=setTimeout(()=>{if(CL.user)cloudLogin()},15000*2**(CL.retry-1))}cloudUI();try{renderChar()}catch(e){}}
 async function cloudPull(){const sb=CL.sb,uid=CL.user.id;
