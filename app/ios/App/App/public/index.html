@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.17">
+<meta name="yy-ver" content="2026.12.17c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1947,8 +1947,24 @@ function buildNext(){
 const XW={gps:1.5,checkin:1.25,self:1},xw=r=>r&&XW[r.verified]||1;
 function derive(){const ks=Object.keys(RECS);G.n=ks.length;G.xn=Object.keys(XRECS).length;G.sn=Object.keys(SRECS).length;G.xpX=Math.round(Object.values(XRECS).reduce((s,r)=>s+xw(r)*XP_XIAO,0));G.xpS=Math.round(Object.values(SRECS).reduce((s,r)=>s+xw(r)*XP_SHAN,0));G.xp=Math.round(ks.reduce((s,k)=>s+xw(RECS[k])*XP_BY_GRADE[byRank[k].grade],0))+G.xpX+G.xpS;G.xpB=G.xp-G.xpX-G.xpS;G.lv=levelOf(G.xp);buildNext()}
 // score 0-100 per ability, plus the real measurement behind it and how the scale is set
+/* 上河速度（估算）：手錶軌跡的實際時間 ÷ 標準時間。
+   百岳多半查不到上河地圖的分段時間，所以標準時間用軌跡本身估：平地每小時 4 公里、上坡每小時 300 公尺、下坡每小時 500 公尺，
+   兩者取大的再加上小的一半（德國健行標準時間 DIN 33466 的算法）。中間停超過 90 分鐘（過夜）的時間不算。
+   以山頂切成上坡、下坡兩段，各算一次。 */
+const PACEM=new Map();
+function paceOf(r,p){if(!r)return{};if(+r.shanghe||+r.shangheUp||+r.shangheDown)return{shanghe:+r.shanghe||0,shangheUp:+r.shangheUp||0,shangheDown:+r.shangheDown||0};
+  if(!r.track)return{};const mk=r.track.length+'|'+(r.tripKey||r.date)+'|'+(p&&p.rank);if(PACEM.has(mk))return PACEM.get(mk);
+  const T=String(r.track).split(';').map(x=>x.split(',').map(Number)).filter(x=>x.length>=5&&isFinite(x[0])&&isFinite(x[3])),out={};
+  if(T.length>20&&T[T.length-1][3]>30&&T.filter(x=>x[2]).length>T.length*.5){
+    let si=0,bd=1e12;if(p&&isFinite(p.lat))T.forEach((x,i)=>{const d=hav(p.lat,p.lon,x[0],x[1]);if(d<bd){bd=d;si=i}});else T.forEach((x,i)=>{if(x[2]>T[si][2])si=i});
+    const seg=(a,b)=>{let up=0,dn=0,ref=null,min=0;for(let i=a;i<=b;i++){const e=T[i][2];if(e){if(ref==null)ref=e;else if(e-ref>=3){up+=e-ref;ref=e}else if(ref-e>=3){dn+=ref-e;ref=e}}
+        if(i>a){const dt=T[i][3]-T[i-1][3];if(dt>0&&dt<90)min+=dt}}
+      const km=T[b][4]-T[a][4],tH=km/4,tV=up/300+dn/500,std=Math.max(tH,tV)+Math.min(tH,tV)/2;return min>=20&&std>=.3?Math.round(min/60/std*100)/100:0};
+    const all=seg(0,T.length-1),u=si>3?seg(0,si):0,d=si<T.length-4?seg(si,T.length-1):0;
+    if(all)out.shanghe=all;if(u)out.shangheUp=u;if(d)out.shangheDown=d;out.est=1}
+  PACEM.set(mk,out);return out}
 function abilities(){
-  const r=Object.values(RECS),n=r.length;
+  const r=Object.entries(RECS).map(([k,x])=>Object.assign({},x,paceOf(x,byRank[k]))),n=r.length;
   const max=f=>r.reduce((m,x)=>Math.max(m,+x[f]||0),0);
   const best=f=>r.reduce((m,x)=>+x[f]>0?Math.min(m,+x[f]):m,9);
   const cnt=f=>r.filter(x=>+x[f]>0).length;
@@ -2659,8 +2675,8 @@ function renderDPage(p){
   let more='<h3 class="s-sub">這座山</h3><p class="s-note">'+(bai?(p.park==='無'?'不在國家公園內':esc(p.park)+'國家公園')+'・百岳第 '+p.rank+' 高・海拔 '+fmt(p.h)+' 公尺・難度依國家公園步道分級。':(sh?'郊山・':'小百岳第 '+p.no+' 號・')+esc(p.area||p.route)+'・海拔 '+fmt(p.h)+' 公尺。')+'</p>';
   more+='<p class="s-note">'+(r?'':'登頂可以拿 +'+xp+' 點'+(bai?'；建議第 '+SUGGEST_LV[p.grade]+' 級以上挑戰，你現在第 '+G.lv+' 級':'')+'。')+'主視覺的高低起伏：'+esc(heroSrc(p,r))+'，畫的是從登山口到這座山頂。</p>';
   if(!r&&isNext)more+='<h3 class="s-sub">為什麼推薦這座</h3><ul class="why">'+questWhy(p).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  if(r){const rows=[];if(+r.shanghe)rows.push(['全程',+r.shanghe]);if(+r.shangheUp)rows.push(['上坡',+r.shangheUp]);if(+r.shangheDown)rows.push(['下坡',+r.shangheDown]);
-    if(rows.length){const m=rows[0];more+='<div class="shcard"><div class="hd"><small>上河速度</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+'<p>上河速度＝實際時間 ÷ 上河地圖的標準時間。1.0 剛好等於標準，數字越低越快。</p></div>'}
+  if(r){const pc=paceOf(r,p),rows=[];if(+pc.shanghe)rows.push(['全程',+pc.shanghe]);if(+pc.shangheUp)rows.push(['上坡',+pc.shangheUp]);if(+pc.shangheDown)rows.push(['下坡',+pc.shangheDown]);
+    if(rows.length){const m=rows[0];more+='<div class="shcard"><div class="hd"><small>上河速度</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+'<p>'+(pc.est?'用你的手錶軌跡估算：實際時間 ÷ 標準時間（平地每小時 4 公里、上坡 300 公尺、下坡 500 公尺）。':'上河速度＝實際時間 ÷ 上河地圖的標準時間。')+'1.0 剛好等於標準，數字越低越快。</p></div>'}
     if(+r.avgHr)more+='<p class="s-note">平均心率 '+Math.round(+r.avgHr)+' bpm'+(+r.maxHr?'・最高 '+Math.round(+r.maxHr)+' bpm':'')+'</p>';
     if(r.note)more+='<p class="s-note">心得：'+esc(r.note)+'</p>';
     more+=trackBlock(r);if(r.source)more+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>'}
@@ -2711,10 +2727,10 @@ function renderSheet(){
     while(f.length%3)f.push('<div></div>');
     h+='<h3 class="s-sub">登頂紀錄</h3>';
     if(f.length)h+='<div class="facts">'+f.join('')+'</div>';
-    const rows=[];if(+r.shanghe)rows.push(['全程',+r.shanghe]);if(+r.shangheUp)rows.push(['上坡',+r.shangheUp]);if(+r.shangheDown)rows.push(['下坡',+r.shangheDown]);
+    const pc=paceOf(r,p),rows=[];if(+pc.shanghe)rows.push(['全程',+pc.shanghe]);if(+pc.shangheUp)rows.push(['上坡',+pc.shangheUp]);if(+pc.shangheDown)rows.push(['下坡',+pc.shangheDown]);
     if(rows.length){const m=rows[0];
-      h+='<div class="shcard"><div class="hd"><small>上河速度'+(+r.shanghe?'':'（'+m[0]+'）')+'</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+
-        '<p>上河速度＝實際時間 ÷ 上河地圖的標準時間。1.0 剛好等於標準，數字越低越快。</p></div>';}
+      h+='<div class="shcard"><div class="hd"><small>上河速度'+(+pc.shanghe?'':'（'+m[0]+'）')+'</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+
+        '<p>'+(pc.est?'用你的手錶軌跡估算：實際時間 ÷ 標準時間（平地每小時 4 公里、上坡 300 公尺、下坡 500 公尺）。':'上河速度＝實際時間 ÷ 上河地圖的標準時間。')+'1.0 剛好等於標準，數字越低越快。</p></div>';}
     h+=trackBlock(r);
     if(r.note)h+='<p class="s-note">'+esc(r.note)+'</p>';
     if(r.source)h+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>';
