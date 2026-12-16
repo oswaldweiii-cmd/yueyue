@@ -1,7 +1,7 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v17';
+const V='yy-v18';
 const CORE=['./','index.html','lit.jpg','veil.jpg',
-"manifest.webmanifest","legal.html","icon-180.png","icon-192.png","icon-512.png",
+"manifest.webmanifest","legal.html","others.json","icon-180.png","icon-192.png","icon-512.png",
 "tiles/index.json",
 "tiles/l0_4.jpg",
 "tiles/l0_5.jpg",
