@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.17c">
+<meta name="yy-ver" content="2026.12.18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1250,6 +1250,12 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .shc{display:flex;align-items:center;gap:10px;min-height:44px;color:#C8D3E2;font:400 14px var(--body)}.shc input{width:20px;height:20px;accent-color:var(--gold)}.shk{margin:0 0 6px;color:var(--gold);font:500 12px var(--body);letter-spacing:.24em}
 .trs{margin:0 0 14px;color:#C8D3E2;font:400 14px var(--body)}.trd{margin:0 0 14px;padding-top:12px;border-top:1px solid rgba(238,241,236,.12)}.trh{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font:400 13px var(--body);color:var(--mute)}.trh b{color:var(--ink);font:600 15px var(--body)}
 .trd ul{list-style:none;margin:0;padding:0}.trd li button{display:grid;grid-template-columns:52px 1fr;gap:0 10px;width:100%;min-height:48px;padding:6px 0;background:none;border:0;text-align:left;color:var(--ink)}.trd li button[aria-current]{color:var(--gold)}.trt{grid-row:span 2;font:600 14px var(--mono,monospace);color:var(--gold);padding-top:2px}.trn{font:600 15px var(--body)}.trm{font:400 12px var(--body);color:var(--mute)}.trn0{margin:0;color:var(--mute);font-size:13px}
+.frme{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px}.frme small{display:block;color:var(--mute);font:400 12px var(--body)}.frme b{font:700 26px var(--mono,monospace);letter-spacing:.18em;color:var(--ink)}.frme .dbtn{width:auto;padding:0 18px}
+.fradd{display:flex;gap:10px;margin:0 0 12px}.fradd input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(238,241,236,.2);background:rgba(8,15,27,.5);color:var(--ink);font:600 16px var(--mono,monospace);letter-spacing:.15em;text-transform:uppercase}.fradd .dghost{width:auto;padding:0 16px}
+.frh{margin:14px 0 6px;color:var(--mute);font:500 12px var(--body);letter-spacing:.14em}.frrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;border-bottom:1px solid rgba(238,241,236,.08);background:none;color:var(--ink);text-align:left}
+.frn{font:600 15px var(--body)}.frn small,.frl small{display:block;color:var(--mute);font:400 12px var(--body)}.frl{text-align:right;font:500 13px var(--body);color:#C8D3E2}.fra{display:flex;gap:8px}.frok,.frno{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(238,241,236,.25);background:none;color:var(--ink);font:500 14px var(--body)}.frok{border-color:var(--gold);color:var(--gold)}
+.frfeed{list-style:none;margin:0;padding:0}.frfeed li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(238,241,236,.08);color:#C8D3E2;font:400 14px var(--body)}.frfeed b{color:var(--ink)}.frfeed em{margin-left:6px;font:500 12px var(--body);font-style:normal}.frg{color:var(--gold)}.frs{color:#D5DDE6}.frfeed small{color:var(--mute)}
+.frcl{list-style:none;margin:0;padding:0;max-height:42vh;overflow:auto}.frcl button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;border-bottom:1px solid rgba(238,241,236,.08);background:none;color:var(--ink);text-align:left}
 .chg{margin:0 0 12px}.chv{margin:0 0 4px;color:var(--gold);font:500 12px var(--body);letter-spacing:.16em}.chg ul{margin:0;padding-left:1.1em;color:#C8D3E2;font:400 14px/1.6 var(--body)}
 .chgs{margin:14px 0 4px}.chgs summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font:500 15px var(--body)}.chgs summary small{color:var(--mute);font:400 12px var(--mono,monospace)}
 .cesh{margin:0 0 8px;text-align:center;color:var(--mute);font:400 13px var(--body)}.cesh button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--gold);font:500 13px var(--body)}
@@ -3122,7 +3128,7 @@ function cumChart(list){
     (n<=40?pts.map((t,i)=>'<circle cx="'+x(t).toFixed(1)+'" cy="'+y(i+1).toFixed(1)+'" r="2.6" fill="#f4c152"/>').join(''):'')+
     '<text x="'+ml+'" y="'+(Hd-6)+'" '+F+'>'+ymd(t0)+'</text><text x="'+(Wd-mr)+'" y="'+(Hd-6)+'" text-anchor="end" '+F+'>'+ymd(t1)+'</text></svg></div>';
 }
-function wireData(){cloudUI();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a.onclick=()=>pickGPX(f=>importGPX(f));if(b)b.onclick=exportBackup;if(c)c.onclick=()=>pickFile('.json,application/json',importBackup)}
+function wireData(){cloudUI();frWire();frLoad();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a.onclick=()=>pickGPX(f=>importGPX(f));if(b)b.onclick=exportBackup;if(c)c.onclick=()=>pickFile('.json,application/json',importBackup)}
 function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
   const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
   return '<div class="dsec"><div id="acct">'+cloudBlock()+'</div><h3 class="dh">我的紀錄</h3><p class="dsay">共 '+n+' 筆紀錄，'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在備份到 iCloud 雲碟。</b>':'')+'</p>'+
@@ -3186,6 +3192,7 @@ function renderChar(){
     (NXT[0]?'<button type="button" class="dbtn" id="sNext">下一座推薦：'+esc(NXT[0].name)+'</button>':'')+'</section>';
   // my data
   h+=dataSec().replace('<div class="dsec">','<section class="s2sec">').replace('<h3 class="dh">我的紀錄</h3>','<div class="s2hd"><h3>我的紀錄</h3><span>'+(CL.user?'手機＋雲端':'存在這支手機')+'</span></div>').replace(/<\/div>$/,'</section>');
+  h+=frSec();
   // folded
   let more='<h3 class="s-sub">登頂一座拿到的點數</h3><div class="xprule">'+[1,2,3,4,5].map(g=>'<div><small>難度 '+g+'</small><b>+'+XP_BY_GRADE[g]+'</b></div>').join('')+'</div>'+
     '<p class="hint">小百岳每座 +'+XP_XIAO+'，郊山每座 +40～80（看海拔），其他山頭每座 +'+XP_OTH+'。<b>有手錶軌跡（金章）再加：</b>每走 1 公里 +2、每爬升 100 公尺 +5，比標準時間快每 10% 再多 5%（最多 30%）；最後金章 ×1.5、銀章 ×1.25。點數來源：百岳 '+fmt(G.xpB)+'・小百岳 '+fmt(G.xpX)+'・郊山 '+fmt(G.xpS)+(G.xpO?'・其他山頭 '+fmt(G.xpO):'')+'。等級是遊戲規則，實際出發前，體能、天氣和路況還是要自己評估。</p>';
@@ -3889,6 +3896,7 @@ async function cloudLogin(){const uid=CL.user.id,owner=localStorage.getItem('yy-
   CL.state='sync';cloudUI();try{const bk=JSON.parse(sessionStorage.getItem('yy-back')||'null');if(bk){sessionStorage.removeItem('yy-back');if(bk.tab&&bk.tab!==S.tab)setTab(bk.tab)}}catch(e){}
   try{await cloudPull();CL.pulled=true;await cloudPushAll(false);setTimeout(cloudPhotos,1500);CL.state='ok';CL.last=Date.now();
     if(!localStorage.getItem('yy-nick-'+uid)){const nk=CL.profile&&CL.profile.nickname;if(nk&&nk!=='山友')localStorage.setItem('yy-nick-'+uid,'1');else setTimeout(nickOpen,600)} /* 在別的裝置取過暱稱就不再問 */
+    setTimeout(frPending,1800); // 點好友邀請連結進來的：登入後問要不要加
     if(!localStorage.getItem('yy-cloud-hi')){localStorage.setItem('yy-cloud-hi','1');say('登入了。紀錄、照片、行程和裝備都會存到雲端，換手機登入就回來。')}}
   catch(e){CL.state='err';CL.retry=Math.min((CL.retry||0)+1,6);clearTimeout(CL.timer);CL.timer=setTimeout(()=>{if(CL.user)cloudLogin()},15000*2**(CL.retry-1))}cloudUI();try{renderChar()}catch(e){}}
 async function cloudPull(){await othReady;const sb=CL.sb,uid=CL.user.id;
@@ -4004,8 +4012,67 @@ function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av
   b.innerHTML=u?(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+(CL.state==='sync'?'<b class="mesync" aria-hidden="true"></b>':CL.state==='err'||CL.state==='wait'?'<b class="mewarn" aria-hidden="true"></b>':''):'<i class="mei"></i><span>登入</span>'}
 // 回報問題：打開信件，自動附上版本與手機資訊（不含紀錄內容）
 const REPORT='yueyue.mountain@gmail.com';
+/* ---------- 好友：用好友碼互加，雙方同意才看得到彼此的登頂（不含軌跡、照片、定位、心得） ---------- */
+const FR={list:null,feed:null,busy:false,t:0};
+const frName=k=>{const p=peakOfKey(k);return p?p.name:(/^o/.test(k)?'山頭':k)};
+const frDate=d=>d?String(d).slice(0,10).replace(/-/g,'.'):'';
+async function frLoad(force){if(!CL.user||!CL.sb||FR.busy)return;if(!force&&FR.list&&Date.now()-FR.t<60e3)return;FR.busy=true;
+  try{await othReady;const [a,b]=await Promise.all([CL.sb.rpc('yy_friends'),CL.sb.rpc('yy_friend_feed')]);if(!a.error)FR.list=a.data||[];if(!b.error)FR.feed=b.data||[];FR.t=Date.now()}catch(e){}
+  FR.busy=false;frRender()}
+const frInvite=()=>SITE+'?f='+encodeURIComponent((CL.profile&&CL.profile.friend_code)||'');
+function frSec(){return '<section class="s2sec" id="frSec"><div class="s2hd"><h3>好友</h3><span>'+(CL.user?'互相同意才看得到彼此的紀錄':'登入後可以加好友')+'</span></div><div id="frBody">'+frInner()+'</div></section>'}
+function frInner(){if(!CL.user)return '<p class="dsay">加了好友，就能看彼此爬了哪些山、等級和進度。</p><button type="button" class="dghost" id="frLogin">登入</button>';
+  const code=CL.profile&&CL.profile.friend_code;
+  if(!code)return '<p class="dsay">好友功能準備中，過一陣子再回來看看。</p>';
+  const L=FR.list,inc=L?L.filter(x=>x.incoming):[],fr=L?L.filter(x=>x.status==='accepted'):[],out=L?L.filter(x=>x.status==='pending'&&!x.incoming):[];
+  let h='<div class="frme"><div><small>我的好友碼</small><b>'+esc(code)+'</b></div><button type="button" class="dbtn" id="frShare">邀請好友</button></div>'+
+    '<form class="fradd" id="frAdd"><input id="frCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="輸入好友碼" aria-label="好友碼"><button type="submit" class="dghost">加好友</button></form>';
+  if(!L)return h+'<p class="dsay">讀取中…</p>';
+  if(inc.length)h+='<p class="frh">想加你為好友</p>'+inc.map(x=>'<div class="frrow"><span class="frn">'+esc(x.nickname)+'</span><span class="fra"><button type="button" class="frno" data-no="'+x.id+'">略過</button><button type="button" class="frok" data-ok="'+x.id+'">同意</button></span></div>').join('');
+  if(fr.length)h+='<p class="frh">好友（'+fr.length+'）</p>'+fr.map(x=>'<button type="button" class="frrow frbtn" data-fr="'+x.id+'"><span class="frn">'+esc(x.nickname)+'<small>第 '+(x.level||1)+' 級・百岳 '+(x.n_bai||0)+'・郊山 '+(x.n_shan||0)+'・小百岳 '+(x.n_xiao||0)+'</small></span><span class="frl">'+(x.last_key?esc(frName(x.last_key))+'<small>'+frDate(x.last_on)+'</small>':'')+'</span></button>').join('');
+  else if(!inc.length)h+='<p class="dsay">還沒有好友。把好友碼或邀請連結傳給一起爬山的朋友吧。</p>';
+  if(out.length)h+='<p class="frh">等對方同意</p>'+out.map(x=>'<div class="frrow"><span class="frn">'+esc(x.nickname)+'</span><button type="button" class="frno" data-rm="'+x.id+'">收回</button></div>').join('');
+  const F=(FR.feed||[]).slice(0,8);
+  if(F.length)h+='<p class="frh">好友動態</p><ul class="frfeed">'+F.map(x=>'<li><span><b>'+esc(x.nickname)+'</b> 登頂 '+esc(frName(x.peak_key))+(x.verified==='gps'?'<em class="frg">金章</em>':x.verified==='checkin'?'<em class="frs">銀章</em>':'')+'</span><small>'+frDate(x.climbed_on)+'</small></li>').join('')+'</ul>';
+  return h}
+function frRender(){const b=$('frBody');if(!b)return;b.innerHTML=frInner();frWire()}
+async function frAddCode(code){code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){say('好友碼是 6 個英文字母或數字。',true);return}
+  const nk=await CL.sb.rpc('yy_friend_peek',{code});if(nk.error||!nk.data){say('找不到這組好友碼，請再確認一次。',true);return}
+  if(await askChoice('加 '+nk.data+' 為好友？','對方同意之後，你們就看得到彼此爬了哪些山、等級和進度。軌跡、照片、心得都不會給對方看。',[['no','先不要'],['yes','送出邀請']])!=='yes')return;
+  const r=await CL.sb.rpc('yy_friend_add',{code});const v=r.data;
+  say(r.error?'送不出去，請稍後再試。':v==='accepted'?'你們現在是好友了！':v==='already'?'你們已經是好友了。':v==='sent'?'邀請送出了，等 '+nk.data+' 同意。':v==='limit'?'今天送出的邀請太多了，明天再試。':v==='self'?'這是你自己的好友碼。':'找不到這組好友碼。',!!r.error);frLoad(true)}
+function frWire(){const lg=$('frLogin');if(lg)lg.onclick=()=>loginOpen();
+  const sh=$('frShare');if(sh)sh.onclick=async()=>{const t='一起用月岳記錄台灣百岳！我的好友碼：'+((CL.profile&&CL.profile.friend_code)||'')+' '+frInvite();
+    if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);say('邀請連結複製好了，貼給朋友就可以。')}catch(e){say(t)}};
+  const f=$('frAdd');if(f)f.onsubmit=e=>{e.preventDefault();frAddCode($('frCode').value)};
+  const b=$('frBody');if(!b)return;
+  b.querySelectorAll('[data-ok]').forEach(x=>x.onclick=async()=>{x.disabled=true;await CL.sb.rpc('yy_friend_answer',{other:x.dataset.ok,ok:true});say('你們現在是好友了！');frLoad(true)});
+  b.querySelectorAll('[data-no]').forEach(x=>x.onclick=async()=>{x.disabled=true;await CL.sb.rpc('yy_friend_answer',{other:x.dataset.no,ok:false});frLoad(true)});
+  b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=async()=>{x.disabled=true;await CL.sb.rpc('yy_friend_remove',{other:x.dataset.rm});frLoad(true)});
+  b.querySelectorAll('[data-fr]').forEach(x=>x.onclick=()=>frOpen(x.dataset.fr))}
+async function frOpen(id){const f=(FR.list||[]).find(x=>x.id===id);if(!f)return;window.__wake&&window.__wake();
+  const w=document.createElement('div');w.className='help shr frd';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',f.nickname);
+  w.innerHTML='<div class="hcard mcard"><p class="shk">第 '+(f.level||1)+' 級・'+esc(titleOf(f.level||1))+'</p><h2>'+esc(f.nickname)+'</h2>'+
+    '<div class="s2kpi c3">'+[['百岳',f.n_bai||0,'/100'],['郊山',f.n_shan||0,'座'],['小百岳',f.n_xiao||0,'/100']].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'<u>'+x[2]+'</u></b></div>').join('')+'</div>'+
+    '<div id="frList"><p class="dsay">讀取中…</p></div><div class="dpair"><button type="button" class="dghost" data-del>刪除好友</button><button type="button" class="dbtn" data-ok>關閉</button></div></div>';
+  document.body.appendChild(w);
+  w.addEventListener('click',async e=>{const pk=e.target.closest('[data-rank]');if(pk){w.remove();openPeak(+pk.dataset.rank,true);return}
+    if(e.target.closest('[data-del]')){if(await askChoice('刪除好友 '+f.nickname+'？','刪除之後，你們就看不到彼此的紀錄了。之後想再加，要重新送邀請。',[['no','先不要'],['yes','刪除']])!=='yes')return;await CL.sb.rpc('yy_friend_remove',{other:id});w.remove();frLoad(true);return}
+    if(e.target===w||e.target.closest('[data-ok]'))w.remove()});
+  const r=await CL.sb.rpc('yy_friend_climbs',{other:id}),el=w.querySelector('#frList');if(!el)return;
+  if(r.error){el.innerHTML='<p class="dsay">讀不到，請稍後再試。</p>';return}
+  const rows=(r.data||[]).map(x=>({x,p:peakOfKey(x.peak_key)})).filter(y=>y.p),both=rows.filter(y=>REC(y.p)||(y.p.set==='bai'&&RECS[y.p.rank])).length;
+  el.innerHTML=(rows.length?'<p class="frh">登頂紀錄（'+rows.length+'）'+(both?'・你們都爬過 '+both+' 座':'')+'</p><ul class="frcl">'+rows.slice(0,60).map(({x,p})=>'<li><button type="button" data-rank="'+p.rank+'"><span class="frn">'+esc(p.name)+'<small>'+SETN[p.set]+(x.style?'・'+esc(x.style):'')+(+x.distance_km?'・'+(+x.distance_km).toFixed(1)+' km':'')+'</small></span><span class="frl">'+(x.verified==='gps'?'金章':x.verified==='checkin'?'銀章':x.verified==='self'?'補登':'驗證中')+'<small>'+frDate(x.climbed_on)+'</small></span></button></li>').join('')+'</ul>':'<p class="dsay">還沒有登頂紀錄。</p>')}
+/* 朋友點邀請連結進來：記住好友碼，登入後問一次要不要加 */
+function frLanding(){let q;try{q=new URLSearchParams(location.search)}catch(e){return}const c=(q.get('f')||'').toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;
+  try{localStorage.setItem('yy-addf',c);history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  if(!CL.user)say('先登入，就能加這位山友為好友。')}
+async function frPending(){let c='';try{c=localStorage.getItem('yy-addf')||''}catch(e){}if(!c||!CL.user||!CL.sb)return;try{localStorage.removeItem('yy-addf')}catch(e){}
+  if(CL.profile&&CL.profile.friend_code===c)return;await frAddCode(c)}
 /* ---------- 更新紀錄：每次上線在這裡加一條，版本號跟 <meta name="yy-ver"> 一樣 ---------- */
 const CHANGES=[
+  ['2026.12.18',['好友：用好友碼或邀請連結互加，雙方同意後看得到彼此爬了哪些山、等級和進度（軌跡、照片、心得不會給別人看）','好友動態：好友登頂後幾個小時，會出現在數據頁的好友區']],
   ['2026.12.17c',['郊山地圖加入全台 4,000 多座山頭：放大才看得到、可以點，爬過的會變金色','郊山進度改成精選＋全台山頭一起算']],
   ['2026.12.17b',['縱走：一次選好幾段 GPX，會併成同一趟；每座山顯示第幾天、當天出發後多久登頂','山的頁面可以點「看整趟」，看每天走多遠、經過哪些山']],
   ['2026.12.17',['點數改成看表現：有手錶軌跡的話，走得遠、爬得多、走得快都會多拿點數','小百岳、郊山的點數調高；數據頁的「經驗」四種山都算','上傳軌跡會認得名單外的山頭（全台 4,000 多座），記在郊山頁的「其他山頭」','上傳 GPX 後，速度和下坡會從軌跡算出來','「下一座推薦」照你爬過的難度推','登頂可以做分享卡，傳 IG 限動或 LINE','上方「百岳・小百岳・郊山」點哪個就跳到哪個']],
@@ -4060,7 +4127,7 @@ async function load(){
   if(INAPP)setTimeout(()=>{try{if(sessionStorage.getItem('yy-inapp'))return;sessionStorage.setItem('yy-inapp','1')}catch(e){}inappAsk()},1800); // 從 LINE／FB／IG 點進來：請他換瀏覽器
   LDB.collection('climbs').onSnapshot(()=>{cloudQueue();if(!S.persist&&Object.keys(LDB.raw()).length){S.persist=1;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}if(!standalone()&&Object.keys(LDB.raw()).length&&!S.a2hsT){let n=0;S.a2hsT=setInterval(()=>{if(++n>40){clearInterval(S.a2hsT);return}if(document.querySelector('.cele,[role=dialog]:not([hidden])')||S.sel!=null)return;if(!CL.user&&!INAPP&&navigator.onLine&&!lgAsked()){loginOpen('first');return}clearInterval(S.a2hsT);homeGuide()},3000)}});cloudInit();
   if(localStorage.getItem(MKEY))backupNag();else setTimeout(migrateNag,600);
-  setTimeout(shareLanding,900);setTimeout(shareLaterCheck,2500);setTimeout(changesNag,3500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(shareLaterCheck,800)}); // 分享連結進來／下山後提醒分享
+  setTimeout(shareLanding,900);frLanding();setTimeout(shareLaterCheck,2500);setTimeout(changesNag,3500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(shareLaterCheck,800)}); // 分享連結進來／下山後提醒分享
 }
 
 /* ---------- summit photos: shrink on the phone, store as assets, keep only the urls in the record ---------- */
