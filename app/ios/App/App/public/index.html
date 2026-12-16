@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.16">
+<meta name="yy-ver" content="2026.12.17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1933,10 +1933,15 @@ function statusOf(p){if(p.set!=='bai')return RS(p.set)[p.no]?'done':'ok';if(RECS
 // and once that route is finished, the easiest peaks that are still unclimbed.
 let NXT=[];
 function nextList(){return NXT}
+/* 推薦跟著實力走：已經爬過幾顆星的山、等級夠爬幾顆星，就推那個難度（同級最優先，其次高一級，再來才是比較簡單的）。
+   同分時照新手路線的順序，再挑排名後面（比較好親近）的。 */
+function abilityGrade(){let g=1;for(const k in SUGGEST_LV)if(G.lv>=SUGGEST_LV[k])g=Math.max(g,+k);return Math.max(g,provedGrade())}
 function buildNext(){
-  let a=NEXT.filter(r=>!RECS[r]&&byRank[r]).map(r=>byRank[r]);
-  if(!a.length)a=P.filter(p=>!RECS[p.rank]).sort((x,y)=>x.grade-y.grade||y.rank-x.rank).slice(0,3);
-  const ok=a.filter(p=>statusOf(p)==='ok');NXT=ok.concat(a.filter(p=>statusOf(p)!=='ok'));
+  const t=abilityGrade(),ord=r=>{const i=NEXT.indexOf(r);return i<0?99:i};
+  const cost=p=>{const d=p.grade-t;return d===0?0:d===1?1:d<0?1.5*-d:3*d};
+  const a=P.filter(p=>!RECS[p.rank]).sort((x,y)=>cost(x)-cost(y)||ord(x.rank)-ord(y.rank)||y.rank-x.rank);
+  const fit=a.filter(p=>{const s=statusOf(p);return s==='ok'||(s==='stretch'&&p.grade<=t+1)});
+  NXT=fit.slice(0,6);if(!NXT.length)NXT=a.slice(0,3);
 }
 // 點數：補登拿全額；有證據的加分（金章 +50%、銀章 +25%）。伺服器 yy_recalc 用同一套
 const XW={gps:1.5,checkin:1.25,self:1},xw=r=>r&&XW[r.verified]||1;
