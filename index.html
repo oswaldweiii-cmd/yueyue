@@ -2584,6 +2584,54 @@ function celebrate(ps,prev){window.__wake&&window.__wake();
 }
 function celeCount(box,prev){const el=box.querySelector('[data-cnt]');if(el){const to=+el.dataset.cnt,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent='+'+fmt(Math.round(to*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
   const bar=box.querySelector('.ce-bar i');if(bar)requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=bar.dataset.to}))}
+/* ---------- 登頂分享卡：在手機上畫成一張圖（不經過伺服器） ---------- */
+const SHARE_URL='oswaldweiii-cmd.github.io/yueyue';
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
+  const p=byRank[rank],r=p&&REC(p);if(!p||!r)return null;
+  const W=1080,H=o.fmt==='story'?1920:1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const SERIF='"Noto Serif TC","Songti TC","PMingLiU",serif',SANS='"Noto Sans TC","PingFang TC",system-ui,sans-serif',MONO='"JetBrains Mono",ui-monospace,Menlo,monospace';
+  try{await Promise.all(['900 160px '+SERIF,'700 40px '+SERIF,'500 32px '+SANS,'700 30px '+MONO].map(f=>document.fonts.load(f,p.name+'百岳登頂金章銀章補登月岳0123456789')))}catch(e){}
+  const med=r.verified==='gps'?['金章','#F4C152','GPS 軌跡驗證']:r.verified==='checkin'?['銀章','#D5DDE6','山頂打卡驗證']:['補登','#8FA3BD','自行補登'];
+  c.fillStyle='#080f1b';c.fillRect(0,0,W,H);
+  /* 背景：自己在山頂拍的照片；沒有照片就用台灣地形，金點標出這座山 */
+  let photo=null;if(r.photo&&o.photo!==false)try{photo=await loadImg(r.photo)}catch(e){}
+  if(photo){const k=Math.max(W/photo.width,H/photo.height),w=photo.width*k,h=photo.height*k;c.drawImage(photo,(W-w)/2,(H-h)/2,w,h)}
+  else{let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+    for(let i=0;i<260;i++){c.globalAlpha=.15+R()*.55;c.fillStyle='#dfe6f0';const z=R()<.08?2.2:1.1;c.beginPath();c.arc(R()*W,R()*H*.8,z,0,7);c.fill()}c.globalAlpha=1;
+    const span=o.fmt==='story'?640:760,k=W/span,ox=W/2-p.x*k,oy=H*(o.fmt==='story'?.36:.34)-p.y*k;
+    let lit=null;try{lit=await loadImg('lit.jpg')}catch(e){}
+    c.save();c.translate(ox,oy);c.scale(k,k);const land=new Path2D(GEO.land);c.fillStyle='#1c2b42';c.fill(land);
+    if(lit){c.save();c.clip(land);c.globalAlpha=.6;c.drawImage(lit,0,0,GEO.W,GEO.H);c.restore()}
+    c.lineWidth=1/k*2;c.strokeStyle='rgba(90,115,150,.7)';c.stroke(land);c.restore();
+    const mx=ox+p.x*k,my=oy+p.y*k,gl=c.createRadialGradient(mx,my,0,mx,my,90);gl.addColorStop(0,med[1]+'cc');gl.addColorStop(1,med[1]+'00');c.fillStyle=gl;c.beginPath();c.arc(mx,my,90,0,7);c.fill();
+    c.fillStyle=med[1];c.strokeStyle='#080f1b';c.lineWidth=6;c.lineJoin='round';c.beginPath();
+    if(p.set==='bai'){c.moveTo(mx,my-26);c.lineTo(mx+25,my+18);c.lineTo(mx-25,my+18);c.closePath()}else if(p.set==='shan'){c.moveTo(mx,my-24);c.lineTo(mx+21,my);c.lineTo(mx,my+24);c.lineTo(mx-21,my);c.closePath()}else c.arc(mx,my,19,0,7);
+    c.stroke();c.fill()}
+  /* 下方漸層壓暗，字才讀得清楚 */
+  const top=H*(photo?.42:.48),g=c.createLinearGradient(0,top,0,H);g.addColorStop(0,'rgba(8,15,27,0)');g.addColorStop(.38,'rgba(8,15,27,.82)');g.addColorStop(1,'rgba(8,15,27,.97)');c.fillStyle=g;c.fillRect(0,top,W,H-top);
+  const tg=c.createLinearGradient(0,0,0,240);tg.addColorStop(0,'rgba(8,15,27,.7)');tg.addColorStop(1,'rgba(8,15,27,0)');c.fillStyle=tg;c.fillRect(0,0,W,240);
+  const L=84,sp=(t,x,y,ls)=>{let cx=x;for(const ch of t){c.fillText(ch,cx,y);cx+=c.measureText(ch).width+ls}return cx};
+  c.textBaseline='alphabetic';c.fillStyle='#eef1ec';c.font='700 40px '+SERIF;c.fillText('月岳',L,128);
+  c.fillStyle='rgba(238,241,236,.6)';c.font='500 22px '+SANS;sp('台灣百岳破關地圖',L+96,124,6);
+  /* 文字區 */
+  const setN=p.set==='bai'?'百岳':p.set==='xiao'?'小百岳':'郊山',d=(r.date||'').replace(/-/g,'.');
+  const foot=H-(o.fmt==='story'?110:64),py=foot-86,dv=py-92,my2=dv-50,ay=my2-72;
+  let fs=p.name.length>5?132:160;c.font='900 '+fs+'px '+SERIF;while(c.measureText(p.name).width>W-L*2&&fs>80){fs-=8;c.font='900 '+fs+'px '+SERIF}
+  const ny=ay-62,ky=ny-fs*.92-34;
+  c.fillStyle=med[1];c.font='500 28px '+SANS;sp(['登頂',d].filter(Boolean).join('　'),L,ky,8);
+  c.font='900 '+fs+'px '+SERIF;c.fillStyle='#eef1ec';c.fillText(p.name,L,ny);
+  c.font='700 34px '+MONO;c.fillStyle='rgba(238,241,236,.85)';const hx=sp(fmt(p.h),L,ay,1);c.font='500 26px '+SANS;const ux=sp(' 公尺',hx,ay,0);
+  if(p.set==='bai'){c.fillStyle='rgba(238,241,236,.55)';c.fillText('　百岳第 '+p.rank+' 高',ux,ay)}
+  c.fillStyle=med[1];c.beginPath();c.arc(L+14,my2-11,14,0,7);c.fill();c.font='700 32px '+SANS;const mw=sp(med[0],L+42,my2,2);c.font='500 24px '+SANS;c.fillStyle='rgba(238,241,236,.55)';c.fillText(med[2],mw+18,my2);
+  c.fillStyle='rgba(238,241,236,.18)';c.fillRect(L,dv,W-L*2,1.5);
+  const cnt=p.set==='bai'?[G.n,100]:p.set==='xiao'?[G.xn,100]:[G.sn,SH.length];
+  c.fillStyle='#eef1ec';c.font='900 76px '+SERIF;const nx=sp(String(cnt[0]),L,py,0);c.font='700 34px '+SERIF;c.fillStyle='rgba(238,241,236,.6)';c.fillText(' / '+cnt[1],nx+4,py);
+  c.font='500 24px '+SANS;c.fillText(setN+'進度',L,py+40);
+  const nk=o.nick&&CL.profile&&CL.profile.nickname&&CL.profile.nickname!=='山友'?CL.profile.nickname:'';
+  if(nk){c.textAlign='right';c.fillStyle='#eef1ec';c.font='700 40px '+SERIF;c.fillText(nk,W-L,py);c.font='500 24px '+SANS;c.fillStyle='rgba(238,241,236,.6)';c.fillText('第 '+G.lv+' 級・'+titleOf(G.lv),W-L,py+40);c.textAlign='left'}
+  c.font='500 22px '+MONO;c.fillStyle='rgba(238,241,236,.42)';c.fillText(SHARE_URL,L,foot);
+  return cv}
 function celeCard(p,r,prev,ps){
   const bai=p.set==='bai',gain=G.xp-(prev?prev.xp:G.xp),a=LV[G.lv-1]||0,b=LV[G.lv],top=b==null,lvUp=prev&&G.lv>prev.lv;
   const from=prev&&!lvUp?clamp((prev.xp-a)/((b||1)-a),0,1):0,to=top?1:clamp((G.xp-a)/(b-a),0,1);
@@ -3862,7 +3910,7 @@ try{new ResizeObserver(()=>resize()).observe(wrap)}catch(e){window.addEventListe
 // terrain is heavy to compute, so it comes right after the first paint
 setTimeout(()=>{try{buildTerrain();for(const k in RECS)if(T.reveal[k]==null)T.reveal[k]=0;animateReveal();draw()}catch(e){draw()}},30);
 load();
-window.YY={IDB,shrink,say};
+window.YY={IDB,shrink,say,shareCard};
 /* 離線模式：存進手機，山上沒網路也能打開 */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
   // 有新版本：新的快取裝好、接手後，提示點一下更新（跟遊戲的「有新版本」一樣）
