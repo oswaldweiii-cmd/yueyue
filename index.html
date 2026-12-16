@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.17d">
+<meta name="yy-ver" content="2026.12.17e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -908,7 +908,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
   .ytl{display:flex;align-items:baseline;gap:8px}.ytl svg{align-self:center;color:#C8D3E2}
   .ytn{font:700 28px/1 var(--display);letter-spacing:.08em}
   .ytc{font:500 14px/1 var(--body);color:#C8D3E2}
-  .yts{font:500 14px/1 var(--body);color:#8FA3BD;letter-spacing:.06em}.yts .on{color:var(--ink)}
+  .yts{font:500 14px/1 var(--body);color:#8FA3BD;letter-spacing:.06em}.yts .on{color:var(--ink)}.yts span{display:inline-block;padding:12px 7px;margin:-12px 0}.yts i{font-style:normal;opacity:.6}
   .app[data-tab="char"] .settitle,.app[data-tab="gear"] .settitle{display:none}
   .sets,.legend{display:none!important}
   .panel,.gearv{inset:calc(var(--top) + var(--bar-h) + 16px) 0 var(--tabs-h) 0}
@@ -2853,7 +2853,7 @@ function moonPath(cx,cy,r,f){if(f<=0)return '';f=Math.max(f,.03);if(f>=1)return 
 const SETS=['bai','xiao','shan'];
 function renderSetT(){const s=S.set||'bai',c=s==='xiao'?G.xn+' / 100':s==='shan'?G.sn+' / '+SH.length:G.n+' / 100';
   $('stName').textContent=SETN[s];$('stCount').textContent=c;
-  $('stSub').innerHTML=SETS.map(k=>k===s?'<span class="on">'+SETN[k]+'</span>':SETN[k]).join(' · ');
+  $('stSub').innerHTML=SETS.map(k=>'<span data-k="'+k+'"'+(k===s?' class="on"':'')+'>'+SETN[k]+'</span>').join('<i>·</i>');
   const nx=SETS[(SETS.indexOf(s)+1)%3];$('setT').setAttribute('aria-label','目前顯示'+SETN[s]+'，已登頂 '+c.replace(' / ',' 座，共 ')+' 座。點一下切換成'+SETN[nx])}
 function renderPlayer(){
   const a=LV[G.lv-1]||0,b=LV[G.lv],top=b==null||G.n>=P.length;
@@ -3040,9 +3040,11 @@ function wireData(){cloudUI();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a
 function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
   const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
   return '<div class="dsec"><div id="acct">'+cloudBlock()+'</div><h3 class="dh">我的紀錄</h3><p class="dsay">共 '+n+' 筆紀錄，'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在備份到 iCloud 雲碟。</b>':'')+'</p>'+
-    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 100 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。</p>'+
+    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 100 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。</p></div>'}
+/* 備份和頁尾放在數據頁最下面：放中間會讓人以為已經到底 */
+function dataFoot(){return '<section class="s2sec"><div class="s2hd"><h3>備份</h3><span>存一份到這支手機</span></div>'+
     '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div>'+
-    '<p class="dfoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a></p></div>'}
+    '<p class="dfoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a></p></section>'}
 function statTrail(fr){const W=334,pts=[];for(let i=0;i<=40;i++){const x=i/40*W;pts.push([x,52-30*Math.pow(i/40,1.4)+3*Math.sin(i/40*9)])}
   const k=Math.round(clamp(fr,0,1)*40),d=pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),dn=pts.slice(0,k+1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),me=pts[k];
   return '<svg class="strail" viewBox="-8 -18 '+(W+16)+' 84" aria-hidden="true"><polyline points="'+d+'" fill="none" stroke="#8FA3BD" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round"/>'+
@@ -3115,6 +3117,7 @@ function renderChar(){
     const got=last?al:G.lv>=m,cur=last?al:!al&&G.lv>=m&&(!nx||G.lv<nx[0]);
     return '<li class="'+(cur?'cur':got?'got':'')+'"><span class="num">'+(last?'100 座':'第 '+m+' 級')+'</span><span>'+t+'</span><small>'+(cur?'現在':got?'已達成':last?'完登全部百岳':fmt(LV[m-1])+' 點')+'</small></li>'}).join('')+'</ol>';
   h+='<details class="dmore"'+(S.statMore!==false?' open':'')+' id="sMore"><summary>完整資料<small>成就、進度圖、紀錄、稱號</small></summary><div class="dmore-b">'+more+'</div></details>';
+  h+=dataFoot();
   h+='<div class="s2end">'+DPA.dawn+'</div></div>';
   $('charBody').innerHTML=h;wireData();
   {const x=$('sNext');if(x)x.onclick=()=>NXT[0]&&openPeak(NXT[0].rank,true);const m=$('sMore');if(m)m.ontoggle=()=>{S.statMore=m.open};
@@ -3160,7 +3163,7 @@ $('radio').onclick=()=>say('這是無線電廣播的範例。之後登入帳號�
   const up=e=>{pts.delete(e.pointerId);if(!pts.size)off(0)};
   addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});
   mw.addEventListener('wheel',()=>{on();off(220)},{passive:true});}
-$('setT').onclick=()=>setSet(SETS[(SETS.indexOf(S.set)+1)%3]);
+$('setT').onclick=e=>{const k=e.target.closest('[data-k]');setSet(k?k.dataset.k:SETS[(SETS.indexOf(S.set)+1)%3])}; // 點下面的「百岳・小百岳・郊山」直接跳過去；點標題照順序換
 $('player').onclick=()=>{if(S.sel!=null&&!isDesk())closeSheet();setTab(S.tab==='char'?(isDesk()?'list':'map'):'char')};
 function readHash(){if(S.histQuiet){S.histQuiet=false;try{history.replaceState(history.state,'','#'+HASH[S.tab])}catch(e){}return}const h=(location.hash||'').slice(1);const t=Object.keys(HASH).find(k=>HASH[k]===h);if(t&&t!==S.tab)setTab(t,true)}
 window.addEventListener('hashchange',readHash);
