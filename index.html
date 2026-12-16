@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.18">
+<meta name="yy-ver" content="2026.12.19">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -144,8 +144,8 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
 
 /* ---------- panels ---------- */
 .panel{display:none;position:absolute;z-index:4;inset:calc(var(--bar-h) + 16px) 0 var(--tabs-h) 0;background:#0B1626;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.app[data-tab="list"] #listView,.app[data-tab="char"] #charView{display:block}
-.app[data-tab="list"] .mapwrap,.app[data-tab="char"] .mapwrap{visibility:hidden}
+.app[data-tab="list"] #listView,.app[data-tab="char"] #charView,.app[data-tab="plan"] #planView{display:block}
+.app[data-tab="list"] .mapwrap,.app[data-tab="char"] .mapwrap,.app[data-tab="plan"] .mapwrap{visibility:hidden}
 .pin{padding-left:var(--pl);padding-right:var(--pr)}
 .lhead{position:sticky;top:0;z-index:2;background:var(--abyss);padding-block:6px 10px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}
@@ -855,7 +855,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
 .sets button i.cir{clip-path:none;border-radius:50%;width:9px;height:9px}
 .sets button u{text-decoration:none;font:500 11px/1 var(--mono);color:var(--dim)}
 .sets button[aria-pressed="true"] u{color:var(--gold)}
-.app[data-tab="char"] .sets,.app[data-tab="gear"] .sets{display:none}
+.app[data-tab="char"] .sets,.app[data-tab="gear"] .sets,.app[data-tab="plan"] .sets{display:none}
 .legend{top:calc(var(--bar-h) + 16px + 50px)}
 #listView{inset:calc(var(--bar-h) + 16px + 50px) 0 var(--tabs-h) 0}
 .legend i.cir{clip-path:none;border-radius:50%;width:9px}
@@ -909,7 +909,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
   .ytn{font:700 28px/1 var(--display);letter-spacing:.08em}
   .ytc{font:500 14px/1 var(--body);color:#C8D3E2}
   .yts{font:500 14px/1 var(--body);color:#8FA3BD;letter-spacing:.06em}.yts .on{color:var(--ink)}.yts span{display:inline-block;padding:12px 7px;margin:-12px 0}.yts i{font-style:normal;opacity:.6}
-  .app[data-tab="char"] .settitle,.app[data-tab="gear"] .settitle{display:none}
+  .app[data-tab="char"] .settitle,.app[data-tab="gear"] .settitle,.app[data-tab="plan"] .settitle{display:none}
   .sets,.legend{display:none!important}
   .panel,.gearv{inset:calc(var(--top) + var(--bar-h) + 16px) 0 var(--tabs-h) 0}
   #listView{inset:calc(var(--top) + var(--bar-h) + 16px) 0 var(--tabs-h) 0}
@@ -1461,6 +1461,55 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .sp2 .dmore>summary,.yytex .dmore>summary{padding:16px 0!important;font:600 18px var(--display)!important}
 .sp2 .dmore>summary small,.yytex .dmore>summary small{font:400 11px var(--body)!important;color:var(--t2)!important}
 .sp2 .dmore-b,.yytex .dmore-b{padding:0 0 16px!important}
+/* 行前 */
+.plv .s2sec:first-child{padding-top:24px!important}
+.pnn{margin:0;font:600 28px/1.25 var(--display);letter-spacing:.04em;color:var(--t1)}.pnn.dim{color:var(--t2)}
+.pns{margin:6px 0 0;font:400 14px/1.6 var(--body);color:var(--t2)}.pns span{margin-left:8px}
+.pnt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.pnt>div{min-width:0}
+.pncd{margin:0;flex:none;text-align:right;color:var(--gold)}.pncd b{display:block;font:600 56px/1 var(--display);letter-spacing:-.01em}.pncd small{display:block;margin-top:4px;font:500 11px var(--body);letter-spacing:.32em}
+.pnsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border-top:1px solid rgba(200,211,226,.14)}
+.pnsc>div{padding:14px 0 0;display:flex;flex-direction:column;gap:6px}.pnsc>div+div{padding-left:14px;border-left:1px solid rgba(200,211,226,.14)}
+.pnsc small{font:500 11px/1 var(--body);letter-spacing:.2em;color:var(--t2)}.pnsc b{font:600 28px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--t1)}.pnsc b.warn{color:var(--dawn)}
+.pnmeta{margin:14px 0 0;font:400 11px/1.6 var(--body);color:var(--t2)}
+.pnwarn{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--dawn);font:500 14px/1.6 var(--body);color:#FFC59E}
+.pnwx{margin-top:24px;border-top:1px solid rgba(200,211,226,.14)}
+.pnwx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(200,211,226,.08)}
+.pnwx small{font:500 11px var(--body);letter-spacing:.12em;color:var(--t2)}.pnwx b{font:600 18px/1.3 var(--display);color:var(--t1)}.pnwx b span{font:500 14px var(--body);color:#C8D3E2;margin-left:4px}
+.pnwx b em{display:inline-block;margin-left:10px;font:400 11px var(--body);font-style:normal;color:var(--t2)}.pnwx b em.warn{color:#FFC59E}
+.pnwx>div>span{grid-column:2;font:400 11px var(--body);color:var(--t2)}
+.pnnote{margin:10px 0 0;font:400 11px var(--body);color:var(--t2)}
+.pnto,.pnmore{margin-top:16px}
+.pnrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) 16px;align-items:baseline;gap:12px;width:100%;min-height:56px;padding:16px 0;background:none;border:0;border-bottom:1px solid rgba(200,211,226,.12);color:var(--t1);text-align:left;cursor:pointer}
+.pnrow span{font:600 18px/1.2 var(--display);letter-spacing:.04em}.pnrow b{font:600 18px var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
+.pnrow em{font:400 14px/1.4 var(--body);font-style:normal;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.pnrow i{font-style:normal;color:var(--t2)}
+.pnrow:hover span{color:var(--gold)}
+.pnx .dbtn small{display:block;margin-top:5px;font:400 11px var(--body);letter-spacing:.1em;opacity:.8}.pnx .dbtn{margin-top:20px;place-content:center;text-align:center}
+.pnx>.mlater{margin-top:12px}
+.pk{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 5px 0 10px;vertical-align:0}.pk.g{background:var(--gold)}.pk.t{background:rgba(94,158,120,.7);border-radius:2px;width:12px;height:6px}
+.pchd{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}.pchd h4{margin:0;font:600 18px var(--display);letter-spacing:.06em}
+.pcwk,.pcgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.pcwk span{text-align:center;font:500 11px/1 var(--body);letter-spacing:.2em;color:var(--t2);padding-bottom:10px}
+.pcgr{row-gap:2px}
+.pcd{position:relative;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:#C8D3E2;font:400 18px/1 var(--display);font-variant-numeric:tabular-nums;cursor:pointer}
+.pcd>span{position:relative;z-index:1;width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.pcd>i{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(244,193,82,.7)}
+.pcd.g>span{color:var(--gold);font-weight:600}
+.pcd.t::before{content:'';position:absolute;left:0;right:0;top:7px;bottom:7px;background:rgba(94,158,120,.24)}
+.pcd.t.s::before{left:4px;border-radius:17px 0 0 17px}.pcd.t.e::before{right:4px;border-radius:0 17px 17px 0}.pcd.t.s.e::before{border-radius:17px}
+.pcd.today>span{box-shadow:inset 0 0 0 1px rgba(238,241,236,.5);color:var(--t1)}
+.pcd.sel>span{background:var(--gold);color:#0B1626;font-weight:700;box-shadow:none}
+.pcday{margin-top:12px;padding-top:14px;border-top:1px solid rgba(244,193,82,.3)}.pcdk{margin:0 0 4px;font:500 11px var(--body);letter-spacing:.32em;color:var(--gold)}
+.pcday>.mlater{margin-top:10px}
+.pyr{display:flex;gap:2px}.pyr button{min-height:44px;min-width:44px;padding:0 8px;background:none;border:0;color:var(--t2);font:500 14px var(--display);cursor:pointer}.pyr button[aria-pressed="true"]{color:var(--gold)}
+.plv .s2kpi{margin:0!important;border-top:0!important}
+.pcd:focus{outline:none}.pcd:focus-visible>span{box-shadow:0 0 0 2px var(--gold)}
+.plgs{margin-top:8px}
+.plgh{margin:24px 0 0;font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--t2)}
+.plg{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;padding:14px 0;background:none;border:0;border-bottom:1px solid rgba(200,211,226,.1);color:var(--t1);text-align:left;cursor:pointer}
+.plgd{font:600 18px/1.1 var(--display);font-variant-numeric:tabular-nums}.plgd small{display:block;margin-top:3px;font:500 11px var(--body);color:var(--t2)}
+.plgn{min-width:0;display:flex;flex-direction:column;gap:4px}.plgn b{font:700 14px/1.3 var(--body)}.plgn small{font:400 11px/1.5 var(--body);color:var(--t2)}.plgn em{font:400 11px var(--body);font-style:normal;color:#C8D3E2;font-variant-numeric:tabular-nums}
+.plgm{font:500 11px var(--body);letter-spacing:.1em;color:var(--t2)}.plgm.m3{color:var(--gold)}.plgm.m2{color:#C8D3E2}
+.plg:hover .plgn b{color:var(--gold)}
+.pgear{padding-top:32px!important}
 #listView .grp{padding-block:48px 0!important}
 #listView .grp h3,#listView .chh .cht{font:600 28px/1.2 var(--display)!important;letter-spacing:.04em!important}
 #listView .chh .cht{flex-direction:column;align-items:flex-start;gap:6px}
@@ -1482,10 +1531,10 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .twk{position:absolute;display:none;pointer-events:none;overflow:hidden;z-index:30;contain:strict}
 .sky{position:absolute;background:#0B1626;contain:strict}.sky svg{position:absolute;inset:0;z-index:1}.sky .s2shoot{z-index:2}
 .lst{animation:lstTw 5s ease-in-out infinite}@keyframes lstTw{0%,100%{opacity:1}50%{opacity:.1}}
-#charView{background:transparent!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 64px),transparent)}
+#charView,#planView{background:transparent!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 64px),transparent)}
 #charView .sp2{background:none}#charView .sp2::before,#charView .sp2::after,#charView .s2tw,#charView .dp>.s2shoot{display:none}
-.app[data-tab="char"] .ridge{display:none}
-.app[data-tab="char"] .hdsky,.app[data-tab="gear"] .hdsky{background:transparent!important}
+.app[data-tab="char"] .ridge,.app[data-tab="plan"] .ridge{display:none}
+.app[data-tab="char"] .hdsky,.app[data-tab="gear"] .hdsky,.app[data-tab="plan"] .hdsky{background:transparent!important}
 .app[data-tab="gear"] .ridge{display:none}
 .app[data-tab="list"] .hdsky{background:linear-gradient(180deg,rgba(11,22,38,0) 0%,rgba(11,22,38,0) 30%,#0B1626 100%)!important}
 #listView{background:transparent!important;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent)}
@@ -1575,7 +1624,7 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
     <button type="button" role="tab" id="tabList" data-tab="list" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 20l7.5-11.5 4 6 2-3 5.5 8.5z"></path><path d="M10 8.5V3l5 1.8-5 1.8"></path></svg></span>山頭</button>
     <button type="button" class="tabrec" id="recFab" aria-label="記錄登頂"><span class="ic"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>記錄</button>
     <button type="button" role="tab" id="tabChar" data-tab="char" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M5 17L10 6.5 17.5 10 19 19.5Z" stroke-opacity=".7" stroke-dasharray="2 2"></path><circle cx="5" cy="17" r="1.8" fill="currentColor"></circle><circle cx="10" cy="6.5" r="2.2" fill="currentColor"></circle><circle cx="17.5" cy="10" r="1.8" fill="currentColor"></circle><circle cx="19" cy="19.5" r="1.5" fill="currentColor"></circle></svg></span>數據</button>
-    <button type="button" role="tab" id="tabGear" data-tab="gear" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7V5.5a3 3 0 0 1 6 0V7"></path><path d="M6 10a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10.5H6z"></path><path d="M9 14h6v3.5H9z"></path></svg></span>裝備</button>
+    <button type="button" role="tab" id="tabPlan" data-tab="plan" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path><path d="M9.5 15.5l2 2 3.5-4"></path></svg></span>行前</button>
   </nav>
 
   <section class="panel" id="listView" aria-label="山頭清單">
@@ -1611,6 +1660,9 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
   <div class="gbag" id="gbag" role="dialog" aria-modal="true" aria-label="背包" hidden></div>
   <section class="panel" id="charView" aria-label="等級、能力與進度數據">
     <div class="pin" id="charBody"></div>
+  </section>
+  <section class="panel" id="planView" aria-label="行前：下一趟、日曆和活動紀錄">
+    <div class="pin" id="planBody"></div>
   </section>
 
   <section class="sheet" id="sheet" aria-label="山頭資料" tabindex="-1">
@@ -3226,7 +3278,7 @@ function renderChar(){
   const sky=(vid,id,seed,extra)=>{const v=$(vid),w=document.createElement('div');w.id=id;w.className='twk sky yytex';w.setAttribute('aria-hidden','true');let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let h='<svg width="100%" height="100%" aria-hidden="true">';
     for(let i=0;i<46;i++){const sz=rnd()<.18?1.2:rnd()<.5?.85:.6,warm=rnd()<.2;h+='<circle class="lst" cx="'+(rnd()*100).toFixed(1)+'%" cy="'+(rnd()*100).toFixed(1)+'%" r="'+sz+'" fill="'+(warm?'#F4E3B4':'#E6EDF6')+'" fill-opacity="'+(.35+rnd()*.6).toFixed(2)+'" style="animation-duration:'+(3+rnd()*5).toFixed(1)+'s;animation-delay:-'+(rnd()*6).toFixed(1)+'s"/>'}
     w.innerHTML=h+'</svg>'+(extra||'');v.before(w);L.push([v,w,0])};
-  sky('listView','lsky',5);sky('charView','csky',9,'<span class="s2shoot"></span>');sky('gearView','gsky',13);
+  sky('listView','lsky',5);sky('charView','csky',9,'<span class="s2shoot"></span>');sky('planView','psky',17);sky('gearView','gsky',13);
   // overlay sits outside the scroller (iOS Safari skips repainting animations inside a sticky child of a scroll view)
   const sync=()=>{for(const[v,w]of L){const on=v.offsetParent!==null&&v.clientHeight>0;w.style.display=on?'block':'none';if(on){const z=parseInt(getComputedStyle(v).zIndex)||0;const full=w.classList.contains('sky');Object.assign(w.style,{left:v.offsetLeft+'px',top:(full?0:v.offsetTop)+'px',width:v.offsetWidth+'px',height:(full?v.offsetParent.clientHeight:v.clientHeight)+'px',zIndex:z+(full?0:1)})}}};
   new MutationObserver(()=>requestAnimationFrame(sync)).observe($('app'),{attributes:true,attributeFilter:['data-tab']});addEventListener('resize',()=>requestAnimationFrame(sync));sync()}
@@ -3236,11 +3288,12 @@ $('charBody').addEventListener('click',e=>{
   const r=e.target.closest('.hrow');if(r)openPeak(+r.dataset.rank,true)});
 
 /* ---------- tabs ---------- */
-const HASH={map:'map',list:'peaks',char:'stats',gear:'gear'};
+const HASH={map:'map',list:'peaks',char:'stats',plan:'plan',gear:'gear'};
 function setTab(t,fromHash){
   S.tab=t;$('app').dataset.tab=t;$('app').scrollTop=0;
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
+  if(t==='plan')renderPlan();
   if(t==='map'){requestAnimationFrame(resize);startStars()}
   if(t==='char'&&!reduceMotion())requestAnimationFrame(s2Count);
   if(!fromHash){try{if(location.hash.slice(1)!==HASH[t])history.replaceState(null,'','#'+HASH[t])}catch(e){}}
@@ -3270,7 +3323,7 @@ function say(msg,err){window.__wake&&window.__wake();const hp=document.getElemen
 document.body.appendChild(toast);toast.onclick=()=>{clearTimeout(toastT);toast.classList.add('hide')};
 setSet(S.set,true);
 function refresh(){
-  derive();tripRender();renderPlayer();renderList();renderChar();if(S.sel!=null)renderSheet();
+  derive();tripRender();renderPlayer();renderList();renderChar();if(S.tab==='plan')renderPlan();if(S.sel!=null)renderSheet();
   clusterSig='';layout(true);animateReveal();draw();
 }
 function applySnapshot(snap){
@@ -3552,7 +3605,7 @@ const rngH=(a,b)=>!b||b===a?mdTxt(a)+'<small>週'+WK[pymd(a).getDay()]+'・1 天
 const trTxt=t=>t.start===t.end?mdTxt(t.start):mdTxt(t.start)+'–'+mdTxt(t.end);
 const tNames=(t,max)=>{const n=t.ranks.map(r=>byRank[r]).filter(Boolean).map(p=>p.name);return max&&n.length>max?n.slice(0,max).join('、')+' 等 '+n.length+' 座':n.join('、')};
 const short=n=>n.replace('主峰','').slice(0,3);
-function saveTrips(){try{setTimeout(cloudQueue,0)}catch(e){}try{localStorage.setItem(TKEY,JSON.stringify(TRIPS))}catch(e){say('手機的儲存空間不夠，行程沒有存到。',true)}tripRender();if(!$('cal').hidden)calRender()}
+function saveTrips(){try{setTimeout(cloudQueue,0)}catch(e){}try{localStorage.setItem(TKEY,JSON.stringify(TRIPS))}catch(e){say('手機的儲存空間不夠，行程沒有存到。',true)}tripRender();if(!$('cal').hidden)calRender();if(S.tab==='plan')renderPlan()}
 const tripOf=rank=>TRIPS.filter(t=>t.ranks.includes(rank)&&t.end>=dAdd(todayS(),-30)).sort((a,b)=>a.start<b.start?-1:1)[0];
 function tripPrune(){ // 山一座一座驗證掉，全部驗證完行程就收掉
   const before=JSON.stringify(TRIPS);
@@ -3594,7 +3647,7 @@ function calOpen(o){o=o||{};calFocus=document.activeElement;EDIT=null;SEL=null;
   if(o.trip){EDIT=o.trip}else if(o.ranks){SEL={start:null,end:null,ranks:o.ranks.slice()}}
   const st=tripState(),base=o.trip?pymd(o.trip.start):st.t?pymd(st.t.start):new Date();calM=new Date(base.getFullYear(),base.getMonth(),1);
   $('cal').hidden=false;$('pick').hidden=true;calRender();try{$('calX').focus({preventScroll:true})}catch(e){}}
-function calClose(){$('cal').hidden=true;SEL=null;EDIT=null;try{calFocus&&calFocus.focus({preventScroll:true})}catch(e){}}
+function calClose(){$('cal').hidden=true;SEL=null;EDIT=null;if(S.tab==='plan')setTimeout(renderPlan,0);try{calFocus&&calFocus.focus({preventScroll:true})}catch(e){}}
 function calRender(){
   const y=calM.getFullYear(),m=calM.getMonth(),T=todayS(),first=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();
   $('calT').textContent=y+' 年 '+(m+1)+' 月';
@@ -4071,7 +4124,116 @@ function frLanding(){let q;try{q=new URLSearchParams(location.search)}catch(e){r
 async function frPending(){let c='';try{c=localStorage.getItem('yy-addf')||''}catch(e){}if(!c||!CL.user||!CL.sb)return;try{localStorage.removeItem('yy-addf')}catch(e){}
   if(CL.profile&&CL.profile.friend_code===c)return;await frAddCode(c)}
 /* ---------- 更新紀錄：每次上線在這裡加一條，版本號跟 <meta name="yy-ver"> 一樣 ---------- */
+/* ---------- 行前：下一趟（照你的速度推時程、天氣、日落、準備進度）＋月曆＋今年的活動紀錄 ---------- */
+let PV={m:null,day:null,year:null};
+// 日出日落（NOAA 簡化公式，台灣時間，回傳當天第幾分鐘）：不用網路，幾個月後的行程也算得出來
+function sunOf(ds,lat,lon){const d=pymd(ds),N=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(N-1),
+  eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+  dc=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+  la=lat*Math.PI/180,c=Math.cos(90.833*Math.PI/180)/(Math.cos(la)*Math.cos(dc))-Math.tan(la)*Math.tan(dc);if(Math.abs(c)>1)return null;
+  const ha=Math.acos(c)*180/Math.PI,noon=720-4*lon-eq+480;return{rise:noon-4*ha,set:noon+4*ha}}
+// 你的速度：所有軌跡估出來的上河速度取中位數（1 = 跟標準一樣，0.8 = 快兩成）
+function myPace(){const a=[],u=[],d=[],seen=new Set();for(const [k,p,r] of allRecs())for(const x of [r,...(r.hist||[])]){if(+x.distanceKm){const id=tripIdOf(x);if(seen.has(id))continue;seen.add(id)}const q=paceOf(x,p);if(q.shanghe)a.push(q.shanghe);if(q.shangheUp)u.push(q.shangheUp);if(q.shangheDown)d.push(q.shangheDown)}
+  const med=v=>{if(!v.length)return 0;v.sort((x,y)=>x-y);return v[v.length>>1]};const m=med(a);return{n:a.length,all:m,up:clamp(med(u)||m||1,.5,2.5),dn:clamp(med(d)||m||1,.5,2.5)}}
+function mySched(t){const s=schedOf(t);if(!s)return null;const mp=myPace(),oneWay=s.r.kt&&s.r.kt!=='來回',km=oneWay?s.km:s.km/2,std=(h,v)=>Math.max(h,v)+Math.min(h,v)/2;
+  let upM=s.summit-s.go,dnM=s.back-s.summit-30;
+  if(mp.n){upM=std(km/4,s.up/300)*mp.up*60;dnM=oneWay?0:std(km/4,s.up/500)*mp.dn*60}
+  return{s,mp,upM,dnM,oneWay,multi:t.end>t.start}}
+const WXC=new Map();
+const WXT=c=>c==null?'':c===0?'晴':c<=2?'晴時多雲':c===3?'陰':c<=48?'起霧':c<=57?'毛毛雨':c<=67?'下雨':c<=77?'下雪':c<=82?'陣雨':c<=86?'陣雪':'雷雨';
+function wxGet(p,a,b){const key=p.rank+'|'+a+'|'+b;if(WXC.has(key))return WXC.get(key);
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+p.lat).toFixed(3)+'&longitude='+(+p.lon).toFixed(3)+'&elevation='+(p.h||0)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTaipei&start_date='+a+'&end_date='+b;
+  const pr=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const D=j&&j.daily;if(!D||!D.time)return null;return D.time.map((d,i)=>({d,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i],wind:D.wind_speed_10m_max[i]}))}).catch(()=>null);
+  WXC.set(key,pr);pr.then(v=>{if(!v)setTimeout(()=>WXC.delete(key),60e3)});return pr}
+// 今年爬了哪裡：同一條軌跡（縱走）併成一趟，其他一筆一趟
+function climbLog(){const M=new Map();
+  for(const [k,p,r] of allRecs())for(const x of [r,...(r.hist||[])]){if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.date||''))continue;const id=x.verified==='gps'&&+x.distanceKm?'t'+tripIdOf(x):'s'+k+'|'+x.date;if(!M.has(id))M.set(id,[]);const g=M.get(id);if(!g.some(e=>e.k===k))g.push({k,p,r:x})}
+  return [...M.values()].map(es=>{es.sort((a,b)=>(a.r.date+(a.r.summitTime||'')).localeCompare(b.r.date+(b.r.summitTime||'')));const f=es[0],r=f.r;let start=r.date,end=es[es.length-1].r.date;
+    const h=r.track&&isFinite(f.p.lat)?hikeOf(r,f.p):null;if(h&&h.days.length){start=h.days[0].date;end=h.days[h.days.length-1].date}
+    const best=es.reduce((m,e)=>Math.max(m,MEDALV[e.r.verified]||0),0);
+    return{es,f,start,end,days:dDiff(start,end)+1,km:+r.distanceKm||0,gain:+r.gainM||0,min:h&&h.moving||+r.durationMin||0,medal:best,hike:!!(h&&(h.multi))}}).sort((a,b)=>b.start.localeCompare(a.start))}
+const MEDN={3:'金章',2:'銀章',1:'補登'};
+function logTitle(g){const n=g.es.map(e=>e.p.name);return g.days>1?g.days+' 天縱走・'+n.length+' 座':n.length>1?'一趟 '+n.length+' 座':n[0]}
+function logRow(g,i){const n=g.es.map(e=>e.p.name),m=[];if(g.km)m.push(g.km.toFixed(1)+' km');if(g.gain)m.push('↑'+fmt(Math.round(g.gain))+' m');if(g.min)m.push(durTxt(g.min));
+  return '<button type="button" class="plg" data-lg="'+i+'"><span class="plgd">'+mdTxt(g.start)+(g.end>g.start?'<small>–'+mdTxt(g.end)+'</small>':'')+'</span><span class="plgn"><b>'+esc(logTitle(g))+'</b>'+(n.length>1?'<small>'+esc(n.join('、'))+'</small>':'<small>'+SETN[g.f.p.set]+'</small>')+(m.length?'<em>'+m.join('・')+'</em>':'')+'</span><span class="plgm m'+g.medal+'">'+(MEDN[g.medal]||'')+'</span></button>'}
+function renderPlan(){const el=$('planBody');if(!el)return;try{
+  const T=todayS(),st=tripState(),L=TRIPS.slice().sort((a,b)=>a.start<b.start?-1:1),up=L.filter(t=>t.end>=T),log=climbLog();PV.log=log;
+  let h='<div class="dp sp2 plv">';
+  // ① 下一趟
+  const t=st.k==='none'||st.k==='due'?null:st.t;
+  h+='<section class="s2sec pnx"><div class="s2hd"><h3>'+(st.k==='on'?'出發中':'下一趟')+'</h3><span>'+(up.length>1?'排了 '+up.length+' 趟':'')+'</span></div>';
+  if(st.k==='due'){h+='<p class="pnn">'+esc(tNames(st.t,3))+'</p><p class="pns">'+trTxt(st.t)+' 的行程，爬完了嗎？上傳這次的手錶軌跡就拿金章。</p><button type="button" class="dbtn" id="pvGpx">上傳這次的 GPX</button>'}
+  else if(!t){const nx=NXT[0];h+='<p class="pnn dim">還沒排行程</p><p class="pns">在日曆上點出發日、挑山，就會幫你倒數、推時程、看天氣和日落。</p>'+
+    (nx?'<button type="button" class="dbtn" id="pvSug" data-rank="'+nx.rank+'">排一趟 '+esc(nx.name)+'<small>推薦・'+'★'.repeat(nx.grade||1)+'</small></button><button type="button" class="mlater" id="pvNew">排別座山</button>':'<button type="button" class="dbtn" id="pvNew">排一趟行程</button>')}
+  else{const n=dDiff(T,t.start),p=byRank[t.ranks[0]],pl=planOf(t),ks=(window.__gearKits&&window.__gearKits(t.id))||[],kit=ks.find(k=>k.id===pl.kit)||ks[0];
+    const done=pl.todo.filter(x=>x.kind==='pack'?kit&&kit.n&&kit.done===kit.n:x.done).length,nd=pl.todo.filter(x=>!x.done&&x.kind!=='pack').sort((a,b)=>b.days-a.days)[0];
+    h+='<div class="pnt"><div><p class="pnn">'+esc(tNames(t,3))+'</p><p class="pns">'+rngH(t.start,t.end).replace('<small>','<span>').replace('</small>','</span>')+'</p></div>'+
+      '<p class="pncd">'+(n>0?'<b>'+n+'</b><small>天後</small>':n===0?'<b>今天</b>':'<b>第 '+(1-n)+' 天</b>')+'</p></div>';
+    // 時程
+    const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;
+    if(ms&&!ms.multi&&ms.s.days<3){const go=ms.s.go,sm=go+ms.upM,bk=sm+30+ms.dnM,late=sun&&bk>sun.set-30,sug=sun?Math.floor((sun.set-60-(ms.upM+30+ms.dnM))/15)*15:null;
+      h+='<div class="pnsc"><div><small>出發</small><b>'+hm(go)+'</b></div><div><small>登頂</small><b>'+hm(sm)+'</b></div><div><small>'+(ms.oneWay?'抵達':'回到登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div></div>'+
+        '<p class="pnmeta">'+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' km・↑'+fmt(Math.round(ms.s.up))+' m・'+(ms.mp.n?'照你的速度（'+ms.mp.n+' 筆軌跡，上河 '+ms.mp.all.toFixed(2)+'）':'一般速度推算，上傳軌跡後會照你的速度')+'</p>'+
+        (ms.s.days>=3||ms.upM+ms.dnM>11*60?'<p class="pnwarn">這條線一般走 '+ms.s.days+' 天，一天來回很硬，考慮多排幾天或住山屋</p>':late?'<p class="pnwarn">'+(sug!=null&&sug>=180?'這樣會摸黑下山，建議 '+hm(sug)+' 前出發':'一天走完會摸黑，考慮排兩天或住山屋')+'</p>':'')}
+    else if(ms){const rd=ms.s.days,td=ms.multi?dDiff(t.start,t.end)+1:1;h+='<p class="pnmeta">'+(rd>1?'路線一般走 '+rd+' 天・':'')+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' km'+(ms.s.huts.length?'・山屋 '+esc(ms.s.huts.slice(0,2).join('、')):'')+(ms.mp.n?'・你的上河速度 '+ms.mp.all.toFixed(2):'')+'</p>'+(rd>td?'<p class="pnwarn">這條線一般走 '+rd+' 天，你排了 '+td+' 天，記得確認住宿和撤退點</p>':'')}
+    // 天氣、日出日落
+    const dd=[];for(let d=t.start;d<=t.end&&dd.length<5;d=dAdd(d,1))dd.push(d);
+    h+='<div class="pnwx" id="pvWx">'+dd.map(d=>{const s2=p?sunOf(d,p.lat,p.lon):null;return '<div data-wd="'+d+'"><small>'+mdTxt(d)+' 週'+WK[pymd(d).getDay()]+'</small><b class="wx">'+(n<=14?'…':'—')+'</b><span>'+(s2?'日出 '+hm(s2.rise)+'・日落 '+hm(s2.set):'')+'</span></div>'}).join('')+'</div>'+
+      (n>14?'<p class="pnnote">天氣預報出發前 14 天會出現（山頂海拔）</p>':'');
+    // 準備
+    h+='<div class="pnto"><button type="button" class="pnrow" id="pvPlan"><span>準備</span><b>'+done+' / '+pl.todo.length+'</b><em>'+(nd?esc(nd.txt)+(dueOf(t,nd)<=T?'・該做了':'・'+mdTxt(dueOf(t,nd))+' 前'):'都準備好了')+'</em><i>›</i></button>'+
+      '<button type="button" class="pnrow" id="pvPack"><span>裝備</span><b>'+(kit?kit.done+' / '+kit.n:'—')+'</b><em>'+(kit?'打包「'+esc(kit.name)+'」':'')+'</em><i>›</i></button></div>';
+    if(up.length>1)h+='<div class="pnmore">'+up.filter(x=>x.id!==t.id).slice(0,3).map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>'+trTxt(x)+'</span><em>'+esc(tNames(x,2))+'</em><i>›</i></button>').join('')+'</div>';
+    h+='<button type="button" class="mlater" id="pvNew">再排一趟</button>'}
+  h+='</section>';
+  // ② 月曆
+  if(!PV.m){const b=t?pymd(t.start):new Date();PV.m=new Date(b.getFullYear(),b.getMonth(),1)}
+  const y=PV.m.getFullYear(),mo=PV.m.getMonth(),first=new Date(y,mo,1).getDay(),nd2=new Date(y,mo+1,0).getDate(),ms0=ymd(new Date(y,mo,1)),ms1=ymd(new Date(y,mo,nd2));
+  const dayC={},dayT={};log.forEach((g,i)=>{if(g.end<ms0||g.start>ms1)return;for(let d=g.start,c=0;d<=g.end&&c<14;d=dAdd(d,1),c++)(dayC[d]=dayC[d]||[]).push(i)});
+  L.forEach(x=>{if(x.end<ms0||x.start>ms1)return;for(let d=x.start,c=0;d<=x.end&&c<14;d=dAdd(d,1),c++)(dayT[d]=dayT[d]||[]).push(x)});
+  h+='<section class="s2sec"><div class="s2hd"><h3>日曆</h3><span><i class="pk g"></i>爬過　<i class="pk t"></i>排了行程</span></div>'+
+    '<div class="pchd"><button type="button" class="calnav" id="pvPrev" aria-label="上個月">‹</button><h4>'+y+' 年 '+(mo+1)+' 月</h4><button type="button" class="calnav" id="pvNext" aria-label="下個月">›</button></div>'+
+    '<div class="pcwk" aria-hidden="true">'+[...WK].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="pcgr" role="grid" aria-label="'+(mo+1)+' 月">';
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=nd2;d++){const ds=ymd(new Date(y,mo,d)),c=dayC[ds],tr=dayT[ds],cls=['pcd'];if(ds===T)cls.push('today');if(c)cls.push('g');if(tr){cls.push('t');if(tr.some(x=>x.start===ds))cls.push('s');if(tr.some(x=>x.end===ds))cls.push('e')}if(PV.day===ds)cls.push('sel');
+    const lab=mdTxt(ds)+(c?'，爬了 '+c.map(i=>log[i].es.map(e=>e.p.name).join('、')).join('、'):'')+(tr?'，行程 '+tr.map(x=>tNames(x,2)).join('、'):'');
+    h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+ds+'" aria-label="'+esc(lab)+'"'+(PV.day===ds?' aria-pressed="true"':'')+'><span>'+d+'</span>'+(c?'<i></i>':'')+'</button>'}
+  h+='</div>';
+  if(PV.day){const c=dayC[PV.day]||[],tr=dayT[PV.day]||[];h+='<div class="pcday"><p class="pcdk">'+mdw(PV.day)+'</p>'+
+    (c.map(i=>logRow(log[i],i)).join('')+tr.map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>行程</span><em>'+esc(tNames(x,3))+'</em><i>›</i></button>').join('')||'<p class="pns">這天沒有紀錄。</p>')+
+    (PV.day>=T&&!tr.length?'<button type="button" class="mlater" id="pvDayNew">從這天排行程</button>':'')+'</div>'}
+  h+='</section>';
+  // ③ 活動紀錄
+  const yrs=[...new Set(log.map(g=>+g.start.slice(0,4)))].sort((a,b)=>b-a);if(PV.year==null||!yrs.includes(PV.year))PV.year=yrs.includes(new Date().getFullYear())||!yrs.length?new Date().getFullYear():yrs[0];
+  const yl=log.filter(g=>+g.start.slice(0,4)===PV.year),pk=new Set(yl.flatMap(g=>g.es.map(e=>e.k))),km=yl.reduce((s,g)=>s+g.km,0),gn=yl.reduce((s,g)=>s+g.gain,0),dy=yl.reduce((s,g)=>s+g.days,0);
+  h+='<section class="s2sec"><div class="s2hd"><h3>活動紀錄</h3><span class="pyr">'+(yrs.length>1?yrs.map(v=>'<button type="button" data-yr="'+v+'" aria-pressed="'+(v===PV.year)+'">'+v+'</button>').join(''):PV.year+' 年')+'</span></div>';
+  h+='<div class="s2kpi c4"><div><small>登頂</small><b>'+pk.size+'<u>座</u></b></div><div><small>上山</small><b>'+dy+'<u>天</u></b></div><div><small>距離</small><b>'+(km?km.toFixed(0):'—')+'<u>公里</u></b></div><div><small>爬升</small><b>'+(gn?fmt(Math.round(gn)):'—')+'<u>公尺</u></b></div></div>';
+  if(yl.length){let lm='';h+='<div class="plgs">'+yl.map(g=>{const i=log.indexOf(g),m=+g.start.slice(5,7);const hd=m!==lm?'<p class="plgh">'+m+' 月</p>':'';lm=m;return hd+logRow(g,i)}).join('')+'</div>'}
+  else h+='<p class="pns">'+PV.year+' 年還沒有紀錄。上傳 GPX 或在山頂打卡，就會出現在這裡。</p>';
+  h+='</section>';
+  h+='<section class="s2sec pgear"><button type="button" class="pnrow" id="pvGear"><span>我的裝備</span><em>套裝、打包清單、負重</em><i>›</i></button></section><div class="s2end">'+DPA.dawn+'</div></div>';
+  el.innerHTML=h;
+  // 天氣：出發前 14 天內才抓
+  if(t){const n=dDiff(T,t.start),p=byRank[t.ranks[0]];if(p&&n<=14&&t.end>=T){const a=t.start<T?T:t.start;wxGet(p,a,t.end<dAdd(a,4)?t.end:dAdd(a,4)).then(W=>{const box=$('pvWx');if(!box)return;
+    box.querySelectorAll('[data-wd]').forEach(x=>{const w=W&&W.find(v=>v.d===x.dataset.wd),b=x.querySelector('.wx');if(!b)return;if(!w){b.textContent=x.dataset.wd<T?'—':W?'—':'抓不到預報';return}
+      b.innerHTML=esc(WXT(w.code))+' <span>'+Math.round(w.lo)+'–'+Math.round(w.hi)+'°</span>'+(w.rain!=null?'<em'+(w.rain>=60?' class="warn"':'')+'>降雨 '+w.rain+'%</em>':'')+(w.wind>=40?'<em class="warn">強風 '+Math.round(w.wind)+' km/h</em>':'')})})}}
+}catch(e){console.error(e);el.innerHTML='<p class="pns" style="padding:24px">行前頁出了點問題，請重新整理。</p>'}}
+$('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=todayS(),st=tripState();
+  if(b.id==='pvPrev'||b.id==='pvNext'){PV.m=new Date(PV.m.getFullYear(),PV.m.getMonth()+(b.id==='pvNext'?1:-1),1);PV.day=null;renderPlan();try{$(b.id).focus({preventScroll:true})}catch(_){}return}
+  if(b.dataset.d){PV.day=PV.day===b.dataset.d?null:b.dataset.d;renderPlan();try{$('planBody').querySelector('[data-d="'+b.dataset.d+'"]').focus({preventScroll:true})}catch(_){}return}
+  if(b.dataset.yr){PV.year=+b.dataset.yr;renderPlan();return}
+  if(b.dataset.lg!=null){const g=PV.log&&PV.log[+b.dataset.lg];if(!g)return;if(g.hike||g.es.length>1){if(g.f.r.track&&hikeOf(g.f.r,g.f.p))tripSheet(g.f.r,g.f.p);else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true)}else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true);return}
+  if(b.dataset.trip){planOpen(b.dataset.trip);return}
+  if(b.id==='pvSug'){calOpen({ranks:[+b.dataset.rank]});say('在日曆上點出發日');return}
+  if(b.id==='pvNew'){calOpen();return}
+  if(b.id==='pvDayNew'){calOpen();return}
+  if(b.id==='pvGpx'){pickGPX(f=>importGPX(f));return}
+  if(b.id==='pvPlan'&&st.t){planOpen(st.t.id);return}
+  if(b.id==='pvPack'&&st.t){goPack(st.t);return}
+  if(b.id==='pvGear'){setTab('gear');return}
+});
 const CHANGES=[
+  ['2026.12.19',['「裝備」改成「行前」：下一趟倒數、照你的速度推出發／登頂／下山時間、天氣和日出日落、準備和打包進度','行前頁有月曆：爬過的日子是金色，排了行程的是綠色，點一天看當天紀錄','今年的活動紀錄：什麼時候爬了哪裡、縱走併成一趟，可以切換年份','裝備還在，從行前頁最下面的「我的裝備」進去']],
   ['2026.12.18',['好友：用好友碼或邀請連結互加，雙方同意後看得到彼此爬了哪些山、等級和進度（軌跡、照片、心得不會給別人看）','好友動態：好友登頂後幾個小時，會出現在數據頁的好友區']],
   ['2026.12.17c',['郊山地圖加入全台 4,000 多座山頭：放大才看得到、可以點，爬過的會變金色','郊山進度改成精選＋全台山頭一起算']],
   ['2026.12.17b',['縱走：一次選好幾段 GPX，會併成同一趟；每座山顯示第幾天、當天出發後多久登頂','山的頁面可以點「看整趟」，看每天走多遠、經過哪些山']],
