@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.17b">
+<meta name="yy-ver" content="2026.12.17c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1761,8 +1761,9 @@ SH.forEach(p=>{let m=1e9;for(const q of SH)if(q!==p){const d=Math.hypot(q.x-p.x,
 P.forEach(p=>p.set='bai');
 /* 其他山頭：OpenStreetMap 上全台有名字的山頂（不含已經在百岳、小百岳、郊山名單裡的），只用來辨識上傳的軌跡、記錄爬過哪裡 */
 let OT=[];const byOsm={};
-const othReady=(async()=>{try{const r=await fetch('others.json');const a=await r.json();OT=a.map((x,i)=>({set:'oth',no:x[0],rank:100000+i,name:x[1],h:x[2],area:'其他山頭',route:'其他山頭',park:'無',grade:0,lat:x[3],lon:x[4],x:(x[4]-119.95)*GEO.K*GEO.S,y:(25.35-x[3])*GEO.S}));OT.forEach(p=>{byOsm[p.no]=p;byRank[p.rank]=p});if(Object.keys(ORECS).length)setTimeout(()=>{try{derive();refresh()}catch(e){}},0)}catch(e){}})();
-const SETN={bai:'百岳',xiao:'小百岳',shan:'郊山',oth:'其他山頭'};
+const othReady=(async()=>{try{const r=await fetch('others.json');const a=await r.json();OT=a.map((x,i)=>({set:'oth',no:x[0],rank:100000+i,name:x[1],h:x[2],area:'其他山頭',route:'其他山頭',park:'無',grade:0,lat:x[3],lon:x[4],x:(x[4]-119.95)*GEO.K*GEO.S,y:(25.35-x[3])*GEO.S}));OT.forEach(p=>{byOsm[p.no]=p;byRank[p.rank]=p});try{draw();renderSetT()}catch(e){}if(Object.keys(ORECS).length)setTimeout(()=>{try{derive();refresh()}catch(e){}},0)}catch(e){}})();
+const SETN={bai:'百岳',xiao:'小百岳',shan:'郊山',oth:'山頭'};
+const shanN=()=>G.sn+G.on,shanT=()=>SH.length+(OT.length||4314); // 郊山＝精選＋全台山頭
 const RS=s=>s==='xiao'?XRECS:s==='oth'?ORECS:SRECS;
 const REC=p=>p.set==='bai'?RECS[p.rank]:RS(p.set)[p.no];
 const AP=()=>S.set==='xiao'?XB:S.set==='shan'?SH:P;
@@ -2209,6 +2210,7 @@ function paint(){
   ctx.strokeStyle='rgba(8,15,27,.55)';ctx.lineWidth=3.2/k;ctx.stroke(landPath);
   ctx.strokeStyle='rgba(138,170,208,.75)';ctx.lineWidth=1.1/k;ctx.stroke(landPath);
   paintOther(k);
+  if(S.set==='shan')paintAll(k);
   // quest trail: last summit -> the next recommended peaks
   const nx=S.set==='bai'?nextList().slice(0,1):[];let last=null,ld='';for(const r in RECS){const dt=RECS[r].date||'';if(!last||dt>=ld){last=byRank[r];ld=dt}}
   const trail=(last?[last]:[]).concat(nx);
@@ -2388,6 +2390,7 @@ wrap.addEventListener('pointermove',e=>{
   }
 });
 const pUp=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size){wrap.classList.remove('drag');
+  if(!dragging&&e.type==='pointerup'&&!e.target.closest('button')){const r=wrap.getBoundingClientRect(),hit=tapAll(e.clientX-r.left,e.clientY-r.top);if(hit){openPeak(hit.rank,true);return}}
   if(!dragging&&e.type==='pointerup'&&!e.target.closest('button')&&S.sel!=null&&!isDesk())closeSheet()}};
 wrap.addEventListener('pointerup',pUp);wrap.addEventListener('pointercancel',pUp);
 wrap.addEventListener('click',e=>{if(suppressClick){e.stopPropagation();e.preventDefault();suppressClick=false}},true);
@@ -2765,7 +2768,7 @@ async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
   c.fillStyle=med[1];c.beginPath();c.arc(L+14,my2-11,14,0,7);c.fill();c.font='700 32px '+SANS;const mw=sp(med[0],L+42,my2,2);c.font='500 24px '+SANS;c.fillStyle='rgba(238,241,236,.55)';c.fillText(med[2],mw+18,my2);
   if(st.length){const cw=(W-L*2)/3;st.forEach((x,i)=>{const sx=L+i*cw;c.font='500 22px '+SANS;c.fillStyle='rgba(238,241,236,.5)';sp(x[0],sx,sy-44,4);c.font='700 34px '+SANS;c.fillStyle='#eef1ec';c.fillText(x[1],sx,sy)})}
   c.fillStyle='rgba(238,241,236,.18)';c.fillRect(L,dv,W-L*2,1.5);
-  const cnt=p.set==='bai'?[G.n,100]:p.set==='xiao'?[G.xn,100]:[G.sn,SH.length];
+  const cnt=p.set==='bai'?[G.n,100]:p.set==='xiao'?[G.xn,100]:[shanN(),shanT()];
   c.fillStyle='#eef1ec';c.font='900 76px '+SERIF;const nx=sp(String(cnt[0]),L,py,0);c.font='700 34px '+SERIF;c.fillStyle='rgba(238,241,236,.6)';c.fillText(' / '+cnt[1],nx+4,py);
   c.font='500 24px '+SANS;c.fillText(setN+'進度',L,py+40);
   const nk=o.nick&&CL.profile&&CL.profile.nickname&&CL.profile.nickname!=='山友'?CL.profile.nickname:'';
@@ -2917,7 +2920,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('plan').hidde
 function moonPath(cx,cy,r,f){if(f<=0)return '';f=Math.max(f,.03);if(f>=1)return 'M'+cx+' '+(cy-r)+'a'+r+' '+r+' 0 1 1 0 '+2*r+'a'+r+' '+r+' 0 1 1 0 '+(-2*r)+'z';
   const rx=Math.abs(1-2*f)*r,sw=f<.5?0:1;return 'M'+cx+' '+(cy-r)+'a'+r+' '+r+' 0 1 1 0 '+2*r+'a'+rx.toFixed(2)+' '+r+' 0 1 '+sw+' 0 '+(-2*r)+'z'}
 const SETS=['bai','xiao','shan'];
-function renderSetT(){const s=S.set||'bai',c=s==='xiao'?G.xn+' / 100':s==='shan'?G.sn+' / '+SH.length:G.n+' / 100';
+function renderSetT(){const s=S.set||'bai',c=s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100';
   $('stName').textContent=SETN[s];$('stCount').textContent=c;
   $('stSub').innerHTML=SETS.map(k=>'<span data-k="'+k+'"'+(k===s?' class="on"':'')+'>'+SETN[k]+'</span>').join('<i>·</i>');
   const nx=SETS[(SETS.indexOf(s)+1)%3];$('setT').setAttribute('aria-label','目前顯示'+SETN[s]+'，已登頂 '+c.replace(' / ',' 座，共 ')+' 座。點一下切換成'+SETN[nx])}
@@ -2929,7 +2932,7 @@ function renderPlayer(){
   $('pXpTxt').textContent=top?fmt(G.xp)+' XP':fmt(G.xp)+' / '+fmt(b)+' XP';
   $('player').setAttribute('aria-label','第 '+G.lv+' 級，'+titleOf(G.lv)+'。外圈是升級進度（'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升到第 '+(G.lv+1)+' 級')+'）；月亮是百岳進度 '+G.n+' / 100。看等級與數據');
   renderSetT();
-  $('cBai').textContent=G.n+'/100';$('cXiao').textContent=G.xn+'/100';$('cShan').textContent=G.sn+'/'+SH.length;
+  $('cBai').textContent=G.n+'/100';$('cXiao').textContent=G.xn+'/100';$('cShan').textContent=shanN()+'/'+fmt(shanT());
   const n=S.set==='bai'?NXT[0]:null,q=$('quest');q.hidden=!n;
   if(n){const st=statusOf(n);$('qName').textContent=n.name;$('qMeta').textContent='難度 '+n.grade+' · '+fmt(n.h)+' m · +'+XP_BY_GRADE[n.grade]+' XP';
     const t=$('qSt');t.className='tag '+st;t.textContent=ST_TXT[st];
@@ -2988,6 +2991,22 @@ $('listBody').addEventListener('click',e=>{
   const go=e.target.closest('.chn');if(go){const g=+go.dataset.go;S.open[g]=true;renderList();const el=$('ch'+g);if(el){const v=$('listView');v.scrollTop=el.offsetTop-v.querySelector('.lhead').offsetHeight-4;try{el.querySelector('.chh').focus({preventScroll:true})}catch(_){}}return}
   const b=e.target.closest('.row');if(b)openPeak(+b.dataset.rank,true)});
 /* ---------- 山系：百岳 / 小百岳 share one map, one list, one sheet ---------- */
+/* 全台山頭（4,000 多座）：不做成按鈕、不參與分群、不閃爍，只在地圖重畫時用一次 fill 畫成小點，只畫畫面內的。
+   放大到 2.5 倍以上才變大、可以點；放大到 5 倍以上才寫山名（最多 60 個）。爬過的畫成金色。省電優先。 */
+let OTX=null;
+function paintAll(k){if(!OT.length)return;if(!OTX){OTX=new Float32Array(OT.length*2);OT.forEach((p,i)=>{OTX[i*2]=p.x;OTX[i*2+1]=p.y})}
+  const x0=-V.tx/k,y0=-V.ty/k,x1=(V.w-V.tx)/k,y1=(V.h-V.ty)/k,big=k>=2.5,s=(big?2.4:1.1)/k,done=[];
+  ctx.save();ctx.fillStyle=big?'rgba(200,214,232,.55)':'rgba(200,214,232,.32)';ctx.beginPath();
+  for(let i=0;i<OT.length;i++){const x=OTX[i*2],y=OTX[i*2+1];if(x<x0||x>x1||y<y0||y>y1)continue;if(ORECS[OT[i].no]){done.push(OT[i]);continue}
+    if(big){ctx.moveTo(x,y-s*1.3);ctx.lineTo(x+s*1.3,y);ctx.lineTo(x,y+s*1.3);ctx.lineTo(x-s*1.3,y);ctx.closePath()}else ctx.rect(x-s,y-s,s*2,s*2)}
+  ctx.fill();
+  if(done.length){const r=(big?3.4:2.4)/k;ctx.fillStyle='#F4C152';ctx.beginPath();for(const p of done){ctx.moveTo(p.x,p.y-r*1.3);ctx.lineTo(p.x+r*1.3,p.y);ctx.lineTo(p.x,p.y+r*1.3);ctx.lineTo(p.x-r*1.3,p.y);ctx.closePath()}ctx.fill()}
+  if(k>=5){const cx=(x0+x1)/2,cy=(y0+y1)/2,vis=[];for(let i=0;i<OT.length;i++){const x=OTX[i*2],y=OTX[i*2+1];if(x>=x0&&x<=x1&&y>=y0&&y<=y1)vis.push([(x-cx)**2+(y-cy)**2,OT[i]])}
+    vis.sort((a,b)=>a[0]-b[0]);ctx.font='500 '+(11/k)+'px "Noto Sans TC",sans-serif';ctx.textBaseline='middle';ctx.lineWidth=3/k;ctx.strokeStyle='rgba(8,15,27,.8)';
+    const box=[],hgt=14/k;let n=0;for(const [,p] of vis){if(n>=40)break;const w=ctx.measureText(p.name).width,b=[p.x+4/k,p.y-hgt/2,p.x+6/k+w,p.y+hgt/2]; // 名字不重疊：撞到已經寫的就跳過
+      if(box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))continue;box.push(b);n++;ctx.strokeText(p.name,p.x+5/k,p.y);ctx.fillStyle=ORECS[p.no]?'#F4C152':'rgba(225,232,242,.85)';ctx.fillText(p.name,p.x+5/k,p.y)}}
+  ctx.restore()}
+function tapAll(px,py){if(S.set!=='shan'||V.k<2.5||!OTX)return null;let best=null,bd=16;for(let i=0;i<OT.length;i++){const x=OTX[i*2]*V.k+V.tx,y=OTX[i*2+1]*V.k+V.ty,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=OT[i]}}return best}
 function paintOther(k){ // the collection you are not looking at stays as faint, untappable dots
   const s=2.1/k,A=AP();ctx.save();ctx.fillStyle='rgba(190,205,225,.2)';ctx.beginPath();
   for(const p of [].concat(P,XB,SH)){if(p.set===S.set)continue;if(p.set==='xiao'){ctx.moveTo(p.x+s,p.y);ctx.arc(p.x,p.y,s,0,Math.PI*2)}else if(p.set==='shan'){ctx.moveTo(p.x,p.y-s*1.3);ctx.lineTo(p.x+s*1.3,p.y);ctx.lineTo(p.x,p.y+s*1.3);ctx.lineTo(p.x-s*1.3,p.y);ctx.closePath()}else{ctx.moveTo(p.x,p.y-s*1.3);ctx.lineTo(p.x+s*1.2,p.y+s);ctx.lineTo(p.x-s*1.2,p.y+s);ctx.closePath()}}
@@ -2995,10 +3014,10 @@ function paintOther(k){ // the collection you are not looking at stays as faint,
 function renderXList(){
   const pass=p=>{const st=statusOf(p);return S.filter==='all'||(S.filter==='done'?st==='done':st==='ok')};
   const sh=S.set==='shan',A=AP(),R=RS(S.set),xp=sh?'40～80':XP_XIAO;
-  let h=S.filter==='all'?'<div class="grp"><p>'+(sh?'郊山是精選的 '+SH.length+' 座熱門郊山和中級山，不含百岳和小百岳。爬的山不在名單上也沒關係：到「數據」頁上傳 GPX，經過的山頭會自動記在最下面的「其他山頭」。':'臺灣小百岳 100 座，多半是半天到一天的郊山。')+'每座 +'+xp+' XP，不上鎖，隨時可以去。</p></div>':'',shown=0;
+  let h=S.filter==='all'?'<div class="grp"><p>'+(sh?'郊山分兩種：精選的 '+SH.length+' 座熱門郊山和中級山，加上全台 '+fmt(OT.length||4314)+' 座有名字的山頭（地圖放大就看得到）。山頭不用標記，上傳 GPX 經過就會自動記下來，列在最下面。':'臺灣小百岳 100 座，多半是半天到一天的郊山。')+'每座 +'+xp+' XP，不上鎖，隨時可以去。</p></div>':'',shown=0;
   (sh?['北部','宜蘭','中部','南部','東部']:['北部','中部','南部','東部','離島']).forEach(g=>{const all=A.filter(p=>p.route===g),items=all.filter(pass);if(!items.length)return;shown+=items.length;const dn=all.filter(p=>R[p.no]).length;
     h+='<div class="grp"><h3>'+g+'<span class="gc"><b>'+dn+'</b> / '+all.length+'</span></h3><div class="gbar"><i style="width:'+(dn/all.length*100)+'%"></i></div></div><div class="rows">'+items.map(p=>row(p)).join('')+'</div>'});
-  if(sh&&S.filter!=='ok'){const os=Object.keys(ORECS).map(n=>byOsm[n]).filter(Boolean);if(os.length){shown+=os.length;h+='<div class="grp"><h3>其他山頭<span class="gc"><b>'+os.length+'</b> 座</span></h3><p>名單外、你上傳軌跡時經過的山頂（資料來源：OpenStreetMap）。</p></div><div class="rows">'+os.map(p=>row(p)).join('')+'</div>'}}
+  if(sh&&S.filter!=='ok'){const os=Object.keys(ORECS).map(n=>byOsm[n]).filter(Boolean);if(os.length){shown+=os.length;h+='<div class="grp"><h3>全台山頭<span class="gc"><b>'+os.length+'</b> / '+fmt(OT.length)+'</span></h3><p>你上傳軌跡時經過的山頭（資料來源：OpenStreetMap）。</p></div><div class="rows">'+os.map(p=>row(p)).join('')+'</div>'}}
   if(!shown)h+='<div class="empty">'+(S.filter==='done'?'還沒有'+SETN[S.set]+'紀錄。點一座山，按「標記登頂」就會亮起來。':'全部登頂了。')+'</div>';
   $('listBody').innerHTML=h+'<div class="pend"></div>';
 }
@@ -3033,7 +3052,7 @@ function setSet(s,quiet){
   if(S.sel!=null&&byRank[S.sel]&&byRank[S.sel].set!==s)closeSheet();
   renderPlayer();renderList();layout(true);draw();
   if(changed&&!reduceMotion()){stIntro=performance.now();startStars();mkBox.classList.remove('sparkle');void mkBox.offsetWidth;mkBox.classList.add('sparkle');clearTimeout(setSet._t);setSet._t=setTimeout(()=>mkBox.classList.remove('sparkle'),1800)}
-  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){const f=fitView();flyTo(f.k,f.tx,f.ty)}say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?G.sn+' / '+SH.length:G.n+' / 100')+' 座已登頂')}
+  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){const f=fitView();flyTo(f.k,f.tx,f.ty)}say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100')+' 座已登頂')}
 }
 $('sheetBody').addEventListener('click',e=>{const b=e.target.closest('.rtabs button');if(!b)return;const box=b.closest('.sheet,#sheetBody')||document;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('sheetBody').querySelectorAll('.rtc[data-rp]').forEach(x=>x.hidden=x.dataset.rp!==b.dataset.rt)});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSet(b.dataset.set)});
@@ -3987,6 +4006,7 @@ function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av
 const REPORT='yueyue.mountain@gmail.com';
 /* ---------- 更新紀錄：每次上線在這裡加一條，版本號跟 <meta name="yy-ver"> 一樣 ---------- */
 const CHANGES=[
+  ['2026.12.17c',['郊山地圖加入全台 4,000 多座山頭：放大才看得到、可以點，爬過的會變金色','郊山進度改成精選＋全台山頭一起算']],
   ['2026.12.17b',['縱走：一次選好幾段 GPX，會併成同一趟；每座山顯示第幾天、當天出發後多久登頂','山的頁面可以點「看整趟」，看每天走多遠、經過哪些山']],
   ['2026.12.17',['點數改成看表現：有手錶軌跡的話，走得遠、爬得多、走得快都會多拿點數','小百岳、郊山的點數調高；數據頁的「經驗」四種山都算','上傳軌跡會認得名單外的山頭（全台 4,000 多座），記在郊山頁的「其他山頭」','上傳 GPX 後，速度和下坡會從軌跡算出來','「下一座推薦」照你爬過的難度推','登頂可以做分享卡，傳 IG 限動或 LINE','上方「百岳・小百岳・郊山」點哪個就跳到哪個']],
   ['2026.12.16',['「小山」改名「郊山」']],
