@@ -2585,7 +2585,6 @@ function celebrate(ps,prev){window.__wake&&window.__wake();
 function celeCount(box,prev){const el=box.querySelector('[data-cnt]');if(el){const to=+el.dataset.cnt,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent='+'+fmt(Math.round(to*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
   const bar=box.querySelector('.ce-bar i');if(bar)requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=bar.dataset.to}))}
 /* ---------- 登頂分享卡：在手機上畫成一張圖（不經過伺服器） ---------- */
-const SHARE_URL='oswaldweiii-cmd.github.io/yueyue';
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src});
 async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
   const p=byRank[rank],r=p&&REC(p);if(!p||!r)return null;
@@ -2616,7 +2615,9 @@ async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
   c.fillStyle='rgba(238,241,236,.6)';c.font='500 22px '+SANS;sp('台灣百岳破關地圖',L+96,124,6);
   /* 文字區 */
   const setN=p.set==='bai'?'百岳':p.set==='xiao'?'小百岳':'郊山',d=(r.date||'').replace(/-/g,'.');
-  const foot=H-(o.fmt==='story'?110:64),py=foot-86,dv=py-92,my2=dv-50,ay=my2-72;
+  /* 這次花了多久、走多遠、爬多高（有軌跡才有） */
+  const st=[];if(+r.durationMin)st.push(['總時間',durTxt(+r.durationMin)]);if(+r.distanceKm)st.push(['距離',(+r.distanceKm).toFixed(1)+' 公里']);if(+r.gainM)st.push(['爬升',fmt(Math.round(+r.gainM))+' 公尺']);
+  const py=H-(o.fmt==='story'?150:96),dv=py-92,sy=dv-48,my2=st.length?sy-110:dv-50,ay=my2-72;
   let fs=p.name.length>5?132:160;c.font='900 '+fs+'px '+SERIF;while(c.measureText(p.name).width>W-L*2&&fs>80){fs-=8;c.font='900 '+fs+'px '+SERIF}
   const ny=ay-62,ky=ny-fs*.92-34;
   c.fillStyle=med[1];c.font='500 28px '+SANS;sp(['登頂',d].filter(Boolean).join('　'),L,ky,8);
@@ -2624,13 +2625,13 @@ async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
   c.font='700 34px '+MONO;c.fillStyle='rgba(238,241,236,.85)';const hx=sp(fmt(p.h),L,ay,1);c.font='500 26px '+SANS;const ux=sp(' 公尺',hx,ay,0);
   if(p.set==='bai'){c.fillStyle='rgba(238,241,236,.55)';c.fillText('　百岳第 '+p.rank+' 高',ux,ay)}
   c.fillStyle=med[1];c.beginPath();c.arc(L+14,my2-11,14,0,7);c.fill();c.font='700 32px '+SANS;const mw=sp(med[0],L+42,my2,2);c.font='500 24px '+SANS;c.fillStyle='rgba(238,241,236,.55)';c.fillText(med[2],mw+18,my2);
+  if(st.length){const cw=(W-L*2)/3;st.forEach((x,i)=>{const sx=L+i*cw;c.font='500 22px '+SANS;c.fillStyle='rgba(238,241,236,.5)';sp(x[0],sx,sy-44,4);c.font='700 34px '+SANS;c.fillStyle='#eef1ec';c.fillText(x[1],sx,sy)})}
   c.fillStyle='rgba(238,241,236,.18)';c.fillRect(L,dv,W-L*2,1.5);
   const cnt=p.set==='bai'?[G.n,100]:p.set==='xiao'?[G.xn,100]:[G.sn,SH.length];
   c.fillStyle='#eef1ec';c.font='900 76px '+SERIF;const nx=sp(String(cnt[0]),L,py,0);c.font='700 34px '+SERIF;c.fillStyle='rgba(238,241,236,.6)';c.fillText(' / '+cnt[1],nx+4,py);
   c.font='500 24px '+SANS;c.fillText(setN+'進度',L,py+40);
   const nk=o.nick&&CL.profile&&CL.profile.nickname&&CL.profile.nickname!=='山友'?CL.profile.nickname:'';
   if(nk){c.textAlign='right';c.fillStyle='#eef1ec';c.font='700 40px '+SERIF;c.fillText(nk,W-L,py);c.font='500 24px '+SANS;c.fillStyle='rgba(238,241,236,.6)';c.fillText('第 '+G.lv+' 級・'+titleOf(G.lv),W-L,py+40);c.textAlign='left'}
-  c.font='500 22px '+MONO;c.fillStyle='rgba(238,241,236,.42)';c.fillText(SHARE_URL,L,foot);
   return cv}
 function celeCard(p,r,prev,ps){
   const bai=p.set==='bai',gain=G.xp-(prev?prev.xp:G.xp),a=LV[G.lv-1]||0,b=LV[G.lv],top=b==null,lvUp=prev&&G.lv>prev.lv;
