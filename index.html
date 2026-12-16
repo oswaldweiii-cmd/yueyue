@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.17f">
+<meta name="yy-ver" content="2026.12.17b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1248,6 +1248,8 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .shr{position:fixed;z-index:40;grid-template-columns:minmax(0,1fr);justify-items:center}.shr .hcard{width:min(calc(100vw - 40px),380px);padding-bottom:6px}.shp{position:relative;margin:4px 0 12px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:200px}.shp img{display:block;max-width:100%;max-height:min(52vh,460px);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.shp img:not([src]){visibility:hidden}.shw{position:absolute;margin:0;color:var(--mute);font-size:14px}
 .shf{display:flex;gap:22px;justify-content:center;margin:0 0 6px}.shf button{min-height:44px;padding:0 2px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 14px var(--body)}.shf button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--gold)}
 .shc{display:flex;align-items:center;gap:10px;min-height:44px;color:#C8D3E2;font:400 14px var(--body)}.shc input{width:20px;height:20px;accent-color:var(--gold)}.shk{margin:0 0 6px;color:var(--gold);font:500 12px var(--body);letter-spacing:.24em}
+.trs{margin:0 0 14px;color:#C8D3E2;font:400 14px var(--body)}.trd{margin:0 0 14px;padding-top:12px;border-top:1px solid rgba(238,241,236,.12)}.trh{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font:400 13px var(--body);color:var(--mute)}.trh b{color:var(--ink);font:600 15px var(--body)}
+.trd ul{list-style:none;margin:0;padding:0}.trd li button{display:grid;grid-template-columns:52px 1fr;gap:0 10px;width:100%;min-height:48px;padding:6px 0;background:none;border:0;text-align:left;color:var(--ink)}.trd li button[aria-current]{color:var(--gold)}.trt{grid-row:span 2;font:600 14px var(--mono,monospace);color:var(--gold);padding-top:2px}.trn{font:600 15px var(--body)}.trm{font:400 12px var(--body);color:var(--mute)}.trn0{margin:0;color:var(--mute);font-size:13px}
 .chg{margin:0 0 12px}.chv{margin:0 0 4px;color:var(--gold);font:500 12px var(--body);letter-spacing:.16em}.chg ul{margin:0;padding-left:1.1em;color:#C8D3E2;font:400 14px/1.6 var(--body)}
 .chgs{margin:14px 0 4px}.chgs summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font:500 15px var(--body)}.chgs summary small{color:var(--mute);font:400 12px var(--mono,monospace)}
 .cesh{margin:0 0 8px;text-align:center;color:var(--mute);font:400 13px var(--body)}.cesh button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--gold);font:500 13px var(--body)}
@@ -1992,6 +1994,42 @@ function paceOf(r,p){if(!r)return{};if(+r.shanghe||+r.shangheUp||+r.shangheDown)
     const all=seg(0,T.length-1),u=si>3?seg(0,si):0,d=si<T.length-4?seg(si,T.length-1):0;
     if(all)out.shanghe=all;if(u)out.shangheUp=u;if(d)out.shangheDown=d;out.est=1}
   PACEM.set(mk,out);return out}
+/* ---------- 縱走：一條軌跡（或合在一起的好幾段）經過好幾座山、走好幾天 ----------
+   從存下來的軌跡算：這座山是出發後多久登頂、第幾天；整趟每天走多遠、爬多少、走多久（停超過 90 分鐘不算）。
+   同一趟的其他山：來源、距離、總時間都一樣的金章紀錄（跟點數的「同一條軌跡」同一個判斷）。 */
+const TRIPM=new Map();
+const twDay=ms=>{const d=new Date(ms+8*3600e3);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
+function trkOf(r){const T=String(r.track||'').split(';').map(x=>x.split(',').map(Number)).filter(x=>x.length>=5&&isFinite(x[0])&&isFinite(x[3]));return T.length>5&&T[T.length-1][3]>0?T:null}
+const nearIdx=(T,p)=>{let si=0,bd=1e12;T.forEach((x,i)=>{const d=hav(p.lat,p.lon,x[0],x[1]);if(d<bd){bd=d;si=i}});return si};
+function hikeOf(r,p){if(!r||!r.track||!p||!isFinite(p.lat))return null;const mk=r.track.length+'|'+tripIdOf(r)+'|'+p.rank+'|'+Object.keys(LDB.raw()).length;if(TRIPM.has(mk))return TRIPM.get(mk);
+  const T=trkOf(r);if(!T){TRIPM.set(mk,null);return null}
+  const at=T[nearIdx(T,p)][3],st=/^\d{1,2}:\d{2}$/.test(r.summitTime||'')?r.summitTime:'12:00',sum=Date.parse((r.date||'2000-01-01')+'T'+st.padStart(5,'0')+':00+08:00'),t0=isFinite(sum)?sum-at*6e4:0;
+  const days=[];let cur=null,ref=null;
+  T.forEach((x,i)=>{const dd=twDay(t0+x[3]*6e4);if(!cur||cur.date!==dd){cur={date:dd,km:0,gain:0,min:0,peaks:[],t:x[3]};days.push(cur);ref=null}
+    if(i){const y=T[i-1],dt=x[3]-y[3];if(twDay(t0+y[3]*6e4)===dd){cur.km+=Math.max(0,x[4]-y[4]);if(dt>0&&dt<90)cur.min+=dt}}
+    const e=x[2];if(e){if(ref==null)ref=e;else if(e-ref>=3){cur.gain+=e-ref;ref=e}else if(ref-e>=3)ref=e}});
+  const id=tripIdOf(r),peaks=allRecs().filter(([k,q,x])=>x.verified==='gps'&&+x.distanceKm&&tripIdOf(x)===id&&isFinite(q.lat)).map(([k,q,x])=>{const a=T[nearIdx(T,q)][3];return{k,p:q,r:x,at:a,time:x.summitTime||'',day:days.findIndex(d=>d.date===twDay(t0+a*6e4))+1}}).sort((a,b)=>a.at-b.at);
+  peaks.forEach(x=>{const d=days[x.day-1];if(d){d.peaks.push(x);x.atDay=x.at-d.t}}); // 多天的話，時間從「當天出發」算
+  const dayN=days.findIndex(d=>d.date===twDay(t0+at*6e4))+1,moving=days.reduce((s,d)=>s+d.min,0);
+  const out={at,dayN,atDay:dayN?at-days[dayN-1].t:at,days,peaks,moving,multi:days.length>1||peaks.length>1};TRIPM.set(mk,out);return out}
+function tripTitle(t){return t.days.length>1?t.days.length+' 天縱走':'一趟走 '+t.peaks.length+' 座'}
+function tripSheet(r,p){const t=hikeOf(r,p);if(!t)return;window.__wake&&window.__wake();
+  const w=document.createElement('div');w.className='help shr trp';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',tripTitle(t));
+  const d0=t.days[0].date.replace(/-/g,'.'),d1=t.days[t.days.length-1].date.slice(5).replace('-','.');
+  w.innerHTML='<div class="hcard mcard"><p class="shk">'+d0+(t.days.length>1?' – '+d1:'')+'</p><h2>'+tripTitle(t)+'・'+t.peaks.length+' 座</h2>'+
+    '<p class="trs">整趟 '+(+r.distanceKm).toFixed(1)+' 公里・爬升 '+fmt(+r.gainM||0)+' 公尺・行走 '+durTxt(t.moving)+'</p>'+
+    t.days.map((d,i)=>'<div class="trd"><p class="trh"><b>第 '+(i+1)+' 天</b><span>'+d.date.slice(5).replace('-','/')+'・'+d.km.toFixed(1)+' km・↑'+fmt(d.gain)+' m・'+durTxt(d.min)+'</span></p>'+
+      (d.peaks.length?'<ul>'+d.peaks.map(x=>'<li><button type="button" data-rank="'+x.p.rank+'"'+(x.p===p?' aria-current="true"':'')+'><span class="trt">'+esc(x.time||'—')+'</span><span class="trn">'+esc(x.p.name)+'</span><span class="trm">'+SETN[x.p.set]+'・'+(t.days.length>1?'當天出發後 ':'出發後 ')+durTxt(x.atDay!=null?x.atDay:x.at)+'</span></button></li>').join('')+'</ul>':'<p class="trn0">這天沒有經過名單上的山頂</p>')+'</div>').join('')+
+    '<button type="button" class="celog" data-ok>關閉</button></div>';
+  document.body.appendChild(w);w.addEventListener('click',e=>{const b=e.target.closest('[data-rank]');if(b){w.remove();openPeak(+b.dataset.rank,true);return}if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
+/* 一次選好幾段 GPX：照時間排好，前後相隔不到 36 小時的併成同一趟縱走，再一起找山頂 */
+async function groupGPX(files){const items=[];for(const f of files){let txt='';try{txt=await f.text()}catch(e){}const g=txt?parseGPX(txt):null;items.push({f,txt,t0:g&&g.t0,t1:g&&g.t0!=null&&g.dur!=null?g.t0+g.dur*6e4:null})}
+  const timed=items.filter(x=>x.t0!=null).sort((a,b)=>a.t0-b.t0),out=items.filter(x=>x.t0==null).map(x=>x.f),groups=[];
+  for(const x of timed){const g=groups[groups.length-1];if(g&&x.t0-g[g.length-1].t1<36*3600e3)g.push(x);else groups.push([x])}
+  for(const g of groups){if(g.length===1){out.push(g[0].f);continue}
+    const segs=g.map(x=>(x.txt.match(/<trkseg[\s\S]*?<\/trkseg>/g)||[]).join('')).join('').replace(/<extensions>[\s\S]*?<\/extensions>/g,''); // 手錶的擴充欄位（心率等）有自己的命名空間，合併後會讀不出來，拿掉
+    out.push(new File(['<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="yueyue" xmlns="http://www.topografix.com/GPX/1/1"><trk>'+segs+'</trk></gpx>'],'縱走（'+g.length+' 段）'+g[0].f.name,{type:'application/gpx+xml'}))}
+  return out}
 function abilities(){
   const r=Object.entries(RECS).map(([k,x])=>Object.assign({},x,paceOf(x,byRank[k]))),n=r.length;
   const max=f=>r.reduce((m,x)=>Math.max(m,+x[f]||0),0);
@@ -2716,7 +2754,7 @@ async function shareCard(rank,o){o=Object.assign({fmt:'story',nick:true},o||{});
   /* 文字區 */
   const setN=p.set==='bai'?'百岳':p.set==='xiao'?'小百岳':'郊山',d=(r.date||'').replace(/-/g,'.');
   /* 這次花了多久、走多遠、爬多高（有軌跡才有） */
-  const st=[];if(+r.durationMin)st.push(['總時間',durTxt(+r.durationMin)]);if(+r.distanceKm)st.push(['距離',(+r.distanceKm).toFixed(1)+' 公里']);if(+r.gainM)st.push(['爬升',fmt(Math.round(+r.gainM))+' 公尺']);if(!st.length&&/^\d{1,2}:\d{2}$/.test(r.summitTime||''))st.push(['登頂時刻',r.summitTime]);
+  const st=[],tq=hikeOf(r,p);if(tq&&tq.multi){if(r.summitTime)st.push(['登頂時刻',(tq.days.length>1?'第 '+tq.dayN+' 天 ':'')+r.summitTime]);st.push([tq.days.length>1?'當天出發後':'出發後',durTxt(tq.atDay)]);st.push([tq.days.length>1?'縱走':'同一趟',(tq.days.length>1?tq.days.length+' 天・':'')+tq.peaks.length+' 座'])}else if(+r.durationMin)st.push(['總時間',durTxt(+r.durationMin)]);if(!(tq&&tq.multi)){if(+r.distanceKm)st.push(['距離',(+r.distanceKm).toFixed(1)+' 公里']);if(+r.gainM)st.push(['爬升',fmt(Math.round(+r.gainM))+' 公尺'])}if(!st.length&&/^\d{1,2}:\d{2}$/.test(r.summitTime||''))st.push(['登頂時刻',r.summitTime]);
   const py=H-(o.fmt==='story'?150:96),dv=py-92,sy=dv-48,my2=st.length?sy-110:dv-50,ay=my2-72;
   let fs=p.name.length>5?132:160;c.font='900 '+fs+'px '+SERIF;while(c.measureText(p.name).width>W-L*2&&fs>80){fs-=8;c.font='900 '+fs+'px '+SERIF}
   const ny=ay-62,ky=ny-fs*.92-34;
@@ -2766,7 +2804,9 @@ function renderDPage(p){
   h+='<div class="s2kpi c3">'+kpi.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
   // one sentence + one action
   h+='<div class="dlead2">';
-  if(r){const bits=[];if(+r.distanceKm)bits.push('走了 '+(+r.distanceKm).toFixed(1)+' 公里');if(+r.durationMin)bits.push('花了 '+durTxt(+r.durationMin));h+='<p>'+(bits.length?'你那次'+bits.join('，')+'。':(r.date?'你在 '+esc(r.date)+' ':'你')+'登頂了這座山。')+'</p>'}
+  const trp=r&&hikeOf(r,p);
+  if(trp&&trp.multi)h+='<p>這是'+tripTitle(trp)+'的一段：'+(trp.days.length>1?'第 '+trp.dayN+' 天 ':'')+esc(r.summitTime||'')+' 登頂，'+(trp.days.length>1?'當天出發後 ':'出發後 ')+durTxt(trp.atDay)+'。</p><button type="button" class="dghost s-act" id="tripBtn">看整趟（'+trp.peaks.length+' 座）</button>';
+  else if(r){const bits=[];if(+r.distanceKm)bits.push('走了 '+(+r.distanceKm).toFixed(1)+' 公里');if(+r.durationMin)bits.push('花了 '+durTxt(+r.durationMin));h+='<p>'+(bits.length?'你那次'+bits.join('，')+'。':(r.date?'你在 '+esc(r.date)+' ':'你')+'登頂了這座山。')+'</p>'}
   else h+='<p>'+(bai?reason(p):sh?'不上鎖，出發前先確認路況和交通。':'郊山暖身，不上鎖，隨時可以去。')+'</p>';
   if(!r)h+=tripBlock(p);
   if(r&&!isVerified(r)&&DBH)h+='<p class="dupg">這座是補登，還沒驗證。補傳當時的軌跡，或下次在山頂打卡，就升級成金章／銀章，點數多 25–50%。</p>';
@@ -2825,7 +2865,7 @@ function wireDPage(p){
     if(await askChoice('刪除 '+dt+' 這一次？',top?'其他 '+c.hist.length+' 次都還在，章會改成剩下最好的那一次。':'只刪這一次，其他紀錄和章都不變。',[['no','先不要'],['yes','刪除']])!=='yes')return;const bak=JSON.parse(JSON.stringify(c)),h=c.hist.filter((_,i)=>i!==j);
     try{const nx=top?packAsc(metaOf(c),c.hist.map(histOf)):Object.assign({},c,{hist:h.length?h:undefined});if(top&&(MEDALV[nx.verified]||0)<(MEDALV[c.verified]||0))try{const R=JSON.parse(localStorage.getItem('yy-redo')||'[]');if(!R.includes(key))R.push(key);localStorage.setItem('yy-redo',JSON.stringify(R))}catch(e){}await DBH.doc('climbs/'+key).set(nx);undoToast('已刪除 '+dt+' 這一次',async()=>{await DBH.doc('climbs/'+key).set(bak);say('那一次回來了')},fin(a))}catch(e){say('刪除失敗，請再試一次。',true)}})}
   {const g=$('vGpx');if(g)g.onclick=()=>pickGPX(f=>importGPX(f,p))}
-  wireCheckin(p,key);wireTrip(p);{const sb=$('shareBtn');if(sb)sb.onclick=()=>shareOpen(p.rank)}
+  wireCheckin(p,key);wireTrip(p);{const tb=$('tripBtn');if(tb)tb.onclick=()=>tripSheet(REC(p)||RECS[p.rank],p)}{const sb=$('shareBtn');if(sb)sb.onclick=()=>shareOpen(p.rank)}
   const b=$('toMap');if(b)b.onclick=()=>{const rk=S.sel;setTab('map');requestAnimationFrame(()=>{resize();focusPeak(byRank[rk])})};
   const hb=$('dHut');if(hb)hb.onclick=()=>say(r?'看同一間山屋的山友，這個功能還在做，做好會通知你。':'先登頂這座山，就能進入這間山屋。');
 }
@@ -2846,8 +2886,9 @@ function renderSheet(){
     if(r.date)add('日期',esc(r.date));
     if(r.style)add('型式',esc(r.style),1);
     if(r.summitTime)add('登頂時間',esc(r.summitTime));
+    {const tq=hikeOf(r,p);if(tq&&tq.multi){add(tq.days.length>1?'當天出發後':'出發後',dur(tq.atDay));add(tq.days.length>1?'縱走':'同一趟',tq.days.length>1?tq.days.length+'<u>天</u> '+tq.peaks.length+'<u>座</u>':tq.peaks.length+'<u>座</u>');add('整趟距離',(+r.distanceKm).toFixed(1)+'<u>km</u>')}else{
     if(+r.durationMin)add('總時間',dur(+r.durationMin));
-    if(+r.distanceKm)add('距離',(+r.distanceKm).toFixed(1)+'<u>km</u>');
+    if(+r.distanceKm)add('距離',(+r.distanceKm).toFixed(1)+'<u>km</u>');}}
     if(+r.gainM)add('總爬升',fmt(+r.gainM)+'<u>m</u>');
     if(+r.maxEle)add('最高海拔',fmt(+r.maxEle)+'<u>m</u>');
     if(+r.avgHr)add('平均心率',Math.round(+r.avgHr)+'<u>bpm</u>');
@@ -3372,7 +3413,7 @@ async function importGPX(file,only){const prevG=snapG(),r=await gpxCore(file,onl
   if(r.other){const sk=r.skip.map(x=>x.p.name).join('、');say('這條軌跡是 '+(nm||sk)+'，不是 '+only.name+'。'+(fresh.length?'已經幫你記在 '+nm+'。':'那座已經有紀錄了。'),!fresh.length);if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),2200);return}
   const ag=r.ok.filter(x=>x.again).map(x=>x.p.name).join('、');
   if(fresh.length)setTimeout(()=>celebrate(fresh,prevG),120);else if(ag)say('又爬了一次 '+ag+'，記進這座山的紀錄了。');else if(r.ok.length)say('已更新：'+nm);else say('這條軌跡已經記過了。')}
-async function importMany(files){const prevG=snapG(),ok=[],bad=[],dup=[];let i=0;
+async function importMany(files){if(files.length>1)files=await groupGPX([...files]);const prevG=snapG(),ok=[],bad=[],dup=[];let i=0;
   for(const f of files){i++;say('匯入中… '+i+' / '+files.length);const r=await gpxCore(f,null,false);if(r.why)bad.push([f.name,r.why]);else{ok.push(...r.ok);r.skip.forEach(x=>dup.push(x.p.name))}}
   toast.classList.add('hide');
   const fresh=ok.filter(x=>x.fresh).map(x=>byRank[x.p.rank]||x.p),m=$('gsum');
@@ -3946,6 +3987,7 @@ function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av
 const REPORT='yueyue.mountain@gmail.com';
 /* ---------- 更新紀錄：每次上線在這裡加一條，版本號跟 <meta name="yy-ver"> 一樣 ---------- */
 const CHANGES=[
+  ['2026.12.17b',['縱走：一次選好幾段 GPX，會併成同一趟；每座山顯示第幾天、當天出發後多久登頂','山的頁面可以點「看整趟」，看每天走多遠、經過哪些山']],
   ['2026.12.17',['點數改成看表現：有手錶軌跡的話，走得遠、爬得多、走得快都會多拿點數','小百岳、郊山的點數調高；數據頁的「經驗」四種山都算','上傳軌跡會認得名單外的山頭（全台 4,000 多座），記在郊山頁的「其他山頭」','上傳 GPX 後，速度和下坡會從軌跡算出來','「下一座推薦」照你爬過的難度推','登頂可以做分享卡，傳 IG 限動或 LINE','上方「百岳・小百岳・郊山」點哪個就跳到哪個']],
   ['2026.12.16',['「小山」改名「郊山」']],
   ['2026.12.12',['離線改的紀錄、兩支手機同時用，都不會再弄丟','第一筆紀錄就提醒登入，紀錄才會存到雲端']],
