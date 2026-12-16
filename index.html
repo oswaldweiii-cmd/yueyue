@@ -2954,7 +2954,7 @@ function paintOther(k){ // the collection you are not looking at stays as faint,
 function renderXList(){
   const pass=p=>{const st=statusOf(p);return S.filter==='all'||(S.filter==='done'?st==='done':st==='ok')};
   const sh=S.set==='shan',A=AP(),R=RS(S.set),xp=sh?'40～80':XP_XIAO;
-  let h=S.filter==='all'?'<div class="grp"><p>'+(sh?'郊山是精選的 '+SH.length+' 座熱門郊山和中級山，不含百岳和小百岳。':'臺灣小百岳 100 座，多半是半天到一天的郊山。')+'每座 +'+xp+' XP，不上鎖，隨時可以去。</p></div>':'',shown=0;
+  let h=S.filter==='all'?'<div class="grp"><p>'+(sh?'郊山是精選的 '+SH.length+' 座熱門郊山和中級山，不含百岳和小百岳。爬的山不在名單上也沒關係：到「數據」頁上傳 GPX，經過的山頭會自動記在最下面的「其他山頭」。':'臺灣小百岳 100 座，多半是半天到一天的郊山。')+'每座 +'+xp+' XP，不上鎖，隨時可以去。</p></div>':'',shown=0;
   (sh?['北部','宜蘭','中部','南部','東部']:['北部','中部','南部','東部','離島']).forEach(g=>{const all=A.filter(p=>p.route===g),items=all.filter(pass);if(!items.length)return;shown+=items.length;const dn=all.filter(p=>R[p.no]).length;
     h+='<div class="grp"><h3>'+g+'<span class="gc"><b>'+dn+'</b> / '+all.length+'</span></h3><div class="gbar"><i style="width:'+(dn/all.length*100)+'%"></i></div></div><div class="rows">'+items.map(p=>row(p)).join('')+'</div>'});
   if(sh&&S.filter!=='ok'){const os=Object.keys(ORECS).map(n=>byOsm[n]).filter(Boolean);if(os.length){shown+=os.length;h+='<div class="grp"><h3>其他山頭<span class="gc"><b>'+os.length+'</b> 座</span></h3><p>名單外、你上傳軌跡時經過的山頂（資料來源：OpenStreetMap）。</p></div><div class="rows">'+os.map(p=>row(p)).join('')+'</div>'}}
@@ -3066,7 +3066,7 @@ function wireData(){cloudUI();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a
 function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
   const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
   return '<div class="dsec"><div id="acct">'+cloudBlock()+'</div><h3 class="dh">我的紀錄</h3><p class="dsay">共 '+n+' 筆紀錄，'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在備份到 iCloud 雲碟。</b>':'')+'</p>'+
-    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 100 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。</p></div>'}
+    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 100 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。不在百岳、小百岳、郊山名單上的山也能傳，會記在「其他山頭」。</p></div>'}
 /* 備份和頁尾放在數據頁最下面：放中間會讓人以為已經到底 */
 function dataFoot(){return '<section class="s2sec"><div class="s2hd"><h3>備份</h3><span>存一份到這支手機</span></div>'+
     '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div>'+
