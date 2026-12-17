@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.20">
+<meta name="yy-ver" content="2026.12.21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1778,6 +1778,7 @@ body.rmon{overflow:hidden}
         <li><b>百岳名單、海拔、難度分級</b>：中文維基百科「台灣百岳列表」，分級為國家公園署 2021 年步道分級（0–6 級）。</li>
         <li><b>座標</b>：依內政部 20 m 數值地形逐座核對；偏離山頂的 39 座百岳、19 座小百岳已改用 OpenStreetMap 山頂點或地形最高點。百岳海拔是三角點高度，少數山（如志佳陽大山最高點約 3,340 m、三角點 3,287 m）的三角點不在最高處，座標以三角點為準。</li>
         <li><b>百岳路線</b>：國家公園署步道分級表、林業署；標「參考」的取自登山文章，每條附連結。實際海拔剖面依 OpenStreetMap 步道與內政部 20 m 地形計算，只在距離與官方里程或其他公開軌跡差距 25% 以內時顯示；志佳陽大山用你自己的 GPS 軌跡。</li>
+        <li><b>畫路線的步道與山屋</b>：© OpenStreetMap 貢獻者（ODbL）；海拔取自 AWS Terrain Tiles（Mapzen Terrarium）；衛星底圖 © MapTiler。</li>
         <li><b>小百岳</b>：中文維基百科「臺灣小百岳」、Wikidata；部分座標取自 OpenStreetMap。官方步程、登山口與登頂時間：運動部全民運動署 i運動資訊平台（依其政府網站資料開放宣告註明出處）。</li>
         <li><b>郊山</b>：本地圖精選；海拔與座標取自 OpenStreetMap 與 Wikidata。</li>
         <li><b>底圖地形</b>：AWS Terrain Tiles（Terrarium，Mapzen 整理，含 SRTM 等公開高程資料），本地圖自行渲染陰影與色階。</li>
@@ -4266,11 +4267,11 @@ function loadRes(u,css){return new Promise((ok,no)=>{if(document.querySelector('
 const hvKm=(a1,o1,a2,o2)=>{const t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t,x=Math.sin(dl/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function trailGraph(){if(TG)return TG;const j=await fetch('trails.json').then(r=>{if(!r.ok)throw new Error('步道資料載入失敗');return r.json()});
   const n=j.nodes.length/3,la=new Float64Array(n),lo=new Float64Array(n),el=new Float32Array(n),adj=Array.from({length:n},()=>[]);
-  for(let i=0;i<n;i++){la[i]=j.nodes[3*i];lo[i]=j.nodes[3*i+1];el[i]=j.nodes[3*i+2]}
+  const f=j.v>=2?1e-5:1;for(let i=0;i<n;i++){la[i]=j.nodes[3*i]*f;lo[i]=j.nodes[3*i+1]*f;el[i]=j.nodes[3*i+2]}
   const add=(a,b,w)=>{if(a===b)return;adj[a].push(b,w);adj[b].push(a,w)};
-  j.lines.forEach(l=>{for(let i=1;i<l.ids.length;i++){const a=l.ids[i-1],b=l.ids[i];add(a,b,hvKm(la[a],lo[a],la[b],lo[b])*l.s)}});
+  j.lines.forEach(l=>{const sc=l.s||1;for(let i=1;i<l.ids.length;i++){const a=l.ids[i-1],b=l.ids[i];add(a,b,hvKm(la[a],lo[a],la[b],lo[b])*sc)}});
   j.links.forEach(([a,b])=>add(a,b,hvKm(la[a],lo[a],la[b],lo[b])));
-  const geo={type:'FeatureCollection',features:j.lines.map(l=>({type:'Feature',properties:{n:l.n},geometry:{type:'LineString',coordinates:l.ids.map(i=>[lo[i],la[i]])}}))};
+  const geo={type:'FeatureCollection',features:j.lines.map(l=>({type:'Feature',properties:{o:l.o?1:0},geometry:{type:'LineString',coordinates:l.ids.map(i=>[lo[i],la[i]])}}))};
   TG={n,la,lo,el,adj,geo};return TG}
 function tgNear(lat,lon,max){const g=TG;let b=-1,bd=max;for(let i=0;i<g.n;i++){if(Math.abs(g.la[i]-lat)>.02||Math.abs(g.lo[i]-lon)>.02)continue;const d=hvKm(lat,lon,g.la[i],g.lo[i]);if(d<bd){bd=d;b=i}}return b}
 function tgPath(a,b){const g=TG,dist=new Float64Array(g.n).fill(Infinity),prev=new Int32Array(g.n).fill(-1),H=[];dist[a]=0;H.push([0,a]);
@@ -4292,13 +4293,13 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
   if(m&&m.getSource('rmroute')){const co=RM.path.map(i=>[g.lo[i],g.la[i]]);m.getSource('rmroute').setData(co.length>1?{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:co}}:{type:'FeatureCollection',features:[]});
     m.getSource('rmwp').setData({type:'FeatureCollection',features:RM.wps.map((i,k)=>({type:'Feature',properties:{k:k+1},geometry:{type:'Point',coordinates:[g.lo[i],g.la[i]]}}))})}
   const box=$('rmInfo');if(!TG){return}const st=rmStats();RM.st=st;
-  if(!RM.wps.length)box.innerHTML='<p class="rmhint">點地圖上的白色步道放起點，再點下一個點，會自動沿步道連起來。</p>';
+  if(!RM.wps.length)box.innerHTML='<p class="rmhint">點地圖上的步道放起點，再點下一個點，會自動沿步道連起來。實線是百岳路線，虛線是開放地圖的其他步道和林道。</p>';
   else box.innerHTML='<div class="rmkpi"><div><small>距離</small><b>'+st.km.toFixed(1)+'<u>km</u></b></div><div><small>爬升</small><b>'+fmt(st.up)+'<u>m</u></b></div><div><small>下降</small><b>'+fmt(st.dn)+'<u>m</u></b></div><div><small>預估行走</small><b>'+st.hrs.toFixed(1)+'<u>小時</u></b></div></div>'+
     (RM.path.length>1?'<div class="rmpf">'+rmProfile(st)+'</div>':'')+
     '<p class="rmpk">'+(st.pk.length?'經過百岳：'+st.pk.map(r=>esc(byRank[r].name)).join('、'):RM.wps.length>1?'沒有經過百岳':'再點下一個點')+(st.mpN?'・照你的速度 '+st.f.toFixed(2):'・一般速度')+(st.oneWay?'・起終點不同':'')+'</p>';
   $('rmUndo').disabled=!RM.wps.length;$('rmClear').disabled=!RM.wps.length;$('rmUse').disabled=!(RM.path.length>1)}
 function rmRebuild(){RM.path=RM.wps.length?[RM.wps[0]].concat(...RM.legs.map(l=>l.slice(1))):[]}
-function rmTap(lat,lng){if(!TG)return;const i=tgNear(lat,lng,.6);if(i<0){say('這裡附近沒有步道資料，點白色的線');return}
+function rmTap(lat,lng){if(!TG)return;const i=tgNear(lat,lng,.6);if(i<0){say('這裡附近沒有步道資料，點白色的線或虛線');return}
   if(!RM.wps.length){RM.wps.push(i);rmRebuild();rmDraw();return}
   const prev=RM.wps[RM.wps.length-1];if(prev===i)return;const leg=tgPath(prev,i);if(!leg){say('這兩點之間沒有連著的步道資料');return}
   RM.wps.push(i);RM.legs.push(leg);rmRebuild();rmDraw()}
@@ -4323,7 +4324,7 @@ async function mapOpen(focus){let ov=$('rmap');
     const m=new maplibregl.Map({container:'rmMap',style:'https://api.maptiler.com/maps/hybrid/style.json?key='+MT_KEY,center:c,zoom:focus?12.5:7.4,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
     m.on('load',()=>{m.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT_KEY});
-      m.addSource('rmtrails',{type:'geojson',data:TG.geo});m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',paint:{'line-color':'#fff','line-opacity':.75,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
+      m.addSource('rmtrails',{type:'geojson',data:TG.geo});m.addLayer({id:'rmosm',type:'line',source:'rmtrails',filter:['==',['get','o'],1],minzoom:9,paint:{'line-color':'#fff','line-opacity':.5,'line-dasharray':[2,1.5],'line-width':['interpolate',['linear'],['zoom'],9,.6,14,2]},layout:{'line-join':'round'}});m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',filter:['!=',['get','o'],1],paint:{'line-color':'#fff','line-opacity':.8,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmroute',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmroute',type:'line',source:'rmroute',paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,3,14,6]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmwp',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmwp',type:'circle',source:'rmwp',paint:{'circle-radius':7,'circle-color':'#0B1626','circle-stroke-color':'#F4C152','circle-stroke-width':3}});
       for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm';el.innerHTML='<i></i><span>'+esc(q.name)+'</span>';new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([q.lon,q.lat]).addTo(m)}
@@ -4333,6 +4334,7 @@ async function mapOpen(focus){let ov=$('rmap');
   else{RM.map.resize();if(focus&&isFinite(focus.lat))RM.map.flyTo({center:[focus.lon,focus.lat],zoom:12.5});rmDraw()}}
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 const CHANGES=[
+  ['2026.12.21',['畫路線加入開放地圖的全台山區步道和林道（虛線），不同山系可以串起來，例如雪山接聖稜線到大霸尖山']],
   ['2026.12.20',['行前頁可以「在地圖上畫路線」：衛星地圖上點步道，自動沿百岳步道連起來','即時顯示距離、爬升、下降、照你速度的預估時間，和高度剖面','看得出經過哪些百岳；按「用這條排行程」就變成行程，時程照你畫的路線算','可以切換立體地形']],
   ['2026.12.19',['「裝備」改成「行前」：下一趟倒數、照你的速度推出發／登頂／下山時間、天氣和日出日落、準備和打包進度','行前頁有月曆：爬過的日子是金色，排了行程的是綠色，點一天看當天紀錄','今年的活動紀錄：什麼時候爬了哪裡、縱走併成一趟，可以切換年份','裝備還在，從行前頁最下面的「我的裝備」進去']],
   ['2026.12.18',['好友：用好友碼或邀請連結互加，雙方同意後看得到彼此爬了哪些山、等級和進度（軌跡、照片、心得不會給別人看）','好友動態：好友登頂後幾個小時，會出現在數據頁的好友區']],
