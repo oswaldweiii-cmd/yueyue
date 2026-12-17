@@ -77,13 +77,13 @@ Deno.serve(async (req) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 700, system: SYSTEM, messages: [{ role: 'user', content: user }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 1500, thinking: { type: 'disabled' }, system: SYSTEM, messages: [{ role: 'user', content: user }] }),
     });
     if (!r.ok) throw new Error('api ' + r.status + ' ' + (await r.text()).slice(0, 200));
     const j = await r.json();
     const text = (j.content || []).map((c: { text?: string }) => c.text || '').join('');
     const m = text.match(/\{[\s\S]*\}/);
-    if (!m) throw new Error('nojson');
+    if (!m) throw new Error('nojson ' + j.stop_reason + ' ' + JSON.stringify((j.content || []).map((c: { type?: string }) => c.type)) + ' ' + text.slice(0, 120));
     const a = JSON.parse(m[0]);
     const ai = {
       verdict: ['可以去', '要注意', '不建議'].includes(a.verdict) ? a.verdict : '要注意',
