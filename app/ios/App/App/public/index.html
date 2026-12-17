@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.23">
+<meta name="yy-ver" content="2026.12.24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -3346,7 +3346,7 @@ $('charBody').addEventListener('click',e=>{
 
 /* ---------- tabs ---------- */
 const HASH={map:'map',list:'peaks',char:'stats',plan:'plan',gear:'gear'};
-function setTab(t,fromHash){
+function setTab(t,fromHash){if(t==='gear')t='plan'; // 裝備頁已拿掉
   S.tab=t;$('app').dataset.tab=t;$('app').scrollTop=0;
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
@@ -3684,7 +3684,7 @@ function tripRender(){try{
   tripPrune();const el=$('trip');if(!el)return;const st=tripState();let h='';
   if(st.k==='none')h='<button type="button" class="tline none" id="tripOpen"><span class="tk">行程</span><b>排一趟行程</b></button>';
   else if(st.k==='on')h='<button type="button" class="tline" id="tripOpen"><span class="tk">出發中</span><b>'+esc(tNames(st.t,1))+'</b><span class="tn">注意安全</span></button>';
-  else if(st.k==='next'||st.k==='pack'){const td=st.k==='next'&&todoDue(st.t);h='<button type="button" class="tline" id="tripOpen"><span class="tk">下一趟</span><b>'+esc(tNames(st.t,1))+'</b><span class="tn">還有<em>'+st.n+'</em>天</span></button>'+(st.k==='pack'?'<button type="button" class="tpack" id="tripPack">開始打包</button>':td?'<button type="button" class="tpack sub" id="tripTodo">該'+esc(td.txt)+'了 ›</button>':'')}
+  else if(st.k==='next'||st.k==='pack'){const td=st.k==='next'&&todoDue(st.t);h='<button type="button" class="tline" id="tripOpen"><span class="tk">下一趟</span><b>'+esc(tNames(st.t,1))+'</b><span class="tn">還有<em>'+st.n+'</em>天</span></button>'+(st.k==='pack'?'<button type="button" class="tpack" id="tripPack">看準備清單</button>':td?'<button type="button" class="tpack sub" id="tripTodo">該'+esc(td.txt)+'了 ›</button>':'')}
   el.innerHTML=h;
   let due=$('tdue');
   if(st.k==='due'&&!dueSkip){const fresh=!due,nm=tNames(st.t);if(fresh){due=document.createElement('div');due.id='tdue';due.className='tdue';due.setAttribute('role','dialog');due.setAttribute('aria-modal','true');due.setAttribute('aria-labelledby','tdT');document.body.appendChild(due);document.body.classList.add('duefocus')}
@@ -3698,7 +3698,7 @@ function tripRender(){try{
   else if(due)dueClose();
   const to=$('tripOpen');if(to)to.onclick=()=>st.t?planOpen(st.t.id):calOpen();
   const tt=$('tripTodo');if(tt)tt.onclick=()=>planOpen(st.t.id);
-  const pk=$('tripPack');if(pk)pk.onclick=()=>goPack(st.t);
+  const pk=$('tripPack');if(pk)pk.onclick=()=>planOpen(st.t.id);
 }catch(e){}}
 /* ---------- 月曆：點一天、或按住往右滑選好幾天 → 挑山（可複選）→ 排好了 ---------- */
 function calOpen(o){o=o||{};calFocus=document.activeElement;EDIT=null;SEL=null;
@@ -3800,12 +3800,12 @@ function tripBlock(p){
 }
 function wireTrip(p){const ed=$('tEdit');if(!ed)return;ed.onclick=()=>{const t=tripOf(p.rank);closeSheet();setTimeout(()=>{calOpen(t?{trip:t}:{ranks:[p.rank]});if(!t)say('在日曆上點出發日')},200)}}
 /* ---------- 登山計劃：準備清單（從出發日往回推）＋時程推算＋裝備套裝 ---------- */
-const TODO0=[['申請入山入園',30],['訂交通、住宿',14],['找留守人',3],['看天氣',2],['打包',1,'pack']];
+const TODO0=[['申請入山入園',30],['訂交通、住宿',14],['找留守人',3],['看天氣',2],['打包',1]];
 function planOf(t){if(!t.plan)t.plan={};const p=t.plan;if(!Array.isArray(p.todo))p.todo=TODO0.map((x,i)=>({id:'d'+i,txt:x[0],days:x[1],kind:x[2]||'',done:false}));
   if(!p.go)p.go='05:00';if(!p.kit){const ks=(window.__gearKits&&window.__gearKits())||[],multi=dDiff(t.start,t.end)>0;p.kit=(ks.find(k=>k.name===(multi?'過夜':'單攻'))||ks[0]||{}).id||'k1'}return p}
 const dueOf=(t,x)=>dAdd(t.start,-x.days);
 function todoDue(t){const p=planOf(t),T=todayS();return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort((a,b)=>b.days-a.days)[0]}
-function goPack(t){const p=t?planOf(t):null;if(!$('plan').hidden)planClose();calClose();if(S.sel!=null)closeSheet();setTab('gear');setTimeout(()=>{if(p&&window.__gearUseKit)window.__gearUseKit(p.kit,tripInfo(t));setTimeout(()=>{const b=document.getElementById('gPackB');if(b&&!b.classList.contains('cancel'))b.click()},120)},350)}
+function goPack(t){if(t)planOpen(t.id)} // 裝備頁已拿掉：打包改成行程裡的一般待辦
 const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const toMin=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
 function walkH(km,up,down){return (km/4+up/400+down/800)*1.15} // 平路 4 km/h、上坡每小時 400 m、下坡 800 m，再加休息
@@ -3823,12 +3823,12 @@ function planOpen(id){const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;plan
 function planClose(){$('plan').hidden=true;PLAN=null;calRender()}
 function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start);
   const ks=(window.__gearKits&&window.__gearKits(t.id))||[],kit=ks.find(k=>k.id===p.kit)||ks[0];
-  const done=p.todo.filter(x=>x.kind==='pack'?kit&&kit.n&&kit.done===kit.n:x.done).length;
+  const done=p.todo.filter(x=>x.done).length;
   let h='<p class="calk">登山計劃</p><h2 id="planT"'+(tNames(t).length>6?' class="long"':'')+'>'+esc(tNames(t))+'</h2><p class="plsub">'+rngH(t.start,t.end).replace('<small>','<span>').replace('</small>','</span>')+(n>0?'<em>還有 '+n+' 天</em>':n===0?'<em>今天出發</em>':'')+'</p>';
   // 準備
   h+='<section class="pls"><div class="plh"><h3>準備</h3><span><b>'+done+'</b> / '+p.todo.length+'</span><button type="button" class="pled" id="plEdit">'+(planEditing?'完成':'編輯')+'</button></div>';
-  h+=p.todo.slice().sort((a,b)=>b.days-a.days).map(x=>{const due=dueOf(t,x),late=!x.done&&due<=T&&x.kind!=='pack';
-    if(x.kind==='pack'){const ok=kit&&kit.n&&kit.done===kit.n;return '<div class="plr'+(ok?' on':'')+'"><div class="plrow"><span class="plck"><i class="ring" style="--k:'+(kit&&kit.n?kit.done/kit.n:0)+'"></i></span><button type="button" class="plc" data-pack="1" aria-label="去打包"><b>打包「'+esc(kit?kit.name:'')+'」</b><span>'+(kit?kit.done+' / '+kit.n+' 件':'')+' ›</span></button>'+(planEditing?'<button type="button" class="pldel" data-del="'+x.id+'" aria-label="刪除 打包">刪除</button>':'')+'</div></div>'}
+  h+=p.todo.slice().sort((a,b)=>b.days-a.days).map(x=>{const due=dueOf(t,x),late=!x.done&&due<=T;
+    if(false){const ok=kit&&kit.n&&kit.done===kit.n;return '<div class="plr'+(ok?' on':'')+'"><div class="plrow"><span class="plck"><i class="ring" style="--k:'+(kit&&kit.n?kit.done/kit.n:0)+'"></i></span><button type="button" class="plc" data-pack="1" aria-label="去打包"><b>打包「'+esc(kit?kit.name:'')+'」</b><span>'+(kit?kit.done+' / '+kit.n+' 件':'')+' ›</span></button>'+(planEditing?'<button type="button" class="pldel" data-del="'+x.id+'" aria-label="刪除 打包">刪除</button>':'')+'</div></div>'}
     const op=planNote===x.id,nt=x.note||'';
     return '<div class="plr'+(x.done?' on':'')+(late?' late':'')+(op?' open':'')+'"><div class="plrow"><button type="button" class="plck" data-tg="'+x.id+'" aria-pressed="'+x.done+'" aria-label="'+(x.done?'取消勾選 ':'勾選 ')+esc(x.txt)+'"><i></i></button>'+
       '<button type="button" class="plc" data-nt="'+x.id+'" aria-expanded="'+op+'"><b>'+esc(x.txt)+'</b><span>'+(x.days?'出發前 '+x.days+' 天':'出發當天')+(late?'・該做了':'')+'</span>'+(nt&&!op?'<small>'+esc(nt.split('\n')[0])+'</small>':!op?'<small class="ph">＋ 寫細節</small>':'')+'</button>'+
@@ -3837,15 +3837,12 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   h+='<div class="pladd"><input type="text" id="plNew" placeholder="＋ 自己加一項，例如 借冰爪" maxlength="20" enterkeyhint="done"><button type="button" id="plAdd">加入</button></div></section>';
   // 時程
   const sc=schedOf(t);h+='<section class="pls"><div class="plh"><h3>時程</h3><label class="plgo">出發<input type="time" id="plGo" value="'+p.go+'"></label></div>';
-  if(sc&&sc.days<=1){const dark=sc.back>17.5*60;h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>'+esc(sc.trail)+'出發</b></li><li class="pk"><time>'+hhmm(sc.summit)+'</time><b>抵達'+esc(sc.p.name)+'</b><span>單程約 '+(Math.round((sc.summit-sc.go)/30)/2)+' 小時。最晚 '+hhmm(sc.turn)+' 要到，沒到就下撤</span></li>'+
+  if(sc&&(sc.days<=1||t.end===t.start)){const ms=mySched(t);if(ms&&!ms.multi){sc.summit=sc.go+ms.upM;sc.back=sc.summit+30+ms.dnM;sc.turn=Math.min(sc.summit+90,17*60-ms.dnM)}const dark=sc.back>17.5*60;h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>'+esc(sc.trail)+'出發</b></li><li class="pk"><time>'+hhmm(sc.summit)+'</time><b>抵達'+esc(sc.p.name)+'</b><span>單程約 '+(Math.round((sc.summit-sc.go)/30)/2)+' 小時。最晚 '+hhmm(sc.turn)+' 要到，沒到就下撤</span></li>'+
       '<li><time>'+hhmm(sc.back)+'</time><b>回到'+esc(sc.trail)+'</b>'+(dark?'<span class="warn">會摸黑，建議提早出發</span>':'')+'</li></ol>'}
   else if(sc){h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>第 1 天　'+esc(sc.trail)+'出發</b>'+(sc.huts[0]?'<span>今晚住 '+esc(sc.huts[0])+'</span>':'')+'</li><li class="pk"><time>第 2 天</time><b>攻頂'+esc(sc.p.name)+'</b><span>整條路線 '+sc.km+' 公里，這趟排 '+(dDiff(t.start,t.end)+1)+' 天</span></li></ol>'}
   else h+='<p class="plnote">這座山還沒有路線資料，時間先自己抓。</p>';
   if(sc)h+='<p class="plnote">依路線距離和爬升估算，實際要看體力和天氣。</p>';
   h+='</section>';
-  // 裝備
-  h+='<section class="pls"><div class="plh"><h3>裝備</h3></div><div class="plkits" role="radiogroup" aria-label="這趟用哪一套">'+ks.map(k=>'<button type="button" role="radio" aria-checked="'+(k.id===p.kit)+'" data-kit="'+k.id+'">'+esc(k.name)+'<small>'+k.n+' 件</small></button>').join('')+'</div>'+
-    '<button type="button" class="dbtn" id="plPack">去打包「'+esc(kit?kit.name:'')+'」</button></section>';
   h+='<div class="cfa plfoot"><button type="button" id="plDate">改日期、改山</button><button type="button" class="del" id="plDel">刪除行程</button></div>';
   $('planIn').innerHTML=h;
   const save=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TRIPS))}catch(e){}tripRender();try{cloudQueue()}catch(e){}};
@@ -3859,8 +3856,6 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   const add=()=>{const v=$('plNew').value.trim();if(!v)return;p.todo.push({id:'u'+Date.now().toString(36),txt:v,days:1,kind:'',done:false});save();planRender();say('加好了')};
   $('plAdd').onclick=add;$('plNew').onkeydown=e=>{if(e.key==='Enter')add()};
   $('plGo').onchange=e=>{if(/^\d{2}:\d{2}$/.test(e.target.value)){p.go=e.target.value;save();planRender()}};
-  $('planIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>{p.kit=b.dataset.kit;save();planRender()});
-  $('plPack').onclick=()=>goPack(t);
   $('plDate').onclick=()=>{$('plan').hidden=true;EDIT=t;SEL=null;calRender();$('calFoot').scrollIntoView({block:'nearest'})};
   $('plDel').onclick=()=>{if(!confirm('刪除 '+trTxt(t)+' 的行程？'))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')};
 }
@@ -4229,7 +4224,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   else if(!t){const nx=NXT[0];h+='<p class="pnn dim">還沒排行程</p><p class="pns">找一座山，地圖會畫好路線，告訴你幾點出發、幾點下山、天黑前來不來得及。</p>'+
     (nx?'<button type="button" class="dbtn" id="pvSug" data-rank="'+nx.rank+'">排一趟 '+esc(nx.name)+'<small>推薦・'+'★'.repeat(nx.grade||1)+'</small></button><button type="button" class="mlater" id="pvNew">排別座山</button>':'<button type="button" class="dbtn" id="pvNew">排一趟行程</button>')}
   else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),ks=(window.__gearKits&&window.__gearKits(t.id))||[],kit=ks.find(k=>k.id===pl.kit)||ks[0];
-    const done=pl.todo.filter(x=>x.kind==='pack'?kit&&kit.n&&kit.done===kit.n:x.done).length,nd=pl.todo.filter(x=>!x.done&&x.kind!=='pack').sort((a,b)=>b.days-a.days)[0];
+    const done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0];
     h+='<div class="pnt"><div><p class="pnn">'+esc(tNames(t,3))+'</p><p class="pns">'+rngH(t.start,t.end).replace('<small>','<span>').replace('</small>','</span>')+'</p></div>'+
       '<p class="pncd">'+(n>0?'<b>'+n+'</b><small>天後</small>':n===0?'<b>今天</b>':'<b>第 '+(1-n)+' 天</b>')+'</p></div>';
     // 時程
@@ -4245,7 +4240,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
       (n>14?'<p class="pnnote">天氣預報出發前 14 天會出現（山頂海拔）</p>':'');
     // 準備
     h+='<div class="pnto"><button type="button" class="pnrow" id="pvPlan"><span>準備</span><b>'+done+' / '+pl.todo.length+'</b><em>'+(nd?esc(nd.txt)+(dueOf(t,nd)<=T?'・該做了':'・'+mdTxt(dueOf(t,nd))+' 前'):'都準備好了')+'</em><i>›</i></button>'+
-      '<button type="button" class="pnrow" id="pvPack"><span>裝備</span><b>'+(kit?kit.done+' / '+kit.n:'—')+'</b><em>'+(kit?'打包「'+esc(kit.name)+'」':'')+'</em><i>›</i></button></div>';
+      '</div>';
     if(up.length>1)h+='<div class="pnmore">'+up.filter(x=>x.id!==t.id).slice(0,3).map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>'+trTxt(x)+'</span><em>'+esc(tNames(x,2))+'</em><i>›</i></button>').join('')+'</div>';
     h+='<button type="button" class="mlater" id="pvNew">再排一趟</button>'}
   h+='</section>';
@@ -4274,7 +4269,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   if(yl.length){let lm='';h+='<div class="plgs">'+yl.map(g=>{const i=log.indexOf(g),m=+g.start.slice(5,7);const hd=m!==lm?'<p class="plgh">'+m+' 月</p>':'';lm=m;return hd+logRow(g,i)}).join('')+'</div>'}
   else h+='<p class="pns">'+PV.year+' 年還沒有紀錄。上傳 GPX 或在山頂打卡，就會出現在這裡。</p>';
   h+='</section>';
-  h+='<section class="s2sec pgear"><button type="button" class="pnrow" id="pvGear"><span>我的裝備</span><em>套裝、打包清單、負重</em><i>›</i></button></section><div class="s2end">'+DPA.dawn+'</div></div>';
+  h+='<div class="s2end">'+DPA.dawn+'</div></div>';
   el.innerHTML=h;
   // 天氣：出發前 14 天內才抓
   if(t){const n=dDiff(T,t.start),p=tripPeak(t);if(p&&n<=14&&t.end>=T){const a=t.start<T?T:t.start;wxGet(p,a,t.end<dAdd(a,4)?t.end:dAdd(a,4)).then(W=>{const box=$('pvWx');if(!box)return;
@@ -4292,8 +4287,6 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(b.id==='pvDayNew'){mapOpen({date:PV.day});return}
   if(b.id==='pvGpx'){pickGPX(f=>importGPX(f));return}
   if(b.id==='pvPlan'&&st.t){planOpen(st.t.id);return}
-  if(b.id==='pvPack'&&st.t){goPack(st.t);return}
-  if(b.id==='pvGear'){setTab('gear');return}
 });
 /* ---------- 地圖排行程：找山 → 自動畫常走路線（或自己點步道）→ 時程、日落、幾天 → 三個問題 → 排進行程 ---------- */
 const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
@@ -4451,6 +4444,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.24',['拿掉裝備頁：打包改成行程準備清單裡的一項，勾起來就好']],
   ['2026.12.23',['排行程可以請 AI 幫你檢查這趟：一句話結論，加上最多 3 件還沒準備好的事（每人每月 5 次，要登入）']],
   ['2026.12.22',['排行程改成地圖優先：找一座山就自動畫好常走路線，直接告訴你幾點出發、幾點下山、天黑前來不來得及','只要回答哪天去、幾點出發、走幾天、幾個人、怎麼到登山口，按「排進行程」就好','多天的行程會自動分天，盡量停在山屋或營地']],
   ['2026.12.21',['畫路線加入開放地圖的全台山區步道和林道（虛線），不同山系可以串起來，例如雪山接聖稜線到大霸尖山']],
