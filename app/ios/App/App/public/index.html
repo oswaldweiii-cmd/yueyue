@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.22">
+<meta name="yy-ver" content="2026.12.23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1502,6 +1502,12 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .rmstep button:active{opacity:.5}
 .rmseg{display:flex;gap:2px}.rmseg button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--t2);font:500 14px var(--body);cursor:pointer;position:relative}
 .rmseg button[aria-pressed="true"]{color:var(--gold)}.rmseg button[aria-pressed="true"]::after{content:'';position:absolute;left:10px;right:10px;bottom:8px;height:1px;background:var(--gold)}
+.rmai{margin-top:18px}
+.rmaib{display:block;width:100%;min-height:48px;border:0;border-bottom:1px solid rgba(244,193,82,.5);background:none;color:var(--gold);font:600 16px var(--body);letter-spacing:.06em;text-align:left;cursor:pointer;padding:0}
+.rmaib::after{content:'  →'}.rmaib:disabled{opacity:.6;cursor:wait}.rmaib:disabled::after{content:''}
+.rmai small{display:block;margin-top:8px;font:400 11px/1.6 var(--body);color:var(--t2)}
+.rmaiv{margin:0;font:500 14px/1.7 var(--body)}.rmaiv b{margin-right:10px;font:600 18px var(--display);color:var(--gold)}
+.rmail{list-style:none;margin:10px 0 0;padding:0}.rmail li{padding:10px 0;border-top:1px solid rgba(200,211,226,.08)}.rmail li b{display:block;font:500 11px var(--body);letter-spacing:.2em;color:var(--dawn)}.rmail li span{display:block;margin-top:4px;font:400 14px/1.6 var(--body)}
 .rmbtn{margin-top:18px}.rmbtn .dbtn{margin:0}
 .rmbtn .dbtn:disabled{opacity:.35;cursor:default}
 .rmsub{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:4px}.rmsub button{min-height:44px;padding:0 4px;border:0;background:none;color:#8FA3BD;font:400 13px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -4345,8 +4351,9 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
     if(st.hrs>13){msg='一天要走約 '+Math.round(st.hrs)+' 小時，太長了，建議排 '+rmAutoDays(st)+' 天。';warn=true}
     else if(late){msg='這樣會摸黑下山。'+(need!=null&&need>=150?'建議 '+hm(need)+' 前出發，':'')+'或排兩天。';warn=true}
     else msg='一天可以來回，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
+    RM.facts={行程:'一天來回',出發:hm(go),登頂:hm(sm),回到:hm(bk),日落:sun?hm(sun.set):null,天黑前回不來:!!late,總時數:+st.hrs.toFixed(1)};
     h+='<div class="rmtimes"><div><small>出發</small><b>'+hm(go)+'</b></div>'+(st.ti>0&&st.ti<RM.path.length-1?'<div><small>登頂</small><b>'+hm(sm)+'</b></div>':'')+'<div><small>'+(st.oneWay?'抵達':'回到登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div><div><small>日落</small><b>'+(sun?hm(sun.set):'—')+'</b></div></div>'}
-  else{const sp=rmSplit(st,D);const long=sp.filter(x=>x.h>9.5),lates=[];
+  else{const sp=rmSplit(st,D);const long=sp.filter(x=>x.h>9.5),lates=[];RM.facts={行程:D+' 天',每天:sp.map((x,k)=>({第幾天:k+1,出發:hm(go),到:x.to,抵達:hm(go+x.h*60),走幾小時:+x.h.toFixed(1),公里:+x.km.toFixed(1),爬升:x.up}))};
     days='<ol class="rmdays">'+sp.map((x,k)=>{const d2=new Date(dd);d2.setDate(d2.getDate()+k);const s2=sunOf(ymd(d2),TG.la[RM.path[x.b]],TG.lo[RM.path[x.b]]),end=go+x.h*60,late=s2&&end>s2.set-30;if(late)lates.push(k+1);
       return '<li><b>第 '+(k+1)+' 天</b><span>'+hm(go)+' 出發'+(x.top!=null&&k<sp.length-1?'・'+hm(go+x.top*60)+' 登頂':'')+' → '+'<em'+(late?' class="warn"':'')+'>'+hm(end)+'</em> 到'+esc(x.to)+'</span><small>'+x.km.toFixed(1)+' 公里・爬升 '+fmt(x.up)+' 公尺・走 '+(Math.round(x.h*2)/2)+' 小時</small></li>'}).join('')+'</ol>';
     if(long.length){msg='第 '+long.map(x=>sp.indexOf(x)+1).join('、')+' 天要走很久，可以多排一天。';warn=true}
@@ -4362,7 +4369,16 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
     '<div class="rmrow"><span>幾個人去？</span><div class="rmstep"><button type="button" data-st="ppl|-1" aria-label="少一人">−</button><b>'+RM.ppl+' 人</b><button type="button" data-st="ppl|1" aria-label="多一人">＋</button></div></div>'+
     (RM.ppl>1?'<div class="rmrow"><span>有人走比較慢嗎？</span><div class="rmseg"><button type="button" data-slow="1" aria-pressed="'+!!RM.slow+'">有</button><button type="button" data-slow="0" aria-pressed="'+!RM.slow+'">沒有</button></div></div>':'')+
     '<div class="rmrow"><span>怎麼到登山口？</span><div class="rmseg">'+TRS.map(t=>'<button type="button" data-tr="'+t[0]+'" aria-pressed="'+(RM.tr===t[0])+'">'+t[1]+'</button>').join('')+'</div></div></div>';
+  const pks=st.pk.map(r=>byRank[r]);RM.facts={路線:RM.name||'自訂路線',日期:RM.date+' 週'+WK[dd.getDay()],公里:+st.km.toFixed(1),爬升:st.up,下降:st.dn,起終點不同:st.oneWay,經過百岳:pks.map(p=>p.name+'（'+'★'.repeat(p.grade||1)+'）'),人數:RM.ppl,有人比較慢:!!RM.slow,交通:{car:'開車',bus:'搭大眾運輸',tbd:'還沒決定'}[RM.tr],時間依據:st.pc.mine?'使用者自己的軌跡速度':'一般速度',...RM.facts};RM.parks=[...new Set(pks.map(p=>p.park).filter(x=>x&&x!=='無'))];
+  const sig=JSON.stringify(RM.facts);if(RM.ai&&RM.aiSig!==sig)RM.ai=null;
+  h+='<div class="rmai" id="rmAi">'+(RM.ai?rmAiHTML(RM.ai):'<button type="button" class="rmaib" data-ai="1"'+(RM.aiBusy?' disabled':'')+'>'+(RM.aiBusy?'AI 正在看這趟…':'請 AI 幫你檢查這趟')+'</button><small>'+(CL.user?(RM.left!=null?'這個月還能用 '+RM.left+' 次':'每人每月 5 次'):'登入後可以用，每月 5 次')+'</small>')+'</div>';
   box.innerHTML=h;rmBtns()}
+function rmAiHTML(a){return '<p class="rmaiv"><b>'+esc(a.verdict)+'</b>'+esc(a.summary)+'</p>'+(a.missing.length?'<ul class="rmail">'+a.missing.map(x=>'<li><b>'+esc(x.what)+'</b><span>'+esc(x.fix)+'</span></li>').join('')+'</ul>':'')+'<small>AI 的建議僅供參考，規定以國家公園公告為準。'+(RM.left!=null?'這個月還能用 '+RM.left+' 次。':'')+'</small>'}
+async function rmAsk(){if(!CL.user){say('登入後才能用 AI 檢查',true);return}if(RM.aiBusy||!RM.facts)return;RM.aiBusy=true;rmDraw();
+  const sig=JSON.stringify(RM.facts);try{const {data,error}=await CL.sb.functions.invoke('plan-ai',{body:{facts:{...RM.facts,parks:RM.parks}}});
+    if(error){let st=0;try{st=error.context&&error.context.status}catch(e){}if(st===429){RM.left=0;say('這個月的 5 次用完了，下個月再來',true)}else say('AI 暫時沒有回應，等一下再試',true)}
+    else if(data&&data.ai){RM.ai=data.ai;RM.aiSig=sig;RM.left=data.left}}catch(e){say('AI 暫時沒有回應，等一下再試',true)}
+  RM.aiBusy=false;rmDraw();setTimeout(()=>{const a=$('rmAi');if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'})},50)}
 function rmBtns(){const has=RM&&RM.path.length>1;$('rmUse').disabled=!has;$('rmUndo').hidden=!RM||!RM.wps.length;$('rmClear').hidden=!RM||!RM.wps.length}
 function rmRebuild(){RM.path=RM.wps.length?[RM.wps[0]].concat(...RM.legs.map(l=>l.slice(1))):[]}
 function rmTap(lat,lng){if(!TG)return;const i=tgNear(lat,lng,.6);if(i<0){say('這裡附近沒有步道，點地圖上的白線或虛線');return}
@@ -4399,7 +4415,8 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
     $('rmInfo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.st){const [k,v]=b.dataset.st.split('|');if(k==='days'){RM.days=Math.max(1,Math.min(8,RM.days+(+v)));RM.daysSet=true}else RM.ppl=Math.max(1,Math.min(30,RM.ppl+(+v)));if(RM.ppl<2)RM.slow=false;rmDraw();return}
       if(b.dataset.slow){RM.slow=b.dataset.slow==='1';rmDraw();return}
-      if(b.dataset.tr){RM.tr=b.dataset.tr;rmDraw();return}});
+      if(b.dataset.tr){RM.tr=b.dataset.tr;rmDraw();return}
+      if(b.dataset.ai){rmAsk();return}});
     $('rmInfo').addEventListener('change',e=>{if(e.target.id==='rmDate'&&RDATE.test(e.target.value)){RM.date=e.target.value;rmDraw()}if(e.target.id==='rmGo'&&/^\d{2}:\d{2}$/.test(e.target.value)){RM.go=e.target.value;rmDraw()}});
     $('rmUse').onclick=rmSave;
     ov.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rmSug').hidden)mapClose()})}
@@ -4407,6 +4424,7 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   if(!RM)RM={wps:[],legs:[],path:[],date:dAdd(todayS(),((6-new Date().getDay()+7)%7)||7),go:'05:00',days:1,ppl:1,slow:false,tr:'tbd',name:''};
   if(o.date&&RDATE.test(o.date))RM.date=o.date<todayS()?todayS():o.date;
   $('rmInfo').innerHTML='<p class="rmlead">載入地圖中…</p>';
+  if(CL.user&&CL.sb)CL.sb.rpc('yy_ai_used').then(r=>{if(!r.error&&typeof r.data==='number'){RM.left=Math.max(0,5-r.data);if(RM.st)rmDraw()}}).catch(()=>{});
   try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),trailGraph()])}
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載入失敗，請確認有網路再試一次。</p>';return}
   const after=()=>{if(o.peak)rmPick(o.peak);else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
@@ -4433,6 +4451,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.23',['排行程可以請 AI 幫你檢查這趟：一句話結論，加上最多 3 件還沒準備好的事（每人每月 5 次，要登入）']],
   ['2026.12.22',['排行程改成地圖優先：找一座山就自動畫好常走路線，直接告訴你幾點出發、幾點下山、天黑前來不來得及','只要回答哪天去、幾點出發、走幾天、幾個人、怎麼到登山口，按「排進行程」就好','多天的行程會自動分天，盡量停在山屋或營地']],
   ['2026.12.21',['畫路線加入開放地圖的全台山區步道和林道（虛線），不同山系可以串起來，例如雪山接聖稜線到大霸尖山']],
   ['2026.12.20',['行前頁可以「在地圖上畫路線」：衛星地圖上點步道，自動沿百岳步道連起來','即時顯示距離、爬升、下降、照你速度的預估時間，和高度剖面','看得出經過哪些百岳；按「用這條排行程」就變成行程，時程照你畫的路線算','可以切換立體地形']],
