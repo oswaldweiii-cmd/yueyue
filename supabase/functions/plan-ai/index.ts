@@ -13,7 +13,6 @@ const RULES: Record<string, string[]> = {
   '雪霸': [
     '入園證：進入生態保護區（含志佳陽線、雪山、大霸、聖稜線、武陵四秀）要先在台灣登山申請一站式服務網申請入園許可｜已查證',
     '申請異動：送出後原則不接受異動，要改就取消並在入園日前 5 日重新申請｜已查證',
-    '雪季：1/1 到 3/31 為雪季管理期，全員要會用雪地裝備，領隊要交雪攀裝備及技術自我檢查表｜已查證',
     '申請時間：入園日前 2 個月到前 5 天｜待查證',
     '入山證：台中市和平區已解除山地管制，志佳陽免辦入山證｜待查證',
     '領隊是否需要 BLS／CPR 證照：尚未查到正式規定｜待查證',
@@ -27,7 +26,8 @@ const SYSTEM = `你是台灣高山的行前顧問，幫使用者檢查一趟已�
 3. 找出真正會影響成行或安全的事（例如：摸黑、天數不夠、雪季裝備、多人裡有人比較慢、搭車到登山口的接駁、去回不同登山口、前一晚住宿、留守人）。已經沒問題的不要列。
 4. 最多 3 條 missing，每條一句話，說清楚怎麼補。
 5. 只輸出 JSON，不要其他文字：
-{"verdict":"可以去|要注意|不建議","summary":"一句話總結（30 字內）","missing":[{"what":"缺什麼（12 字內）","fix":"怎麼補（40 字內）"}]}`;
+{"verdict":"可以去|要注意|不建議","summary":"一句話總結（20 字內）","missing":[{"what":"缺什麼（8 字內）","fix":"怎麼補（25 字內）"}]}
+6. 每條要短，像朋友傳訊息提醒，不要重複資料裡的數字。`;
 
 const clip = (s: unknown, n: number) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -71,6 +71,9 @@ Deno.serve(async (req) => {
 
   const parks = Array.isArray(facts.parks) ? (facts.parks as unknown[]).map(String) : [];
   const rules = parks.flatMap((p) => (RULES[p] || []).map((r) => p + '｜' + r));
+  // 季節性規定：依出發日判斷，算好再給 AI，不讓它自己推日期
+  const mo = +(String(facts['日期'] || '').match(/^\d{4}-(\d{2})/)?.[1] || 0);
+  if (parks.includes('雪霸')) rules.push(mo >= 1 && mo <= 3 ? '雪霸｜這趟在雪季管理期（1/1–3/31）內：全員要會用雪地裝備，領隊要交雪攀裝備及技術自我檢查表｜已查證' : '雪霸｜這趟不在雪季管理期（1/1–3/31）內，不用提雪季規定');
   const user = '今天：' + new Date().toISOString().slice(0, 10) + '\n規則：\n' + (rules.length ? rules.join('\n') : '（沒有已整理的規則）') + '\n\n行程資料：\n' + JSON.stringify(facts);
 
   try {
@@ -87,8 +90,8 @@ Deno.serve(async (req) => {
     const a = JSON.parse(m[0]);
     const ai = {
       verdict: ['可以去', '要注意', '不建議'].includes(a.verdict) ? a.verdict : '要注意',
-      summary: clip(a.summary, 60),
-      missing: (Array.isArray(a.missing) ? a.missing : []).slice(0, 3).map((x: { what?: string; fix?: string }) => ({ what: clip(x.what, 24), fix: clip(x.fix, 80) })).filter((x: { what: string }) => x.what),
+      summary: clip(a.summary, 40),
+      missing: (Array.isArray(a.missing) ? a.missing : []).slice(0, 3).map((x: { what?: string; fix?: string }) => ({ what: clip(x.what, 16), fix: clip(x.fix, 50) })).filter((x: { what: string }) => x.what),
     };
     return out(200, { ok: true, ai, left: Math.max(0, LIMIT - used) });
   } catch (e) {
