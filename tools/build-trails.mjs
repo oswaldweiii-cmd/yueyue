@@ -57,6 +57,14 @@ for (let id = 0; id < nodes.length; id++) {
   for (const [, [, n1, n2]] of best) for (const j of [n1, n2]) { if (hv(nodes[id], nodes[j]) > 0.15) continue; const k2 = id < j ? id + '-' + j : j + '-' + id; if (!lk.has(k2)) { lk.add(k2); links.push([id, j]); } }
 }
 // 每對路線只留最近的幾個連結，避免太多
-const out = { v: 2, nodes: nodes.flatMap(n => [Math.round(n[0] * 1e5), Math.round(n[1] * 1e5), n[2] ?? -1]), lines: lines.map(l => l.osm ? { o: 1, ids: l.ids } : { n: l.n, s: l.s, ids: l.ids }), links };
+// 山屋與營地（OSM）：離路網 300m 內的才收，記最近的路網點
+const HUT_FILE = process.env.HUTS || '/home/claude/lab/huts_raw.json'; const huts = [];
+if (fs.existsSync(HUT_FILE)) { for (const h of JSON.parse(fs.readFileSync(HUT_FILE, 'utf8'))) {
+  if (!/alpi|wild|camp/.test(h[1]) || /露營|農場|民宿|莊園|農莊|休閒|渡假|會館|咖啡|園區|農園|居$|家$|樂窩|Garden|GLAMPING|童軍|營火|露・|車站|部落|臨時/.test(h[0])) continue;
+  const kx = Math.round(h[2] * 1000), ky = Math.round(h[3] * 1000); let b = -1, bd = 0.3;
+  for (let dx = -3; dx <= 3; dx++) for (let dy = -3; dy <= 3; dy++) for (const id of grid.get((kx + dx) + ',' + (ky + dy)) || []) { const d = hv([h[2], h[3]], nodes[id]); if (d < bd) { bd = d; b = id; } }
+  if (b >= 0) huts.push([h[0].replace(/\s*\(.*?\)/g, ''), b, /alpi|wild/.test(h[1]) ? 1 : 0]); } }
+console.log('huts', huts.length);
+const out = { v: 2, nodes: nodes.flatMap(n => [Math.round(n[0] * 1e5), Math.round(n[1] * 1e5), n[2] ?? -1]), lines: lines.map(l => l.osm ? { o: 1, ids: l.ids } : { n: l.n, s: l.s, ids: l.ids }), links, huts };
 fs.writeFileSync(new URL('../trails.json', import.meta.url), JSON.stringify(out));
 console.log('nodes', nodes.length, 'lines', lines.length, 'links', links.length, 'bytes', JSON.stringify(out).length, 'noEle', nodes.filter(n => n[2] == null).length);
