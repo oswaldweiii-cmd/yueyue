@@ -31,6 +31,16 @@ for (const [k, r] of Object.entries(ROUTES)) {
   const clean = ids.filter((id, i) => i === 0 || id !== ids[i - 1]);
   if (clean.length > 1) lines.push({ k, n: r.n, s: +sc.toFixed(3), ids: clean });
 }
+// OSM 步道（tools 外部下載，已含海拔）：只取最高點 ≥700m 的，座標完全相同才合併成同一點
+const OSM_FILE = process.env.OSM || '/home/claude/lab/osm/yy_osm_paths.json';
+const nRoute = lines.length;
+if (fs.existsSync(OSM_FILE)) {
+  const W = JSON.parse(fs.readFileSync(OSM_FILE, 'utf8')); const exact = new Map(); let kept = 0;
+  for (const w of W) { const g = w[4]; if (g.length < 2) continue; const mx = Math.max(...g.map(p => p[2] || 0)); if (mx < 700) continue;
+    const ids = g.map(p => { const k = p[0] + ',' + p[1]; let id = exact.get(k); if (id == null) { nodes.push([p[0], p[1], p[2] >= 0 ? p[2] : null]); id = nodes.length - 1; exact.set(k, id); const gk = key(p[0], p[1]); if (!grid.has(gk)) grid.set(gk, []); grid.get(gk).push(id); } return id; });
+    const clean = ids.filter((id, i) => i === 0 || id !== ids[i - 1]); if (clean.length > 1) { lines.push({ n: w[2] || '', s: 1, ids: clean, osm: 1 }); kept++; } }
+  console.log('osm ways kept', kept);
+}
 // 不同路線靠很近（80m 內）但沒接上的地方補連結：點到另一條線段的距離
 const links = [], lk = new Set();
 const lineOf = new Map(); lines.forEach((l, li) => l.ids.forEach(id => { if (!lineOf.has(id)) lineOf.set(id, new Set()); lineOf.get(id).add(li); }));
@@ -41,12 +51,12 @@ for (let id = 0; id < nodes.length; id++) {
   const p = nodes[id], kx = Math.round(p[0] * 1000), ky = Math.round(p[1] * 1000), mine = lineOf.get(id) || new Set();
   const best = new Map();
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const [li, a, b] of segGrid.get((kx + dx) + ',' + (ky + dy)) || []) {
-    if (mine.has(li) || a === id || b === id) continue; const [d, t] = segDist(p, nodes[a], nodes[b]); if (d > 0.08) continue;
+    if (mine.has(li) || a === id || b === id) continue; if (lines[li].osm && [...mine].every(x => lines[x].osm)) continue; const [d, t] = segDist(p, nodes[a], nodes[b]); if (d > 0.08) continue;
     const cur = best.get(li); if (!cur || d < cur[0]) best.set(li, [d, t < .5 ? a : b, t < .5 ? b : a]);
   }
-  for (const [, [, n1, n2]] of best) for (const j of [n1, n2]) { const k2 = id < j ? id + '-' + j : j + '-' + id; if (!lk.has(k2)) { lk.add(k2); links.push([id, j]); } }
+  for (const [, [, n1, n2]] of best) for (const j of [n1, n2]) { if (hv(nodes[id], nodes[j]) > 0.15) continue; const k2 = id < j ? id + '-' + j : j + '-' + id; if (!lk.has(k2)) { lk.add(k2); links.push([id, j]); } }
 }
 // 每對路線只留最近的幾個連結，避免太多
-const out = { v: 1, nodes: nodes.flatMap(n => [n[0], n[1], n[2] ?? -1]), lines: lines.map(l => ({ n: l.n, s: l.s, ids: l.ids })), links };
+const out = { v: 2, nodes: nodes.flatMap(n => [Math.round(n[0] * 1e5), Math.round(n[1] * 1e5), n[2] ?? -1]), lines: lines.map(l => l.osm ? { o: 1, ids: l.ids } : { n: l.n, s: l.s, ids: l.ids }), links };
 fs.writeFileSync(new URL('../trails.json', import.meta.url), JSON.stringify(out));
 console.log('nodes', nodes.length, 'lines', lines.length, 'links', links.length, 'bytes', JSON.stringify(out).length, 'noEle', nodes.filter(n => n[2] == null).length);
