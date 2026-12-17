@@ -94,6 +94,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     await admin.rpc('yy_ai_give', { p_uid: uid, p_month: month });
     console.error(String(e));
-    return out(502, { error: 'ai' });
+    // 只回傳 Anthropic 的錯誤類型與訊息（不含金鑰），方便判斷是額度、模型還是金鑰的問題
+    return out(502, { error: 'ai', detail: clip(String(e).replace(/sk-ant-[\w-]+/g, '[key]'), 240) });
   }
 });
