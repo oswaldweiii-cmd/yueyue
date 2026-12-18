@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.24">
+<meta name="yy-ver" content="2026.12.25">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1204,9 +1204,9 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .pltl::before{content:'';position:absolute;left:58px;top:22px;bottom:22px;width:1px;background:linear-gradient(180deg,rgba(244,193,82,.6),rgba(200,211,226,.2))}
 .pltl li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:22px;padding:12px 0}
 .pltl li::before{content:'';position:absolute;left:55px;top:21px;width:7px;height:7px;border-radius:50%;background:#C8D3E2}
-.pltl li.pk::before{background:var(--gold);box-shadow:0 0 10px rgba(244,193,82,.8)}.pltl li.turn::before{background:#F2A37B}
+.pltl li.top::before{background:var(--gold);box-shadow:0 0 10px rgba(244,193,82,.8)}.pltl li.turn::before{background:#F2A37B}
 .pltl time{grid-row:span 2;font:600 18px/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.pltl li.turn time{color:#F2A37B}.pltl b{font:600 18px/1.3 var(--display)}.pltl span{font:400 14px/1.5 var(--body);color:#8FA3BD}.pltl .warn{color:#F2A37B}
+.pltl li.turn time{color:#F2A37B}.pltl time.dy{font:500 14px/1.9 var(--body);color:#C8D3E2}.pltl b{font:600 18px/1.3 var(--display)}.pltl span{font:400 14px/1.5 var(--body);color:#8FA3BD}.pltl .warn{color:#F2A37B}
 .plnote{margin:8px 0 0;font:400 14px/1.6 var(--body);color:#5D6E84}
 .plkits{display:flex;gap:28px;margin:6px 0 4px}.plkits button{min-height:56px;padding:0;background:none;border:0;border-bottom:2px solid transparent;color:#8FA3BD;font:600 18px var(--display);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
 .plkits button small{font:400 11px var(--body);letter-spacing:.12em}.plkits button[aria-checked="true"]{color:var(--ink);border-color:var(--gold)}
@@ -3837,9 +3837,9 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   h+='<div class="pladd"><input type="text" id="plNew" placeholder="＋ 自己加一項，例如 借冰爪" maxlength="20" enterkeyhint="done"><button type="button" id="plAdd">加入</button></div></section>';
   // 時程
   const sc=schedOf(t);h+='<section class="pls"><div class="plh"><h3>時程</h3><label class="plgo">出發<input type="time" id="plGo" value="'+p.go+'"></label></div>';
-  if(sc&&(sc.days<=1||t.end===t.start)){const ms=mySched(t);if(ms&&!ms.multi){sc.summit=sc.go+ms.upM;sc.back=sc.summit+30+ms.dnM;sc.turn=Math.min(sc.summit+90,17*60-ms.dnM)}const dark=sc.back>17.5*60;h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>'+esc(sc.trail)+'出發</b></li><li class="pk"><time>'+hhmm(sc.summit)+'</time><b>抵達'+esc(sc.p.name)+'</b><span>單程約 '+(Math.round((sc.summit-sc.go)/30)/2)+' 小時。最晚 '+hhmm(sc.turn)+' 要到，沒到就下撤</span></li>'+
+  if(sc&&(sc.days<=1||t.end===t.start)){const ms=mySched(t);if(ms&&!ms.multi){sc.summit=sc.go+ms.upM;sc.back=sc.summit+30+ms.dnM;sc.turn=Math.min(sc.summit+90,17*60-ms.dnM)}const dark=sc.back>17.5*60;h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>'+esc(sc.trail)+'出發</b></li><li class="top"><time>'+hhmm(sc.summit)+'</time><b>抵達'+esc(sc.p.name)+'</b><span>單程約 '+(Math.round((sc.summit-sc.go)/30)/2)+' 小時。最晚 '+hhmm(sc.turn)+' 要到，沒到就下撤</span></li>'+
       '<li><time>'+hhmm(sc.back)+'</time><b>回到'+esc(sc.trail)+'</b>'+(dark?'<span class="warn">會摸黑，建議提早出發</span>':'')+'</li></ol>'}
-  else if(sc){h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>第 1 天　'+esc(sc.trail)+'出發</b>'+(sc.huts[0]?'<span>今晚住 '+esc(sc.huts[0])+'</span>':'')+'</li><li class="pk"><time>第 2 天</time><b>攻頂'+esc(sc.p.name)+'</b><span>整條路線 '+sc.km+' 公里，這趟排 '+(dDiff(t.start,t.end)+1)+' 天</span></li></ol>'}
+  else if(sc){h+='<ol class="pltl"><li><time>'+hhmm(sc.go)+'</time><b>第 1 天　'+esc(sc.trail)+'出發</b>'+(sc.huts[0]?'<span>今晚住 '+esc(sc.huts[0])+'</span>':'')+'</li><li class="top"><time class="dy">第 2 天</time><b>攻頂'+esc(sc.p.name)+'</b><span>整條路線 '+sc.km+' 公里，這趟排 '+(dDiff(t.start,t.end)+1)+' 天</span></li></ol>'}
   else h+='<p class="plnote">這座山還沒有路線資料，時間先自己抓。</p>';
   if(sc)h+='<p class="plnote">依路線距離和爬升估算，實際要看體力和天氣。</p>';
   h+='</section>';
@@ -4444,6 +4444,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.25',['修正行程時程的排版：攻頂那一行不會再變成直排']],
   ['2026.12.24',['拿掉裝備頁：打包改成行程準備清單裡的一項，勾起來就好']],
   ['2026.12.23',['排行程可以請 AI 幫你檢查這趟：一句話結論，加上最多 3 件還沒準備好的事（每人每月 5 次，要登入）']],
   ['2026.12.22',['排行程改成地圖優先：找一座山就自動畫好常走路線，直接告訴你幾點出發、幾點下山、天黑前來不來得及','只要回答哪天去、幾點出發、走幾天、幾個人、怎麼到登山口，按「排進行程」就好','多天的行程會自動分天，盡量停在山屋或營地']],
