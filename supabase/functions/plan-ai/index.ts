@@ -56,7 +56,14 @@ const SYSTEM = `你是台灣高山的行前顧問，幫使用者檢查一趟已�
 {"verdict":"可以去|要注意|不建議","summary":"一句話總結（20 字內）","missing":[{"what":"缺什麼（8 字內）","fix":"怎麼補（25 字內）"}]}
 6. 每條要短，像朋友傳訊息提醒，不要重複資料裡的數字。`;
 
-const clip = (s: unknown, n: number) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const clip = (s: unknown, n: number) => {
+  const t = String(s ?? '').replace(/\s+/g, ' ').trim();
+  if (t.length <= n) return t;
+  // 超過字數：在最後一個句讀處截斷，不留半句話
+  const cut = t.slice(0, n);
+  const i = Math.max(...['。', '；', '，', '！', '？'].map((c) => cut.lastIndexOf(c)));
+  return i >= n * 0.4 ? cut.slice(0, i) + '。' : cut.slice(0, n - 1) + '…';
+};
 
 Deno.serve(async (req) => {
   const origin = req.headers.get('Origin') || '';
@@ -103,6 +110,9 @@ Deno.serve(async (req) => {
   // 季節性規定：依出發日判斷，算好再給 AI，不讓它自己推日期
   const mo = +(String(facts['日期'] || '').match(/^\d{4}-(\d{2})/)?.[1] || 0);
   if (parks.includes('雪霸')) rules.push(mo >= 1 && mo <= 3 ? '雪霸｜這趟在雪季管理期（1/1–3/31）內：全員要會用雪地裝備，領隊要交雪攀裝備及技術自我檢查表｜已查證' : '雪霸｜這趟不在雪季管理期（1/1–3/31）內，不用提雪季規定');
+  const toMin = (v: unknown) => { const m = String(v || '').match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : NaN; };
+  const spare = toMin(facts['日落']) - toMin(facts['回到']);
+  if (spare >= 60) rules.push('時間｜這趟在日落前約 ' + Math.floor(spare / 60) + ' 小時就回到登山口，時間寬裕，不要把時間或摸黑列成缺少的東西｜已查證');
   if (parks.includes('太魯閣') && !(mo === 12 || mo <= 2)) rules.push('太魯閣｜這趟不在雪季，不用提雪季規定');
   const user = '今天：' + new Date().toISOString().slice(0, 10) + '\n規則：\n' + (rules.length ? rules.join('\n') : '（沒有已整理的規則）') + '\n\n行程資料：\n' + JSON.stringify(facts);
 
@@ -121,7 +131,7 @@ Deno.serve(async (req) => {
     const ai = {
       verdict: ['可以去', '要注意', '不建議'].includes(a.verdict) ? a.verdict : '要注意',
       summary: clip(a.summary, 40),
-      missing: (Array.isArray(a.missing) ? a.missing : []).slice(0, 3).map((x: { what?: string; fix?: string }) => ({ what: clip(x.what, 16), fix: clip(x.fix, 50) })).filter((x: { what: string }) => x.what),
+      missing: (Array.isArray(a.missing) ? a.missing : []).slice(0, 3).map((x: { what?: string; fix?: string }) => ({ what: clip(x.what, 16), fix: clip(x.fix, 60) })).filter((x: { what: string }) => x.what),
     };
     return out(200, { ok: true, ai, left: Math.max(0, LIMIT - used) });
   } catch (e) {
