@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.1.3">
+<meta name="yy-ver" content="2027.1.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -988,7 +988,7 @@ html.zz *,html.zz *::before,html.zz *::after{animation-play-state:paused!importa
 @media (prefers-reduced-motion:reduce){.app.panning .player,.app.panning .settitle,.app.panning .radio,.app.panning .hdsky,.app.panning .ctrl,.app.panning .quest,.app.panning .tabs,.app.panning .ridge{transform:none}}
 
 /* ---------- 山頭詳情 D 版 ---------- */
-.sheet.dpage{padding:0;background:#0B1626;border-top:0}
+.sheet.dpage{padding:0;border-top:0}
 .sheet.dpage .grab{display:none}
 .sheet.dpage .sx{left:max(8px,env(safe-area-inset-left,0px));right:auto;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:3;background:rgba(11,22,38,.5);color:var(--ink);border:1px solid rgba(200,211,226,.2);width:44px;height:44px}
 .dp{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(180deg,#0B1626 0%,#0E1A2E 30%,#142339 55%,#1F2F48 75%,#3A4660 88%,#8A6C5E 96%,#D69A6A 100%)}
@@ -1732,7 +1732,7 @@ body.rmon{overflow:hidden}
 .pg .pnmeta{margin:14px 0 0}.pg .pnnote{margin:10px 0 0}.pg .pnwx{margin-top:16px}.pg .plgh{margin:22px 0 0}.pg .plgs{margin-top:0}.pgd>div .pnsc{border-top:0}.pgd>div .pnsc>div:first-child{padding-top:4px}.pgd>div .pnsc>div{padding-top:4px}
 .pgn.d b{font-size:64px;letter-spacing:0}
 /* 登山計劃：跟行前頁同一片山景和玻璃 */
-.plan{background:#09131F}.plbg{position:sticky;top:0;height:0;--dk:0}.plbg i{position:absolute;left:0;right:0;top:0;height:100vh;height:100lvh;background:#09131F center top/cover no-repeat}.plbg i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,19,33,.66) 0,rgba(9,19,33,.26) 26%,rgba(9,19,33,0) 48%,rgba(9,19,33,.30) 100%),rgba(9,19,33,var(--dk))}
+.plan{--dk:0;--im:none;background:linear-gradient(rgba(9,19,33,var(--dk)),rgba(9,19,33,var(--dk))),linear-gradient(180deg,rgba(9,19,33,.66) 0,rgba(9,19,33,.26) 26%,rgba(9,19,33,0) 48%,rgba(9,19,33,.30) 100%),var(--im),#09131F;background-position:center top;background-size:cover;background-repeat:no-repeat}
 .plan>.calx{z-index:2;top:calc(var(--top) + 14px);background:rgba(20,36,64,.5);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.16)}
 .planin{position:relative;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 32px)}.tp.pg{padding:calc(var(--top) + 84px) 14px 0}
 .tph{min-height:150px;padding:0 14px;text-shadow:0 1px 3px rgba(4,9,18,.5),0 2px 22px rgba(4,9,18,.75)}.planin .tph h2{margin:8px 0 0;font:700 44px/1.28 var(--display);letter-spacing:.02em}.planin .tph h2.s{font-size:36px}.planin .tph h2.xs{font-size:28px;line-height:1.35}.tph>p:last-child{margin-top:4px;font:500 16px/1.65 var(--body)}
@@ -1749,7 +1749,25 @@ body.rmon{overflow:hidden}
 .tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.tpfix{margin-left:14px}
 .tpl{margin:12px 0 0;padding:0;list-style:none}.tpl li{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:30px;padding-bottom:16px}.tpl li:last-child{padding-bottom:4px}.tpl li::before{content:"";position:absolute;left:71px;top:10px;width:9px;height:9px;border-radius:50%;background:#DCE4EE}.tpl li:not(:last-child)::after{content:"";position:absolute;left:75px;top:22px;bottom:-7px;width:1px;background:rgba(244,193,82,.45)}.tpl li.top::before{background:#F4C152}.tpl time{font:700 17px/28px var(--display);font-variant-numeric:tabular-nums}.tpl li.top time{color:#F4C152}.tpl b{font:700 17px/28px var(--display)}.tpl span{grid-column:2;font:400 14px/22px var(--body);color:var(--sub)}.tpl .w{color:#FFD0AE}
 .pgg>.tpq{margin-top:12px;font-size:13px}
-@media (min-width:900px){.plbg i{background-position:center 30%}.plbg i::after{background:linear-gradient(90deg,rgba(9,19,33,.5),rgba(9,19,33,.66) 50%,rgba(9,19,33,.5)),rgba(9,19,33,var(--dk))}}
+@media (min-width:900px){.plan{background-image:linear-gradient(rgba(9,19,33,.6),rgba(9,19,33,.6)),linear-gradient(rgba(9,19,33,var(--dk)),rgba(9,19,33,var(--dk))),var(--im);background-position:center 30%}}
+/* 山頭頁：還沒爬是夜色，爬過了天就亮 */
+.sheet.dpage{--dk:0;--im:none;background:linear-gradient(rgba(6,14,30,var(--dk)),rgba(6,14,30,var(--dk))),linear-gradient(180deg,rgba(8,18,38,.5),rgba(8,18,38,.24) 40%,rgba(8,18,38,.5)),linear-gradient(#7484B0,#7484B0),var(--im),#09131F;background-blend-mode:normal,normal,multiply,normal,normal;background-position:center top;background-size:cover;background-repeat:no-repeat}
+.sheet.dpage.done{background-image:linear-gradient(rgba(9,19,33,var(--dk)),rgba(9,19,33,var(--dk))),linear-gradient(180deg,rgba(60,34,20,.36) 0,rgba(60,40,30,.08) 14%,rgba(14,22,36,.5) 34%,rgba(9,19,33,.42) 100%),linear-gradient(#57514A,#57514A),var(--im);background-blend-mode:normal,normal,color-dodge,normal}
+.sheet.dpage .sx{left:max(14px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 14px);width:48px;height:48px;border:0;background:rgba(20,36,64,.5);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.16)}
+.pkp.pg{padding:0 14px calc(env(safe-area-inset-bottom,0px) + 32px)}.pkh{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(env(safe-area-inset-top,0px) + 330px);box-sizing:border-box;padding:80px 14px 8px;text-shadow:0 1px 3px rgba(4,9,18,.55),0 2px 22px rgba(4,9,18,.8)}.pkp .pkh h2{margin:8px 0 0;font:700 50px/1.24 var(--display);letter-spacing:.02em}.pkp .pkh h2.s{font-size:38px}.pkp .pkh h2.xs{font-size:29px;line-height:1.35}.pkh>p:last-child{margin-top:4px;font:500 17px/1.65 var(--body);font-variant-numeric:tabular-nums}
+.pkn{display:flex;justify-content:space-between;gap:12px}.pkn small{display:block;font:400 14px/22px var(--body);color:var(--sub)}.pkn b{font:700 28px/40px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.pkn u{margin-left:4px;font:400 14px/1 var(--body);color:var(--sub);text-decoration:none}
+.pkp .tppf{margin:14px 0 6px}.pke{display:flex;justify-content:space-between;gap:12px;font:400 13px/20px var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pks{margin-top:10px!important;font:400 15px/1.67 var(--body);color:var(--sub)}.pkp .pgb{margin:18px 0 12px}.pkt{margin:-4px 0 12px!important;text-align:center;font:400 14px/1.6 var(--body);color:var(--sub)}
+.pkr2{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;box-sizing:border-box;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;text-align:left;text-decoration:none;font:500 16px/1.6 var(--body);color:#F4EFE6;cursor:pointer}.pkr2 span,.pkf summary span{flex:1;min-width:0}.pkr2 em{flex:none;font:400 14px/1.5 var(--body);color:var(--sub)}.pkr2 i{flex:none;width:8px;height:8px;margin-right:6px;border:solid #A9BCD6;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.pkr2.pkx{color:#F0B49A}
+.pkf summary{min-height:58px;font:500 16px/1.6 var(--body);color:#F4EFE6}.pgd.pkf summary em{flex:none}.pkl{padding-top:2px!important;padding-bottom:2px!important}.pkl>:first-child{border-top:0}
+.pkd{display:flex;justify-content:space-between}.pkd b{display:block;font:700 22px/32px var(--display);font-variant-numeric:tabular-nums}.pkd small{font:400 14px/22px var(--body);color:var(--sub)}.pkd .top b{color:#F4C152}
+.pkph{display:block;margin-top:14px;border-radius:18px;overflow:hidden}.pkph img{display:block;width:100%;max-height:420px;object-fit:cover}.pkq{margin-top:14px!important;font:500 17px/1.7 var(--display);color:#F4EFE6}
+.pkp #dFr{padding:0}.pkp #dFr:empty{display:none}.pkp>#dFr{padding:2px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(26,44,76,.42),rgba(10,20,40,.66));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 22px 50px rgba(0,0,0,.38)}.pkp .frpk{border-top-color:rgba(244,227,180,.13)}.pkp>#dFr .frpk{border-top:0}.pkl #dFr .frpk{border-top:1px solid rgba(244,227,180,.13)}
+.pkp .dverify{align-items:stretch;margin-top:6px;padding-bottom:14px}.pkv{display:flex;align-items:center;gap:18px}.pkv p{flex:1;font:400 15px/1.67 var(--body);color:var(--sub)}.pkv:has(.hold[hidden]){display:none}.pkp .hold{flex:none;padding:6px 0}.pkp .holdb{width:112px;height:112px;gap:5px;text-align:center}.pkp .holdb small{max-width:84px;font-size:13px;line-height:1.35;letter-spacing:.04em}
+.pkhs{padding-top:18px!important}.pkhs .dhist{margin:0;padding:0;max-width:none}.pkhs .dhist .dk{text-align:left}
+.pkf .s-sub{font-size:14px;letter-spacing:.06em;line-height:1.5}.pkf .s-foot,.pkf .rsrc,.pkf .rnote,.pkf .shcard p{font-size:13px;color:#B4C4DB}.pkf .rtc,.pkf .shcard,.pkf .rtabs button{background:rgba(6,13,26,.44)}.pkf .rtc .rtc{background:none}
+.sh .shr{position:static;grid-template-columns:34px minmax(0,1fr) 38px;justify-items:stretch;font-size:13px}.sh .shr.ax em{font-size:12px}
+.pkf>div{padding:2px 0 18px}.pkf p.s-note{margin:10px 0 0}.pkf h3.s-sub{margin:20px 0 0}.pkf p.s-foot,.pkf p.rsrc,.pkf p.rnote,.pkf .shcard p,.pkf p.offs{margin-top:10px}.pkf p.gnote{margin:10px 0 0}
+.pkf .rfold{background:rgba(6,13,26,.44)}.pkf .rfold>summary{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;width:auto;min-height:0;padding:14px;font:400 13px/1.4 var(--body);color:#B4C4DB}.pkf .rfold>summary small{font-size:13px;color:#B4C4DB}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1841,7 +1859,7 @@ body.rmon{overflow:hidden}
 
   <section class="sheet" id="sheet" aria-label="山頭資料" tabindex="-1">
     <div class="grab"></div>
-    <button class="sx" id="sx" type="button" aria-label="關閉"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+    <button class="sx" id="sx" type="button" aria-label="關閉"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
     <div id="sheetBody"></div>
   </section>
 
@@ -1856,7 +1874,6 @@ body.rmon{overflow:hidden}
       <div class="callist" id="calList"></div>
     </div>
     <div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="planT" hidden>
-      <div class="plbg" id="plBg" aria-hidden="true"><i></i></div>
       <button type="button" class="calx" id="planX" aria-label="返回"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
       <div class="planin" id="planIn"></div>
     </div>
@@ -2107,7 +2124,7 @@ function profChartB(t,cur){
     if(me)g+='<text x="'+Math.min(W-R,Math.max(L,x)).toFixed(1)+'" y="'+(y-10).toFixed(1)+'" text-anchor="'+(x>W-70?'end':x<L+40?'start':'middle')+'" font-size="11" font-weight="700" fill="#eef1ec" font-family="Noto Sans TC,PingFang TC,sans-serif">'+esc(byRank[rk]?byRank[rk].name:'')+'</text>'});
   return g+'</svg><p class="rsrc">'+(t.rstart?'從'+esc(t.rstart)+'起算，':'')+'實際步道約 <b>'+t.rkm+' km</b>、累計爬升約 <b>'+fmt(t.rup)+' m</b>'+(t.mine?'（依你的 GPS 軌跡，海拔取內政部 20 m 地形）':t.bj?'（參考健行筆記使用者軌跡〈<a href="'+esc(t.bj[1])+'" target="_blank" rel="noopener">'+esc(t.bj[0])+'</a>〉，海拔取內政部 20 m 地形，山頂對齊官方海拔；軌跡版權屬原作者，這裡只畫剖面不提供下載）'+(t.bjn?'。'+esc(t.bjn.replace(/。$/,'')):''):'（OpenStreetMap 步道＋內政部 20 m 地形計算，山頂對齊官方海拔）')+'。圓點是這條路線經過的百岳，'+(RECS[cur]?'':'')+'大點是這座山。</p>';
 }
-function routeBlock(p){
+function routeBlock(p,bare){
   const ks=PEAK_ROUTES[p.rank]||[];if(!ks.length)return'';
   const bai=p.set==='bai';
   let h='<h3 class="s-sub">路線'+(ks.length>1?'（'+ks.length+' 條）':'')+'</h3>';
@@ -2126,7 +2143,7 @@ function routeBlock(p){
   });
   if(bai)h+='<p class="rnote">兩個分級都是國家公園署的步道分級（0–6 級，越高越難）：標題旁的<b>山頭分級</b>是走最常見路線上這座山的等級；這裡的<b>這趟分級</b>是整條走法的等級，縱走通常比較高。<br>怎麼看剖面：只把各站海拔連起來，水平不按實際距離；站與站之間的小起伏沒算進去，所以爬升寫「至少」。登山口、山屋海拔為約值。</p>';
   else if(ks.some(k=>!ROUTES[k].auto))h+='<p class="rnote">怎麼看剖面：只把各站海拔連起來，水平不按實際距離；站與站之間的小起伏沒算進去。登山口與山屋海拔為約值。</p>';
-  h+='<div class="links"><a href="https://www.google.com/search?q='+encodeURIComponent('健行筆記 '+p.name)+'" target="_blank" rel="noopener">查健行筆記</a><a href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon+'" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>';
+  if(!bare)h+='<div class="links"><a href="https://www.google.com/search?q='+encodeURIComponent('健行筆記 '+p.name)+'" target="_blank" rel="noopener">查健行筆記</a><a href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon+'" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>';
   return h;
 }
 function parseTrack(s){if(typeof s!=='string')return null;const a=s.split(';').map(r=>r.split(',').map(Number)).filter(r=>r.length>=5&&r.every(isFinite));return a.length>5?a:null}
@@ -2700,7 +2717,6 @@ function heroStops(p,r,t,skm){
   raw.forEach(s=>{const k=ty(s);if(k)out.push({km:s.km,type:k,n:s.n.replace(/\s+/g,'')})});
   return out;
 }
-function heroSrc(p,r){if(r&&parseTrack(r.track))return '你的手錶軌跡';const t=mainRoute(p,r);return t&&(t.rprof||t.prof)?'步道加上內政部 20 公尺地形':'示意圖'}
 let hwRaf=0;
 function heroWalk(){cancelAnimationFrame(hwRaf);const G=[...document.querySelectorAll('.dwalk')].filter(g=>!g._p);if(!G.length)return;const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches;
   G.forEach(g=>{try{g._p=JSON.parse(g.dataset.p)}catch(e){g._p=null}g._t0=performance.now();const sv=g.ownerSVGElement;g._labs=sv?[...sv.querySelectorAll('text.dsvt.i')].map(t=>{const a=t.getAttribute('text-anchor'),x=+t.getAttribute('x');return{t,x:a==='start'?x+24:a==='end'?x-24:x,y:+t.getAttribute('y')}}):[]});
@@ -2714,50 +2730,6 @@ function heroWalk(){cancelAnimationFrame(hwRaf);const G=[...document.querySelect
       // place names step aside while he walks past them
       g._labs.forEach(l=>{const near=Math.abs(l.x-x)<46&&Math.abs(l.y-(y+12))<24;if(l.n!==near){l.n=near;l.t.style.opacity=near?'.1':''}})});
     if(L.length&&!RMx)hwRaf=requestAnimationFrame(draw)};hwRaf=requestAnimationFrame(draw)}
-function heroProfile(p,r){
-  // [km, ele] points + summit km, from: your own track → the route's real profile → a simple peak
-  let pts=null,skm=null,src='';
-  const T=r&&parseTrack(r.track);
-  if(T){pts=T.map(t=>[t[4],t[2]]);const ti=T.reduce((b,t,i)=>t[2]>T[b][2]?i:b,0);skm=T[ti][4];src='真實高低起伏：你的手錶軌跡'}
-  const t=mainRoute(p,r);
-  if(!T){
-    if(t&&t.rprof){pts=t.rprof;const s=(t.rsk||[]).find(s=>s[3]===p.rank);skm=s?s[1]:pts.reduce((b,q)=>q[1]>b[1]?q:b,pts[0])[0];src='真實高低起伏：步道＋內政部 20 公尺地形'+(t.rstart?'（從'+t.rstart+'起算）':'')}
-    else if(t&&t.prof){pts=t.prof;skm=pts.reduce((b,q)=>q[1]>b[1]?q:b,pts[0])[0];src='高低起伏：步道＋內政部 20 公尺地形'}}
-  if(!pts||pts.length<3){pts=[[0,p.h-900],[5,p.h],[10,p.h-900]];skm=5;src='示意圖'}
-  {const up=pts.filter(q=>q[0]<=skm+1e-6);if(up.length>=3)pts=up.concat(up.slice(0,-1).reverse().map(q=>[2*skm-q[0],q[1]]))}
-  const km=pts[pts.length-1][0]||1,lo=Math.min(...pts.map(q=>q[1])),hi=Math.max(p.h,...pts.map(q=>q[1]));
-  const X=k=>112+k/km*266,Y=e=>482-(e-lo)/(hi-lo||1)*150;
-  const line=pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ');
-  const sx=X(skm),sy=Y(pts.reduce((b,q)=>Math.abs(q[0]-skm)<Math.abs(b[0]-skm)?q:b,pts[0])[1]);
-  const dn=!!r,mid=skm>km*.15&&skm<km*.85;const day=dn;
-  const back=day?DPA.heroBack.replace('#1A2A44','#86A0BE').replace('#16243B','#6D88A8'):DPA.heroBack,front=day?DPA.heroFront.replace('#0C1729','#2F4A68').replace('#0E1A2E','#3A5676'):DPA.heroFront;
-
-  // stops, hiker and an animal, all standing on the profile line
-  const atX=x=>{const k=(x-112)/266*km;const q=pts.reduce((b,q)=>Math.abs(q[0]-k)<Math.abs(b[0]-k)?q:b,pts[0]);return Y(q[1])};
-  const col={wood:day?'#9A6E45':'#B98A5A',night:!day};let ic='',lab='',used=[sx];
-  const stops=heroStops(p,r,t,skm);
-  stops.forEach(s=>{const x=Math.max(16,Math.min(374,X(s.km)));if(s.type!=='sign'&&used.some(u=>Math.abs(u-x)<(s.type==='hut'?18:30)))return;used.push(x);const y=atX(x);
-    ic+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale(1.15)">'+HI[s.type](col)+'</g>';
-    lab+='<text x="'+x.toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="'+(x<60?'start':x>330?'end':'middle')+'" class="dsvt i">'+esc(s.n.length>6?s.n.slice(0,6):s.n)+'</text>'});
-  // the hiker walks the profile: trailhead → summit → back, over and over, with the height beside him
-  {const hx=Math.max(16,Math.min(374,X(0)))+20,hy=atX(hx);const step=Math.max(1,Math.ceil(pts.length/140));
-   const UP=pts.filter(q=>q[0]<=skm+1e-6),P=UP.filter((q,i)=>i%step===0||i===UP.length-1).map(q=>[+Math.max(16,Math.min(374,X(q[0]))).toFixed(1),+Y(q[1]).toFixed(1),Math.round(q[1]),+q[0].toFixed(3)]);
-   ic+='<g class="dwalk" data-p=\''+JSON.stringify(P)+'\' transform="translate('+hx.toFixed(1)+' '+hy.toFixed(1)+')"><g class="dwk-b" transform="scale(1.25)">'+HI.hiker(dn)+'</g><text class="dwk-t" x="0" y="16" text-anchor="middle">'+Math.round(pts[0][1]).toLocaleString()+' m</text></g>';used.push(hx);setTimeout(heroWalk,0)}
-  {const cand=[132,152,344,360].filter(x=>used.every(u=>Math.abs(u-x)>34));const ax=cand.length?cand.reduce((b,x)=>Math.abs(x-sx)>Math.abs(b-sx)?x:b,cand[0]):null;
-   if(ax!=null){const ay=atX(ax),f=day?'#33465E':'#C8D3E2',kind=(p.rank%2)?'deer':'pheasant',flip=ax>195?' scale(-1.2 1.2)':' scale(1.2)';
-     ic+='<g transform="translate('+ax+' '+ay.toFixed(1)+')'+flip+'" opacity="'+(day?.9:.75)+'">'+HI[kind](f)+'</g>'}}
-  let g='<svg class="dhero-s" viewBox="0 170 390 390" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="dpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5A72"/><stop offset=".55" stop-color="#22314A"/><stop offset="1" stop-color="#121F33"/></linearGradient><linearGradient id="dhf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1626" stop-opacity="0"/><stop offset="1" stop-color="#0D1829"/></linearGradient></defs>'+
-    (day?'<linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E5A8A"/><stop offset=".45" stop-color="#6E9CC6"/><stop offset=".8" stop-color="#C7D9E8"/><stop offset="1" stop-color="#F2DEC0"/></linearGradient><rect width="390" height="560" fill="url(#dsky)"/><g transform="translate(20 100)"><g class="dsun2" fill="none" stroke="#F4C152" stroke-width="2.6" stroke-linecap="round"><circle cx="315" cy="100" r="16"/><line x1="340.0" y1="100.0" x2="350.0" y2="100.0"/><line x1="332.7" y1="117.7" x2="339.7" y2="124.7"/><line x1="315.0" y1="125.0" x2="315.0" y2="135.0"/><line x1="297.3" y1="117.7" x2="290.3" y2="124.7"/><line x1="290.0" y1="100.0" x2="280.0" y2="100.0"/><line x1="297.3" y1="82.3" x2="290.3" y2="75.3"/><line x1="315.0" y1="75.0" x2="315.0" y2="65.0"/><line x1="332.7" y1="82.3" x2="339.7" y2="75.3"/></g></g><defs><radialGradient id="drayg" cx="335" cy="200" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".9"/><stop offset=".55" stop-color="#FFF4D6" stop-opacity=".25"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></radialGradient><filter id="drayf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="dhaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C8" stop-opacity="0"/><stop offset=".6" stop-color="#FFE9C8" stop-opacity=".22"/><stop offset="1" stop-color="#F6D7B0" stop-opacity=".38"/></linearGradient></defs><g class="drays" fill="url(#drayg)" filter="url(#drayf)"><polygon points="335,200 123,675 48,634" opacity="0.71"/><polygon points="335,200 23,616 -41,559" opacity="0.77"/><polygon points="335,200 -21,579 -70,527" opacity="0.77"/><polygon points="335,200 -100,486 -144,402" opacity="0.40"/><polygon points="335,200 -149,390 -167,334" opacity="0.59"/><polygon points="335,200 -178,282 -184,236" opacity="0.45"/><polygon points="335,200 -184,223 -180,128" opacity="0.69"/></g>'+'<g class="dcl" style="--d:40s;--o:-12s" opacity=".75" fill="#F4F8FC"><ellipse cx="345" cy="318" rx="44" ry="8"/><circle cx="330" cy="311" r="10"/><circle cx="349" cy="304" r="14"/><circle cx="367" cy="312" r="9"/></g>'
-     :'<g fill="#E6EDF6">'+DPA.stars+'</g>')+back+(day?'<rect x="0" y="300" width="390" height="260" fill="url(#dhaze)"/>':'')+
-    (day?'<linearGradient id="dpkd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8E2EC"/><stop offset=".35" stop-color="#93AAC2"/><stop offset="1" stop-color="#4A6482"/></linearGradient>':'')+'<polygon points="0,560 0,'+Y(pts[0][1]).toFixed(1)+' '+X(0).toFixed(1)+','+Y(pts[0][1]).toFixed(1)+' '+line+' 390,'+Y(pts[pts.length-1][1]).toFixed(1)+' 390,560" fill="url(#'+(day?'dpkd':'dpk')+')"/>'+
-    '<polyline points="'+line+'" fill="none" stroke="'+(dn?'#F4C152':'#A9C3E6')+'" stroke-opacity=".65" stroke-width="1.4" stroke-linejoin="round"/>'+front+
-    (day?'':'<rect x="0" y="480" width="390" height="80" fill="url(#dhf)"/>')+
-    (dn?'<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="22" fill="#F4C152" opacity=".16"/><path transform="translate('+sx.toFixed(1)+' '+sy.toFixed(1)+')" d="M0 -15 L2.6 -2.6 L15 0 L2.6 2.6 L0 15 L-2.6 2.6 L-15 0 L-2.6 -2.6 Z" fill="#F4C152"/>'
-       :'<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="7" fill="#0B1626" stroke="#A9C3E6" stroke-width="2"/>')+
-    ic+lab+(day?'<rect x="0" y="170" width="390" height="390" fill="url(#dhaze)" opacity=".45"/><g class="dmotes" fill="#FFF6DE"><circle class="dmote" cx="250" cy="196" r="0.7" fill-opacity="0.69" style="--d:4.8s;--o:-0.8s"/><circle class="dmote" cx="280" cy="268" r="0.8" fill-opacity="0.88" style="--d:5.2s;--o:-4.1s"/><circle class="dmote" cx="236" cy="173" r="1.5" fill-opacity="0.46" style="--d:6.9s;--o:-2.3s"/><circle class="dmote" cx="309" cy="215" r="0.7" fill-opacity="0.50" style="--d:4.3s;--o:-4.9s"/><circle class="dmote" cx="88" cy="263" r="1.5" fill-opacity="0.54" style="--d:4.2s;--o:-4.9s"/><circle class="dmote" cx="168" cy="331" r="1.0" fill-opacity="0.61" style="--d:3.7s;--o:-1.5s"/><circle class="dmote" cx="194" cy="283" r="1.2" fill-opacity="0.78" style="--d:4.5s;--o:-3.5s"/><circle class="dmote" cx="323" cy="222" r="0.7" fill-opacity="0.69" style="--d:6.8s;--o:-0.7s"/><circle class="dmote" cx="216" cy="190" r="1.0" fill-opacity="0.54" style="--d:4.4s;--o:-3.1s"/><circle class="dmote" cx="149" cy="473" r="1.5" fill-opacity="0.78" style="--d:4.5s;--o:-1.8s"/><circle class="dmote" cx="238" cy="238" r="0.8" fill-opacity="0.85" style="--d:4.4s;--o:-5.5s"/><circle class="dmote" cx="148" cy="348" r="0.8" fill-opacity="0.52" style="--d:6.2s;--o:-3.8s"/><circle class="dmote" cx="94" cy="393" r="1.0" fill-opacity="0.44" style="--d:3.2s;--o:-5.9s"/><circle class="dmote" cx="133" cy="319" r="0.7" fill-opacity="0.76" style="--d:4.4s;--o:-1.5s"/><circle class="dmote" cx="165" cy="423" r="1.5" fill-opacity="0.37" style="--d:5.0s;--o:-5.0s"/><circle class="dmote" cx="262" cy="204" r="0.7" fill-opacity="0.70" style="--d:6.2s;--o:-0.6s"/><circle class="dmote" cx="216" cy="354" r="1.0" fill-opacity="0.51" style="--d:4.8s;--o:-6.0s"/><circle class="dmote" cx="150" cy="281" r="1.5" fill-opacity="0.52" style="--d:4.1s;--o:-2.8s"/><circle class="dmote" cx="119" cy="514" r="1.2" fill-opacity="0.88" style="--d:5.5s;--o:-3.0s"/><circle class="dmote" cx="251" cy="332" r="0.8" fill-opacity="0.63" style="--d:5.2s;--o:-3.0s"/><circle class="dmote" cx="289" cy="198" r="0.8" fill-opacity="0.73" style="--d:5.7s;--o:-4.6s"/><circle class="dmote" cx="170" cy="215" r="0.8" fill-opacity="0.81" style="--d:4.1s;--o:-5.9s"/><circle class="dmote" cx="234" cy="320" r="0.6" fill-opacity="0.61" style="--d:6.1s;--o:-2.0s"/><circle class="dmote" cx="236" cy="284" r="1.2" fill-opacity="0.71" style="--d:6.2s;--o:-2.1s"/><circle class="dmote" cx="57" cy="211" r="1.0" fill-opacity="0.54" style="--d:6.4s;--o:-5.2s"/><circle class="dmote" cx="188" cy="380" r="0.8" fill-opacity="0.87" style="--d:4.9s;--o:-4.1s"/><circle class="dmote" cx="27" cy="216" r="0.7" fill-opacity="0.69" style="--d:6.7s;--o:-3.1s"/><circle class="dmote" cx="29" cy="450" r="1.2" fill-opacity="0.78" style="--d:5.5s;--o:-4.3s"/><circle class="dmote" cx="315" cy="225" r="1.0" fill-opacity="0.69" style="--d:3.7s;--o:-4.6s"/><circle class="dmote" cx="242" cy="206" r="1.0" fill-opacity="0.89" style="--d:3.7s;--o:-5.4s"/><circle class="dmote" cx="273" cy="181" r="1.0" fill-opacity="0.46" style="--d:3.1s;--o:-2.8s"/><circle class="dmote" cx="167" cy="239" r="1.2" fill-opacity="0.46" style="--d:5.9s;--o:-2.2s"/><circle class="dmote" cx="54" cy="294" r="0.6" fill-opacity="0.65" style="--d:4.2s;--o:-1.8s"/><circle class="dmote" cx="222" cy="279" r="0.7" fill-opacity="0.58" style="--d:6.3s;--o:-3.9s"/><circle class="dmote" cx="233" cy="334" r="1.2" fill-opacity="0.56" style="--d:4.9s;--o:-1.2s"/><circle class="dmote" cx="295" cy="262" r="1.5" fill-opacity="0.35" style="--d:3.4s;--o:-3.4s"/><circle class="dmote" cx="175" cy="413" r="1.5" fill-opacity="0.83" style="--d:5.3s;--o:-2.6s"/><circle class="dmote" cx="123" cy="218" r="1.0" fill-opacity="0.88" style="--d:6.7s;--o:-3.6s"/><circle class="dmote" cx="145" cy="308" r="0.8" fill-opacity="0.87" style="--d:4.2s;--o:-5.6s"/><circle class="dmote" cx="299" cy="270" r="1.5" fill-opacity="0.69" style="--d:4.8s;--o:-1.8s"/><circle class="dmote" cx="310" cy="209" r="0.8" fill-opacity="0.48" style="--d:4.9s;--o:-0.2s"/><circle class="dmote" cx="120" cy="175" r="1.5" fill-opacity="0.89" style="--d:4.2s;--o:-3.6s"/><circle class="dmote" cx="128" cy="237" r="1.2" fill-opacity="0.83" style="--d:6.6s;--o:-0.1s"/><circle class="dmote" cx="281" cy="247" r="1.5" fill-opacity="0.53" style="--d:4.2s;--o:-3.2s"/><circle class="dmote" cx="165" cy="316" r="1.5" fill-opacity="0.80" style="--d:3.5s;--o:-0.0s"/><circle class="dmote" cx="95" cy="228" r="0.6" fill-opacity="0.84" style="--d:5.2s;--o:-0.1s"/><circle class="dmote" cx="44" cy="359" r="1.2" fill-opacity="0.73" style="--d:6.8s;--o:-3.9s"/><circle class="dmote" cx="126" cy="226" r="1.5" fill-opacity="0.46" style="--d:4.2s;--o:-5.0s"/><circle class="dmote" cx="288" cy="195" r="1.5" fill-opacity="0.78" style="--d:5.3s;--o:-3.9s"/><circle class="dmote" cx="171" cy="331" r="0.7" fill-opacity="0.61" style="--d:5.2s;--o:-3.0s"/><circle class="dmote" cx="241" cy="320" r="1.2" fill-opacity="0.65" style="--d:3.2s;--o:-4.4s"/><circle class="dmote" cx="267" cy="308" r="0.6" fill-opacity="0.71" style="--d:3.1s;--o:-4.3s"/><circle class="dmote" cx="188" cy="463" r="0.6" fill-opacity="0.47" style="--d:5.6s;--o:-5.7s"/><circle class="dmote" cx="154" cy="446" r="0.8" fill-opacity="0.74" style="--d:4.8s;--o:-1.1s"/><circle class="dmote" cx="240" cy="195" r="0.6" fill-opacity="0.69" style="--d:3.2s;--o:-0.6s"/><circle class="dmote" cx="246" cy="348" r="0.6" fill-opacity="0.66" style="--d:3.5s;--o:-2.4s"/><circle class="dmote" cx="217" cy="443" r="0.6" fill-opacity="0.52" style="--d:5.4s;--o:-2.9s"/><circle class="dmote" cx="4" cy="417" r="0.6" fill-opacity="0.43" style="--d:4.2s;--o:-3.4s"/><circle class="dmote" cx="113" cy="389" r="1.2" fill-opacity="0.65" style="--d:3.9s;--o:-0.4s"/><circle class="dmote" cx="221" cy="188" r="0.8" fill-opacity="0.63" style="--d:3.5s;--o:-1.4s"/><circle class="dmote" cx="166" cy="207" r="0.7" fill-opacity="0.42" style="--d:3.1s;--o:-2.0s"/><circle class="dmote" cx="218" cy="420" r="0.6" fill-opacity="0.63" style="--d:4.8s;--o:-2.3s"/><circle class="dmote" cx="275" cy="222" r="1.2" fill-opacity="0.75" style="--d:3.2s;--o:-0.9s"/><circle class="dmote" cx="272" cy="290" r="1.5" fill-opacity="0.62" style="--d:3.8s;--o:-4.2s"/><circle class="dmote" cx="165" cy="182" r="0.8" fill-opacity="0.53" style="--d:5.5s;--o:-2.1s"/><circle class="dmote" cx="231" cy="340" r="0.8" fill-opacity="0.71" style="--d:6.2s;--o:-2.6s"/><circle class="dmote" cx="88" cy="272" r="1.5" fill-opacity="0.45" style="--d:3.3s;--o:-0.2s"/><circle class="dmote" cx="272" cy="271" r="1.0" fill-opacity="0.84" style="--d:4.9s;--o:-4.6s"/><circle class="dmote" cx="316" cy="209" r="1.2" fill-opacity="0.86" style="--d:4.3s;--o:-2.8s"/><circle class="dmote" cx="239" cy="216" r="0.6" fill-opacity="0.56" style="--d:4.5s;--o:-5.3s"/><circle class="dmote" cx="276" cy="256" r="0.8" fill-opacity="0.80" style="--d:6.0s;--o:-4.0s"/></g>':'')+
-    '</svg>';
-  return g;
-}
 // clouds: puffy shapes built from overlapping circles, a soft top-lit gradient and only a slight edge blur
 let dCloudId=0;
 function dClouds(seed,n,h,day,top){let r=seed*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const id='dc'+(++dCloudId);
@@ -2769,12 +2741,6 @@ function dClouds(seed,n,h,day,top){let r=seed*9301+49297;const rnd=()=>(r=(r*930
     g+='<g class="dcl" style="--d:'+(26+rnd()*20).toFixed(0)+'s;--o:-'+(rnd()*20).toFixed(1)+'s" opacity="'+(al*(.65+rnd()*.35)).toFixed(2)+'" fill="url(#'+id+'g)" filter="url(#'+id+'f)">'+cs+'</g>'}
   return g+'</svg>'}
 function dMist(seed,day){return '<div class="dmist'+(day?' day':'')+'" aria-hidden="true">'+dClouds(seed,day?5:4,day?70:120,day,day?0:14)+'</div>'}
-function edName(n){const m=String(n).match(/^(.+?)(大山|主山|主峰|[東西南北]峰|山|峰|尖)$/);let a=m?m[1]:n,b=m?m[2]:'';
-  if(String(n).length<=3||a.length<2){a=n;b=''}
-  else if(a.length>3&&!b){b=a.slice(3);a=a.slice(0,3)}
-  return '<h2 class="dname" aria-label="'+esc(n)+'"><span class="nb">'+esc(a)+'</span>'+(b?'<span class="ns">'+esc(b)+'</span>':'')+'</h2>'}
-// a summit stamp (山頂章), like the ink stamps hikers collect: double ring, the date, the peak's name around the edge
-let stampSeq=0;
 function dStamp(p,r){const sc=r.verified==='checkin'?'#D5DDE6':r.verified==='self'?'#7F8FA6':'#F4C152';const d=(r.date||'').split('-'),dt=d.length===3?d[0]+'.'+d[1]+'.'+d[2]:'',id='stp'+(++stampSeq),nm=String(p.name);
   return '<svg class="dstamp" viewBox="0 0 120 120" role="img" aria-label="'+esc(nm)+' '+esc(dt)+' 登頂"><defs><path id="'+id+'" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/>'+
     '<filter id="'+id+'f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="'+(p.rank%9)+'"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>'+
@@ -3027,76 +2993,55 @@ function celeCard(p,r,prev,ps){
     (lines.length?'<div class="ce-lines">'+lines.map(l=>'<p><small>'+l[0]+'</small><b>'+l[1]+'</b><em>'+l[2]+'</em></p>').join('')+'</div>':'')+
     '<div class="cefoot">'+(CL.user||INAPP?'':(lgAsked(),!navigator.onLine?'<p class="celog off">有網路時再登入，把這座山存到雲端</p>':'<button type="button" class="celog" id="ceLog">登入，把這座山存到雲端 ›</button>'))+(r.verified==='checkin'&&!+r.durationMin?'<p class="cesh">下山後打開月岳，會提醒你分享・<button type="button" id="ceShare">現在分享 ›</button></p>':'<button type="button" class="celog" id="ceShare">分享這次登頂 ›</button>')+'<div class="dpair"><button type="button" class="dghost" id="ceMap">回到地圖</button><button type="button" class="dbtn" id="ceGo">看這座山</button></div></div></div>'}
 
+// 山景背景：百岳各有一張晨光，其他山用全台灣那張。圖直接當捲動容器的底，往下滑時不會動
+const peakImg=k=>'url("'+CINE_URL.replace(/cine\/2\/.*$/,'peak/1/'+(k>=1&&k<=100?k:'home')+'.webp')+'")';
 function renderDPage(p){
-  const bai=p.set==='bai',sh=p.set==='shan',r=bai?RECS[p.rank]:REC(p),st=r?'done':statusOf(p),isNext=bai&&NXT[0]&&NXT[0].rank===p.rank,t=mainRoute(p,r);
-  const xp=REC(p)?xpRec(p,REC(p)):baseXp(p),today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-  const km=t?+(t.rkm||t.km)||0:0,up=t?+(t.rup||t.gain)||0:0,days=t?(t.tm?String(t.tm).replace(/（官方）|登頂/g,'').trim():t.d+' 天'):'';
-  const huts=hutsOf(p),hut=huts[0];
-  let h='<div class="dp yytex">';
-  // hero: name, status, and the climb up to this summit
-  const d=r?(r.date||'').split('-'):null,vf=r?medalTxt(r):'';
-  h+='<div class="dhero'+(r?' day':'')+'">'+heroProfile(p,r)+'<div class="dtitle ed">'+edName(p.name)+'<div class="dmeta"><p class="dk">'+(bai?'百岳・第 '+p.rank+' 高':sh?'郊山':p.set==='oth'?'其他山頭':'小百岳・第 '+p.no+' 號')+'</p><p class="dnum">'+fmt(p.h)+'<small>m</small></p><p class="dk">海拔</p>'+
-    '</div></div></div>'+'<div class="dseam">'+(r?dStamp(p,r)+'<p class="dmedal'+(r.verified==='checkin'?' ag':r.verified==='self'?' un':'')+'">'+medalTxt(r)+'</p>'+(r.cloudNote?'<p class="dcnote">雲端驗證沒有通過：'+esc(r.cloudNote)+'。先記成補登。</p>':'')+(DBH&&!(r.hist&&r.hist.length)?'<button type="button" class="ddel" id="xDel">記錯了？刪除這筆紀錄</button>':''):'<p class="dstat2 '+(bai?st:'ok')+'"><i></i>'+(bai?ST_TXT[st]:'還沒去過')+'</p>')+'</div>'+(r&&r.hist&&r.hist.length?histList(r):'');
-  h+='<div id="dFr" data-k="'+keyOfP(p)+'"></div>';
-  // three key numbers
-  const kpi=[];
-  if(bai)kpi.push(['難度',p.grade+'<u>/ 5</u>']);else kpi.push(p.set==='oth'?['來源','OSM']:[sh?'郊山':'小百岳',sh?esc(p.route):'第 '+p.no+' 號']);
-  kpi.push([t&&t.kt==='單程'?'單程':t&&t.kt==='來回'?'來回':'路程',km?km.toFixed(1)+'<u>公里</u>':'—']);
-  kpi.push([t&&t.tm?'時間':'天數',days?esc(days).replace(/^約 ?/,''):'—']);
-  h+='<div class="s2kpi c3">'+kpi.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
-  // one sentence + one action
-  h+='<div class="dlead2">';
-  const trp=r&&hikeOf(r,p);
-  if(trp&&trp.multi)h+='<p>這是'+tripTitle(trp)+'的一段：'+(trp.days.length>1?'第 '+trp.dayN+' 天 ':'')+esc(r.summitTime||'')+' 登頂，'+(trp.days.length>1?'當天出發後 ':'出發後 ')+durTxt(trp.atDay)+'。</p><button type="button" class="dghost s-act" id="tripBtn">看整趟（'+trp.peaks.length+' 座）</button>';
-  else if(r){const bits=[];if(+r.distanceKm)bits.push('走了 '+(+r.distanceKm).toFixed(1)+' 公里');if(+r.durationMin)bits.push('花了 '+durTxt(+r.durationMin));h+='<p>'+(bits.length?'你那次'+bits.join('，')+'。':(r.date?'你在 '+esc(r.date)+' ':'你')+'登頂了這座山。')+'</p>'}
-  else h+='<p>'+(bai?reason(p):sh?'不上鎖，出發前先確認路況和交通。':'郊山暖身，不上鎖，隨時可以去。')+'</p>';
-  if(!r)h+=tripBlock(p);
-  if(r&&!isVerified(r)&&DBH)h+='<p class="dupg">這座是補登，還沒驗證。補傳當時的軌跡，或下次在山頂打卡，就升級成金章／銀章，點數多 25–50%。</p>';
-  if(r&&isVerified(r)&&DBH)h+='<p class="dagain">又爬了一次？到山頂按住打卡，或上傳這次的 GPX，會記成第 '+(1+(r.hist?r.hist.length:0)+1)+' 次。</p>';
-  if(DBH)h+='<div class="dverify"><div class="hold" id="vHold"><button type="button" class="holdb" id="vChk" aria-label="山頂打卡，按住直到金圈填滿">'+
-    '<svg class="holdr" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" class="hr0"/><circle cx="66" cy="66" r="62" class="hr1" id="vRing"/></svg>'+
-    '<b>山頂打卡</b><small id="vHint">按住</small></button></div><div class="vstep" id="vStep" aria-live="polite"></div>'+
-    '<button type="button" class="dlinkb" id="vGpx">'+(r&&isVerified(r)?'<u>上傳這次的 GPX</u>':'已經爬過？<u>上傳當時的 GPX</u>')+'</button><input type="file" id="vCam" accept="image/*" capture="environment" hidden></div>';
-  h+='</div>';
-  // route
-  h+='<section class="s2sec"><div class="s2hd"><h3>路線</h3><span>'+(t?esc(t.n):'整理中')+'</span></div>';
-  if(t){h+='<div class="drows">'+(up?'<p><b>爬升</b><span>'+fmt(Math.round(up/10)*10)+' 公尺<em>≈ 爬 '+fmt(Math.round(up/3/10)*10)+' 層樓</em></span></p>':'')+
-      (km?'<p><b>距離</b><span>'+km.toFixed(1)+' 公里<em>≈ 繞操場 '+fmt(Math.round(km*2.5))+' 圈</em></span></p>':'')+
-      (bai?'<p><b>路況</b><span>'+GRADE_SAY[p.grade]+'</span></p>':'')+
-      (()=>{const hs=(t.rsk||t.ch||[]).map(c=>c[0]).filter((n,i,a)=>/山莊|山屋/.test(n)&&a.indexOf(n)===i);return hs.length?'<p><b>山屋</b><span>'+hs.map(esc).join('、')+'</span></p>':''})()+'</div>'}
-  else h+='<p class="dsay">這座山的路線還在整理中。</p>';
-  h+='</section>';
-  // photo
-  {const ph=r&&safeUrl(r.photo);if(ph)h+='<a class="dphoto2" href="'+esc(ph)+'" target="_blank" rel="noopener" aria-label="看登頂照原圖"><img src="'+esc(ph)+'" alt="'+esc(p.name)+' 登頂照" loading="lazy" decoding="async"></a>'}
-  // your day
-  if(r&&(/^\d{1,2}:\d{2}$/.test(r.summitTime||'')||+r.distanceKm||+r.durationMin||r.note||ASSETS)){h+='<section class="s2sec"><div class="s2hd"><h3>你那天</h3><span>'+vf+'</span></div>';
-    const T=parseTrack(r.track),tm=x=>/^\d{1,2}:\d{2}$/.test(x||'')?(+x.split(':')[0])*60+(+x.split(':')[1]):null,sm=tm(r.summitTime);
-    if(sm!=null){let s0=null,e0=null,l0='出發',l1='回到登山口';const cp=(Array.isArray(r.cps)?r.cps:[]).filter(c=>tm(c.t)!=null);
-      if(cp.length>=2){s0=tm(cp[0].t);e0=tm(cp[cp.length-1].t);l0=cp[0].n||l0;l1=cp[cp.length-1].n||l1}
-      else if(T){const ti=T.reduce((b,q,i)=>{const dd=(q[0]-p.lat)**2+(q[1]-p.lon)**2,e=(T[b][0]-p.lat)**2+(T[b][1]-p.lon)**2;return dd<e?i:b},0);s0=sm-T[ti][3];e0=s0+(+r.durationMin||T[T.length-1][3])}
-      h+='<div class="dtl">'+(s0!=null?'<div><i></i><b>'+hm(s0)+'</b><span>'+esc(l0)+'</span></div>':'<div></div>')+
-        '<div class="top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0 L13.2 8.8 L22 11 L13.2 13.2 L11 22 L8.8 13.2 L0 11 L8.8 8.8 Z" fill="#F4C152"/></svg><b>'+hm(sm)+'</b><span>登頂</span></div>'+
-        (e0!=null?'<div><i></i><b>'+hm(e0)+'</b><span>'+esc(l1)+'</span></div>':'<div></div>')+'</div>'}
-    if(+r.gainM||+r.maxEle)h+='<div class="drows">'+(+r.gainM?'<p><b>爬升</b><span>'+fmt(+r.gainM)+' 公尺</span></p>':'')+(+r.maxEle?'<p><b>最高</b><span>'+fmt(Math.round(+r.maxEle))+' 公尺</span></p>':'')+'</div>';
-    if(r.note){const n=String(r.note).split(/(?<=[。！？!?])/).filter(x=>!/\d{1,2}:\d{2}/.test(x)).join('').trim();if(n)h+='<p class="dquote">「'+esc(n)+'」</p>'}
-    if(ASSETS)h+='<button type="button" class="dghost" id="upPh">'+(safeUrl(r.photo)?'換一張登頂照':'＋ 上傳登頂照')+'</button><input type="file" id="upIn" accept="image/*" hidden>';
-    h+='</section>'}
-  // full data
-  let more='<h3 class="s-sub">這座山</h3><p class="s-note">'+(bai?(p.park==='無'?'不在國家公園內':esc(p.park)+'國家公園')+'・百岳第 '+p.rank+' 高・海拔 '+fmt(p.h)+' 公尺・難度依國家公園步道分級。':p.set==='oth'?'名單外的山頭，你上傳的軌跡經過這裡。名稱、海拔和座標來自 OpenStreetMap（志工編輯，少數可能不準）'+(p.h?'・海拔約 '+fmt(p.h)+' 公尺':'')+'。':(sh?'郊山・':'小百岳第 '+p.no+' 號・')+esc(p.area||p.route)+'・海拔 '+fmt(p.h)+' 公尺。')+'</p>';
-  more+='<p class="s-note">'+(r?'':'登頂可以拿 +'+xp+' 點'+(bai?'；建議第 '+SUGGEST_LV[p.grade]+' 級以上挑戰，你現在第 '+G.lv+' 級':'')+'。')+'主視覺的高低起伏：'+esc(heroSrc(p,r))+'，畫的是從登山口到這座山頂。</p>';
-  if(!r&&isNext)more+='<h3 class="s-sub">為什麼推薦這座</h3><ul class="why">'+questWhy(p).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  if(r){const pc=paceOf(r,p),rows=[];if(+pc.shanghe)rows.push(['全程',+pc.shanghe]);if(+pc.shangheUp)rows.push(['上坡',+pc.shangheUp]);if(+pc.shangheDown)rows.push(['下坡',+pc.shangheDown]);
-    if(rows.length){const m=rows[0];more+='<div class="shcard"><div class="hd"><small>上河速度</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+'<p>'+(pc.est?'用你的手錶軌跡估算：實際時間 ÷ 標準時間（平地每小時 4 公里、上坡 300 公尺、下坡 500 公尺）。':'上河速度＝實際時間 ÷ 上河地圖的標準時間。')+'1.0 剛好等於標準，數字越低越快。</p></div>'}
-    if(+r.avgHr)more+='<p class="s-note">平均心率 '+Math.round(+r.avgHr)+' bpm'+(+r.maxHr?'・最高 '+Math.round(+r.maxHr)+' bpm':'')+'</p>';
-    if(r.note)more+='<p class="s-note">心得：'+esc(r.note)+'</p>';
-    more+=trackBlock(r);if(r.source)more+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>'}
-  if(p.set==='xiao'&&typeof XOFF!=='undefined'&&XOFF[p.no])more+='<h3 class="s-sub">官方步程</h3><p class="offs">'+esc(XOFF[p.no]).replace(/\n/g,'<br>')+'</p><p class="s-foot">來源：<a href="https://isports.sa.gov.tw/apps/TIS/TIS05/TIS0550M_02V1.aspx?PKNO='+p.no+'" target="_blank" rel="noopener">i運動資訊平台・臺灣小百岳（運動部全民運動署）</a></p>';
-  more+=routeBlock(p);
-  if(!bai)more+='<p class="s-foot">'+(sh?'名單為本地圖精選；海拔與座標取自 OpenStreetMap，少數取自 Wikidata。':'名單、海拔與座標：中文維基百科「臺灣小百岳」與 Wikidata；少數座標取自 OpenStreetMap。')+'</p>';
-  h+='<details class="dmore" open><summary>完整資料<small>路線圖、剖面、每一站</small></summary><div class="dmore-b">'+more+'</div></details>';
-  h+='<div class="dlead2">'+(r?'<button type="button" class="dbtn s-act" id="shareBtn">分享這次登頂</button>':'')+'<button type="button" class="dghost s-act tomap" id="toMap">在地圖上看</button></div><div class="s2end">'+DPA.dawn+'</div></div>';
-  return h;
-}
+  const bai=p.set==='bai',sh=p.set==='shan',oth=p.set==='oth',r=bai?RECS[p.rank]:REC(p),isNext=bai&&NXT[0]&&NXT[0].rank===p.rank,t=mainRoute(p,r),ver=r&&isVerified(r);
+  const xp=r?0:baseXp(p),half=t&&t.kt==='單程',km=t?(+(t.rkm||t.km)||0)*(half?2:1):0,up=t?+(t.rup||t.gain)||0:0,days=t?(t.tm?String(t.tm).replace(/（[^）]*）|登頂/g,'').replace(/^約 ?/,'').trim():String(t.d||'')):'';
+  const huts=t?(t.rsk||t.ch||[]).map(c=>c[0]).filter((n,i,a)=>/山莊|山屋/.test(n)&&a.indexOf(n)===i):[],kind=bai?'百岳第 '+p.rank+' 高':sh?'郊山':oth?'其他山頭':'小百岳第 '+p.no+' 號',ele=p.h?fmt(p.h)+' 公尺':'';
+  const chev='<i aria-hidden="true"></i>',row=(id,txt,sub,x)=>'<button type="button" class="pkr2'+(x||'')+'" id="'+id+'"><span>'+txt+'</span>'+(sub?'<em>'+sub+'</em>':'')+chev+'</button>',fold=(txt,sub,body,op)=>'<details class="pgd pkf"'+(op?' open':'')+'><summary><span>'+txt+'</span>'+(sub?'<em>'+sub+'</em>':'')+chev+'</summary><div>'+body+'</div></details>',link=(u,txt)=>'<a class="pkr2" href="'+u+'" target="_blank" rel="noopener"><span>'+txt+'</span>'+chev+'</a>';
+  const ic=d=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>',foot=(a,b)=>'<p class="pke"><span>'+a+'</span><span>'+b+'</span></p>';
+  let h='<div class="pg pkp"><header class="pkh"><p class="pge"><b>'+(r?'已登頂・'+MEDALN[r.verified]:kind)+'</b><span>'+(r?kind:'還沒爬過')+'</span></p><h2'+(p.name.length>9?' class="xs"':p.name.length>6?' class="s"':'')+'>'+esc(p.name)+'</h2><p>'+[r&&r.date?esc(r.date).replace(/-/g,'.'):'',ele].filter(Boolean).join('・')+'</p></header>';
+  // 路線：三個數字、起伏線、一句路況
+  const u=(v,x)=>v+'<u>'+x+'</u>',nums='<div class="pkn">'+(bai?'<div><small>難度</small><b>'+u(p.grade,'/ 5')+'</b></div>':'')+'<div><small>'+(t&&(t.kt==='來回'||half)?'來回':'路程')+'</small><b>'+(km?u(km.toFixed(1),'公里'):'—')+'</b></div>'+(days?'<div><small>'+(t.tm?'登頂時間':'常見安排')+'</small><b>'+(t.tm?esc(days).replace(/([\d.–-]+) ?(小時|分鐘)/g,'$1<u>$2</u> '):days==='0.5'?u('半','天'):u(esc(days),'天'))+'</b></div>':'')+(!bai&&up?'<div><small>爬升</small><b>'+u(fmt(Math.round(up)),'公尺')+'</b></div>':'')+'</div>',
+    pf=t&&schedProf({},{r:t,p}),head=t&&t.ch&&t.ch[0]&&t.ch[0][1],
+    guide=nums+(pf?profLine(pf)+foot(head?'登山口 '+fmt(Math.round(pf.P[0][1]))+' 公尺':'',up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':''):'')+'<p class="pks">'+(t?(bai?[{1:'路好走',2:'有一些上坡',3:'有一段陡坡',4:'路況比較險',5:'需要經驗和體力'}[p.grade],rDays(t.d)>=2?'通常要過夜':''].filter(Boolean).join('，')+'。':sh?'出發前先確認路況和交通。':oth?'':'郊山暖身，隨時可以去。')+(huts.length?'沿途有'+huts.map(esc).join('、')+'。':'')+(bai&&t.pk&&t.pk.length>1?'這條路線一趟會走 '+t.pk.length+' 座百岳。':''):'這座山的路線還在整理中。')+'</p>';
+  // 每一站和說明
+  const says='<p class="s-note">'+(bai?(p.park==='無'?'不在國家公園內':esc(p.park)+'國家公園')+'。難度依國家公園步道分級。':oth?'名單外的山頭，你上傳的軌跡經過這裡。名稱、海拔和座標來自 OpenStreetMap（志工編輯，少數可能不準）。':esc(p.area||p.route)+'。')+(r?'':'登頂可以拿 +'+xp+' 點'+(bai?'；建議第 '+SUGGEST_LV[p.grade]+' 級以上挑戰，你現在第 '+G.lv+' 級':'')+'。')+'</p>'+
+    (!r&&isNext?'<h3 class="s-sub">為什麼推薦這座</h3><ul class="why">'+questWhy(p).map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+    (p.set==='xiao'&&typeof XOFF!=='undefined'&&XOFF[p.no]?'<h3 class="s-sub">官方步程</h3><p class="offs">'+esc(XOFF[p.no]).replace(/\n/g,'<br>')+'</p><p class="s-foot">來源：<a href="https://isports.sa.gov.tw/apps/TIS/TIS05/TIS0550M_02V1.aspx?PKNO='+p.no+'" target="_blank" rel="noopener">i運動資訊平台・臺灣小百岳（運動部全民運動署）</a></p>':'')+
+    routeBlock(p,true)+(bai||oth?'':'<p class="s-foot">'+(sh?'名單為本地圖精選；海拔與座標取自 OpenStreetMap，少數取自 Wikidata。':'名單、海拔與座標：中文維基百科「臺灣小百岳」與 Wikidata；少數座標取自 OpenStreetMap。')+'</p>');
+  // 打卡和上傳
+  const chk=!DBH?'':'<section class="pgg g2 pkc"><h3>'+(ver?'又爬了一次？':S.atTop===p.rank?'你人在山頂了':'到山頂了？')+'</h3>'+(r&&!ver?'<p>這座是補登。補傳當時的軌跡，或在山頂打卡，就升級成金章／銀章。</p>':'')+
+    '<div class="dverify"><div class="pkv"><div class="hold" id="vHold"><button type="button" class="holdb" id="vChk" aria-label="山頂打卡，按住直到金圈填滿"><svg class="holdr" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" class="hr0"/><circle cx="66" cy="66" r="62" class="hr1" id="vRing"/></svg><b>打卡</b><small id="vHint">按住</small></button></div><p>站在山頂按住，圈圈填滿後拍一張三角點，就記下來。</p></div><div class="vstep" id="vStep" aria-live="polite"></div><input type="file" id="vCam" accept="image/*" capture="environment" hidden></div>'+
+    row('vGpx',ver?'上傳這次的 GPX':r?'補傳當時的 GPX':'以前爬過，上傳 GPX')+'</section>';
+  const fr='<div id="dFr" data-k="'+keyOfP(p)+'"></div>',links=link('https://www.google.com/search?q='+encodeURIComponent('健行筆記 '+p.name),'查健行筆記')+link('https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon,'在 Google 地圖開啟');
+  if(!r){const tr=tripOf(p.rank),n=tr?dDiff(todayS(),tr.start):0;
+    h+=(S.atTop===p.rank?chk:'')+'<section class="pgg g1">'+guide+(tr?'<button type="button" class="pgb" id="tEdit">'+ic('M4 5.5h12v11H4zM4 9h12M7 3.5v3M13 3.5v3')+'看登山計劃</button><p class="pkt">'+trTxt(tr)+' 出發'+(n>0?'，還有 '+n+' 天':'')+'</p>':'<button type="button" class="pgb" id="tEdit">'+ic('M4 5.5h12v11H4zM4 9h12M7 3.5v3M13 3.5v3')+'排這座山的行程</button>')+row('toMap','在立體地圖'+(pf?'看路線':'看位置'))+'</section>'+
+      fr+(S.atTop===p.rank?'':chk)+'<section class="pgg g3 pkl">'+fold('每一站和路線說明','',says)+links+'</section>'}
+  else{
+    // 你那天：出發、登頂、下山
+    const T=parseTrack(r.track),tm=x=>/^\d{1,2}:\d{2}$/.test(x||'')?(+x.split(':')[0])*60+(+x.split(':')[1]):null,sm=tm(r.summitTime),trp=hikeOf(r,p),multi=trp&&trp.multi;let ti=-1,s0=null,e0=null,l0='出發',l1='下山';
+    if(T)ti=T.reduce((b,q,i)=>(q[0]-p.lat)**2+(q[1]-p.lon)**2<(T[b][0]-p.lat)**2+(T[b][1]-p.lon)**2?i:b,0);
+    if(sm!=null){const cp=(Array.isArray(r.cps)?r.cps:[]).filter(c=>tm(c.t)!=null);if(cp.length>=2){s0=tm(cp[0].t);e0=tm(cp[cp.length-1].t)}else if(T){s0=sm-T[ti][3];e0=s0+(+r.durationMin||T[T.length-1][3])}}
+    const days2=multi&&trp.days.length>1,k=days2?Math.round((e0-s0)/1440):0,cell=(a,b,c)=>'<div'+(c?' class="top"':'')+'><b>'+a+'</b><small>'+b+'</small></div>',mp=T&&T.length>5?{P:T.map(q=>[q[4],q[2]]),top:T[ti][4]}:pf,dist=+r.distanceKm,gain=+r.gainM,ph=safeUrl(r.photo);
+    h+='<section class="pgg g1"><div class="pgk hh"><h3>'+(T||dist||sm!=null?'你那天':'這條路線')+'</h3><span>'+(+r.durationMin?durTxt(+r.durationMin):'')+'</span></div>'+(r.cloudNote?'<p class="pgw">雲端驗證沒有通過：'+esc(r.cloudNote)+'。先記成補登。</p>':'')+
+      (sm!=null?'<div class="pkd">'+(s0!=null&&!days2?cell(hm(s0),l0):'')+cell(hm(sm),'登頂',1)+(e0!=null&&!days2?cell(hm(e0),l1):'')+'</div>':'')+
+      (multi?'<p class="pks">這是'+tripTitle(trp)+'的一段：'+(days2?'第 '+trp.dayN+' 天，當天出發後 ':'出發後 ')+durTxt(trp.atDay)+'登頂。</p>':'')+
+      (mp?profLine(mp)+foot(dist?'走了 '+dist.toFixed(1)+' 公里':T?'':'路線 '+(km?km.toFixed(1)+' 公里':''),gain?'爬升 '+fmt(gain)+' 公尺':!T&&up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':''):dist||gain?foot(dist?'走了 '+dist.toFixed(1)+' 公里':'',gain?'爬升 '+fmt(gain)+' 公尺':''):'');
+    if(ph)h+='<a class="pkph" href="'+esc(ph)+'" target="_blank" rel="noopener" aria-label="看登頂照原圖"><img src="'+esc(ph)+'" alt="'+esc(p.name)+' 登頂照" loading="lazy" decoding="async"></a>';
+    if(r.note){const n=String(r.note).split(/(?<=[。！？!?])/).filter(x=>!/\d{1,2}:\d{2}/.test(x)).join('').trim();if(n)h+='<p class="pkq">「'+esc(n)+'」</p>'}
+    h+='<button type="button" class="pgb" id="shareBtn">'+ic('M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5')+'分享這次登頂</button>'+(multi?row('tripBtn','看整趟',trp.peaks.length+' 座'):'')+(ASSETS?row('upPh',ph?'換一張登頂照':'放一張登頂照')+'<input type="file" id="upIn" accept="image/*" hidden>':'');
+    // 速度和軌跡
+    let more='',sp='';const pc=paceOf(r,p),rows=[];if(+pc.shanghe)rows.push(['全程',+pc.shanghe]);if(+pc.shangheUp)rows.push(['上坡',+pc.shangheUp]);if(+pc.shangheDown)rows.push(['下坡',+pc.shangheDown]);
+    if(rows.length){const m=rows[0];sp=shTxt(m[1]);more+='<div class="shcard"><div class="hd"><small>上河速度</small><b>'+m[1].toFixed(2)+'</b><span>'+sp+'</span></div>'+shBlock(rows)+'<p>'+(pc.est?'用你的手錶軌跡估算：實際時間 ÷ 標準時間（平地每小時 4 公里、上坡 300 公尺、下坡 500 公尺）。':'上河速度＝實際時間 ÷ 上河地圖的標準時間。')+'1.0 剛好等於標準，數字越低越快。</p></div>'}
+    if(+r.maxEle||+r.avgHr)more+='<p class="s-note">'+[+r.maxEle?'最高 '+fmt(Math.round(+r.maxEle))+' 公尺':'',+r.avgHr?'平均心率 '+Math.round(+r.avgHr)+' bpm':'',+r.maxHr?'最高 '+Math.round(+r.maxHr)+' bpm':''].filter(Boolean).join('・')+'</p>';
+    more+=trackBlock(r);if(r.note)more+='<p class="s-note">心得：'+esc(r.note)+'</p>';if(more&&r.source)more+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>';
+    if(more)h+=fold('速度和軌跡細節',sp,more);
+    h+='</section>'+(r.hist&&r.hist.length?'<section class="pgg g2 pkhs">'+histList(r)+'</section>':'')+
+      '<section class="pgg g2 pkl">'+fold('路線和每一站',bai?'難度 '+p.grade+(days?'・'+(days==='0.5'?'半天':esc(days)+(t.tm?'':' 天')):''):'',guide+says)+row('toMap','在立體地圖'+(pf?'看路線':'看位置'))+fr+'</section>'+chk+
+      '<section class="pgg g3 pkl">'+links+(DBH&&!(r.hist&&r.hist.length)?'<button type="button" class="pkr2 pkx" id="xDel"><span>記錯了，刪除這筆紀錄</span></button>':'')+'</section>'}
+  return h+'</div>'}
 
 function wireDPage(p){
   const bai=p.set==='bai',key=bai?p.rank:preOf(p.set)+p.no,r=bai?RECS[p.rank]:REC(p),xp=r?xpRec(p,r):baseXp(p);
@@ -3108,51 +3053,14 @@ function wireDPage(p){
     try{const nx=top?packAsc(metaOf(c),c.hist.map(histOf)):Object.assign({},c,{hist:h.length?h:undefined});if(top&&(MEDALV[nx.verified]||0)<(MEDALV[c.verified]||0))try{const R=JSON.parse(localStorage.getItem('yy-redo')||'[]');if(!R.includes(key))R.push(key);localStorage.setItem('yy-redo',JSON.stringify(R))}catch(e){}await DBH.doc('climbs/'+key).set(nx);undoToast('已刪除 '+dt+' 這一次',async()=>{await DBH.doc('climbs/'+key).set(bak);say('那一次回來了')},fin(a))}catch(e){say('刪除失敗，請再試一次。',true)}})}
   {const g=$('vGpx');if(g)g.onclick=()=>pickGPX(f=>importGPX(f,p))}
   wireCheckin(p,key);wireTrip(p);{const tb=$('tripBtn');if(tb)tb.onclick=()=>tripSheet(REC(p)||RECS[p.rank],p)}{const sb=$('shareBtn');if(sb)sb.onclick=()=>shareOpen(p.rank)}
-  const b=$('toMap');if(b)b.onclick=()=>{const rk=S.sel;setTab('map');requestAnimationFrame(()=>{resize();focusPeak(byRank[rk])})};
+  const b=$('toMap');if(b)b.onclick=()=>{closeSheet();setTab('map');requestAnimationFrame(()=>{resize();if(H3.on)h3Pick(p);else{focusPeak(p);let n=0;const w=()=>{if(H3.on)h3Pick(p);else if(n++<50&&S.tab==='map'&&S.sel==null&&!H3.off)setTimeout(w,200)};setTimeout(w,200)}})};
   const hb=$('dHut');if(hb)hb.onclick=()=>say(r?'看同一間山屋的山友，這個功能還在做，做好會通知你。':'先登頂這座山，就能進入這間山屋。');
 }
 function renderSheet(){
-  const p=byRank[S.sel];if(!p)return;if(p.set!=='bai'){sheet.classList.toggle('done',!!REC(p));sheet.classList.add('dpage');$('sheetBody').innerHTML=renderDPage(p);wireDPage(p);return}const st=statusOf(p),r=RECS[p.rank],sug=SUGGEST_LV[p.grade],isNext=NXT[0]&&NXT[0].rank===p.rank;
-  sheet.classList.toggle('done',st==='done');sheet.classList.add('dpage');
-  if(1){$('sheetBody').innerHTML=renderDPage(p);wireDPage(p);return}
-  let h='<div class="s-k">百岳第 '+p.rank+' 高 · '+esc(p.route)+'</div><h2 class="s-name">'+esc(p.name)+'</h2>'+
-    '<div class="s-h"><b>'+fmt(p.h)+' m</b><span class="dg">'+pips(p.grade)+'山頭分級 '+p.grade+' 級（官方）</span><span>'+(p.park==='無'?'不在國家公園內':esc(p.park)+'國家公園')+'</span></div>';
-  {const ph=r&&safeUrl(r.photo);if(ph)h+='<a class="s-photo" href="'+esc(ph)+'" target="_blank" rel="noopener" aria-label="看登頂照原圖"><img src="'+esc(ph)+'" alt="'+esc(p.name)+' 登頂照" loading="lazy" decoding="async"></a>';
-   if(r&&ASSETS)h+='<button type="button" class="s-up" id="upPh">'+(ph?'換一張登頂照':'＋ 上傳登頂照')+'</button><input type="file" id="upIn" accept="image/*" hidden>';}
-  h+='<div class="s-st"><span class="tag '+st+'">'+ST_TXT[st]+'</span><span>'+reason(p)+'</span></div>';
-  if(!r){
-    h+='<div class="facts"><div><small>建議等級</small><b>Lv '+sug+'</b></div><div><small>你的等級</small><b>Lv '+G.lv+'</b></div><div><small>登頂獎勵</small><b>+'+XP_BY_GRADE[p.grade]+' XP</b></div></div>';
-    if(isNext)h+='<h3 class="s-sub">為什麼推薦這座</h3><ul class="why">'+questWhy(p).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  }else{
-    const f=[];const add=(k,v,t)=>f.push('<div><small>'+k+'</small><b'+(t?' class="t"':'')+'>'+v+'</b></div>');
-    if(r.date)add('日期',esc(r.date));
-    if(r.style)add('型式',esc(r.style),1);
-    if(r.summitTime)add('登頂時間',esc(r.summitTime));
-    {const tq=hikeOf(r,p);if(tq&&tq.multi){add(tq.days.length>1?'當天出發後':'出發後',dur(tq.atDay));add(tq.days.length>1?'縱走':'同一趟',tq.days.length>1?tq.days.length+'<u>天</u> '+tq.peaks.length+'<u>座</u>':tq.peaks.length+'<u>座</u>');add('整趟距離',(+r.distanceKm).toFixed(1)+'<u>km</u>')}else{
-    if(+r.durationMin)add('總時間',dur(+r.durationMin));
-    if(+r.distanceKm)add('距離',(+r.distanceKm).toFixed(1)+'<u>km</u>');}}
-    if(+r.gainM)add('總爬升',fmt(+r.gainM)+'<u>m</u>');
-    if(+r.maxEle)add('最高海拔',fmt(+r.maxEle)+'<u>m</u>');
-    if(+r.avgHr)add('平均心率',Math.round(+r.avgHr)+'<u>bpm</u>');
-    if(+r.maxHr)add('最高心率',Math.round(+r.maxHr)+'<u>bpm</u>');
-    while(f.length%3)f.push('<div></div>');
-    h+='<h3 class="s-sub">登頂紀錄</h3>';
-    if(f.length)h+='<div class="facts">'+f.join('')+'</div>';
-    const pc=paceOf(r,p),rows=[];if(+pc.shanghe)rows.push(['全程',+pc.shanghe]);if(+pc.shangheUp)rows.push(['上坡',+pc.shangheUp]);if(+pc.shangheDown)rows.push(['下坡',+pc.shangheDown]);
-    if(rows.length){const m=rows[0];
-      h+='<div class="shcard"><div class="hd"><small>上河速度'+(+pc.shanghe?'':'（'+m[0]+'）')+'</small><b>'+m[1].toFixed(2)+'</b><span>'+shTxt(m[1])+'</span></div>'+shBlock(rows)+
-        '<p>'+(pc.est?'用你的手錶軌跡估算：實際時間 ÷ 標準時間（平地每小時 4 公里、上坡 300 公尺、下坡 500 公尺）。':'上河速度＝實際時間 ÷ 上河地圖的標準時間。')+'1.0 剛好等於標準，數字越低越快。</p></div>';}
-    h+=trackBlock(r);
-    if(r.note)h+='<p class="s-note">'+esc(r.note)+'</p>';
-    if(r.source)h+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>';
-  }
-  h+=routeBlock(p);
-  h+='<button type="button" class="s-act tomap" id="toMap">在地圖上看</button>';
-  $('sheetBody').innerHTML=h;
-  {const ub=$('upPh'),ui=$('upIn');if(ub&&ui){ub.onclick=()=>ui.click();ui.onchange=()=>{const f=ui.files&&ui.files[0];if(f)uploadPhoto(p.rank,f,ub)}}}
-  const b=$('toMap');if(b)b.onclick=()=>{const rk=S.sel;setTab('map');requestAnimationFrame(()=>{resize();focusPeak(byRank[rk])})};
-}
+  const p=byRank[S.sel];if(!p)return;const done=!!(p.set==='bai'?RECS[p.rank]:REC(p));sheet.classList.toggle('done',done);sheet.classList.add('dpage');
+  sheet.style.setProperty('--im',p.set==='bai'?peakImg(p.rank)+','+peakImg(0):peakImg(0));$('sheetBody').innerHTML=renderDPage(p);wireDPage(p)}
 $('sx').onclick=closeSheet;
+sheet.addEventListener('scroll',()=>sheet.style.setProperty('--dk',Math.min(.42,sheet.scrollTop/900).toFixed(2)),{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('plan').hidden)planClose();else if(!$('pick').hidden)$('pickX').click();else if(!$('cal').hidden)calClose();else if(!help.hidden)closeHelp();else closeSheet()}});
 
 /* ---------- player bar, quest card ---------- */
@@ -3956,12 +3864,9 @@ $('pickGo').onclick=async()=>{if(!PK2.sel.length)return;$('pick').hidden=true;
   calRender();say('在日曆上點出發日')};
 $('calX').onclick=calClose;$('calPrev').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);calRender()};$('calNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);calRender()};
 /* 山頭頁的行程列：點了直接打開月曆，這座山已經帶進去 */
-function tripBlock(p){
-  const t=tripOf(p.rank),T=todayS();
-  if(t){const n=dDiff(T,t.start);return '<button type="button" class="dtrow" id="tEdit"><span class="dtk">行程</span><b>'+trTxt(t)+'</b><span class="dtn">'+(n>0?'還有 <em>'+n+'</em> 天':t.end>=T?'出發中':'結束了')+'</span><i aria-hidden="true">›</i></button>'}
-  return '<button type="button" class="dtrow none" id="tEdit"><span class="dtk">行程</span><b>排進行程</b><i aria-hidden="true">›</i></button>';
-}
-function wireTrip(p){const ed=$('tEdit');if(!ed)return;ed.onclick=()=>{const t=tripOf(p.rank);closeSheet();setTimeout(()=>{calOpen(t?{trip:t}:{ranks:[p.rank]});if(!t)say('在日曆上點出發日')},200)}}
+// 有路線的山直接進立體地圖排；沒路線或沒網路就先挑日子
+function wireTrip(p){const ed=$('tEdit');if(!ed)return;ed.onclick=()=>{const t=tripOf(p.rank);if(t){planOpen(t.id);return}closeSheet();const m=navigator.onLine!==false&&(PEAK_ROUTES[p.rank]||[]).some(k=>ROUTES[k].rline||ROUTES[k].line);
+  setTimeout(()=>{if(m){mapOpen({peak:p});return}calOpen({ranks:[p.rank]});say('在日曆上點出發日')},200)}}
 /* ---------- 登山計劃：準備清單（從出發日往回推）＋時程推算＋裝備套裝 ---------- */
 const TODO0=[['申請入山入園',30],['訂交通、住宿',14],['找留守人',3],['看天氣',2],['打包',1]];
 function planOf(t){if(!t.plan)t.plan={};const p=t.plan;if(!Array.isArray(p.todo))p.todo=TODO0.map((x,i)=>({id:'d'+i,txt:x[0],days:x[1],kind:x[2]||'',done:false}));
@@ -4001,7 +3906,7 @@ let PLAN=null,planEditing=false,planNote=null,planDone=false,planAdd=false,planS
 const NOTE_PH={'申請入山入園':'例如：排雲入園 11/12 抽籤、入山證已申請（申請編號、領隊）','訂交通、住宿':'例如：台中 06:10 豐原客運 → 環山\n住 ○○山莊／民宿，電話 04-2xxx-xxxx','找留守人':'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡','看天氣':'例如：中央氣象署 山區預報、windy 連結'};
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">打開連結</a>').replace(/(?<![\d-])(0\d{1,3}-?\d{3,4}-?\d{3,4})(?![\d-])/g,'<a href="tel:$1">打電話 $1</a>').split('\n').filter(l=>/<a /.test(l)).map(l=>l.match(/<a [^>]+>[^<]+<\/a>/g).join(' ')).join(' ')}
 function planOpen(id){const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
-function planClose(){$('plan').hidden=true;PLAN=null;if(planSolo){planSolo=false;calClose()}else calRender()}
+function planClose(){$('plan').hidden=true;PLAN=null;if(planSolo){planSolo=false;calClose();if(S.sel!=null&&$('tEdit')){renderSheet();frPeak()}}else calRender()}
 const TODO_TIP={'申請入山入園':'先確認這條路線要不要申請，名額和期限每座山不一樣。','訂交通、住宿':'怎麼到登山口、前一晚住哪裡。','找留守人':'讓一個人知道你走哪條路、幾點該下山。','看天氣':'山上變天快，出發前再看一次預報。','打包':'頭燈、雨衣、保暖衣物、水和食物。'};
 const hmD=m=>(m>=1440?'隔天 ':'')+hhmm(m);
 // 傳給留守人的內容：純文字，收到的人不用裝月岳也看得懂
@@ -4013,7 +3918,7 @@ function guardText(t){const W=d=>mdTxt(d)+'（'+WK[pymd(d).getDay()]+'）',multi
 async function guardShare(t,x,save){const text=guardText(t);
   if(navigator.share)try{await navigator.share({text});if(x&&!x.done){x.done=true;save()}planRender();say('傳出去了，記得確認對方有看到。');return}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);say('計劃複製好了，貼給留守人就可以。')}catch(e){say('沒辦法複製，請再按一次。',true)}}
-function plBg(t){const w=$('plBg'),r=t.ranks.find(r=>r>=1&&r<=100)||'home';if(!w||w.dataset.k===String(r))return;w.dataset.k=r;const u=k=>CINE_URL.replace(/cine\/2\/.*$/,'peak/1/'+k+'.webp');w.firstElementChild.style.backgroundImage='url("'+u(r)+'")'+(r==='home'?'':',url("'+u('home')+'")')}
+function plBg(t){$('plan').style.setProperty('--im',peakImg(+t.ranks.find(r=>r>=1&&r<=100)||0)+','+peakImg(0))}
 function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);
   const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),isG=x=>/留守/.test(x.txt);
   const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>{const d=dueOf(t,x);return n<=0?'出發前':d<T?mdTxt(d)+' 前・該做了':d===T?'今天':mdTxt(d)+' 前'};
@@ -4059,7 +3964,7 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   $('plDate').onclick=date;
   $('plDel').onclick=()=>{if(!confirm('刪除 '+trTxt(t)+' 的行程？'))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')};
 }
-$('plan').addEventListener('scroll',()=>$('plBg').style.setProperty('--dk',Math.min(.42,$('plan').scrollTop/900).toFixed(2)),{passive:true});
+$('plan').addEventListener('scroll',()=>$('plan').style.setProperty('--dk',Math.min(.42,$('plan').scrollTop/900).toFixed(2)),{passive:true});
 $('planX').onclick=planClose;
 /* ---------- 地圖上的「＋ 記錄」：三種記錄方式 ---------- */
 {const m=$('recs'),close=()=>{m.hidden=true};
@@ -4804,6 +4709,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.1.4',['山頭頁換新：還沒爬是夜色，爬過之後同一座山會天亮','還沒爬的山可以直接「排這座山的行程」，會帶你到立體地圖並畫好路線','爬過的山最先看到你那天幾點出發、登頂、下山','每一站、速度和軌跡細節收起來，點了才展開','修正上河速度的圖疊在文字上']],
   ['2027.1.3',['「登山計劃」換成跟行前頁一樣的山景和玻璃面板，下一件該做的事放最大','可以把計劃傳給留守人：路線、時間和幾點沒消息要聯絡，一次傳出去','時程多了真實的海拔起伏，也會告訴你離日落還有多久','修正時間太趕時「最晚幾點要到」比登頂時間還早的錯誤，改成直接建議幾點前出發','修正小百岳和郊山的下山時間：以前沒有算到下山要走的路','修正重新打開後，地圖上排的路線、小百岳和郊山的行程會不見']],
   ['2027.1.2',['行程進行中時，行前頁改成提醒記錄登頂，不再催申請入山']],
   ['2027.1.1',['行前頁換新：背景是下一趟那座山的晨光，最上面只放現在該做的一件事','時間天氣、日曆、年度統計收進玻璃裡，點了才展開']],
