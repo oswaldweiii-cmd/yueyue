@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.26">
+<meta name="yy-ver" content="2026.12.27">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -28,6 +28,23 @@
 .atlls button{width:100%;min-height:48px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
 .atlls span{display:flex;align-items:baseline;gap:12px}.atlls b{font:700 17px/1.5 var(--display);color:#EEF1EC}.atlls b.z{color:#8FA3BD}.atlls small,.atlls em{font:400 13px/1.5 var(--body);font-style:normal;color:#8FA3BD}
 .atlls button:hover b{color:#F4E3B4}
+
+/* 液態玻璃：浮在地圖上的面板、搜尋、控制鈕 */
+.rmap{--glass:rgba(16,26,42,.52);--glass-hi:rgba(255,255,255,.16);--glass-edge:rgba(255,255,255,.12)}
+.rmtop{background:none;padding-top:calc(env(safe-area-inset-top) + 10px)}
+.rmx{width:44px;height:44px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 8px 24px rgba(0,0,0,.35)}
+.rmsearch{height:48px;padding:0 18px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 8px 24px rgba(0,0,0,.35)}
+.rmsearch input{height:48px;border-bottom:0;font-size:18px}
+#rmSug{left:0;right:0;top:56px;padding:6px;border-radius:22px;border-top:0;background:rgba(14,22,36,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 18px 40px rgba(0,0,0,.45)}
+#rmSug li{border-radius:14px;border-bottom:0;padding:12px 14px}#rmSug li:hover{background:rgba(255,255,255,.06)}
+.rmbar{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);padding:22px 20px 12px;border-radius:26px;background:rgba(14,22,36,.62);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 24px 60px rgba(0,0,0,.5)}
+@media (min-width:900px){.rmbar{left:20px;right:auto;bottom:20px;border-radius:26px;background:rgba(14,22,36,.62);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 24px 60px rgba(0,0,0,.5)}}
+.rmbtn .dbtn:not(:disabled){background:#F4C152;border-color:#F4C152;color:#0B1626}
+.rmap .maplibregl-ctrl-group{border-radius:22px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 8px 24px rgba(0,0,0,.35)!important}
+.rmap .maplibregl-ctrl-group button{width:40px;height:40px}.rmap .maplibregl-ctrl-group button+button{border-top:1px solid rgba(255,255,255,.08)}
+.rmap .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1) brightness(1.6)}
+.rmap .maplibregl-ctrl-attrib{background:rgba(8,18,32,.5)!important;color:#8FA3BD}.rmap .maplibregl-ctrl-attrib a{color:#B4C2D4}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.rmbar,#rmSug,.rmsearch,.rmx,.rmap .maplibregl-ctrl-group{background:rgba(14,22,36,.94)}}
 </style>
 </head>
 <body>
@@ -1527,9 +1544,9 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .rmbtn .dbtn:disabled{opacity:.35;cursor:default}
 .rmsub{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:4px}.rmsub button{min-height:44px;padding:0 4px;border:0;background:none;color:#8FA3BD;font:400 13px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .rmsub button[aria-pressed="true"]{color:var(--gold)}
-.rmpkm{display:flex;flex-direction:column;align-items:center;pointer-events:none}.rmpkm i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #F4C152;order:2}
-.rmpkm span{font:600 12px var(--display);letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;margin-bottom:2px}
-.rmap.far .rmpkm span{display:none}
+.rmpkm{display:flex;align-items:center;pointer-events:none}.rmpkm i{width:7px;height:7px;border-radius:50%;background:#EEF1EC;box-shadow:0 0 0 3px rgba(238,241,236,.16),0 0 8px rgba(0,0,0,.6)}.rmpkm b{width:12px;height:1px;margin:0 5px;background:rgba(238,241,236,.7)}.rmpkm.dn i{background:#F4C152;box-shadow:0 0 0 3px rgba(244,193,82,.22),0 0 10px rgba(244,193,82,.6)}.rmpkm.dn b{background:rgba(244,193,82,.8)}.rmpkm.dn span{color:#F9D18C}
+.rmpkm span{font:600 13px var(--display);letter-spacing:.08em;color:#F4EFE6;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);white-space:nowrap}
+.rmap.far .rmpkm span,.rmap.far .rmpkm b{display:none}
 body.rmon{overflow:hidden}
 .maplibregl-ctrl-top-right{top:calc(env(safe-area-inset-top) + 64px)!important}
 /* 行前 */
@@ -4344,6 +4361,20 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
 });
 /* ---------- 地圖排行程：找山 → 自動畫常走路線（或自己點步道）→ 時程、日落、幾天 → 三個問題 → 排進行程 ---------- */
 const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
+/* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
+function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
+  return {version:8,sources:{
+    land:{type:'vector',url:T('land'),attribution:A},
+    hs:{type:'raster-dem',url:T('terrain-rgb-v2')},
+    ct:{type:'vector',url:T('contours-v2')},
+    om:{type:'vector',url:T('v3')}},
+  layers:[
+    {id:'sea',type:'background',paint:{'background-color':'#081220'}},
+    {id:'land',type:'fill',source:'land','source-layer':'land',paint:{'fill-color':'#2A3446'}},
+    {id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:8,paint:{'fill-color':'#0E1A2C'}},
+    {id:'hs',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':['interpolate',['linear'],['zoom'],6,.85,12,.7],'hillshade-shadow-color':'#060D18','hillshade-highlight-color':'#E8D6AC','hillshade-accent-color':'#3C4A60','hillshade-illumination-direction':315}},
+    {id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['%',['to-number',['get','height']],500],0],.2,.08],'line-width':['case',['==',['%',['to-number',['get','height']],500],0],.9,.5]}},
+    {id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}}]}}
 let RM=null,TG=null,PENDROUTE=null;
 function loadRes(u,css){return new Promise((ok,no)=>{if(document.querySelector('[data-src="'+u+'"]'))return ok();const e=document.createElement(css?'link':'script');e.dataset.src=u;if(css){e.rel='stylesheet';e.href=u}else{e.src=u;e.async=true}e.onload=()=>ok();e.onerror=()=>no(new Error('載入失敗'));document.head.appendChild(e)})}
 const hvKm=(a1,o1,a2,o2)=>{const t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t,x=Math.sin(dl/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
@@ -4476,15 +4507,15 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載入失敗，請確認有網路再試一次。</p>';return}
   const after=()=>{if(o.peak)rmPick(o.peak);else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
   if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:[121.05,23.75];
-    const m=new maplibregl.Map({container:'rmMap',style:'https://api.maptiler.com/maps/hybrid/style.json?key='+MT_KEY,center:f,zoom:o.peak?12:7.2,maxPitch:75,attributionControl:{compact:true}});
+    const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:7.2,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
     m.on('load',()=>{m.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT_KEY});
       m.addSource('rmtrails',{type:'geojson',data:TG.geo});
-      m.addLayer({id:'rmosm',type:'line',source:'rmtrails',filter:['==',['get','o'],1],minzoom:9,paint:{'line-color':'#fff','line-opacity':.5,'line-dasharray':[2,1.5],'line-width':['interpolate',['linear'],['zoom'],9,.6,14,2]},layout:{'line-join':'round'}});
-      m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',filter:['!=',['get','o'],1],paint:{'line-color':'#fff','line-opacity':.8,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
-      m.addSource('rmroute',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmroute',type:'line',source:'rmroute',paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,3,14,6]},layout:{'line-cap':'round','line-join':'round'}});
+      m.addLayer({id:'rmosm',type:'line',source:'rmtrails',filter:['==',['get','o'],1],minzoom:9,paint:{'line-color':'#EDE0C2','line-opacity':.38,'line-dasharray':[2,1.5],'line-width':['interpolate',['linear'],['zoom'],9,.6,14,2]},layout:{'line-join':'round'}});
+      m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',filter:['!=',['get','o'],1],paint:{'line-color':'#EDE0C2','line-opacity':.62,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
+      m.addSource('rmroute',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmroute-c',type:'line',source:'rmroute',paint:{'line-color':'#060D18','line-opacity':.7,'line-width':['interpolate',['linear'],['zoom'],8,6,14,11],'line-blur':1.5},layout:{'line-cap':'round','line-join':'round'}});m.addLayer({id:'rmroute',type:'line',source:'rmroute',paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,3,14,6]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmwp',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmwp',type:'circle',source:'rmwp',paint:{'circle-radius':8,'circle-color':'#0B1626','circle-stroke-color':'#F4C152','circle-stroke-width':3}});
-      for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm';el.innerHTML='<i></i><span>'+esc(q.name)+'</span>';new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([q.lon,q.lat]).addTo(m)}
+      for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm'+(RECS[r]?' dn':'');el.innerHTML='<i></i><b></b><span>'+esc(q.name)+'</span>';new maplibregl.Marker({element:el,anchor:'left',offset:[-5,0]}).setLngLat([q.lon,q.lat]).addTo(m)}
       after()});
     const zc=()=>$('rmap').classList.toggle('far',m.getZoom()<9.5);m.on('zoomend',zc);zc();
     m.on('click',e=>rmTap(e.lngLat.lat,e.lngLat.lng));
@@ -4498,6 +4529,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.27',['排行程的地圖換成光影地形：用海拔算出山的明暗，不再是衛星照片；加了等高線','已經登頂的百岳在地圖上是金色','搜尋、路線資訊和地圖按鈕改成半透明的玻璃面板']],
   ['2026.12.26',['星座圖鑑：百岳分成 8 個山域，各配一隻台灣高山動物；一顆星＝一座百岳，登頂哪座就點亮哪顆星和它那段輪廓','點一顆星可以看是哪座山、登頂日期，還沒去的可以直接排行程']],
   ['2026.12.25',['修正行程時程的排版：攻頂那一行不會再變成直排']],
   ['2026.12.24',['拿掉裝備頁：打包改成行程準備清單裡的一項，勾起來就好']],
