@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.28">
+<meta name="yy-ver" content="2026.12.29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1677,6 +1677,27 @@ body.rmon{overflow:hidden}
 .rmap .rmrow{border-bottom-color:var(--pline)}.rmap .rmrow>span{color:var(--plab)}.rmap .rmrow input,.rmap .rmstep b{color:var(--pin)}
 .rmap .rmmore summary,.rmap .rmpk,.rmap .rmax,.rmap .rmdays small{color:var(--plab)}.rmap .rmdays,.rmap .rmq{border-top-color:var(--pline)}.rmap .rmdays li{border-bottom-color:var(--pline)}
 .rmap .rmsub button{color:var(--plab)}
+
+/* 面板三段高度 */
+.rmap .rmbar{transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-top:6px;max-height:min(76vh,680px)}
+.rmgrab{display:grid;place-items:center;width:100%;height:28px;margin:0 0 4px;padding:0;border:0;background:none;cursor:grab;touch-action:none;position:sticky;top:-6px;z-index:2}
+.rmgrab::before{content:'';position:absolute;inset:-14px 0 -6px}
+.rmgrab i{width:40px;height:4px;border-radius:2px;background:rgba(169,188,214,.5)}.rmgrab:focus-visible{outline:none}.rmgrab:focus-visible i{background:#F4E3B4}
+.rmsum{display:none;width:100%;min-height:48px;margin-top:8px;padding:0;align-items:center;justify-content:space-between;background:none;border:0;border-top:1px solid var(--pline);color:var(--pin);font:500 15px var(--body);cursor:pointer;text-align:left}
+.rmsum em{font-style:normal;color:#F4C152}
+.rmbar[data-h=peek] .rmsum{display:flex}
+.rmbar[data-h=peek] :is(.rmmore,.rmq,.rmai,.rmdays),.rmbar[data-h=peek]:not(.none) .rmsub{display:none}
+.rmbar[data-h=peek] .rmbtn{margin-top:6px;margin-bottom:8px}
+.rmbar[data-h=mini] :is(.rmtimes,.rmmsg,.rmmore,.rmq,.rmai,.rmdays,.rmbtn,.rmsub){display:none}
+.rmbar[data-h=mini] .rmhead b{font-size:20px}.rmbar[data-h=mini] .rmhead span{margin:4px 0 6px}
+.rmbar.none .rmbtn{display:none}
+@media (max-width:899px){.rmap .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(env(safe-area-inset-top) + 64px);left:10px;right:auto}.rmap .maplibregl-ctrl-bottom-left{display:none}}
+@media (min-width:900px){.rmap .rmbar{padding-top:22px;max-height:calc(100vh - 110px)}.rmgrab,.rmbar .rmsum{display:none!important}.rmbar[data-h] :is(.rmmore,.rmq,.rmai,.rmdays,.rmtimes,.rmmsg){display:block}.rmbar[data-h] .rmtimes{display:grid}.rmbar[data-h] .rmsub,.rmbar[data-h=peek]:not(.none) .rmsub{display:flex}.rmbar[data-h]:not(.none) .rmbtn{display:block;margin-top:18px}}
+@media (prefers-reduced-motion:reduce){.rmap .rmbar{transition:none}}
+
+.rmap.far .rmpkm i{width:4px;height:4px;box-shadow:0 0 0 1.5px rgba(238,241,236,.14)}.rmap.far .rmpkm.dn i{width:7px;height:7px;box-shadow:0 0 0 3px rgba(244,193,82,.24),0 0 10px rgba(244,193,82,.7)}
+@media (max-width:480px){.rmap .rmtimes b{font-size:23px}.rmap .rmtimes>div{padding-right:2px}.rmap .rmtimes>div+div{padding-left:9px}.rmap .rmtimes small{letter-spacing:.1em;white-space:nowrap}}
+.rmpkm em{position:absolute;left:100%;top:50%;transform:translateY(-50%);display:flex;align-items:center;font-style:normal;transition:opacity .2s}.rmpkm.lf em{left:auto;right:100%;flex-direction:row-reverse}.rmpkm.mute em{opacity:0}.rmap.far .rmpkm em{display:none}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1858,7 +1879,7 @@ body.rmon{overflow:hidden}
         <li><b>百岳名單、海拔、難度分級</b>：中文維基百科「台灣百岳列表」，分級為國家公園署 2021 年步道分級（0–6 級）。</li>
         <li><b>座標</b>：依內政部 20 m 數值地形逐座核對；偏離山頂的 39 座百岳、19 座小百岳已改用 OpenStreetMap 山頂點或地形最高點。百岳海拔是三角點高度，少數山（如志佳陽大山最高點約 3,340 m、三角點 3,287 m）的三角點不在最高處，座標以三角點為準。</li>
         <li><b>百岳路線</b>：國家公園署步道分級表、林業署；標「參考」的取自登山文章，每條附連結。實際海拔剖面依 OpenStreetMap 步道與內政部 20 m 地形計算，只在距離與官方里程或其他公開軌跡差距 25% 以內時顯示；志佳陽大山用你自己的 GPS 軌跡。</li>
-        <li><b>畫路線的步道與山屋</b>：© OpenStreetMap 貢獻者（ODbL）；海拔取自 AWS Terrain Tiles（Mapzen Terrarium）；衛星底圖 © MapTiler。</li>
+        <li><b>畫路線的步道與山屋</b>：© OpenStreetMap 貢獻者（ODbL）；海拔取自 AWS Terrain Tiles（Mapzen Terrarium）。排行程的地形圖由內政部 20 m 數值地形模型（政府資料開放授權條款第 1 版，圖磚整理：OsmHackTW）計算光影，雲海是示意，不是即時天氣；等高線與立體地形 © MapTiler。</li>
         <li><b>小百岳</b>：中文維基百科「臺灣小百岳」、Wikidata；部分座標取自 OpenStreetMap。官方步程、登山口與登頂時間：運動部全民運動署 i運動資訊平台（依其政府網站資料開放宣告註明出處）。</li>
         <li><b>郊山</b>：本地圖精選；海拔與座標取自 OpenStreetMap 與 Wikidata。</li>
         <li><b>底圖地形</b>：AWS Terrain Tiles（Terrarium，Mapzen 整理，含 SRTM 等公開高程資料），本地圖自行渲染陰影與色階。</li>
@@ -4375,20 +4396,19 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- 地圖排行程：找山 → 自動畫常走路線（或自己點步道）→ 時程、日落、幾天 → 三個問題 → 排進行程 ---------- */
 const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
 /* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
-const CINE_BB=[120.9265,23.2017,121.0869,23.3426]; // 試作區：向陽山、嘉明湖一帶，曙光雲海已預先算好
+const CINE_BB=[119.97,21.86,122.03,25.33]; // 曙光雲海：全島預先算好的地形圖磚（tools/cine/bake_all.py，內政部 20 m DTM）
+const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/cine/1/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/cine/1/')+'{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
 function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
   return {version:8,sources:{
     land:{type:'vector',url:T('land')},
-    hs:{type:'raster-dem',url:T('terrain-rgb-v2')},
     ct:{type:'vector',url:T('contours-v2')},
     om:{type:'vector',url:T('v3')},
-    cine:{type:'raster',tiles:[new URL('tiles/cine/xy/',location.href).href+'{z}/{x}/{y}.webp'],tileSize:256,minzoom:10,maxzoom:14,bounds:CINE_BB}},
+    cine:{type:'raster',tiles:[CINE_URL],tileSize:256,minzoom:6,maxzoom:13,bounds:CINE_BB}},
   layers:[
     {id:'sea',type:'background',paint:{'background-color':'#081220'}},
     {id:'land',type:'fill',source:'land','source-layer':'land',paint:{'fill-color':'#2A3446'}},
-    {id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:8,paint:{'fill-color':'#0E1A2C'}},
-    {id:'hs',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':['interpolate',['linear'],['zoom'],6,.85,12,.7],'hillshade-shadow-color':'#060D18','hillshade-highlight-color':'#E8D6AC','hillshade-accent-color':'#3C4A60','hillshade-illumination-direction':315}},
-    {id:'cine',type:'raster',source:'cine',paint:{'raster-fade-duration':0}},
+    {id:'cine',type:'raster',source:'cine',paint:{'raster-fade-duration':200}},
+    {id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:9,filter:['!=',['get','class'],'ocean'],paint:{'fill-color':'#14304A','fill-opacity':.7}},
     {id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['%',['to-number',['get','height']],500],0],.2,.08],'line-width':['case',['==',['%',['to-number',['get','height']],500],0],.9,.5]}},
     {id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}}]}}
 let RM=null,TG=null,PENDROUTE=null;
@@ -4398,17 +4418,18 @@ async function trailGraph(){if(TG)return TG;const j=await fetch('trails.json').t
   const n=j.nodes.length/3,la=new Float64Array(n),lo=new Float64Array(n),el=new Float32Array(n),adj=Array.from({length:n},()=>[]);
   const f=j.v>=2?1e-5:1;for(let i=0;i<n;i++){la[i]=j.nodes[3*i]*f;lo[i]=j.nodes[3*i+1]*f;el[i]=j.nodes[3*i+2]}
   const add=(a,b,w,c)=>{if(a===b)return;adj[a].push(b,w,w*c);adj[b].push(a,w,w*c)}; // c：找路時的偏好，百岳路線優先、OSM 其次、接點最後
-  j.lines.forEach(l=>{const sc=l.s||1,c=l.o?1.25:1;for(let i=1;i<l.ids.length;i++){const a=l.ids[i-1],b=l.ids[i];add(a,b,hvKm(la[a],lo[a],la[b],lo[b])*sc,c)}});
-  j.links.forEach(([a,b])=>add(a,b,hvKm(la[a],lo[a],la[b],lo[b]),1.6));
+  const own=new Map();j.lines.forEach(l=>{if(!l.o&&!own.has(l.n))own.set(l.n,l.ids);const sc=l.o?1.1:l.s||1,c=l.o?1.25:1; // OSM 線簡化過，彎路被拉直，和有實測里程的路線比平均短一成，補回來
+    for(let i=1;i<l.ids.length;i++){const a=l.ids[i-1],b=l.ids[i];add(a,b,hvKm(la[a],lo[a],la[b],lo[b])*sc,c)}});
+  j.links.forEach(([a,b])=>add(a,b,hvKm(la[a],lo[a],la[b],lo[b])*1.1,1.6));
   const geo={type:'FeatureCollection',features:j.lines.map(l=>({type:'Feature',properties:{o:l.o?1:0},geometry:{type:'LineString',coordinates:l.ids.map(i=>[lo[i],la[i]])}}))};
   const huts=new Map();(j.huts||[]).forEach(h=>{if(!huts.has(h[1]))huts.set(h[1],{n:h[0],hut:h[2]})});
-  TG={n,la,lo,el,adj,geo,huts};return TG}
+  TG={n,la,lo,el,adj,geo,huts,own};return TG}
 function tgNear(lat,lon,max){const g=TG;let b=-1,bd=max;for(let i=0;i<g.n;i++){if(Math.abs(g.la[i]-lat)>.02||Math.abs(g.lo[i]-lon)>.02)continue;const d=hvKm(lat,lon,g.la[i],g.lo[i]);if(d<bd){bd=d;b=i}}return b}
 function tgPath(a,b){const g=TG,dist=new Float64Array(g.n).fill(Infinity),prev=new Int32Array(g.n).fill(-1),H=[];dist[a]=0;H.push([0,a]);
   const up=i=>{while(i){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}},dn=i=>{for(;;){let m=i;const l=2*i+1,r=l+1;if(l<H.length&&H[l][0]<H[m][0])m=l;if(r<H.length&&H[r][0]<H[m][0])m=r;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}};
   while(H.length){const [d,u]=H[0];const last=H.pop();if(H.length){H[0]=last;dn(0)}if(d>dist[u])continue;if(u===b)break;const A=g.adj[u];for(let k=0;k<A.length;k+=3){const v=A[k],nd=d+A[k+2];if(nd<dist[v]){dist[v]=nd;prev[v]=u;H.push([nd,v]);up(H.length-1)}}}
   if(!isFinite(dist[b]))return null;const p=[];for(let v=b;v>=0;v=prev[v])p.push(v);return p.reverse()}
-function tgW(a,b){const A=TG.adj[a];let w=Infinity;for(let k=0;k<A.length;k+=3)if(A[k]===b&&A[k+1]<w)w=A[k+1];return isFinite(w)?w:hvKm(TG.la[a],TG.lo[a],TG.la[b],TG.lo[b])}
+function tgW(a,b){const A=TG.adj[a];let w=0;for(let k=0;k<A.length;k+=3)if(A[k]===b&&A[k+1]>w)w=A[k+1];return w?w:hvKm(TG.la[a],TG.lo[a],TG.la[b],TG.lo[b])}
 const rmStd=(h,v)=>Math.max(h,v)+Math.min(h,v)/2;
 // 走這條要多久：每一小段用 DIN 33466（平路 4 km/h、上坡 300 m/h、下坡 500 m/h），乘上你（或最慢的人）的速度
 function rmPace(){const mp=myPace();let f=mp.n?clamp(mp.all,.5,2.5):1;if(RM.slow)f*=1.2;return{f,mine:!!mp.n}}
@@ -4446,7 +4467,7 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
     else if(late){msg='這樣會摸黑下山。'+(need!=null&&need>=150?'建議 '+hm(need)+' 前出發，':'')+'或排兩天。';warn=true}
     else msg='一天可以來回，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
     RM.facts={行程:'一天來回',出發:hm(go),登頂:hm(sm),回到:hm(bk),日落:sun?hm(sun.set):null,天黑前回不來:!!late,總時數:+st.hrs.toFixed(1)};
-    h+='<div class="rmtimes"><div><small>出發</small><b>'+hm(go)+'</b></div>'+(st.ti>0&&st.ti<RM.path.length-1?'<div><small>登頂</small><b>'+hm(sm)+'</b></div>':'')+'<div><small>'+(st.oneWay?'抵達':'回到登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div><div><small>日落</small><b>'+(sun?hm(sun.set):'—')+'</b></div></div>'}
+    h+='<div class="rmtimes"><div><small>出發</small><b>'+hm(go)+'</b></div>'+(st.ti>0&&st.ti<RM.path.length-1?'<div><small>登頂</small><b>'+hm(sm)+'</b></div>':'')+'<div><small>'+(st.oneWay?'抵達':'回登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div><div><small>日落</small><b>'+(sun?hm(sun.set):'—')+'</b></div></div>'}
   else{const sp=rmSplit(st,D);const long=sp.filter(x=>x.h>9.5),lates=[];RM.facts={行程:D+' 天',每天:sp.map((x,k)=>({第幾天:k+1,出發:hm(go),到:x.to,抵達:hm(go+x.h*60),走幾小時:+x.h.toFixed(1),公里:+x.km.toFixed(1),爬升:x.up}))};
     days='<ol class="rmdays">'+sp.map((x,k)=>{const d2=new Date(dd);d2.setDate(d2.getDate()+k);const s2=sunOf(ymd(d2),TG.la[RM.path[x.b]],TG.lo[RM.path[x.b]]),end=go+x.h*60,late=s2&&end>s2.set-30;if(late)lates.push(k+1);
       return '<li><b>第 '+(k+1)+' 天</b><span>'+hm(go)+' 出發'+(x.top!=null&&k<sp.length-1?'・'+hm(go+x.top*60)+' 登頂':'')+' → '+'<em'+(late?' class="warn"':'')+'>'+hm(end)+'</em> 到'+esc(x.to)+'</span><small>'+x.km.toFixed(1)+' 公里・爬升 '+fmt(x.up)+' 公尺・走 '+(Math.round(x.h*2)/2)+' 小時</small></li>'}).join('')+'</ol>';
@@ -4456,6 +4477,7 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
   h+='<p class="rmmsg'+(warn?' warn':'')+'">'+msg+'</p>'+days;
   h+='<details class="rmmore"><summary>看高度變化'+(st.pk.length?'和經過的百岳':'')+'</summary><div class="rmpf">'+rmProfile(st)+'</div>'+(st.pk.length?'<p class="rmpk">經過百岳：'+st.pk.map(r=>esc(byRank[r].name)).join('、')+'</p>':'')+'<p class="rmpk">'+(st.pc.mine?'時間照你上傳的軌跡速度算':'時間照一般人的速度算，上傳幾次軌跡後會照你的速度')+(RM.slow?'，並放慢兩成照顧比較慢的人':'')+'。</p></details>';
   const TRS=[['car','開車'],['bus','搭車'],['tbd','還沒想']];
+  h+='<button type="button" class="rmsum" data-open="1"><span>'+(dd.getMonth()+1)+'/'+dd.getDate()+' 週'+WK[dd.getDay()]+'・'+D+' 天・'+RM.ppl+' 人</span><em>調整</em></button>';
   h+='<div class="rmq">'+
     '<label class="rmrow"><span>哪天去？</span><input type="date" id="rmDate" value="'+RM.date+'" min="'+todayS()+'"><em>'+(dd.getMonth()+1)+'/'+dd.getDate()+' 週'+WK[dd.getDay()]+'</em></label>'+
     '<label class="rmrow"><span>幾點出發？</span><input type="time" id="rmGo" value="'+RM.go+'" step="900"></label>'+
@@ -4473,40 +4495,81 @@ async function rmAsk(){if(!CL.user){say('登入後才能用 AI 檢查',true);ret
     if(error){let st=0;try{st=error.context&&error.context.status}catch(e){}if(st===429){RM.left=0;say('這個月的 5 次用完了，下個月再來',true)}else say('AI 暫時沒有回應，等一下再試',true)}
     else if(data&&data.ai){RM.ai=data.ai;RM.aiSig=sig;RM.left=data.left}}catch(e){say('AI 暫時沒有回應，等一下再試',true)}
   RM.aiBusy=false;rmDraw();setTimeout(()=>{const a=$('rmAi');if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'})},50)}
-function rmBtns(){const has=RM&&RM.path.length>1;$('rmUse').disabled=!has;$('rmUndo').hidden=!RM||!RM.wps.length;$('rmClear').hidden=!RM||!RM.wps.length}
+/* 面板三段高度：mini 只剩山名、peek 時間和結論、open 全部設定 */
+function rmSheet(h){const b=$('rmBar'),g=$('rmGrab');if(!b)return;b.dataset.h=h;b.scrollTop=0;g.setAttribute('aria-expanded',h==='open');g.setAttribute('aria-label',h==='open'?'收起設定':h==='mini'?'打開面板':'展開設定')}
+function rmSheetWire(){const g=$('rmGrab'),b=$('rmBar');let y0=null,dy=0;
+  g.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;try{g.setPointerCapture(e.pointerId)}catch(x){}b.style.transition='none'});
+  g.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;b.style.transform='translateY('+(dy<0?dy*.18:dy*.7).toFixed(1)+'px)'});
+  const end=()=>{if(y0==null)return;y0=null;b.style.transition='';b.style.transform='';const o=['mini','peek','open'],i=o.indexOf(b.dataset.h);
+    if(Math.abs(dy)<8)return;g.dataset.dr='1';setTimeout(()=>delete g.dataset.dr,60);if(Math.abs(dy)>28)rmSheet(o[Math.max(0,Math.min(2,i+(dy<0?1:-1)))])};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('click',()=>{if(g.dataset.dr)return;const h=b.dataset.h;rmSheet(h==='peek'?'open':'peek')})}
+function rmBtns(){const bar=$('rmBar');if(bar){bar.classList.toggle('none',!(RM&&RM.path.length>1));if(!(RM&&RM.path.length>1)&&bar.dataset.h==='open')rmSheet('peek')}const has=RM&&RM.path.length>1;$('rmUse').disabled=!has;$('rmUndo').hidden=!RM||!RM.wps.length;$('rmClear').hidden=!RM||!RM.wps.length}
 function rmRebuild(){RM.path=RM.wps.length?[RM.wps[0]].concat(...RM.legs.map(l=>l.slice(1))):[]}
 function rmTap(lat,lng){if(!TG)return;const i=tgNear(lat,lng,.6);if(i<0){say('這裡附近沒有步道，點地圖上的白線或虛線');return}
   if(!RM.wps.length){RM.wps.push(i);RM.name='';RM.daysSet=false;rmRebuild();rmDraw();return}
   const prev=RM.wps[RM.wps.length-1];if(prev===i)return;const leg=tgPath(prev,i);if(!leg){say('這兩點之間的步道沒有連在一起');return}
   RM.wps.push(i);RM.legs.push(leg);RM.name='';RM.daysSet=false;rmRebuild();rmDraw()}
+// 沿這條路線自己的軌跡走（里程用實測值）；來回路線取登山口到這座山較短的那一段，再原路回來
+function rmOwn(r,p){const g=TG,ids=g.own.get(r.n);if(!ids||ids.length<2)return null;const cum=[0];for(let i=1;i<ids.length;i++)cum.push(cum[i-1]+tgW(ids[i-1],ids[i]));
+  const ds=ids.map(i=>hvKm(p.lat,p.lon,g.la[i],g.lo[i])),mn=Math.min(...ds);if(mn>.35)return null;const T=cum[cum.length-1];
+  if(r.kt&&r.kt!=='來回'){const k=ds.indexOf(mn);return k>0&&k<ids.length-1?[ids.slice(0,k+1),ids.slice(k)]:null}
+  const loop=hvKm(g.la[ids[0]],g.lo[ids[0]],g.la[ids[ids.length-1]],g.lo[ids[ids.length-1]])<.6;let b=-1,bd=1e9;ds.forEach((d,i)=>{if(d>mn+.06)return;const c=loop?Math.min(cum[i],T-cum[i]):cum[i];if(c<bd){bd=c;b=i}});if(b<1&&!(loop&&b===0))return null;
+  const go=loop&&T-cum[b]<cum[b]?ids.slice(b).reverse():ids.slice(0,b+1);return go.length>1?[go,go.slice().reverse()]:null}
 // 找山：百岳有常走路線就自動畫（登山口 → 山頂，來回再走回來）
 function rmPick(p){if(!p||!TG)return;RM.wps=[];RM.legs=[];RM.daysSet=false;const top=tgNear(p.lat,p.lon,.8);
   const rs=p.rank<=100?(PEAK_ROUTES[p.rank]||[]).map(k=>ROUTES[k]).filter(x=>x.rline||x.line):[],r=rs.sort((a,b)=>(parseInt(a.d)||1)-(parseInt(b.d)||1)||(+(a.rkm||a.km)||99)-(+(b.rkm||b.km)||99))[0],L=r&&(r.rline||r.line);let ok=false;
-  if(top>=0&&L&&L.length>1){const s=tgNear(L[0][0],L[0][1],.8);const leg=s>=0?tgPath(s,top):null;
+  const own=r&&rmOwn(r,p);
+  if(own){RM.legs=own;RM.wps=[own[0][0],own[1][0],own[1][own[1].length-1]];ok=true;RM.name=p.name+(r.kt&&r.kt!=='來回'?'（'+r.n+'）':'（來回）')}
+  else if(top>=0&&L&&L.length>1){const s=tgNear(L[0][0],L[0][1],.8);const leg=s>=0?tgPath(s,top):null;
     if(leg&&leg.length>1){RM.wps=[s,top];RM.legs=[leg];const ow=r.kt&&r.kt!=='來回',e=ow?tgNear(L[L.length-1][0],L[L.length-1][1],.8):s;
       if(e>=0&&e!==top){const b=ow?tgPath(top,e):leg.slice().reverse();if(b){RM.wps.push(e);RM.legs.push(b)}}ok=true;RM.name=p.name+(ow?'（'+r.n+'）':'（來回）')}}
   if(!ok&&top>=0){RM.wps=[top];RM.name=''}
-  rmRebuild();rmDraw();
-  if(RM.map){const g=TG,c=RM.path.length?RM.path:[top];if(c.length>1&&c[0]>=0){let a=90,b=-90,cc=180,d=-180;c.forEach(i=>{a=Math.min(a,g.la[i]);b=Math.max(b,g.la[i]);cc=Math.min(cc,g.lo[i]);d=Math.max(d,g.lo[i])});RM.map.fitBounds([[cc,a],[d,b]],{pitch:$('rm3d')&&$('rm3d').getAttribute('aria-pressed')==='true'?58:0,bearing:15,padding:innerWidth>=900?{top:90,bottom:40,left:480,right:60}:{top:80,bottom:Math.round(innerHeight*.6),left:30,right:30},duration:800,maxZoom:14})}else RM.map.flyTo({center:[p.lon,p.lat],zoom:13})}
+  rmRebuild();if($('rmBar')&&$('rmBar').dataset.h!=='open')rmSheet('peek');rmDraw();
+  if($('rmBar')){rmSheet('peek');$('rmBar').scrollTop=0;$('rmBar').querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})}
+  if(RM.map){if(RM.path.length>1)rmFit();else RM.map.flyTo({center:[p.lon,p.lat],zoom:13})}
   if(!ok)say(top>=0?'這座山沒有現成路線，點地圖上的登山口當起點':'這座山附近沒有步道資料')}
+function rmPad(){return innerWidth>=900?{top:90,bottom:40,left:480,right:110}:{top:96,bottom:($('rmBar')?$('rmBar').offsetHeight:300)+40,left:36,right:84}}
+// 用路線自己的海拔在複製的鏡頭上試算，把整條路線（含山頂）放進面板上方的空間，一次飛到位；地形載入後再校正一次
+function rmFit(){const g=TG,m=RM.map,c=RM.path,tok=RM.fit=(RM.fit||0)+1,on=$('rm3d').getAttribute('aria-pressed')==='true',ex=on?1.4:0,pit=on?50:0,brg=15;
+  const st=Math.max(1,c.length>>6),P=c.filter((_,i)=>i%st===0||i===c.length-1).map(i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),Math.max(0,g.el[i]||0)*ex]);RM.path.length&&P.push((i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),(g.el[i]||0)*ex])(c.reduce((x,i)=>g.el[i]>g.el[x]?i:x,c[0])));
+  const las=P.map(q=>q[0].lat),los=P.map(q=>q[0].lng),W=m.getContainer().clientWidth,H=m.getContainer().clientHeight;
+  const solve=()=>{const pad=rmPad(),t=m.transform.clone(),w=W-pad.left-pad.right,h=H-pad.top-pad.bottom,cx=pad.left+w/2,cy=pad.top+h/2;t.pitch=pit;t.bearing=brg;if(t.setPadding)t.setPadding({top:0,bottom:0,left:0,right:0});else t.padding={top:0,bottom:0,left:0,right:0};
+    let la=(Math.min(...las)+Math.max(...las))/2,lo=(Math.min(...los)+Math.max(...los))/2,z=11,box=null;
+    const e0=on?m.transform.elevation||0:0,topE=Math.max(...P.map(q=>q[1]));
+    const zMax=Math.min(13.4,Math.log2(Math.cos(pit*Math.PI/180)*t.cameraToCenterDistance*40075016*Math.cos(la*Math.PI/180)/512/(topE+2200-e0))); // 鏡頭至少比山頂高 2 公里，不會貼到山壁
+    const see=()=>{t.zoom=z;t.center=new maplibregl.LngLat(lo,la);t.elevation=e0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;P.forEach(([l,e])=>{const q=t.locationPoint(l,{getElevationForLngLatZoom:()=>e});x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)});return box=[x0,x1,y0,y1]};
+    for(let n=0;n<24;n++){const[x0,x1,y0,y1]=see();const k=Math.min(w/Math.max(x1-x0,30),h/Math.max(y1-y0,30));z=clamp(z+clamp(Math.log2(k),-1,1)*.7,8,zMax);
+      const px=360/(512*2**z),dx=(x0+x1)/2-cx,dy=((y0+y1)/2-cy)/Math.max(.5,Math.cos(pit*Math.PI/180)),r=brg*Math.PI/180;const ex2=dx*Math.cos(r)-dy*Math.sin(r),ny=dx*Math.sin(r)+dy*Math.cos(r);lo+=ex2*px*.7;la-=ny*px*Math.cos(la*Math.PI/180)*.7}
+    see();return{center:[lo,la],zoom:z,pitch:pit,bearing:brg,freezeElevation:on}};
+  const touch=()=>{RM.fit++};['dragstart','wheel','touchstart'].forEach(e=>m.once(e,touch));
+  m.easeTo({...solve(),duration:900});
+  m.once('idle',()=>{if(RM.fit!==tok||RM.path!==c||!on)return;const v=solve(),k=m.getCenter();if(Math.abs(v.zoom-m.getZoom())>.12||Math.hypot(v.center[0]-k.lng,v.center[1]-k.lat)*2**v.zoom*512/360>24)m.easeTo({...v,duration:500})})}
+// 山名不互相壓：要去的山先排，再來是路線上的百岳，其他照高度；右邊放不下改放左邊，都放不下就只留點
+function rmLabels(){const m=RM.map;if(!m||!RM.mk||$('rmap').classList.contains('far'))return;const R0=m.getContainer().getBoundingClientRect(),W=R0.width,H=R0.height,used=[];
+  document.querySelectorAll('#rmBar,#rmQ,#rmap button').forEach(e=>{const b=e.getBoundingClientRect();if(b.width)used.push([b.left-R0.left,b.top-R0.top,b.right-R0.left,b.bottom-R0.top])});
+  const on=new Set(RM.st&&RM.path.length>1?RM.st.pk:[]),goal=($('rmQ').value||''),L=RM.mk.map(k=>({k,p:m.project([k.q.lon,k.q.lat]),w:k.q.name===goal?3:on.has(k.q.rank)?2:0})).sort((a,b)=>b.w-a.w||b.k.q.h-a.k.q.h);
+  const hit=b=>b[0]<4||b[2]>W-4||b[1]<0||b[3]>H||used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]);
+  L.forEach(({k,p})=>{const w=k.w||(k.w=k.el.querySelector('em').offsetWidth||90),r=[p.x+4,p.y-9,p.x+8+w,p.y+9],l=[p.x-8-w,p.y-9,p.x-4,p.y+9];let s=0;if(!hit(r))s=1,used.push(r);else if(!hit(l))s=2,used.push(l);k.el.classList.toggle('lf',s===2);k.el.classList.toggle('mute',!s)})}
 const rmAll=()=>[...P,...XB,...SH];
 function rmSug(){const q=$('rmQ').value.replace(/\s/g,''),ul=$('rmSug');if(!q){ul.hidden=true;return}
-  const sc=n=>n.startsWith(q)?3:n.includes(q)?2:[...q].every(c=>n.includes(c))?1:0;
+  const core=q.replace(/[峰山]$/,''),sc=n=>n.startsWith(q)?3:n.includes(q)?2:[...q].every(c=>n.includes(c))?1:core.length>1&&[...core].every(c=>n.includes(c))?.5:0; // 「合歡北峰」也找得到「北合歡山」
   const L=rmAll().map(p=>({p,s:sc(p.name)})).filter(o=>o.s).sort((a,b)=>b.s-a.s||(a.p.rank>100)-(b.p.rank>100)||a.p.rank-b.p.rank).slice(0,6);
   ul.innerHTML=L.length?L.map((o,k)=>'<li role="option" data-k="'+o.p.rank+'"><b>'+esc(o.p.name)+'</b><span>'+(o.p.rank<=100?'百岳':o.p.set==='xiao'?'小百岳':'郊山')+'・'+fmt(Math.round(o.p.h))+' m</span></li>').join(''):'<li class="none">找不到「'+esc(q)+'」</li>';ul.hidden=false}
 async function mapOpen(o){o=o||{};let ov=$('rmap');
   if(!ov){ov=document.createElement('div');ov.id='rmap';ov.className='rmap';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','排行程');
     ov.innerHTML='<div id="rmMap" class="rmmap"></div><div class="rmtop"><button type="button" class="rmx" id="rmX" aria-label="關閉">✕</button><div class="rmsearch"><input id="rmQ" type="search" placeholder="要爬哪座山？例如 志佳陽" autocomplete="off" aria-label="找山"><ul id="rmSug" role="listbox" hidden></ul></div></div>'+
-      '<div class="rmbar"><div id="rmInfo"></div><div class="rmbtn"><button type="button" class="dbtn" id="rmUse" disabled>排進行程</button></div><div class="rmsub"><button type="button" id="rmUndo" hidden>復原上一步</button><button type="button" id="rmClear" hidden>重畫</button><button type="button" id="rm3d" aria-pressed="false">立體地形</button></div></div>';
+      '<div class="rmbar" id="rmBar" data-h="peek"><button type="button" class="rmgrab" id="rmGrab" aria-expanded="false" aria-label="展開設定"><i></i></button><div id="rmInfo"></div><div class="rmbtn"><button type="button" class="dbtn" id="rmUse" disabled>排進行程</button></div><div class="rmsub"><button type="button" id="rmUndo" hidden>復原上一步</button><button type="button" id="rmClear" hidden>重畫</button><button type="button" id="rm3d" aria-pressed="false">立體地形</button></div></div>';
     document.body.appendChild(ov);
     $('rmX').onclick=mapClose;
     $('rmQ').addEventListener('input',rmSug);$('rmQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=$('rmSug').querySelector('[data-k]');if(li){e.preventDefault();li.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}}else if(e.key==='Escape')$('rmSug').hidden=true});
     $('rmQ').addEventListener('blur',()=>setTimeout(()=>{$('rmSug').hidden=true},150));
     $('rmSug').addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(!li)return;e.preventDefault();const p=rmAll().find(x=>x.rank==li.dataset.k);$('rmQ').value=p.name;$('rmSug').hidden=true;$('rmQ').blur();rmPick(p)});
+    rmSheetWire();
     $('rmUndo').onclick=()=>{RM.wps.pop();RM.legs.length=Math.max(0,RM.wps.length-1);RM.name='';RM.daysSet=false;rmRebuild();rmDraw()};
     $('rmClear').onclick=()=>{RM.wps=[];RM.legs=[];RM.name='';RM.daysSet=false;$('rmQ').value='';rmRebuild();rmDraw()};
     $('rm3d').onclick=()=>{const on=$('rm3d').getAttribute('aria-pressed')!=='true';$('rm3d').setAttribute('aria-pressed',on);try{RM.map.setTerrain(on?{source:'dem',exaggeration:1.4}:null);RM.map.easeTo({pitch:on?60:0,duration:600})}catch(e){}};
-    $('rmInfo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    $('rmInfo').addEventListener('click',e=>{if(!e.target.closest('button')&&$('rmBar').dataset.h==='mini'){rmSheet('peek');return}const b=e.target.closest('button');if(!b)return;if(b.dataset.open){rmSheet('open');return}
       if(b.dataset.st){const [k,v]=b.dataset.st.split('|');if(k==='days'){RM.days=Math.max(1,Math.min(8,RM.days+(+v)));RM.daysSet=true}else RM.ppl=Math.max(1,Math.min(30,RM.ppl+(+v)));if(RM.ppl<2)RM.slow=false;rmDraw();return}
       if(b.dataset.slow){RM.slow=b.dataset.slow==='1';rmDraw();return}
       if(b.dataset.tr){RM.tr=b.dataset.tr;rmDraw();return}
@@ -4522,8 +4585,8 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),trailGraph()])}
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載入失敗，請確認有網路再試一次。</p>';return}
   const after=()=>{if(o.peak)rmPick(o.peak);else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
-  if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:[121.05,23.75];
-    const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:7.2,maxPitch:75,attributionControl:{compact:true}});
+  if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:innerWidth>=900?[120.6,23.7]:[120.98,23.38];
+    const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:innerWidth>=900?7.4:7,pitch:40,bearing:8,minZoom:6,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
     m.on('load',()=>{m.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT_KEY});
       m.setTerrain({source:'dem',exaggeration:1.4});$('rm3d')&&$('rm3d').setAttribute('aria-pressed','true');
@@ -4533,9 +4596,11 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
       m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',filter:['!=',['get','o'],1],paint:{'line-color':'#EDE0C2','line-opacity':.62,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmroute',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmroute-c',type:'line',source:'rmroute',paint:{'line-color':'#060D18','line-opacity':.7,'line-width':['interpolate',['linear'],['zoom'],8,6,14,11],'line-blur':1.5},layout:{'line-cap':'round','line-join':'round'}});m.addLayer({id:'rmroute',type:'line',source:'rmroute',paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,3,14,6]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmwp',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmwp',type:'circle',source:'rmwp',paint:{'circle-radius':8,'circle-color':'#0B1626','circle-stroke-color':'#F4C152','circle-stroke-width':3}});
-      for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm'+(RECS[r]?' dn':'');el.innerHTML='<i></i><b></b><span>'+esc(q.name)+'</span>';new maplibregl.Marker({element:el,anchor:'left',offset:[-5,0]}).setLngLat([q.lon,q.lat]).addTo(m)}
+      for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm'+(RECS[r]?' dn':'');el.innerHTML='<i></i><em><b></b><span>'+esc(q.name)+'</span></em>';new maplibregl.Marker({element:el,anchor:'center'}).setLngLat([q.lon,q.lat]).addTo(m);(RM.mk=RM.mk||[]).push({q,el})}
+      m.on('moveend',rmLabels);m.on('idle',rmLabels);
       after()});
     const zc=()=>$('rmap').classList.toggle('far',m.getZoom()<9.5);m.on('zoomend',zc);zc();
+    let gl=0;m.on('idle',()=>{if(!m.getTerrain()||m.isMoving()||performance.now()-gl<400)return;gl=performance.now();m.fire('move')}); // 地形載入後把山名標籤對回正確高度
     m.on('click',e=>rmTap(e.lngLat.lat,e.lngLat.lng));
     m.on('mousemove',()=>{m.getCanvas().style.cursor='crosshair'})}
   else{RM.map.resize();after()}}
@@ -4547,8 +4612,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
-  ['2026.12.28',['試作：向陽山、嘉明湖一帶換成「曙光雲海」地形，稜線有晨光、谷底有雲海','排行程的地圖預設打開立體地形']],
-  ['2026.12.27',['排行程的地圖換成光影地形：用海拔算出山的明暗，不再是衛星照片；加了等高線','已經登頂的百岳在地圖上是金色','搜尋、路線資訊和地圖按鈕改成半透明的玻璃面板']],
+  ['2026.12.29',['排行程的地圖全面換新：用內政部 20 公尺地形算出全台灣的晨光、山影和雲海，一打開就是立體的','常走的步道和百岳附近，雲會自動讓開','路線資訊面板可以上拉展開、下拉收起，地圖看得更大','修正自動路線的距離：以前平均少算一成，現在改用實測里程，時間也會跟著變長、比較準','選好山之後整條路線會完整放在畫面裡，山名不再互相重疊','搜尋可以打俗名，例如「合歡北峰」','已經登頂的百岳在地圖上是金色']],
   ['2026.12.26',['星座圖鑑：百岳分成 8 個山域，各配一隻台灣高山動物；一顆星＝一座百岳，登頂哪座就點亮哪顆星和它那段輪廓','點一顆星可以看是哪座山、登頂日期，還沒去的可以直接排行程']],
   ['2026.12.25',['修正行程時程的排版：攻頂那一行不會再變成直排']],
   ['2026.12.24',['拿掉裝備頁：打包改成行程準備清單裡的一項，勾起來就好']],
