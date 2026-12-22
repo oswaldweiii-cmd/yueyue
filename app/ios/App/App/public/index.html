@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.31">
+<meta name="yy-ver" content="2027.1.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1733,6 +1733,37 @@ body.rmon{overflow:hidden}
 .app:not([data-tab="map"]) .h3c{visibility:hidden}
 @media (min-width:900px){.h3c{left:auto;right:84px;bottom:20px;width:400px}.app:not([data-tab="map"]) .h3c{visibility:visible}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.h3c{background:rgba(14,26,48,.96)}}
+
+/* 行前：液態玻璃，山景在後面 */
+#psky{background:#09131F!important;--dk:0}#psky>svg{opacity:.5}#psky::before,#psky::after{display:none}
+.pgi{position:absolute;inset:0;background:center top/cover no-repeat;opacity:0;transition:opacity .8s}.pgi.on{opacity:1}.pgi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,19,33,.66) 0,rgba(9,19,33,.26) 26%,rgba(9,19,33,0) 48%,rgba(9,19,33,.30) 100%),rgba(9,19,33,var(--dk))}
+#planView{-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:none}#planView .pin{padding:0}
+.pg{position:relative;display:flex;flex-direction:column;gap:14px;padding:0 14px 28px;color:#F4EFE6;--sub:#C6D3E7}
+.pg h1,.pg h2,.pg h3,.pg p{margin:0}
+.pgh{display:flex;flex-direction:column;min-height:300px;padding:22px 14px 0;box-sizing:border-box;text-shadow:0 1px 3px rgba(4,9,18,.5),0 2px 22px rgba(4,9,18,.75)}
+.pge{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;font:500 14px/22px var(--body)}.pge:before{content:"";width:24px;height:1px;background:#F4C152}.pge b{font-weight:500;letter-spacing:.16em;color:#F4C152}
+.pgh h1{margin-top:10px;font:700 50px/1.2 var(--display);letter-spacing:.02em}.pgh h1.s{font-size:38px}.pgh h1.xs{font-size:30px;line-height:1.35}
+.pgn{display:flex;align-items:baseline;gap:12px}.pgn b{font:700 100px/1.08 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pgn span,.pgq{font:500 18px/1.6 var(--body)}.pgq{margin-top:6px!important;color:var(--sub)}
+.pgg{position:relative;padding:22px 22px 8px;border-radius:28px;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 22px 50px rgba(0,0,0,.38)}
+.g1{background:linear-gradient(180deg,rgba(30,50,84,.48),rgba(10,20,40,.74))}.g2{background:linear-gradient(180deg,rgba(26,44,76,.42),rgba(10,20,40,.66))}.g3{background:linear-gradient(180deg,rgba(22,38,68,.36),rgba(10,20,40,.60))}
+.pgg h2{margin-top:18px;font:700 30px/1.35 var(--display)}.pgg h2:first-child{margin-top:0}.pgg h3{font:700 20px/1.6 var(--display)}.pgg>p{margin-top:4px;font:400 15px/1.7 var(--body);color:var(--sub)}.g3>p{padding-bottom:16px}
+.pgk{display:flex;align-items:center;justify-content:space-between;font:500 14px/20px var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pgk.hh{margin-bottom:8px;font-weight:400}
+.pgs{display:flex;gap:5px;margin-top:12px}.pgs i{flex:1;height:3px;border-radius:2px;background:rgba(176,202,240,.24)}.pgs .y{background:#F4C152}
+.pgb{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;margin:18px 0 16px;padding:0;border:0;border-radius:28px;background:#F4C152;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);font:700 18px/1 var(--body);color:#0B1626;cursor:pointer}.pgb:active{transform:scale(.985)}
+.pgg>p.pgw{margin:0 0 14px;padding-left:12px;border-left:2px solid #F0A070;font:500 15px/1.6 var(--body);color:#FFD0AE}
+.pgr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:6px 0;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;text-align:left;color:inherit;cursor:pointer}.pgr span{min-width:0;display:flex;align-items:baseline;gap:10px}.pgr small{flex:none;font:400 14px/22px var(--body);color:var(--sub)}.pgr b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/26px var(--display)}.pgr em{flex:none;font:400 14px/22px var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pgr em.y{font:500 14px/22px var(--display);color:#F4C152}
+.pgf{display:flex;align-items:center;gap:12px;width:100%;height:54px;margin-top:10px;padding:0 20px;border:0;border-radius:27px;background:rgba(6,13,26,.44);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);font:400 17px/1.5 var(--body);color:#DCE4EE;cursor:pointer}
+.pgt,.pgd summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0;border:0;background:none;font:500 15px/1.6 var(--body);color:#DCE4EE;list-style:none;cursor:pointer}.pgd summary::-webkit-details-marker{display:none}
+.pgd,.g3 .pgt{border-top:1px solid rgba(244,227,180,.13)}.pgt i,.pgd summary i{flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid #A9BCD6;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}.pgt[aria-expanded=true] i,.pgd[open] summary i{margin-top:4px;transform:rotate(225deg)}
+.pgd summary em{flex:1;text-align:right;font:400 14px/1.5 var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pgd>div{padding-bottom:14px}
+.pg .pnsc{margin-top:4px}.pg .pnsc small,.pg .pnwx small,.pg .pnwx b em,.pg .pnwx>div>span,.pg .pnmeta,.pg .pnnote,.pg .plgn small,.pg .plgn em,.pg .plgd small,.pg .plgm,.pg .plgh,.pg .pcwk span,.pg .pcdk{font-size:13px;letter-spacing:.02em;color:var(--sub)}.pg .pcdk,.pg .plgm.m3{color:#F4C152}.pg .pnsc b{font-size:25px}.pg .plgn b{font:700 16px/1.4 var(--display)}
+.pg .pcd{color:#F4EFE6}.pg .pcd.past{color:#8FA3BD}.pg .pchd{margin:4px 0 8px}.pg .calnav{min-width:44px;min-height:44px}.pgl{display:flex;gap:18px;padding:10px 0 14px;font:400 13px/1.5 var(--body);color:var(--sub)}.pgl .pk{margin-left:0}.pg .pcday{margin:0 0 8px}
+.pg .pyr{margin:0 0 6px -8px}.pg .pyr span{padding:10px 8px;font:500 15px var(--display);color:#F4C152}.pg .pyr button{font-size:15px;color:var(--sub)}
+.pgx{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(244,227,180,.13)}.pgx>div{padding:12px 0;border-bottom:1px solid rgba(244,227,180,.13)}.pgx>div:nth-child(even){padding-left:18px;border-left:1px solid rgba(244,227,180,.13)}.pgx small{display:block;font:400 13px/1.5 var(--body);color:var(--sub)}.pgx b{font:700 25px/1.3 var(--display);font-variant-numeric:tabular-nums}.pgx u{margin-left:5px;font:400 13px var(--body);text-decoration:none;color:var(--sub)}
+@media (max-width:899px){.app[data-tab="plan"] .player{display:none}#planView{inset:0!important}.pg{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(var(--tabs-h) + 24px)}.pgh{min-height:min(47vh,390px)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pgg{background:rgba(14,26,48,.94)}}
+.app[data-tab="plan"] .hdsky{display:none}.pgk h3{color:#F4EFE6}.pg .pyr button[aria-pressed="true"]{color:#F4C152;font-weight:700}
+.pg .pnmeta{margin:14px 0 0}.pg .pnnote{margin:10px 0 0}.pg .pnwx{margin-top:16px}.pg .plgh{margin:22px 0 0}.pg .plgs{margin-top:0}.pgd>div .pnsc{border-top:0}.pgd>div .pnsc>div:first-child{padding-top:4px}.pgd>div .pnsc>div{padding-top:4px}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -4389,75 +4420,78 @@ function logRow(g,i){const n=g.es.map(e=>e.p.name),m=[];if(g.km)m.push(g.km.toFi
   return '<button type="button" class="plg" data-lg="'+i+'"><span class="plgd">'+mdTxt(g.start)+(g.end>g.start?'<small>–'+mdTxt(g.end)+'</small>':'')+'</span><span class="plgn"><b>'+esc(logTitle(g))+'</b>'+(n.length>1?'<small>'+esc(n.join('、'))+'</small>':'<small>'+SETN[g.f.p.set]+'</small>')+(m.length?'<em>'+m.join('・')+'</em>':'')+'</span><span class="plgm m'+g.medal+'">'+(MEDN[g.medal]||'')+'</span></button>'}
 function renderPlan(){const el=$('planBody');if(!el)return;try{
   const T=todayS(),st=tripState(),L=TRIPS.slice().sort((a,b)=>a.start<b.start?-1:1),up=L.filter(t=>t.end>=T),log=climbLog();PV.log=log;
-  let h='<div class="dp sp2 plv">';
-  // ① 下一趟
-  const t=st.k==='none'||st.k==='due'?null:st.t;
-  h+='<section class="s2sec pnx"><div class="s2hd"><h3>'+(st.k==='on'?'出發中':'下一趟')+'</h3><span>'+(up.length>1?'排了 '+up.length+' 趟':'')+'</span></div>';
-  if(st.k==='due'){h+='<p class="pnn">'+esc(tNames(st.t,3))+'</p><p class="pns">'+trTxt(st.t)+' 的行程，爬完了嗎？上傳這次的手錶軌跡就拿金章。</p><button type="button" class="dbtn" id="pvGpx">上傳這次的 GPX</button>'}
-  else if(!t){const nx=NXT[0];h+='<p class="pnn dim">還沒排行程</p><p class="pns">找一座山，地圖會畫好路線，告訴你幾點出發、幾點下山、天黑前來不來得及。</p>'+
-    (nx?'<button type="button" class="dbtn" id="pvSug" data-rank="'+nx.rank+'">排一趟 '+esc(nx.name)+'<small>推薦・'+'★'.repeat(nx.grade||1)+'</small></button><button type="button" class="mlater" id="pvNew">排別座山</button>':'<button type="button" class="dbtn" id="pvNew">排一趟行程</button>')}
-  else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),ks=(window.__gearKits&&window.__gearKits(t.id))||[],kit=ks.find(k=>k.id===pl.kit)||ks[0];
-    const done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0];
-    h+='<div class="pnt"><div><p class="pnn">'+esc(tNames(t,3))+'</p><p class="pns">'+rngH(t.start,t.end).replace('<small>','<span>').replace('</small>','</span>')+'</p></div>'+
-      '<p class="pncd">'+(n>0?'<b>'+n+'</b><small>天後</small>':n===0?'<b>今天</b>':'<b>第 '+(1-n)+' 天</b>')+'</p></div>';
-    // 時程
-    const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;
-    if(ms&&!ms.multi&&ms.s.days<3){const go=ms.s.go,sm=go+ms.upM,bk=sm+30+ms.dnM,late=sun&&bk>sun.set-30,sug=sun?Math.floor((sun.set-60-(ms.upM+30+ms.dnM))/15)*15:null;
-      h+='<div class="pnsc"><div><small>出發</small><b>'+hm(go)+'</b></div><div><small>登頂</small><b>'+hm(sm)+'</b></div><div><small>'+(ms.oneWay?'抵達':'回到登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div></div>'+
-        '<p class="pnmeta">'+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' km・↑'+fmt(Math.round(ms.s.up))+' m・'+(ms.mp.n?'照你的速度（'+ms.mp.n+' 筆軌跡，上河 '+ms.mp.all.toFixed(2)+'）':'一般速度推算，上傳軌跡後會照你的速度')+'</p>'+
-        (ms.s.days>=3||ms.upM+ms.dnM>11*60?'<p class="pnwarn">這條線一般走 '+ms.s.days+' 天，一天來回很硬，考慮多排幾天或住山屋</p>':late?'<p class="pnwarn">'+(sug!=null&&sug>=180?'這樣會摸黑下山，建議 '+hm(sug)+' 前出發':'一天走完會摸黑，考慮排兩天或住山屋')+'</p>':'')}
-    else if(ms){const rd=ms.s.days,td=ms.multi?dDiff(t.start,t.end)+1:1;h+='<p class="pnmeta">'+(rd>1?'路線一般走 '+rd+' 天・':'')+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' km'+(ms.s.huts.length?'・山屋 '+esc(ms.s.huts.slice(0,2).join('、')):'')+(ms.mp.n?'・你的上河速度 '+ms.mp.all.toFixed(2):'')+'</p>'+(rd>td?'<p class="pnwarn">這條線一般走 '+rd+' 天，你排了 '+td+' 天，記得確認住宿和撤退點</p>':'')}
-    // 天氣、日出日落
+  let h='<div class="pg">';
+  // ① 下一趟：名字和倒數直接壓在山景上，玻璃裡只放現在該做的一件事
+  const t=st.k==='none'||st.k==='due'?null:st.t,nx=NXT[0],W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],arrow='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+  const hero=(eye,sub,name,big,small)=>'<section class="pgh"><p class="pge"><b>'+eye+'</b><span>'+sub+'</span></p><h1'+(name.length>9?' class="xs"':name.length>6?' class="s"':'')+'>'+esc(name)+'</h1>'+(big!==''?'<p class="pgn"><b>'+big+'</b><span>'+small+'</span></p>':small?'<p class="pgq">'+small+'</p>':'')+'</section>';
+  const go=(id,txt,x)=>'<button type="button" class="pgb" id="'+id+'"'+(x||'')+'>'+txt+arrow+'</button>';
+  const more=up.filter(x=>!t||x.id!==t.id).slice(0,3).map((x,i)=>'<button type="button" class="pgr" data-trip="'+x.id+'"><span><small>'+(i||!t?W1(x.start):'再下一趟')+'</small><b>'+esc(tNames(x,2))+'</b></span><em>'+(i||!t?'':mdTxt(x.start)+'・')+'還有 '+dDiff(T,x.start)+' 天</em></button>').join('');
+  if(st.k==='due'){h+=hero('爬完了嗎',trTxt(st.t)+' 的行程',tNames(st.t,2),'','')+'<section class="pgg g1"><h2>上傳這次的軌跡</h2><p>把手錶的 GPX 傳上來，通過就拿金章。</p>'+go('pvGpx','上傳 GPX')+more+'</section>'}
+  else if(!t){h+=nx?hero('推薦你下一座','難度 '+(nx.grade||1)+'・'+fmt(nx.h)+' 公尺',nx.name,'','還沒排行程')+'<section class="pgg g1"><h2>排一趟'+esc(nx.name)+'</h2><p>路線、出發時間、天黑前來不來得及，都會幫你算好。</p>'+go('pvSug','開始排',' data-rank="'+nx.rank+'"')+'</section>':hero('行前','','想去哪座山？','','')}
+  else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0],days=dDiff(t.start,t.end)+1;
+    h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':1-n,n>0?'天後出發':n===0?'出發':'天，注意安全');
+    h+='<section class="pgg g1"><div class="pgk"><span>'+(nd?'現在該做':'準備')+'</span><span>準備好 '+done+' / '+pl.todo.length+'</span></div>'+(pl.todo.length<=14?'<div class="pgs" aria-hidden="true">'+pl.todo.map((x,i)=>'<i'+(i<done?' class="y"':'')+'></i>').join('')+'</div>':'')+
+      '<h2>'+(nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(nd?(dueOf(t,nd)<T?'原本該在 '+mdTxt(dueOf(t,nd))+' 前完成，先處理這件。':dueOf(t,nd)===T?'今天要完成。':mdTxt(dueOf(t,nd))+'（週'+WK[pymd(dueOf(t,nd)).getDay()]+'）前完成就好。'):'出發前再看一次天氣。')+'</p>'+go('pvPlan',nd?'去處理':'看準備清單');
+    // 時程和天氣：平常一行，點開看細節；會摸黑、天數不夠的提醒一直看得到
+    const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;let sum='',det='',warn='';
+    if(ms&&!ms.multi&&ms.s.days<3){const g0=ms.s.go,sm=g0+ms.upM,bk=sm+30+ms.dnM,late=sun&&bk>sun.set-30,sug=sun?Math.floor((sun.set-60-(ms.upM+30+ms.dnM))/15)*15:null;sum=hm(g0)+' 出發';
+      det+='<div class="pnsc"><div><small>出發</small><b>'+hm(g0)+'</b></div><div><small>登頂</small><b>'+hm(sm)+'</b></div><div><small>'+(ms.oneWay?'抵達':'回登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div></div><p class="pnmeta">'+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' 公里・爬升 '+fmt(Math.round(ms.s.up))+' 公尺・'+(ms.mp.n?'照你的速度算（'+ms.mp.n+' 筆軌跡）':'用一般速度算，上傳軌跡後會照你的速度')+'</p>';
+      warn=ms.s.days>=3||ms.upM+ms.dnM>11*60?'這條線一般走 '+ms.s.days+' 天，一天來回很硬，考慮多排幾天或住山屋。':late?(sug!=null&&sug>=180?'這樣會摸黑下山，建議 '+hm(sug)+' 前出發。':'一天走完會摸黑，考慮排兩天或住山屋。'):''}
+    else if(ms){const rd=ms.s.days,td=ms.multi?days:1;sum=ms.s.km.toFixed(1)+' 公里';det+='<p class="pnmeta">'+(rd>1?'路線一般走 '+rd+' 天・':'')+esc(ms.s.trail)+' 出發・'+ms.s.km.toFixed(1)+' 公里'+(ms.s.huts.length?'・山屋 '+esc(ms.s.huts.slice(0,2).join('、')):'')+'</p>';if(rd>td)warn='這條線一般走 '+rd+' 天，你排了 '+td+' 天，記得確認住宿和撤退點。'}
     const dd=[];for(let d=t.start;d<=t.end&&dd.length<5;d=dAdd(d,1))dd.push(d);
-    h+='<div class="pnwx" id="pvWx">'+dd.map(d=>{const s2=p?sunOf(d,p.lat,p.lon):null;return '<div data-wd="'+d+'"><small>'+mdTxt(d)+' 週'+WK[pymd(d).getDay()]+'</small><b class="wx">'+(n<=14?'…':'—')+'</b><span>'+(s2?'日出 '+hm(s2.rise)+'・日落 '+hm(s2.set):'')+'</span></div>'}).join('')+'</div>'+
-      (n>14?'<p class="pnnote">天氣預報出發前 14 天會出現（山頂海拔）</p>':'');
-    // 準備
-    h+='<div class="pnto"><button type="button" class="pnrow" id="pvPlan"><span>準備</span><b>'+done+' / '+pl.todo.length+'</b><em>'+(nd?esc(nd.txt)+(dueOf(t,nd)<=T?'・該做了':'・'+mdTxt(dueOf(t,nd))+' 前'):'都準備好了')+'</em><i>›</i></button>'+
-      '</div>';
-    if(up.length>1)h+='<div class="pnmore">'+up.filter(x=>x.id!==t.id).slice(0,3).map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>'+trTxt(x)+'</span><em>'+esc(tNames(x,2))+'</em><i>›</i></button>').join('')+'</div>';
-    h+='<button type="button" class="mlater" id="pvNew">再排一趟</button>'}
-  h+='</section>';
-  // ② 月曆
+    det+='<div class="pnwx" id="pvWx">'+dd.map(d=>{const s2=p?sunOf(d,p.lat,p.lon):null;return '<div data-wd="'+d+'"><small>'+W1(d)+'</small><b class="wx">'+(n<=14?'…':'—')+'</b><span>'+(s2?'日出 '+hm(s2.rise)+'・日落 '+hm(s2.set):'')+'</span></div>'}).join('')+'</div>'+(n>14?'<p class="pnnote">天氣預報出發前 14 天會出現（山頂海拔）。</p>':'');
+    if(warn)h+='<p class="pgw">'+warn+'</p>';
+    h+='<details class="pgd"'+(PV.open===t.id?' open':'')+' data-tid="'+t.id+'"><summary><span>時間和天氣</span><em id="pvSum">'+sum+'</em><i aria-hidden="true"></i></summary><div>'+det+'</div></details>'+more+'</section>'}
+  // ② 排新行程：找山，或從日曆挑日子
   if(!PV.m){const b=t?pymd(t.start):new Date();PV.m=new Date(b.getFullYear(),b.getMonth(),1)}
-  const y=PV.m.getFullYear(),mo=PV.m.getMonth(),first=new Date(y,mo,1).getDay(),nd2=new Date(y,mo+1,0).getDate(),ms0=ymd(new Date(y,mo,1)),ms1=ymd(new Date(y,mo,nd2));
-  const dayC={},dayT={};log.forEach((g,i)=>{if(g.end<ms0||g.start>ms1)return;for(let d=g.start,c=0;d<=g.end&&c<14;d=dAdd(d,1),c++)(dayC[d]=dayC[d]||[]).push(i)});
-  L.forEach(x=>{if(x.end<ms0||x.start>ms1)return;for(let d=x.start,c=0;d<=x.end&&c<14;d=dAdd(d,1),c++)(dayT[d]=dayT[d]||[]).push(x)});
-  h+='<section class="s2sec"><div class="s2hd"><h3>日曆</h3><span><i class="pk g"></i>爬過　<i class="pk t"></i>排了行程</span></div>'+
-    '<div class="pchd"><button type="button" class="calnav" id="pvPrev" aria-label="上個月">‹</button><h4>'+y+' 年 '+(mo+1)+' 月</h4><button type="button" class="calnav" id="pvNext" aria-label="下個月">›</button></div>'+
-    '<div class="pcwk" aria-hidden="true">'+[...WK].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="pcgr" role="grid" aria-label="'+(mo+1)+' 月">';
-  for(let i=0;i<first;i++)h+='<span></span>';
-  for(let d=1;d<=nd2;d++){const ds=ymd(new Date(y,mo,d)),c=dayC[ds],tr=dayT[ds],cls=['pcd'];if(ds===T)cls.push('today');if(c)cls.push('g');if(tr){cls.push('t');if(tr.some(x=>x.start===ds))cls.push('s');if(tr.some(x=>x.end===ds))cls.push('e')}if(PV.day===ds)cls.push('sel');
-    const lab=mdTxt(ds)+(c?'，爬了 '+c.map(i=>log[i].es.map(e=>e.p.name).join('、')).join('、'):'')+(tr?'，行程 '+tr.map(x=>tNames(x,2)).join('、'):'');
-    h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+ds+'" aria-label="'+esc(lab)+'"'+(PV.day===ds?' aria-pressed="true"':'')+'><span>'+d+'</span>'+(c?'<i></i>':'')+'</button>'}
-  h+='</div>';
-  if(PV.day){const c=dayC[PV.day]||[],tr=dayT[PV.day]||[];h+='<div class="pcday"><p class="pcdk">'+mdw(PV.day)+'</p>'+
-    (c.map(i=>logRow(log[i],i)).join('')+tr.map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>行程</span><em>'+esc(tNames(x,3))+'</em><i>›</i></button>').join('')||'<p class="pns">這天沒有紀錄。</p>')+
-    (PV.day>=T&&!tr.length?'<button type="button" class="mlater" id="pvDayNew">從這天排行程</button>':'')+'</div>'}
+  h+='<section class="pgg g2"><h3>排新行程</h3><button type="button" class="pgf" id="pvNew"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4C152" stroke-width="1.7" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.6"/><path d="M13.2 13.2 17 17"/></svg>想爬哪座山？</button>'+
+    '<button type="button" class="pgt" id="pgCal" aria-expanded="'+!!PV.cal+'"><span>從日曆挑日子</span><i aria-hidden="true"></i></button>';
+  if(PV.cal){const y=PV.m.getFullYear(),mo=PV.m.getMonth(),first=new Date(y,mo,1).getDay(),nd2=new Date(y,mo+1,0).getDate(),ms0=ymd(new Date(y,mo,1)),ms1=ymd(new Date(y,mo,nd2));
+    const dayC={},dayT={};log.forEach((g,i)=>{if(g.end<ms0||g.start>ms1)return;for(let d=g.start,c=0;d<=g.end&&c<14;d=dAdd(d,1),c++)(dayC[d]=dayC[d]||[]).push(i)});
+    L.forEach(x=>{if(x.end<ms0||x.start>ms1)return;for(let d=x.start,c=0;d<=x.end&&c<14;d=dAdd(d,1),c++)(dayT[d]=dayT[d]||[]).push(x)});
+    h+='<div class="pchd"><button type="button" class="calnav" id="pvPrev" aria-label="上個月">‹</button><h4>'+y+' 年 '+(mo+1)+' 月</h4><button type="button" class="calnav" id="pvNext" aria-label="下個月">›</button></div>'+
+      '<div class="pcwk" aria-hidden="true">'+[...WK].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="pcgr" role="grid" aria-label="'+(mo+1)+' 月">';
+    for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=nd2;d++){const ds=ymd(new Date(y,mo,d)),c=dayC[ds],tr=dayT[ds],cls=['pcd'];if(ds===T)cls.push('today');if(ds<T&&!c&&!tr)cls.push('past');if(c)cls.push('g');if(tr){cls.push('t');if(tr.some(x=>x.start===ds))cls.push('s');if(tr.some(x=>x.end===ds))cls.push('e')}if(PV.day===ds)cls.push('sel');
+      const lab=mdTxt(ds)+(c?'，爬了 '+c.map(i=>log[i].es.map(e=>e.p.name).join('、')).join('、'):'')+(tr?'，行程 '+tr.map(x=>tNames(x,2)).join('、'):'');
+      h+='<button type="button" class="'+cls.join(' ')+'" data-d="'+ds+'" aria-label="'+esc(lab)+'"'+(PV.day===ds?' aria-pressed="true"':'')+'><span>'+d+'</span>'+(c?'<i></i>':'')+'</button>'}
+    h+='</div><p class="pgl"><span><i class="pk g"></i>爬過</span><span><i class="pk t"></i>排了行程</span></p>';
+    if(PV.day){const c=dayC[PV.day]||[],tr=dayT[PV.day]||[];h+='<div class="pcday"><p class="pcdk">'+mdw(PV.day)+'</p>'+
+      (c.map(i=>logRow(log[i],i)).join('')+tr.map(x=>'<button type="button" class="pnrow" data-trip="'+x.id+'"><span>行程</span><em>'+esc(tNames(x,3))+'</em><i>›</i></button>').join('')||(PV.day<T?'<p class="pns">這天沒有紀錄。</p>':''))+
+      (PV.day>=T&&!tr.length?go('pvDayNew','從這天排行程'):'')+'</div>'}}
   h+='</section>';
-  // ③ 活動紀錄
+  // ③ 走過的：先列最近三趟，要看全部再展開年度統計
   const yrs=[...new Set(log.map(g=>+g.start.slice(0,4)))].sort((a,b)=>b-a);if(PV.year==null||!yrs.includes(PV.year))PV.year=yrs.includes(new Date().getFullYear())||!yrs.length?new Date().getFullYear():yrs[0];
-  const yl=log.filter(g=>+g.start.slice(0,4)===PV.year),pk=new Set(yl.flatMap(g=>g.es.map(e=>e.k))),km=yl.reduce((s,g)=>s+g.km,0),gn=yl.reduce((s,g)=>s+g.gain,0),dy=yl.reduce((s,g)=>s+g.days,0);
-  h+='<section class="s2sec"><div class="s2hd"><h3>活動紀錄</h3><span class="pyr">'+(yrs.length>1?yrs.map(v=>'<button type="button" data-yr="'+v+'" aria-pressed="'+(v===PV.year)+'">'+v+'</button>').join(''):PV.year+' 年')+'</span></div>';
-  h+='<div class="s2kpi c4"><div><small>登頂</small><b>'+pk.size+'<u>座</u></b></div><div><small>上山</small><b>'+dy+'<u>天</u></b></div><div><small>距離</small><b>'+(km?km.toFixed(0):'—')+'<u>公里</u></b></div><div><small>爬升</small><b>'+(gn?fmt(Math.round(gn)):'—')+'<u>公尺</u></b></div></div>';
-  if(yl.length){let lm='';h+='<div class="plgs">'+yl.map(g=>{const i=log.indexOf(g),m=+g.start.slice(5,7);const hd=m!==lm?'<p class="plgh">'+m+' 月</p>':'';lm=m;return hd+logRow(g,i)}).join('')+'</div>'}
-  else h+='<p class="pns">'+PV.year+' 年還沒有紀錄。上傳 GPX 或在山頂打卡，就會出現在這裡。</p>';
-  h+='</section>';
-  h+='<div class="s2end">'+DPA.dawn+'</div></div>';
+  h+='<section class="pgg g3"><div class="pgk hh"><h3>走過的</h3><span>'+(log.length?log.length+' 趟':'')+'</span></div>';
+  if(!log.length)h+='<p>還沒有紀錄。上傳 GPX 或在山頂打卡，就會出現在這裡。</p>';
+  else if(!PV.all)h+=log.map((g,i)=>[g,i]).sort((a,b)=>a[0].start<b[0].start?1:-1).slice(0,3).map(([g,i])=>'<button type="button" class="pgr" data-lg="'+i+'"><b>'+esc(logTitle(g))+'</b><em class="y">'+(g.start.slice(0,4)===T.slice(0,4)?'':g.start.slice(0,4)+'.')+mdTxt(g.start)+'</em></button>').join('')+'<button type="button" class="pgt" id="pgAll" aria-expanded="false"><span>看全部和年度統計</span><i aria-hidden="true"></i></button>';
+  else{const yl=log.filter(g=>+g.start.slice(0,4)===PV.year),pk=new Set(yl.flatMap(g=>g.es.map(e=>e.k))),km=yl.reduce((s,g)=>s+g.km,0),gn=yl.reduce((s,g)=>s+g.gain,0),dy=yl.reduce((s,g)=>s+g.days,0);
+    h+='<div class="pyr">'+(yrs.length>1?yrs.map(v=>'<button type="button" data-yr="'+v+'" aria-pressed="'+(v===PV.year)+'">'+v+'</button>').join(''):'<span>'+PV.year+' 年</span>')+'</div>'+
+      '<div class="pgx"><div><small>登頂</small><b>'+pk.size+'<u>座</u></b></div><div><small>上山</small><b>'+dy+'<u>天</u></b></div><div><small>距離</small><b>'+(km?km.toFixed(0):'—')+'<u>公里</u></b></div><div><small>爬升</small><b>'+(gn?fmt(Math.round(gn)):'—')+'<u>公尺</u></b></div></div>';
+    let lm='';h+='<div class="plgs">'+yl.map(g=>{const i=log.indexOf(g),m=+g.start.slice(5,7);const hd=m!==lm?'<p class="plgh">'+m+' 月</p>':'';lm=m;return hd+logRow(g,i)}).join('')+'</div><button type="button" class="pgt" id="pgAll" aria-expanded="true"><span>收起來</span><i aria-hidden="true"></i></button>'}
+  h+='</section></div>';
+  const hr=(st.k==='none'?(nx?[nx.rank]:[]):st.t.ranks).find(r=>r>=1&&r<=100);planBg(hr||'home');
   el.innerHTML=h;
   // 天氣：出發前 14 天內才抓
   if(t){const n=dDiff(T,t.start),p=tripPeak(t);if(p&&n<=14&&t.end>=T){const a=t.start<T?T:t.start;wxGet(p,a,t.end<dAdd(a,4)?t.end:dAdd(a,4)).then(W=>{const box=$('pvWx');if(!box)return;
     box.querySelectorAll('[data-wd]').forEach(x=>{const w=W&&W.find(v=>v.d===x.dataset.wd),b=x.querySelector('.wx');if(!b)return;if(!w){b.textContent=x.dataset.wd<T?'—':W?'—':'抓不到預報';return}
-      b.innerHTML=esc(WXT(w.code))+' <span>'+Math.round(w.lo)+'–'+Math.round(w.hi)+'°</span>'+(w.rain!=null?'<em'+(w.rain>=60?' class="warn"':'')+'>降雨 '+w.rain+'%</em>':'')+(w.wind>=40?'<em class="warn">強風 '+Math.round(w.wind)+' km/h</em>':'')})})}}
+      b.innerHTML=esc(WXT(w.code))+' <span>'+Math.round(w.lo)+'–'+Math.round(w.hi)+'°</span>'+(w.rain!=null?'<em'+(w.rain>=60?' class="warn"':'')+'>降雨 '+w.rain+'%</em>':'')+(w.wind>=40?'<em class="warn">強風 '+Math.round(w.wind)+' km/h</em>':'')});
+    const w0=W&&W.find(v=>v.d>=T),q=$('pvSum');if(w0&&q)q.textContent=(q.textContent?q.textContent+'・':'')+WXT(w0.code)+' '+Math.round(w0.lo)+'–'+Math.round(w0.hi)+'°'})}}
 }catch(e){console.error(e);el.innerHTML='<p class="pns" style="padding:24px">行前頁出了點問題，請重新整理。</p>'}}
+$('planBody').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('pgd'))PV.open=d.open?d.dataset.tid:null},true);
+// 背景：下一趟那座山的晨光（用自家立體地圖拍的，每次只載一張）；往下捲會暗一點，字比較好讀
+let pgKey=null;function planBg(k){const w=$('psky');if(!w||pgKey===k)return;pgKey=k;const im=new Image(),u=CINE_URL.replace(/cine\/2\/.*$/,'peak/1/'+k+'.webp');
+  im.onload=()=>{if(pgKey!==k)return;const o=w.querySelectorAll('.pgi'),n=document.createElement('div');n.className='pgi';n.style.backgroundImage='url("'+u+'")';w.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),900)};im.onerror=()=>{if(pgKey===k)pgKey=null;if(k!=='home'&&navigator.onLine!==false)planBg('home')};im.src=u}
+$('planView').addEventListener('scroll',()=>{const w=$('psky');if(w)w.style.setProperty('--dk',Math.min(.42,$('planView').scrollTop/900).toFixed(2))},{passive:true});
 $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=todayS(),st=tripState();
   if(b.id==='pvPrev'||b.id==='pvNext'){PV.m=new Date(PV.m.getFullYear(),PV.m.getMonth()+(b.id==='pvNext'?1:-1),1);PV.day=null;renderPlan();try{$(b.id).focus({preventScroll:true})}catch(_){}return}
   if(b.dataset.d){PV.day=PV.day===b.dataset.d?null:b.dataset.d;renderPlan();try{$('planBody').querySelector('[data-d="'+b.dataset.d+'"]').focus({preventScroll:true})}catch(_){}return}
   if(b.dataset.yr){PV.year=+b.dataset.yr;renderPlan();return}
+  if(b.id==='pgCal'||b.id==='pgAll'){const k=b.id==='pgCal'?'cal':'all';PV[k]=!PV[k];if(k==='cal'&&!PV.cal)PV.day=null;renderPlan();try{$(b.id).focus({preventScroll:true})}catch(_){}return}
   if(b.dataset.lg!=null){const g=PV.log&&PV.log[+b.dataset.lg];if(!g)return;if(g.hike||g.es.length>1){if(g.f.r.track&&hikeOf(g.f.r,g.f.p))tripSheet(g.f.r,g.f.p);else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true)}else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true);return}
   if(b.dataset.trip){planOpen(b.dataset.trip);return}
   if(b.id==='pvSug'){mapOpen({peak:byRank[+b.dataset.rank]});return}
-  if(b.id==='pvNew'){mapOpen();return}
-  if(b.id==='pvDayNew'){mapOpen({date:PV.day});return}
+  if(b.id==='pvNew'||b.id==='pvDayNew'){rmFresh();mapOpen(b.id==='pvDayNew'?{date:PV.day}:undefined);return}
   if(b.id==='pvGpx'){pickGPX(f=>importGPX(f));return}
   if(b.id==='pvPlan'&&st.t){planOpen(st.t.id);return}
 });
@@ -4705,7 +4739,7 @@ async function h3Start(){if(H3.map||H3.off||H3.busy)return;let no='';try{no=loca
   try{const t=document.createElement('canvas');if(!t.getContext('webgl2'))return}catch(e){return}H3.busy=true;
   try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js')])}catch(e){H3.busy=false;return}
   const d=document.createElement('div');d.id='h3';d.className='h3';wrap.insertBefore(d,mkBox);
-  let m;try{m=new maplibregl.Map({container:d,attributionControl:false,center:[120.98,23.6],zoom:7,pitch:42,bearing:10,minZoom:5.6,maxZoom:14.5,maxPitch:75,pixelRatio:Math.min(devicePixelRatio||1,2),maxBounds:[[116.6,19.6],[125.4,27.6]],
+  let m;try{m=new maplibregl.Map({container:d,attributionControl:false,center:[120.98,23.6],zoom:7,pitch:42,bearing:10,minZoom:5.6,maxZoom:14.5,maxPitch:66,pixelRatio:Math.min(devicePixelRatio||1,2),maxBounds:[[116.6,19.6],[125.4,27.6]],
     style:{version:8,sources:{cine:{type:'raster',tiles:[CINE_URL],tileSize:256,minzoom:6,maxzoom:13,bounds:CINE_BB},dem:{type:'raster-dem',tiles:[CINE_URL.replace('cine/2/','dem/1/')],tileSize:256,minzoom:7,maxzoom:11,bounds:CINE_BB},
       night:{type:'image',url:h3NightImg(),coordinates:[[H3BB[0],H3BB[3]],[H3BB[2],H3BB[3]],[H3BB[2],H3BB[1]],[H3BB[0],H3BB[1]]]},all:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
       trails:{type:'geojson',data:{type:'FeatureCollection',features:[]}},route:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
@@ -4738,9 +4772,12 @@ async function h3Pick(p){if(!p||!H3.on)return;h3Orbit(false);H3.pick=p.rank;H3.p
   clusterK=-1;layout(true);const m=H3.map,src=m.getSource('route');src.setData({type:'FeatureCollection',features:[]});h3Focus(p);
   try{await trailGraph()}catch(e){return}if(H3.pick!==p.rank||H3.map!==m)return;const R0=rmRoute(p);if(!R0.ok)return;const path=[R0.wps[0]].concat(...R0.legs.map(l=>l.slice(1)));if(path.length<2)return;
   src.setData({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:path.map(i=>[TG.lo[i],TG.la[i]])}});camFit(m,H3,camPts(path,1.4).concat([h3P(p)]),h3Pad,54,m.getBearing(),true,13.4)}
+// 從「想爬哪座山」進來要是空白的；自己一點一點畫到一半的路線（沒有名字）會留著
+function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.name='';RM.st=null;RM.daysSet=false;const q=$('rmQ');if(q)q.value=''}
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.1.1',['行前頁換新：背景是下一趟那座山的晨光，最上面只放現在該做的一件事','時間天氣、日曆、年度統計收進玻璃裡，點了才展開']],
   ['2026.12.31',['首頁變成立體地圖：可以轉、可以傾斜，點一座山會飛過去並畫出路線','還沒爬的山是夜色，爬過的周圍會亮起晨光；雲淡了很多','山頭頁的小地圖可以點了：直接飛到立體地圖上的那座山，路線幫你畫好']],
   ['2026.12.30',['朋友區換新：頭像外圈是百岳進度，金點代表最近有登頂','山頭頁會顯示哪些朋友登過這座山','點朋友可以看他爬過的山，你也爬過的會標成金色']],
   ['2026.12.29',['排行程的地圖全面換新：用內政部 20 公尺地形算出全台灣的晨光、山影和雲海，一打開就是立體的','常走的步道和百岳附近，雲會自動讓開','路線資訊面板可以上拉展開、下拉收起，地圖看得更大','修正自動路線的距離：以前平均少算一成，現在改用實測里程，時間也會跟著變長、比較準','選好山之後整條路線會完整放在畫面裡，山名不再互相重疊','搜尋可以打俗名，例如「合歡北峰」','已經登頂的百岳在地圖上是金色']],
