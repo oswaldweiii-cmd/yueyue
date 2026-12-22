@@ -43,11 +43,12 @@ def shade(h,sh,cell,ex,az,alt,cloud,nz,cs,isl,seed):
     col=alb*(lin('#FFCB98',4.4)*lit[...,None]+lin('#5578A8',2.0)*(sky*ao)[...,None]+lin('#8A6A4C',.28)*((1-ndl)*.5*ao)[...,None])
     col+=lin('#F2B866',.30)*(ridge*lit)[...,None]
     col=col*(1-.32*valley[...,None])+lin('#14243A')*.32*valley[...,None]
+    low=np.clip(1-h/420,0,1)[...,None]; col=col*(1-.52*low)+lin('#10203A')*.30*low      # 平地壓暗偏藍，讓山跳出來
     # cloud: soft shape lit from the sun side
     b=cs+cloud*1.6; cg=np.gradient(gaussian_filter(b,3.2*k)); e=np.clip(.5-(cg[1]*s[0]+cg[0]*s[1])*(6.5/k if isl==1 else 2.2),0,1)
     cc=lin('#5F6F86')*(1-e)[...,None]+lin('#C9B8A6',.86)*e[...,None]; cc=cc*(.9+.12*np.tanh(nz))[...,None]
     col=col*(1-cloud[...,None])+cc*cloud[...,None]
-    x=col*1.18; x=x/(1+x); x=np.clip((x-.018)/.982,0,1); x=x+(1-x)*lin('#0C1A2E')*.34; x=x**(1/2.2)
+    x=col*(1.62 if isl>1 else 1.36); x=x/(1+x); x=np.clip((x-.018)/.982,0,1); x=x+(1-x)*lin('#0C1A2E')*.34; x=x**(1/2.2)
     g=x.mean(-1,keepdims=True); mx=np.maximum(x.max(-1,keepdims=True),1e-4); sat=np.abs(x-g).max(-1,keepdims=True)/mx
     x=g+(x-g)*np.minimum(1,.46/np.maximum(sat,1e-4))*.86
     im=(np.clip(x,0,1)*255+.5).astype(np.uint8); return im
@@ -77,8 +78,9 @@ def island():
     sh=shadow(h,cell,72,24,ex,'i'); nz=noise(h.shape,((26,1),(10,.5),(4,.2)),11)
     rg=np.random.default_rng(23); st=sum(w*(lambda g:g/g.std())(gaussian_filter(rg.standard_normal(h.shape).astype(np.float32),sg)) for sg,w in (((14,34),1),((6,17),.55),((2.5,7),.22))); st/=st.std()
     land=gaussian_filter((h>.3).astype(np.float32),5); hb=gaussian_filter(h,9)
-    d=np.clip((620+190*st-h)/420,0,1)*np.clip((hb-15)/150,.16,1)*np.clip((land-.6)/.35,0,1)*np.clip(.5+.42*st,0,1)
-    d=gaussian_filter(d,2.6)*.78
+    bs=gaussian_filter(h,22); dev=np.sqrt(np.maximum(gaussian_filter((h-bs)**2,22),1))
+    d=np.clip((bs-.62*dev+.30*dev*st-h)/(.55*dev+60),0,1)*np.clip((dev-150)/220,0,1)*np.clip(.30+.55*st,0,1)*np.clip((land-.6)/.35,0,1)
+    d=gaussian_filter(d,1.6)*.46                                             # 只留山谷裡薄薄一層
     im=coast(shade(h,sh,cell,ex,72,24,d,st*.3,st*.12,3,5),h,cell); Image.fromarray(im).save('chk_island.png'); return im,X0,Y0
 def lowzooms(im,X0,Y0):
     big=Image.fromarray(im); n=0
@@ -94,7 +96,7 @@ def detail(crop=None):
     X0,X1,Y0,Y1=crop or (6826,6872,3499,3585); h=mosaic(13,X0,X1,Y0,Y1); H,W=h.shape; cell=CIR/(8192*256); ex=1.6; log('dem',h.shape)
     h=gaussian_filter(h,1.15); sh=shadow(h,cell,72,16,ex,'d'); log('shadow')
     f=8; hs=h[:H//f*f,:W//f*f].reshape(H//f,f,W//f,f).mean((1,3)); base=gaussian_filter(hs,28); dev=np.sqrt(np.maximum(gaussian_filter((hs-base)**2,28),1))
-    ns=noise(hs.shape,((16,1),(6,.45),(2.5,.18)),7); top=base-.55*dev+.42*dev*ns               # valley fog: follows the local valley floor
+    ns=noise(hs.shape,((16,1),(6,.45),(2.5,.18)),7); top=base-.80*dev+.36*dev*ns               # valley fog: follows the local valley floor
     mount=np.clip((dev-140)/220,0,1); land=np.clip((gaussian_filter((hs>.3).astype(np.float32),4)-.6)/.35,0,1); keep=protect(13,X0,Y0,h.shape,f,900,cell)[:hs.shape[0],:hs.shape[1]]; keep=gaussian_filter(keep,2)
     gate=np.clip(.55+.55*ns,0,1)*(.12+.88*mount)*land*(.12+.88*keep); fine=noise((H//2,W//2),((22,1),(10,.6),(4.5,.32),(2,.14)),31); log('cloud field')
     M=160; B=1024; n=0
@@ -102,7 +104,7 @@ def detail(crop=None):
         a,b=max(0,r-M),min(H,r+B+M); hh=h[a:b]
         if hh.max()<=.3: im=np.broadcast_to(SEA,(min(B,H-r),W,3)).copy()
         else:
-            nz=up(ns,h.shape,a,b); den=np.clip((up(top,h.shape,a,b)-hh)/(.55*up(dev,h.shape,a,b)+60),0,1)**1.2; den=gaussian_filter(den,5)*up(gate,h.shape,a,b)*.93; fn=up(fine,h.shape,a,b,2); den=np.clip(den*(.93+.13*fn),0,.94)
+            nz=up(ns,h.shape,a,b); den=np.clip((up(top,h.shape,a,b)-hh)/(.55*up(dev,h.shape,a,b)+60),0,1)**1.2; den=gaussian_filter(den,5)*up(gate,h.shape,a,b)*.50; fn=up(fine,h.shape,a,b,2); den=np.clip(den*(.93+.13*fn),0,.94)
             im=coast(shade(hh,sh[a:b],cell,ex,72,16,den,nz,fn*.5,1,r),hh,cell)[r-a:r-a+min(B,H-r)]
         ii=Image.fromarray(im)
         if crop: ii.save(f'chk_det_{r}.png'); continue
@@ -122,5 +124,6 @@ def detail(crop=None):
         log('tiles z',z,n)
 if __name__=='__main__':
     m=sys.argv[1]
+    if m=='low': im,x,y=island(); lowzooms(im,x,y)
     if m=='test': island(); detail((6844,6851,3546,3553)); log('ok')
     if m=='all': shutil.rmtree(OUT,ignore_errors=True); im,x,y=island(); lowzooms(im,x,y); detail(); log('done')

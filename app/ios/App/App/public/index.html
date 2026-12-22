@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.30">
+<meta name="yy-ver" content="2026.12.31">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1719,6 +1719,20 @@ body.rmon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.frsh,.frcard{animation:none}}
 .frpk>span:nth-child(2){flex:1;min-width:0}.frpk>i{font-style:normal;color:#A9BCD6}
 .frcard .dbtn{width:100%;min-height:54px;border:0;border-radius:27px;background:#F4C152!important;color:#0E1B31!important;font:700 17px var(--body);box-shadow:none}
+.locb{position:relative;display:block;width:100%;margin-top:12px;padding:0;border:0;border-radius:16px;background:none;cursor:pointer}.locb .loc{margin-top:0;border-radius:16px}.locgo{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;font:600 14px var(--body);color:#F4EFE6;background:rgba(16,30,56,.72);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(244,227,180,.26),inset 0 0 0 1px rgba(170,196,236,.18)}
+.ctrl #zfit,.ctrl #zhelp{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.mk.far .lb,.mk.cl .lb{color:#C6D2E2}.mk .lb{text-shadow:0 0 3px #060C16,0 0 3px #060C16,0 0 7px #060C16,0 1px 8px #060C16}
+
+/* 首頁立體地圖 */
+.h3{position:absolute!important;inset:0;opacity:0;transition:opacity .7s;background:#081220}.is3 .h3{opacity:1}.is3 #cv,.is3 #st{visibility:hidden}.h3 canvas{outline:0}.is3 .vig{display:none}
+.is3 .markers{pointer-events:none}.is3 .markers .mk{pointer-events:auto}
+.h3c{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(var(--tabs-h) + 10px);padding:18px 20px 16px;border-radius:26px;color:#F4EFE6;background:linear-gradient(180deg,rgba(24,42,74,.70),rgba(10,20,40,.86));-webkit-backdrop-filter:blur(28px) saturate(1.9);backdrop-filter:blur(28px) saturate(1.9);box-shadow:inset 0 1px 0 rgba(244,227,180,.22),inset 0 0 0 1px rgba(170,196,236,.14),0 24px 60px rgba(0,0,0,.5);animation:frUp .3s cubic-bezier(.2,.8,.2,1)}.h3c[hidden]{display:none}
+.h3c h2{margin:0;padding-right:40px;font:700 26px/1.3 var(--display)}.h3c h2 small{margin-left:10px;font:500 15px var(--display);color:#A9BCD6}.h3c p{margin:4px 0 14px;font:400 15px/1.6 var(--body);color:#A9BCD6}.h3c p b{color:#F4C152;font-weight:600}
+.h3c>div{display:flex;align-items:center;gap:6px}.h3c>div button:not(.dbtn){min-height:48px;padding:0 12px;border:0;background:none;font:500 15px var(--body);color:#DCE4EE;white-space:nowrap;cursor:pointer}.h3c [aria-pressed=true]{color:#F4C152!important}.h3c .dbtn{flex:1;min-height:50px;margin:0;border:0;border-radius:25px;background:#F4C152;color:#0E1B31;font:700 16px var(--body)}
+.h3x{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#A9BCD6;cursor:pointer}.pick3 .quest,.pick3 .trip{display:none!important}
+.app:not([data-tab="map"]) .h3c{visibility:hidden}
+@media (min-width:900px){.h3c{left:auto;right:84px;bottom:20px;width:400px}.app:not([data-tab="map"]) .h3c{visibility:visible}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.h3c{background:rgba(14,26,48,.96)}}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1990,7 +2004,7 @@ function locator(ranks,cur){
   if(w/h<1.9)w=h*1.9;else h=w/1.9;const vx=cx-w/2,vy=cy-h/2,u=w/320,f=n=>n.toFixed(1);
   const near=P.filter(p=>p.x>vx&&p.x<vx+w&&p.y>vy&&p.y<vy+h&&!ranks.includes(p.rank));
   // real relief behind the dots (same DEM image as the main map), dimmed so the dots stay on top
-  let g='<svg class="loc" viewBox="'+f(vx)+' '+f(vy)+' '+f(w)+' '+f(h)+'" role="img" aria-label="這些走法在台灣的位置"><defs><clipPath id="lc'+cur+'"><path d="'+GEO.land+'"/></clipPath></defs>'+
+  let g='<button type="button" class="locb" data-loc="'+cur+'" aria-label="在立體地圖看'+esc(byRank[cur].name)+'的路線"><svg class="loc" viewBox="'+f(vx)+' '+f(vy)+' '+f(w)+' '+f(h)+'" role="img" aria-label="這些走法在台灣的位置"><defs><clipPath id="lc'+cur+'"><path d="'+GEO.land+'"/></clipPath></defs>'+
     '<path d="'+GEO.land+'" fill="#1c2b42"/><image href="lit.jpg" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="none" opacity=".62" clip-path="url(#lc'+cur+')"/>'+
     '<path d="'+GEO.land+'" fill="none" stroke="#5a7396" stroke-width="'+(u*0.8).toFixed(2)+'"/>';
   near.forEach(p=>g+='<circle cx="'+f(p.x)+'" cy="'+f(p.y)+'" r="'+(u*1.9).toFixed(2)+'" fill="#c3ccd8" fill-opacity=".55" stroke="#0f1a2b" stroke-width="'+(u*0.6).toFixed(2)+'"/>');
@@ -2003,7 +2017,7 @@ function locator(ranks,cur){
     g+='<rect x="'+f(ix-u*4)+'" y="'+f(iy-u*4)+'" width="'+f(iw+u*8)+'" height="'+f(ih+u*8)+'" rx="'+f(u*6)+'" fill="#0b1422" fill-opacity=".86" stroke="#3a4f6b" stroke-width="'+(u*0.8).toFixed(2)+'"/>'+
     '<svg x="'+f(ix)+'" y="'+f(iy)+'" width="'+f(iw)+'" height="'+f(ih)+'" viewBox="0 0 '+W+' '+H+'"><path d="'+GEO.land+'" fill="#3a4f6b"/>'+
     '<rect x="'+f(vx)+'" y="'+f(vy)+'" width="'+f(w)+'" height="'+f(h)+'" fill="#f4c152" fill-opacity=".25" stroke="#f4c152" stroke-width="'+f(sw*1.3)+'"/></svg>'}
-  g+='</svg>';
+  g+='</svg><span class="locgo">'+((PEAK_ROUTES[cur]||[]).some(k=>ROUTES[k].rline||ROUTES[k].line)?'看路線':'看位置')+' ›</span></button>';
   const others=pts.length-1;
   return g+'<p class="lkey"><span><i class="k-me'+(RECS[cur]?' dn':'')+'"></i>這座山</span>'+(others>0?'<span><i class="k-rt"></i>同一趟會經過的百岳</span>':'')+(near.length?'<span><i class="k-ot"></i>附近其他'+(byRank[cur]&&byRank[cur].set!=='bai'?'百岳（參考）':'百岳')+'</span>':'')+'</p>';
 }
@@ -2303,7 +2317,7 @@ function buildTerrain(){
 }
 // blend lit terrain into the veil around every climbed peak; T.reveal[rank] is 0..1
 function compose(){
-  DT.ver++;  if(!T.ready)return;const c=T.ctx,RS=T.RS;
+  DT.ver++;h3Night();if(!T.ready)return;const c=T.ctx,RS=T.RS;
   c.globalCompositeOperation='source-over';c.drawImage(T.veilImg,0,0);
   for(const k in T.reveal){const t=T.reveal[k],p=byRank[k];if(!p||t<=0)continue;
     const R=REVEAL_R*t*RS,cx=p.x*RS,cy=p.y*RS,x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),x1=Math.min(T.cv.width,Math.ceil(cx+R)),y1=Math.min(T.cv.height,Math.ceil(cy+R)),w=x1-x0,h=y1-y0;
@@ -2362,6 +2376,7 @@ function animateReveal(){
 }
 
 /* ---------- map view ---------- */
+const H3={on:false,map:null,pick:null,off:false}; // 首頁立體地圖（下面 h3 開頭的函式）
 const wrap=$('mapwrap'),cv=$('cv'),ctx=cv.getContext('2d'),mkBox=$('markers'),stc=$('st'),sctx=stc.getContext('2d');
 const V={k:1,tx:0,ty:0,w:0,h:0,dpr:1,minK:.3,maxK:12};
 let seaCv=null;const SM=90; // margin around the island for the baked sea rings
@@ -2382,7 +2397,7 @@ function resize(){
   const r=wrap.getBoundingClientRect();if(r.width<2||r.height<2)return;
   const first=!V.w;V.w=r.width;V.h=r.height;V.dpr=Math.min(window.devicePixelRatio||1,3);
   cv.width=Math.round(V.w*V.dpr);cv.height=Math.round(V.h*V.dpr);stc.width=cv.width;stc.height=cv.height;
-  V.minK=Math.min(V.w/W,V.h/H)*0.7;
+  V.minK=Math.min(V.w/W,V.h/H)*0.7;if(H3.map)H3.map.resize();
   if(first)Object.assign(V,fitView());
   clampView();layout(true);draw();
 }
@@ -2391,7 +2406,7 @@ function clampView(){
   V.tx=clamp(V.tx,m-W*V.k,V.w-m);V.ty=clamp(V.ty,m-H*V.k,V.h-m);
 }
 let drawQ=false;
-function draw(){if(drawQ)return;drawQ=true;requestAnimationFrame(()=>{drawQ=false;paint()})}
+function draw(){if(drawQ)return;drawQ=true;requestAnimationFrame(()=>{drawQ=false;if(H3.on){positionMarkers();return}paint()})}
 function paint(){
   if(!V.w)return;const d=V.dpr,k=V.k;
   ctx.setTransform(1,0,0,1,0,0);
@@ -2474,24 +2489,24 @@ function drawWaves(sec){
     m.setTransform(r,0,0,r,M*r,M*r);m.lineJoin='round';m.strokeStyle='#000';[[230,.22],[180,.45],[130,.75],[90,1]].forEach(([w,a])=>{m.globalAlpha=a;m.lineWidth=w;m.stroke(landPath)});m.globalAlpha=1;m.fillStyle='#000';m.fill(landPath);wvMask.M=M}
   wx.globalAlpha=1;wx.globalCompositeOperation='destination-out';wx.drawImage(wvMask,-wvMask.M,-wvMask.M,W+2*wvMask.M,H+2*wvMask.M);wx.globalCompositeOperation='source-over';
 }
-function startStars(){if(stRaf||reduceMotion())return;const loop=t=>{stRaf=0;if(document.hidden||document.documentElement.classList.contains('zz')||!PIPS.length||!wrap.offsetParent||(!isDesk()&&S.tab!=='map'))return;if(t-stLast>=90){stLast=t;drawStars(t)}stRaf=requestAnimationFrame(loop)};stRaf=requestAnimationFrame(loop)}
+function startStars(){if(stRaf||reduceMotion())return;const loop=t=>{stRaf=0;if(H3.on||document.hidden||document.documentElement.classList.contains('zz')||!PIPS.length||!wrap.offsetParent||(!isDesk()&&S.tab!=='map'))return;if(t-stLast>=90){stLast=t;drawStars(t)}stRaf=requestAnimationFrame(loop)};stRaf=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)startStars()});
 /* clustering: peaks closer than a thumb merge into one counter; tap it to zoom in */
 let clusters=[],clusterK=0,clusterSig='';
 const mkEls=new Map();
 let flyTargetK=null;
 function buildClusters(){
-  const Dw=46/(flyTargetK||V.k),first=S.set==='bai'?nextList()[0]:null,AS=AP();const out=[];
+  const Dw=(H3.on?60:46)/(flyTargetK||V.k),first=S.set==='bai'?nextList()[0]:null,AS=AP();const out=[];
   // the selected peak and the next quest always stand alone; climbed peaks only merge with other climbed peaks,
   // so the map stays readable whether there is 1 record or 100
-  const pinned=p=>S.sel===p.rank||(first&&first.rank===p.rank);
+  const pinned=p=>S.sel===p.rank||(H3.on&&H3.pick===p.rank)||(first&&first.rank===p.rank);
   for(const p of AS)if(pinned(p))out.push({m:[p],x:p.x,y:p.y,pin:true});
   for(const p of AS.filter(p=>REC(p)).concat(AS.filter(p=>!REC(p)))){if(pinned(p))continue;const dn=!!REC(p);let best=null,bd=Dw;
     for(const c of out){if(c.pin||c.dn!==dn)continue;const d=Math.hypot(c.x-p.x,c.y-p.y);if(d<bd){bd=d;best=c}}
     if(best){best.m.push(p);const n=best.m.length;best.x+=(p.x-best.x)/n;best.y+=(p.y-best.y)/n}else out.push({m:[p],x:p.x,y:p.y,pin:false,dn})}
-  const gap=44/V.k;for(const c of out){if(c.pin)continue;for(const q of out){if(!q.pin)continue;let dx=c.x-q.x,dy=c.y-q.y,d=Math.hypot(dx,dy);
+  const gap=(H3.on?58:44)/V.k;for(const c of out){if(c.pin)continue;for(const q of out){if(!q.pin)continue;let dx=c.x-q.x,dy=c.y-q.y,d=Math.hypot(dx,dy);
     if(d<gap){if(d<1e-6){dx=0;dy=1;d=1}c.x=q.x+dx/d*gap;c.y=q.y+dy/d*gap}}}
-  const g2=38/V.k;for(let i=0;i<out.length;i++){const c=out[i];if(c.pin)continue;for(let j=0;j<i;j++){const q=out[j];if(q.pin)continue;let dx=c.x-q.x,dy=c.y-q.y,d=Math.hypot(dx,dy);
+  const g2=(H3.on?50:38)/V.k;for(let i=0;i<out.length;i++){const c=out[i];if(c.pin)continue;for(let j=0;j<i;j++){const q=out[j];if(q.pin)continue;let dx=c.x-q.x,dy=c.y-q.y,d=Math.hypot(dx,dy);
     if(d<g2&&d>1e-6){c.x=q.x+dx/d*g2;c.y=q.y+dy/d*g2}}}
   for(const c of out)c.key=c.m.length===1?'p'+c.m[0].rank:'c'+c.m.map(p=>p.rank).join('.');
   clusters=out;clusterK=V.k;
@@ -2500,14 +2515,14 @@ function layout(force){
   if(!V.w)return;
   if(force||(flyTargetK==null&&Math.abs(V.k-clusterK)>1e-6))buildClusters();
   const first=S.set==='bai'?nextList()[0]:null;
-  const sig=clusters.map(c=>c.key+(c.m.length===1?(REC(c.m[0])&&REC(c.m[0]).thumb?'t':'')+(REC(c.m[0])&&REC(c.m[0]).verified==='self'?'u':'')+statusOf(c.m[0])+(S.sel===c.m[0].rank?'s':'')+(first&&first.rank===c.m[0].rank?'n':''):'')).join('|')+'@'+G.lv+S.set;
+  const sig=clusters.map(c=>c.key+(c.m.length===1?(REC(c.m[0])&&REC(c.m[0]).thumb?'t':'')+(REC(c.m[0])&&REC(c.m[0]).verified==='self'?'u':'')+statusOf(c.m[0])+(S.sel===c.m[0].rank||H3.pick===c.m[0].rank?'s':'')+(first&&first.rank===c.m[0].rank?'n':''):'')).join('|')+'@'+G.lv+S.set;
   if(sig!==clusterSig){clusterSig=sig;
     const keep=new Set();
     for(const c of clusters){keep.add(c.key);let el=mkEls.get(c.key);
       if(!el){el=document.createElement('button');el.type='button';el.style.setProperty('--tw-d',(-Math.random()*4).toFixed(2)+'s');el.style.setProperty('--tw-t',(2.4+Math.random()*2.4).toFixed(2)+'s');el.style.setProperty('--in-d',(Math.random()*.7).toFixed(2)+'s');mkBox.appendChild(el);mkEls.set(c.key,el);el._c=c}
       el._c=c;
       if(c.m.length===1){const p=c.m[0],st=statusOf(p),isNext=first&&first.rank===p.rank;
-        el.className='mk '+st+(isNext?' next':'')+(S.sel===p.rank?' sel':'')+(st==='done'&&REC(p)?(REC(p).verified==='self'?' self':REC(p).verified==='checkin'?' ag':''):'');
+        el.className='mk '+st+(isNext?' next':'')+(S.sel===p.rank||(H3.on&&H3.pick===p.rank)?' sel':'')+(st==='done'&&REC(p)?(REC(p).verified==='self'?' self':REC(p).verified==='checkin'?' ag':''):'');
         const th=st==='done'&&REC(p)&&safeUrl(REC(p).thumb);el.classList.toggle('hasph',!!th);
         el.innerHTML=(th?'<span class="ph" style="background-image:url(&quot;'+esc(th)+'&quot;)"></span>':p.set==='xiao'?(st==='done'?ICO.xdone:ICO.xdot):p.set==='shan'?(st==='done'?ICO.sdone:ICO.sdot):st==='done'?ICO.done:ICO.peak)+'<span class="lb">'+esc(p.name)+'</span>';
         el.setAttribute('aria-label',p.name+'，'+fmt(p.h)+' 公尺，'+stTxt(p,st)+(st==='done'&&REC(p)?'，'+(REC(p).verified==='gps'?'金章':REC(p).verified==='checkin'?'銀章':'補登'):'')+(isNext?'，下一關':''));
@@ -2522,26 +2537,27 @@ function layout(force){
   }
 }
 function labelPass(){ // show a name only where it will not run into a neighbour
-  const k=V.k,boxes=[];const singles=clusters.filter(c=>c.m.length===1);
+  if(H3.on)clusters.forEach(c=>{const q=h3XY(c);c.sx=q.x;c.sy=q.y});const X=c=>H3.on?c.sx:c.x*V.k,Y=c=>H3.on?c.sy:c.y*V.k,boxes=[];const singles=clusters.filter(c=>c.m.length===1);
   const pri=c=>{const p=c.m[0];return REC(p)?0:c.pin?1:statusOf(p)==='ok'?2:3};
   singles.sort((a,b)=>pri(a)-pri(b)||a.m[0].rank-b.m[0].rank);
-  const glyphs=clusters.map(c=>({x:c.x*k,y:c.y*k,c}));
+  const glyphs=clusters.map(c=>({x:X(c),y:Y(c),c}));
   for(const c of singles){const p=c.m[0],el=mkEls.get(c.key);if(!el)continue;const lb=el.querySelector('.lb');
-    const w=p.name.length*(REC(p)?12.5:11.5)+8,cx=c.x*k,cy=c.y*k+(REC(p)?20:17),b={x0:cx-w/2,x1:cx+w/2,y0:cy-8,y1:cy+8};
+    const w=p.name.length*(REC(p)?12.5:11.5)+8,cx=X(c),cy=Y(c)+(REC(p)?20:17),b={x0:cx-w/2,x1:cx+w/2,y0:cy-8,y1:cy+8};
     let hit=false;for(const o of boxes)if(b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0){hit=true;break}
     if(!hit)for(const gph of glyphs){if(gph.c===c)continue;const r=gph.c.m.length>1?17:11;if(b.x0<gph.x+r&&b.x1>gph.x-r&&b.y0<gph.y+r&&b.y1>gph.y-r){hit=true;break}}
     if(c.pin)hit=false;
     lb.hidden=hit;if(!hit)boxes.push(b)}
 }
 function positionMarkers(){
-  for(const c of clusters){const el=mkEls.get(c.key);if(!el)continue;const x=c.x*V.k+V.tx,y=c.y*V.k+V.ty;
+  for(const c of clusters){const el=mkEls.get(c.key);if(!el)continue;const q=H3.on?h3XY(c):null,x=q?q.x:c.x*V.k+V.tx,y=q?q.y:c.y*V.k+V.ty;
     const off=x<-40||y<-40||x>V.w+40||y>V.h+60;
     if(off){if(!el._off){el.style.display='none';el._off=true}}
     else{if(el._off){el.style.display='';el._off=false}el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'}}
 }
-function setView(k,tx,ty,fly){if(!fly&&flyTargetK!=null){cancelAnimationFrame(flyRaf);flyTargetK=null;clusterK=-1}V.k=k;V.tx=tx;V.ty=ty;clampView();layout(false);draw()}
+function setView(k,tx,ty,fly){if(H3.on){h3To(k,tx,ty,0);return}if(!fly&&flyTargetK!=null){cancelAnimationFrame(flyRaf);flyTargetK=null;clusterK=-1}V.k=k;V.tx=tx;V.ty=ty;clampView();layout(false);draw()}
 let flyRaf=0;
 function flyTo(k,tx,ty){
+  if(H3.on){h3To(k,tx,ty,700);return}
   cancelAnimationFrame(flyRaf);k=clamp(k,V.minK,V.maxK);
   if(reduceMotion()||!V.w){setView(k,tx,ty);return}
   const a={k:V.k,tx:V.tx,ty:V.ty},t0=performance.now(),D=620;
@@ -2554,15 +2570,17 @@ function flyTo(k,tx,ty){
     setView(kk,cx-wx*kk,cy-wy*kk,true);if(t<1)flyRaf=requestAnimationFrame(step);else{flyTargetK=null;clusterK=V.k}};
   flyRaf=requestAnimationFrame(step);
 }
-function zoomAt(f,px,py){const k=clamp(V.k*f,V.minK,V.maxK),r=k/V.k;flyTo(k,px-(px-V.tx)*r,py-(py-V.ty)*r)}
+function zoomAt(f,px,py){if(H3.on){H3.map.easeTo({zoom:H3.map.getZoom()+Math.log2(f),duration:350});return}const k=clamp(V.k*f,V.minK,V.maxK),r=k/V.k;flyTo(k,px-(px-V.tx)*r,py-(py-V.ty)*r)}
 // on a phone the peak page covers the whole screen, so the map is not hidden behind it
 const sheetFull=()=>!isDesk()&&sheet.classList.contains('dpage');
 function focusPeak(p){
+  if(H3.on){h3Focus(p);return}
   const k=clamp(Math.max(V.k,Math.min(46/p.nn,V.maxK),2.2),V.minK,V.maxK);
   const cx=isDesk()&&V.w>700?(432+V.w)/2:V.w/2;const sh=sheet.classList.contains('open')&&!sheetFull()?sheet.offsetHeight:0;const cy=isDesk()?V.h*0.42:sh?(84+V.h-sh)/2:V.h*0.4;
   flyTo(k,cx-p.x*k,cy-p.y*k);
 }
 function openCluster(c){
+  if(H3.on){h3Fit(c.m,{max:13});return}
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of c.m){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)}
   const pd=pad(),aw=V.w-pd.l-pd.r-40,ah=V.h-pd.t-pd.b-40;
   const k=clamp(Math.min(aw/Math.max(x1-x0,1),ah/Math.max(y1-y0,1)),V.k*1.7,Math.max(V.k*1.7,Math.min(V.maxK,V.k*5)));
@@ -2572,7 +2590,7 @@ function openCluster(c){
 /* pointer: drag to pan, pinch to zoom, wheel to zoom */
 const ptr=new Map();let dragging=false,suppressClick=false,pinch=null;
 wrap.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.ctrl,.quest'))return;
+  if(H3.on||e.target.closest('.ctrl,.quest'))return;
   cancelAnimationFrame(flyRaf);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});
   if(ptr.size===1){dragging=false;suppressClick=false}
   if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:V.k};dragging=true;suppressClick=true}
@@ -2596,13 +2614,13 @@ const pUp=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.siz
   if(!dragging&&e.type==='pointerup'&&!e.target.closest('button')&&S.sel!=null&&!isDesk())closeSheet()}};
 wrap.addEventListener('pointerup',pUp);wrap.addEventListener('pointercancel',pUp);
 wrap.addEventListener('click',e=>{if(suppressClick){e.stopPropagation();e.preventDefault();suppressClick=false}},true);
-wrap.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(flyRaf);const r=wrap.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+wrap.addEventListener('wheel',e=>{if(H3.on)return;e.preventDefault();cancelAnimationFrame(flyRaf);const r=wrap.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
   const k=clamp(V.k*Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0018)),V.minK,V.maxK),ratio=k/V.k;setView(k,px-(px-V.tx)*ratio,py-(py-V.ty)*ratio)},{passive:false});
-wrap.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const r=wrap.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
-mkBox.addEventListener('click',e=>{const el=e.target.closest('.mk');if(!el||!el._c)return;const c=el._c;if(c.m.length===1)openPeak(c.m[0].rank,false);else openCluster(c)});
+wrap.addEventListener('dblclick',e=>{if(H3.on||e.target.closest('button'))return;const r=wrap.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+mkBox.addEventListener('click',e=>{const el=e.target.closest('.mk');if(!el||!el._c)return;const c=el._c;if(c.m.length===1){if(H3.on)h3Pick(c.m[0]);else openPeak(c.m[0].rank,false)}else openCluster(c)});
 $('zin').onclick=()=>zoomAt(1.7,V.w/2,V.h/2);
 $('zout').onclick=()=>zoomAt(1/1.7,V.w/2,V.h/2);
-$('zfit').onclick=()=>{const f=fitView();flyTo(f.k,f.tx,f.ty)};
+$('zfit').onclick=()=>{if(H3.on){h3Unpick();h3Home(900);return}const f=fitView();flyTo(f.k,f.tx,f.ty)};
 $('quest').onclick=()=>{const n=nextList()[0];if(n)openPeak(n.rank,true)};
 
 /* ---------- sheet ---------- */
@@ -2613,7 +2631,7 @@ function openPeak(rank,fly){
   if(S.sel==null)lastFocus=document.activeElement;
   S.sel=rank;renderSheet();frPeak();sheet.classList.add('open');sheet.scrollTop=0;
   layout(true);draw();
-  if(S.tab==='map'||isDesk()){if(fly||isDesk()||true)requestAnimationFrame(()=>{const sx=p.x*V.k+V.tx,sy=p.y*V.k+V.ty;
+  if(S.tab==='map'||isDesk()){if(fly||isDesk()||true)requestAnimationFrame(()=>{if(H3.on){if(isDesk())h3Focus(p);return}const sx=p.x*V.k+V.tx,sy=p.y*V.k+V.ty;
     const hidden=!isDesk()&&!sheetFull()&&sy>V.h-sheet.offsetHeight-40;const crowded=V.k<Math.min(46/p.nn,V.maxK)*0.6;const under=isDesk()&&sx<440&&V.w>700;
     if(fly||hidden||crowded||under||sx<30||sx>V.w-30||sy<90||sy>V.h-110)focusPeak(p)})}
   try{$('sx').focus({preventScroll:true})}catch(e){}
@@ -2869,7 +2887,7 @@ function celebrate(ps,prev){window.__wake&&window.__wake();
   // ① fly there
   requestAnimationFrame(()=>{try{resize();focusPeak(p)}catch(e){}});
   // ② ignite
-  at(T.ignite*1000,()=>{const wr=wrap.getBoundingClientRect(),x=wr.left+V.tx+p.x*V.k,y=wr.top+V.ty+p.y*V.k;
+  at(T.ignite*1000,()=>{const wr=wrap.getBoundingClientRect(),q3=H3.on?h3XY({m:[p]}):null,x=wr.left+(q3?q3.x:V.tx+p.x*V.k),y=wr.top+(q3?q3.y:V.ty+p.y*V.k);
     const b=document.createElement('div');b.className='ce-burst';b.style.left=x+'px';b.style.top=y+'px';hit('ignite');b.innerHTML='<i></i><i></i><svg viewBox="-24 -24 48 48"><path d="M0 -22 L4 -4 L22 0 L4 4 L0 22 L-4 4 L-22 0 L-4 -4Z" fill="#F4C152"/></svg>';box.appendChild(b)});
   // ③ stamp
   at(T.stamp*1000,()=>{const s=document.createElement('div');s.className='ce-stamp';s.innerHTML=dStamp(p,r);box.appendChild(s);setTimeout(()=>hit('stamp'),230)});
@@ -3255,7 +3273,7 @@ function setSet(s,quiet){
   if(S.sel!=null&&byRank[S.sel]&&byRank[S.sel].set!==s)closeSheet();
   renderPlayer();renderList();layout(true);draw();
   if(changed&&!reduceMotion()){stIntro=performance.now();startStars();mkBox.classList.remove('sparkle');void mkBox.offsetWidth;mkBox.classList.add('sparkle');clearTimeout(setSet._t);setSet._t=setTimeout(()=>mkBox.classList.remove('sparkle'),1800)}
-  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){const f=fitView();flyTo(f.k,f.tx,f.ty)}say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100')+' 座已登頂')}
+  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){if(H3.on){h3Unpick();h3Set();h3Home(700)}else{const f=fitView();flyTo(f.k,f.tx,f.ty)}}say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100')+' 座已登頂')}
 }
 $('sheetBody').addEventListener('click',e=>{const b=e.target.closest('.rtabs button');if(!b)return;const box=b.closest('.sheet,#sheetBody')||document;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('sheetBody').querySelectorAll('.rtc[data-rp]').forEach(x=>x.hidden=x.dataset.rp!==b.dataset.rt)});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSet(b.dataset.set)});
@@ -3478,7 +3496,7 @@ function setTab(t,fromHash){if(t==='gear')t='plan'; // 裝備頁已拿掉
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
   if(t==='plan')renderPlan();
-  if(t==='map'){requestAnimationFrame(resize);startStars()}
+  if(t==='map'){requestAnimationFrame(resize);startStars();setTimeout(h3Start,400)}
   if(t==='char'&&!reduceMotion())requestAnimationFrame(s2Count);
   if(!fromHash){try{if(location.hash.slice(1)!==HASH[t])history.replaceState(null,'','#'+HASH[t])}catch(e){}}
 }
@@ -4447,7 +4465,7 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
 const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
 /* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
 const CINE_BB=[119.97,21.86,122.03,25.33]; // 曙光雲海：全島預先算好的地形圖磚（tools/cine/bake_all.py，內政部 20 m DTM）
-const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/cine/1/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/cine/1/')+'{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
+const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/')+'cine/2/{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
 function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
   return {version:8,sources:{
     land:{type:'vector',url:T('land')},
@@ -4462,7 +4480,7 @@ function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?k
     {id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['%',['to-number',['get','height']],500],0],.2,.08],'line-width':['case',['==',['%',['to-number',['get','height']],500],0],.9,.5]}},
     {id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}}]}}
 let RM=null,TG=null,PENDROUTE=null;
-function loadRes(u,css){return new Promise((ok,no)=>{if(document.querySelector('[data-src="'+u+'"]'))return ok();const e=document.createElement(css?'link':'script');e.dataset.src=u;if(css){e.rel='stylesheet';e.href=u}else{e.src=u;e.async=true}e.onload=()=>ok();e.onerror=()=>no(new Error('載入失敗'));document.head.appendChild(e)})}
+const RES={};function loadRes(u,css){return RES[u]||(RES[u]=new Promise((ok,no)=>{const e=document.createElement(css?'link':'script');if(css){e.rel='stylesheet';e.href=u}else{e.src=u;e.async=true}e.onload=()=>ok();e.onerror=()=>{delete RES[u];e.remove();no(new Error('載入失敗'))};document.head.appendChild(e)}))}
 const hvKm=(a1,o1,a2,o2)=>{const t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t,x=Math.sin(dl/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function trailGraph(){if(TG)return TG;const j=await fetch('trails.json').then(r=>{if(!r.ok)throw new Error('步道資料載入失敗');return r.json()});
   const n=j.nodes.length/3,la=new Float64Array(n),lo=new Float64Array(n),el=new Float32Array(n),adj=Array.from({length:n},()=>[]);
@@ -4515,7 +4533,7 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
   if(D===1){const sm=go+st.hr[st.ti]*60+(st.ti<RM.path.length-1?0:0),bk=go+st.hrs*60+(st.ti>0&&st.ti<RM.path.length-1?30:0),late=sun&&bk>sun.set-30,need=sun?Math.floor((sun.set-60-(bk-go))/15)*15:null;
     if(st.hrs>13){msg='一天要走約 '+Math.round(st.hrs)+' 小時，太長了，建議排 '+rmAutoDays(st)+' 天。';warn=true}
     else if(late){msg='這樣會摸黑下山。'+(need!=null&&need>=150?'建議 '+hm(need)+' 前出發，':'')+'或排兩天。';warn=true}
-    else msg='一天可以來回，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
+    else msg=(st.oneWay?'一天走得完':'一天可以來回')+'，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
     RM.facts={行程:'一天來回',出發:hm(go),登頂:hm(sm),回到:hm(bk),日落:sun?hm(sun.set):null,天黑前回不來:!!late,總時數:+st.hrs.toFixed(1)};
     h+='<div class="rmtimes"><div><small>出發</small><b>'+hm(go)+'</b></div>'+(st.ti>0&&st.ti<RM.path.length-1?'<div><small>登頂</small><b>'+hm(sm)+'</b></div>':'')+'<div><small>'+(st.oneWay?'抵達':'回登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div><div><small>日落</small><b>'+(sun?hm(sun.set):'—')+'</b></div></div>'}
   else{const sp=rmSplit(st,D);const long=sp.filter(x=>x.h>9.5),lates=[];RM.facts={行程:D+' 天',每天:sp.map((x,k)=>({第幾天:k+1,出發:hm(go),到:x.to,抵達:hm(go+x.h*60),走幾小時:+x.h.toFixed(1),公里:+x.km.toFixed(1),爬升:x.up}))};
@@ -4567,34 +4585,37 @@ function rmOwn(r,p){const g=TG,ids=g.own.get(r.n);if(!ids||ids.length<2)return n
   const loop=hvKm(g.la[ids[0]],g.lo[ids[0]],g.la[ids[ids.length-1]],g.lo[ids[ids.length-1]])<.6;let b=-1,bd=1e9;ds.forEach((d,i)=>{if(d>mn+.06)return;const c=loop?Math.min(cum[i],T-cum[i]):cum[i];if(c<bd){bd=c;b=i}});if(b<1&&!(loop&&b===0))return null;
   const go=loop&&T-cum[b]<cum[b]?ids.slice(b).reverse():ids.slice(0,b+1);return go.length>1?[go,go.slice().reverse()]:null}
 // 找山：百岳有常走路線就自動畫（登山口 → 山頂，來回再走回來）
-function rmPick(p){if(!p||!TG)return;RM.wps=[];RM.legs=[];RM.daysSet=false;const top=tgNear(p.lat,p.lon,.8);
-  const rs=p.rank<=100?(PEAK_ROUTES[p.rank]||[]).map(k=>ROUTES[k]).filter(x=>x.rline||x.line):[],r=rs.sort((a,b)=>(parseInt(a.d)||1)-(parseInt(b.d)||1)||(+(a.rkm||a.km)||99)-(+(b.rkm||b.km)||99))[0],L=r&&(r.rline||r.line);let ok=false;
+// 一座山最常走的路線：回傳經過點和每段路徑；key 可以指定走法
+function rmRoute(p,key){let wps=[],legs=[],name='',ok=false;const top=tgNear(p.lat,p.lon,.8);
+  const all=PEAK_ROUTES[p.rank]||[],rs=(all.includes(key)?[key]:all).map(k=>ROUTES[k]).filter(x=>x.rline||x.line),r=rs.sort((a,b)=>(parseInt(a.d)||1)-(parseInt(b.d)||1)||(+(a.rkm||a.km)||99)-(+(b.rkm||b.km)||99))[0],L=r&&(r.rline||r.line);
   const own=r&&rmOwn(r,p);
-  if(own){RM.legs=own;RM.wps=[own[0][0],own[1][0],own[1][own[1].length-1]];ok=true;RM.name=p.name+(r.kt&&r.kt!=='來回'?'（'+r.n+'）':'（來回）')}
+  if(own){legs=own;wps=[own[0][0],own[1][0],own[1][own[1].length-1]];ok=true;name=p.name+(r.kt&&r.kt!=='來回'?'（'+r.n+'）':'（來回）')}
   else if(top>=0&&L&&L.length>1){const s=tgNear(L[0][0],L[0][1],.8);const leg=s>=0?tgPath(s,top):null;
-    if(leg&&leg.length>1){RM.wps=[s,top];RM.legs=[leg];const ow=r.kt&&r.kt!=='來回',e=ow?tgNear(L[L.length-1][0],L[L.length-1][1],.8):s;
-      if(e>=0&&e!==top){const b=ow?tgPath(top,e):leg.slice().reverse();if(b){RM.wps.push(e);RM.legs.push(b)}}ok=true;RM.name=p.name+(ow?'（'+r.n+'）':'（來回）')}}
-  if(!ok&&top>=0){RM.wps=[top];RM.name=''}
+    if(leg&&leg.length>1){wps=[s,top];legs=[leg];const ow=r.kt&&r.kt!=='來回',e=ow?tgNear(L[L.length-1][0],L[L.length-1][1],.8):s;
+      if(e>=0&&e!==top){const b=ow?tgPath(top,e):leg.slice().reverse();if(b){wps.push(e);legs.push(b)}}ok=true;name=p.name+(ow?'（'+r.n+'）':'（來回）')}}
+  if(!ok&&top>=0){wps=[top];name=''}
+  return{wps,legs,name,ok,top}}
+function rmPick(p,key){if(!p||!TG)return;const r=rmRoute(p,key),ok=r.ok,top=r.top;RM.wps=r.wps;RM.legs=r.legs;RM.name=r.name;RM.daysSet=false;
   rmRebuild();if($('rmBar')&&$('rmBar').dataset.h!=='open')rmSheet('peek');rmDraw();
   if($('rmBar')){rmSheet('peek');$('rmBar').scrollTop=0;$('rmBar').querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})}
   if(RM.map){if(RM.path.length>1)rmFit();else RM.map.flyTo({center:[p.lon,p.lat],zoom:13})}
   if(!ok)say(top>=0?'這座山沒有現成路線，點地圖上的登山口當起點':'這座山附近沒有步道資料')}
 function rmPad(){return innerWidth>=900?{top:90,bottom:40,left:480,right:110}:{top:96,bottom:($('rmBar')?$('rmBar').offsetHeight:300)+40,left:36,right:84}}
-// 用路線自己的海拔在複製的鏡頭上試算，把整條路線（含山頂）放進面板上方的空間，一次飛到位；地形載入後再校正一次
-function rmFit(){const g=TG,m=RM.map,c=RM.path,tok=RM.fit=(RM.fit||0)+1,on=$('rm3d').getAttribute('aria-pressed')==='true',ex=on?1.4:0,pit=on?50:0,brg=15;
-  const st=Math.max(1,c.length>>6),P=c.filter((_,i)=>i%st===0||i===c.length-1).map(i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),Math.max(0,g.el[i]||0)*ex]);RM.path.length&&P.push((i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),(g.el[i]||0)*ex])(c.reduce((x,i)=>g.el[i]>g.el[x]?i:x,c[0])));
-  const las=P.map(q=>q[0].lat),los=P.map(q=>q[0].lng),W=m.getContainer().clientWidth,H=m.getContainer().clientHeight;
-  const solve=()=>{const pad=rmPad(),t=m.transform.clone(),w=W-pad.left-pad.right,h=H-pad.top-pad.bottom,cx=pad.left+w/2,cy=pad.top+h/2;t.pitch=pit;t.bearing=brg;if(t.setPadding)t.setPadding({top:0,bottom:0,left:0,right:0});else t.padding={top:0,bottom:0,left:0,right:0};
-    let la=(Math.min(...las)+Math.max(...las))/2,lo=(Math.min(...los)+Math.max(...los))/2,z=11,box=null;
-    const e0=on?m.transform.elevation||0:0,topE=Math.max(...P.map(q=>q[1]));
-    const zMax=Math.min(13.4,Math.log2(Math.cos(pit*Math.PI/180)*t.cameraToCenterDistance*40075016*Math.cos(la*Math.PI/180)/512/(topE+2200-e0))); // 鏡頭至少比山頂高 2 公里，不會貼到山壁
-    const see=()=>{t.zoom=z;t.center=new maplibregl.LngLat(lo,la);t.elevation=e0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;P.forEach(([l,e])=>{const q=t.locationPoint(l,{getElevationForLngLatZoom:()=>e});x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)});return box=[x0,x1,y0,y1]};
-    for(let n=0;n<24;n++){const[x0,x1,y0,y1]=see();const k=Math.min(w/Math.max(x1-x0,30),h/Math.max(y1-y0,30));z=clamp(z+clamp(Math.log2(k),-1,1)*.7,8,zMax);
-      const px=360/(512*2**z),dx=(x0+x1)/2-cx,dy=((y0+y1)/2-cy)/Math.max(.5,Math.cos(pit*Math.PI/180)),r=brg*Math.PI/180;const ex2=dx*Math.cos(r)-dy*Math.sin(r),ny=dx*Math.sin(r)+dy*Math.cos(r);lo+=ex2*px*.7;la-=ny*px*Math.cos(la*Math.PI/180)*.7}
-    see();return{center:[lo,la],zoom:z,pitch:pit,bearing:brg,freezeElevation:on}};
-  const touch=()=>{RM.fit++};['dragstart','wheel','touchstart'].forEach(e=>m.once(e,touch));
-  m.easeTo({...solve(),duration:900});
-  m.once('idle',()=>{if(RM.fit!==tok||RM.path!==c||!on)return;const v=solve(),k=m.getCenter();if(Math.abs(v.zoom-m.getZoom())>.12||Math.hypot(v.center[0]-k.lng,v.center[1]-k.lat)*2**v.zoom*512/360>24)m.easeTo({...v,duration:500})})}
+// 用海拔在複製的鏡頭上試算，把 P（[經緯度, 高度]）整組放進 pad 留下的空間，一次飛到位
+function camSolve(m,P,pad,pit,brg,on,zCap){const las=P.map(q=>q[0].lat),los=P.map(q=>q[0].lng),W=m.getContainer().clientWidth,H=m.getContainer().clientHeight,t=m.transform.clone(),w=Math.max(60,W-pad.left-pad.right),h=Math.max(60,H-pad.top-pad.bottom),cx=pad.left+w/2,cy=pad.top+h/2;
+  t.pitch=pit;t.bearing=brg;t.padding={top:0,bottom:0,left:0,right:0};let la=(Math.min(...las)+Math.max(...las))/2,lo=(Math.min(...los)+Math.max(...los))/2,z=Math.min(11,zCap);
+  const e0=on?m.transform.elevation||0:0,topE=Math.max(...P.map(q=>q[1])),r=brg*Math.PI/180;
+  const zMax=Math.min(zCap,Math.log2(Math.cos(pit*Math.PI/180)*t.cameraToCenterDistance*40075016*Math.cos(la*Math.PI/180)/512/Math.max(1500,topE+2200-e0))); // 鏡頭至少比山頂高 2 公里，不會貼到山壁
+  const see=()=>{t.zoom=z;t.center=new maplibregl.LngLat(lo,la);t.elevation=e0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;P.forEach(([l,e])=>{const q=t.locationPoint(l,{getElevationForLngLatZoom:()=>e});x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)});return[x0,x1,y0,y1]};
+  for(let n=0;n<28;n++){const[x0,x1,y0,y1]=see();const k=Math.min(w/Math.max(x1-x0,30),h/Math.max(y1-y0,30));z=clamp(z+clamp(Math.log2(k),-1,1)*.7,5.6,zMax);
+    const px=360/(512*2**z),dx=(x0+x1)/2-cx,dy=((y0+y1)/2-cy)/Math.max(.5,Math.cos(pit*Math.PI/180)),ex=dx*Math.cos(r)-dy*Math.sin(r),ny=dx*Math.sin(r)+dy*Math.cos(r);lo+=ex*px*.7;la-=ny*px*Math.cos(la*Math.PI/180)*.7}
+  return{center:[lo,la],zoom:z,pitch:pit,bearing:brg,freezeElevation:on}}
+const camPts=(c,ex)=>{const g=TG,st=Math.max(1,c.length>>6),hi=c.reduce((x,i)=>g.el[i]>g.el[x]?i:x,c[0]);return c.filter((_,i)=>i%st===0||i===c.length-1).concat(hi).map(i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),Math.max(0,g.el[i]||0)*ex])};
+// O={fit}：手指一動就停止自動校正；地形載入後再校正一次
+function camFit(m,O,P,pad,pit,brg,on,zCap,dur){const tok=O.fit=(O.fit||0)+1,go=()=>camSolve(m,P,pad(),pit,brg,on,zCap),touch=()=>{O.fit++};['dragstart','wheel','touchstart'].forEach(e=>m.once(e,touch));
+  m.easeTo({...go(),duration:dur==null?900:dur});
+  m.once('idle',()=>{if(O.fit!==tok||!on)return;const v=go(),k=m.getCenter();if(Math.abs(v.zoom-m.getZoom())>.12||Math.hypot(v.center[0]-k.lng,v.center[1]-k.lat)*2**v.zoom*512/360>24)m.easeTo({...v,duration:500})})}
+function rmFit(){const on=$('rm3d').getAttribute('aria-pressed')==='true';camFit(RM.map,RM,camPts(RM.path,on?1.4:0),rmPad,on?50:0,15,on,13.4)}
 // 山名不互相壓：要去的山先排，再來是路線上的百岳，其他照高度；右邊放不下改放左邊，都放不下就只留點
 function rmLabels(){const m=RM.map;if(!m||!RM.mk||$('rmap').classList.contains('far'))return;const R0=m.getContainer().getBoundingClientRect(),W=R0.width,H=R0.height,used=[];
   document.querySelectorAll('#rmBar,#rmQ,#rmap button').forEach(e=>{const b=e.getBoundingClientRect();if(b.width)used.push([b.left-R0.left,b.top-R0.top,b.right-R0.left,b.bottom-R0.top])});
@@ -4634,7 +4655,7 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   if(CL.user&&CL.sb)CL.sb.rpc('yy_ai_used').then(r=>{if(!r.error&&typeof r.data==='number'){RM.left=Math.max(0,5-r.data);if(RM.st)rmDraw()}}).catch(()=>{});
   try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),trailGraph()])}
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載入失敗，請確認有網路再試一次。</p>';return}
-  const after=()=>{if(o.peak)rmPick(o.peak);else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
+  const after=()=>{if(o.peak){$('rmQ').value=o.peak.name;rmPick(o.peak,o.route)}else{rmDraw();if(RM.path.length>1)rmFit();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
   if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:innerWidth>=900?[120.6,23.7]:[120.98,23.38];
     const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:innerWidth>=900?7.4:7,pitch:40,bearing:8,minZoom:6,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
@@ -4659,9 +4680,68 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
   const t=cleanTrip({id:'t'+Date.now().toString(36),start:RM.date,end:dAdd(RM.date,RM.days-1),ranks:st.pk.map(String),created:Date.now(),plan:{go:RM.go},route});if(!t)return;
   TRIPS=TRIPS.filter(x=>x.id!==t.id);TRIPS.push(t);saveTrips();RM.wps=[];RM.legs=[];RM.name='';RM.daysSet=false;rmRebuild();mapClose();
   const n=dDiff(todayS(),t.start);say('排好了'+(n>0?'，還有 '+n+' 天':''));setTimeout(()=>planOpen(t.id),450)}
-function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
+// 山頭頁的小地圖：點了直接飛到立體地圖上的這座山，畫好目前選的那條走法；關掉回到原本看的位置
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.locb');if(!b)return;const p=byRank[b.dataset.loc];if(!p)return;const box=b.closest('.dp')||sheet,t=box.querySelector('[data-rt][aria-selected="true"]');mapOpen({peak:p,route:(PEAK_ROUTES[p.rank]||[])[t?+t.dataset.rt:0]})});
+/* ---------- 首頁立體地圖：同一套曙光圖磚＋自己的高程圖磚（tiles/dem），不用外部地圖服務；載入失敗就留在平面地圖 ---------- */
+const h3Zk=()=>Math.log2(360*GEO.K*GEO.S/512),h3LL=(x,y)=>[119.95+x/(GEO.K*GEO.S),25.35-y/GEO.S];
+function h3XY(c){const p=c.m&&c.m.length===1?c.m[0]:null;return H3.map.project(p&&isFinite(p.lon)?[p.lon,p.lat]:h3LL(c.x,c.y))}
+function h3To(k,tx,ty,dur){const m=H3.map;m.easeTo({center:h3LL((V.w/2-tx)/k,(V.h/2-ty)/k),zoom:Math.log2(k)+h3Zk(),duration:dur})}
+const h3Pad=()=>{const c=$('h3c'),t=isDesk()?0:(document.querySelector('.tabs')||{}).offsetHeight||90,b=c&&!c.hidden?c.offsetHeight+t+44:t+(isDesk()?60:84);return isDesk()?{top:90,bottom:b,left:70,right:110}:{top:168,bottom:b,left:34,right:c&&!c.hidden?84:40}};
+const h3P=(p,ex)=>[new maplibregl.LngLat(p.lon,p.lat),(p.h||0)*(ex==null?1.4:ex)];
+function h3Fit(ps,o){o=o||{};camFit(H3.map,H3,ps.map(p=>h3P(p)),h3Pad,o.pitch==null?Math.max(45,H3.map.getPitch()):o.pitch,o.brg==null?H3.map.getBearing():o.brg,true,o.max||13,o.dur)}
+function h3Home(dur){H3.fit=(H3.fit||0)+1;const P0=(isDesk()?[[25.25,121.5],[21.95,120.8],[23.2,120.1],[24.6,121.85]]:[[25.2,121.5],[22.35,120.75],[23.3,120.2],[24.4,121.7]]).map(([lat,lon])=>({lat,lon,h:0}));h3Fit(P0,{pitch:40,brg:8,dur,max:9.5})}
+function h3Focus(p){const m=H3.map;h3Fit([p],{pitch:55,max:Math.max(12,Math.min(13,m.getZoom()))})}
+// 還沒爬的是夜色，爬過的周圍是晨光
+function h3Night(){const m=H3.map;if(!m||!m.getSource||!m.getSource('night'))return;m.getSource('night').updateImage({url:h3NightImg()})}
+const H3BB=[119.2,21.3,122.8,25.9];
+function h3NightImg(){const w=288,c=document.createElement('canvas'),my=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360)),[x0,a0,x1,a1]=H3BB,Y1=my(a1),Y0=my(a0),h=Math.round(w*(Y1-Y0)/((x1-x0)*Math.PI/180));c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),D=im.data,hole=new Float32Array(w*h),kx=w/(x1-x0);
+  const R=(REVEAL_R/GEO.S)/Math.cos(23.7*Math.PI/180)*kx*.92;for(const p of [...Object.keys(RECS).map(r=>byRank[r]),...(S.set==='bai'?[]:AP().filter(REC))]){if(!p||!isFinite(p.lon))continue;const cx=(p.lon-x0)*kx,cy=(Y1-my(p.lat))/(Y1-Y0)*h,r=p.set==='bai'?R:R*.6;
+    for(let j=Math.max(0,cy-r|0);j<Math.min(h,cy+r+1);j++)for(let i=Math.max(0,cx-r|0);i<Math.min(w,cx+r+1);i++){const d=Math.hypot(i-cx,j-cy)/r;if(d<1){const v=1-d*d*(3-2*d);if(v>hole[j*w+i])hole[j*w+i]=v}}}
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const e=Math.min(1,Math.min(i,j,w-1-i,h-1-j)/22),v=hole[j*w+i],q=(j*w+i)*4,n=.12*(1-v),g=.05*v,a=n+g;D[q]=(8*n+255*g)/(a||1);D[q+1]=(16*n+196*g)/(a||1);D[q+2]=(38*n+120*g)/(a||1);D[q+3]=255*a*e}
+  x.putImageData(im,0,0);return c.toDataURL('image/png')}
+function h3Sync(end){const k=2**(H3.map.getZoom()-h3Zk());V.k=k;if(end||Math.abs(k/clusterK-1)>.12){flyTargetK=null;layout(true);if(end)labelPass()}positionMarkers()}
+function h3Set(){const m=H3.map;if(!m||!m.getLayer('all'))return;const on=S.set==='shan';if(on&&!H3.all){othReady.then(()=>{if(!OT.length)return;H3.all=true;m.getSource('all').setData({type:'FeatureCollection',features:OT.map((p,i)=>({type:'Feature',properties:{i},geometry:{type:'Point',coordinates:[p.lon,p.lat]}}))})})}m.setLayoutProperty('all','visibility',on?'visible':'none')}
+async function h3Start(){if(H3.map||H3.off||H3.busy)return;let no='';try{no=localStorage.getItem('yy-2d')}catch(e){}if(no==='1'||!V.w||navigator.onLine===false)return;
+  try{const t=document.createElement('canvas');if(!t.getContext('webgl2'))return}catch(e){return}H3.busy=true;
+  try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js')])}catch(e){H3.busy=false;return}
+  const d=document.createElement('div');d.id='h3';d.className='h3';wrap.insertBefore(d,mkBox);
+  let m;try{m=new maplibregl.Map({container:d,attributionControl:false,center:[120.98,23.6],zoom:7,pitch:42,bearing:10,minZoom:5.6,maxZoom:14.5,maxPitch:75,pixelRatio:Math.min(devicePixelRatio||1,2),maxBounds:[[116.6,19.6],[125.4,27.6]],
+    style:{version:8,sources:{cine:{type:'raster',tiles:[CINE_URL],tileSize:256,minzoom:6,maxzoom:13,bounds:CINE_BB},dem:{type:'raster-dem',tiles:[CINE_URL.replace('cine/2/','dem/1/')],tileSize:256,minzoom:7,maxzoom:11,bounds:CINE_BB},
+      night:{type:'image',url:h3NightImg(),coordinates:[[H3BB[0],H3BB[3]],[H3BB[2],H3BB[3]],[H3BB[2],H3BB[1]],[H3BB[0],H3BB[1]]]},all:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+      trails:{type:'geojson',data:{type:'FeatureCollection',features:[]}},route:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
+      terrain:{source:'dem',exaggeration:1.4},sky:{'sky-color':'#142238','horizon-color':'#B98F6A','fog-color':'#1B2C44','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4},
+      layers:[{id:'sea',type:'background',paint:{'background-color':'#081220'}},{id:'cine',type:'raster',source:'cine',paint:{'raster-fade-duration':200,'raster-brightness-min':['interpolate',['linear'],['zoom'],7,.05,10,0],'raster-contrast':['interpolate',['linear'],['zoom'],7,.16,10.5,.04],'raster-saturation':['interpolate',['linear'],['zoom'],7,-.12,10.5,0]}},{id:'night',type:'raster',source:'night',paint:{'raster-fade-duration':0}},
+        {id:'all',type:'circle',source:'all',minzoom:7,layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,1,10,2.2,13,5],'circle-color':'#AFC6E6','circle-opacity':.75}},
+        {id:'trails',type:'line',source:'trails',minzoom:9.5,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#EDE0C2','line-opacity':['interpolate',['linear'],['zoom'],9.5,0,10.5,.5],'line-width':['interpolate',['linear'],['zoom'],9,.8,14,2.6]}},
+        {id:'route-c',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#060D18','line-opacity':.65,'line-width':['interpolate',['linear'],['zoom'],8,5,14,11],'line-blur':1.5}},
+        {id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,2.6,14,6]}}]}})}
+  catch(e){d.remove();H3.off=true;H3.busy=false;return}
+  H3.map=m;const kill=()=>{H3.off=true;H3.on=false;H3.map=null;H3.pick=null;wrap.classList.remove('is3','pick3');const c=$('h3c');if(c)c.hidden=true;try{m.remove()}catch(e){}d.remove();clusterK=-1;Object.assign(V,fitView());clampView();layout(true);draw()};H3.kill=kill;
+  m.on('webglcontextlost',()=>setTimeout(kill,0));
+  const slow=setTimeout(()=>{if(!H3.on)kill()},25000); // 網路太慢就留在平面地圖
+  m.once('load',()=>{H3.on=true;h3Set();h3Home(0);const show=()=>{if(wrap.classList.contains('is3')||H3.map!==m)return;clearTimeout(slow);wrap.classList.add('is3');h3Sync(true);H3.busy=false;h3Hint()};m.once('idle',show);setTimeout(show,6000);h3Sync(true)});
+  m.on('move',()=>H3.on&&h3Sync(false));m.on('moveend',()=>H3.on&&h3Sync(true));m.on('idle',()=>{if(H3.on){positionMarkers();labelPass()}});
+  m.on('zoomend',()=>{if(m.getZoom()>9.4&&!H3.tr){H3.tr=true;trailGraph().then(()=>{if(H3.map===m)m.getSource('trails').setData({type:'FeatureCollection',features:TG.geo.features.filter(f=>!f.properties.o)})}).catch(()=>{H3.tr=false})}});
+  ['dragstart','touchstart','wheel'].forEach(e=>m.on(e,()=>h3Orbit(false)));
+  m.on('click',e=>{if(S.set==='shan'&&H3.all&&m.getZoom()>9){const P0=e.point,f=m.queryRenderedFeatures([[P0.x-12,P0.y-12],[P0.x+12,P0.y+12]],{layers:['all']});if(f.length){h3Pick(OT[f[0].properties.i]);return}}if(H3.pick!=null)h3Unpick();if(S.sel!=null&&!isDesk())closeSheet()})}
+function h3Hint(){let n=0;try{n=+localStorage.getItem('yy-h3')||0;localStorage.setItem('yy-h3',n+1)}catch(e){}if(n<2&&S.tab==='map')setTimeout(()=>say(isDesk()?'按住右鍵拖曳，可以轉動和傾斜地圖':'兩指一起上下滑可以傾斜，兩指轉動可以換方向'),900)}
+function h3Unpick(){if(H3.pick==null)return;H3.pick=null;h3Orbit(false);const c=$('h3c');if(c)c.hidden=true;wrap.classList.remove('pick3');const r=H3.map&&H3.map.getSource('route');if(r)r.setData({type:'FeatureCollection',features:[]});clusterK=-1;h3Sync(true)}
+function h3Orbit(on){const m=H3.map;if(!on){if(H3.orb){H3.orb=false;m&&m.stop();const b=$('h3o');if(b)b.setAttribute('aria-pressed','false')}return}
+  H3.orb=true;H3.fit++;$('h3o').setAttribute('aria-pressed','true');const t0=performance.now();m.easeTo({pitch:58,duration:900});
+  const spin=()=>{if(!H3.orb||H3.map!==m)return;m.easeTo({bearing:m.getBearing()+40,duration:5000,easing:t=>t});m.once('moveend',()=>{if(performance.now()-t0<45000)spin();else h3Orbit(false)})};m.once('moveend',spin)}
+// 點一座山：飛過去、畫路線、下面出小卡片
+async function h3Pick(p){if(!p||!H3.on)return;h3Orbit(false);H3.pick=p.rank;H3.pp=p;let c=$('h3c');if(!c){c=document.createElement('div');c.id='h3c';c.className='h3c';c.hidden=true;wrap.appendChild(c)}
+  const r=REC(p)||(p.set==='bai'?RECS[p.rank]:null),t=mainRoute(p,r),km=t?+(t.rkm||t.km)||0:0,up=t?+(t.rup||t.gain)||0:0,dy=t?(t.tm?String(t.tm).replace(/（官方）|登頂/g,'').trim():t.d+' 天'):'';
+  const bits=[km?km.toFixed(1)+' 公里':'',up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':'',dy?dy.replace(/^約 ?/,''):''].filter(Boolean);
+  c.innerHTML='<button type="button" class="h3x" aria-label="關閉"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><h2>'+esc(p.name)+(p.h?'<small>'+fmt(p.h)+' 公尺</small>':'')+'</h2><p>'+(bits.length?esc(bits.join('・')):'路線資料整理中')+(r?'・<b>'+medalTxt(r).split('・')[0]+'</b>':'')+'</p><div><button type="button" class="dbtn" id="h3g">看這座山</button><button type="button" id="h3o" aria-pressed="false">環繞看</button><button type="button" id="h3r">排行程</button></div>';
+  c.hidden=false;wrap.classList.add('pick3');c.querySelector('.h3x').onclick=h3Unpick;$('h3g').onclick=()=>openPeak(p.rank,false);$('h3r').onclick=()=>mapOpen({peak:p});$('h3o').onclick=()=>h3Orbit(!H3.orb);
+  clusterK=-1;layout(true);const m=H3.map,src=m.getSource('route');src.setData({type:'FeatureCollection',features:[]});h3Focus(p);
+  try{await trailGraph()}catch(e){return}if(H3.pick!==p.rank||H3.map!==m)return;const R0=rmRoute(p);if(!R0.ok)return;const path=[R0.wps[0]].concat(...R0.legs.map(l=>l.slice(1)));if(path.length<2)return;
+  src.setData({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:path.map(i=>[TG.lo[i],TG.la[i]])}});camFit(m,H3,camPts(path,1.4).concat([h3P(p)]),h3Pad,54,m.getBearing(),true,13.4)}
+function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.31',['首頁變成立體地圖：可以轉、可以傾斜，點一座山會飛過去並畫出路線','還沒爬的山是夜色，爬過的周圍會亮起晨光；雲淡了很多','山頭頁的小地圖可以點了：直接飛到立體地圖上的那座山，路線幫你畫好']],
   ['2026.12.30',['朋友區換新：頭像外圈是百岳進度，金點代表最近有登頂','山頭頁會顯示哪些朋友登過這座山','點朋友可以看他爬過的山，你也爬過的會標成金色']],
   ['2026.12.29',['排行程的地圖全面換新：用內政部 20 公尺地形算出全台灣的晨光、山影和雲海，一打開就是立體的','常走的步道和百岳附近，雲會自動讓開','路線資訊面板可以上拉展開、下拉收起，地圖看得更大','修正自動路線的距離：以前平均少算一成，現在改用實測里程，時間也會跟著變長、比較準','選好山之後整條路線會完整放在畫面裡，山名不再互相重疊','搜尋可以打俗名，例如「合歡北峰」','已經登頂的百岳在地圖上是金色']],
   ['2026.12.26',['星座圖鑑：百岳分成 8 個山域，各配一隻台灣高山動物；一顆星＝一座百岳，登頂哪座就點亮哪顆星和它那段輪廓','點一顆星可以看是哪座山、登頂日期，還沒去的可以直接排行程']],
@@ -4759,6 +4839,7 @@ help.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('help
 /* ---------- boot ---------- */
 derive();renderPlayer();renderList();renderChar();
 buildSea();resize();readHash();
+{const go=()=>{if(S.tab==='map'||isDesk())h3Start()};(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>setTimeout(go,300),{timeout:2500})}
 try{new ResizeObserver(()=>resize()).observe(wrap)}catch(e){window.addEventListener('resize',resize)}
 // terrain is heavy to compute, so it comes right after the first paint
 setTimeout(()=>{try{buildTerrain();for(const k in RECS)if(T.reveal[k]==null)T.reveal[k]=0;animateReveal();draw()}catch(e){draw()}},30);

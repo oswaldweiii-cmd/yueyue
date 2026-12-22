@@ -1,6 +1,6 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v33';
-const CINE='yy-cine-1'; // 排行程的地形圖磚：看過才存，改版不用重抓；最多留 900 張
+const V='yy-v34';
+const CINE='yy-cine-2'; // 排行程的地形圖磚：看過才存，改版不用重抓；最多留 1200 張
 const CORE=['./','index.html','lit.jpg','veil.jpg',
 "manifest.webmanifest","legal.html","others.json","icon-180.png","icon-192.png","icon-512.png",
 "tiles/index.json",
@@ -126,8 +126,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(r.mode==='navigate'||app){const key=app?'index.html':u.origin+u.pathname;
     e.respondWith((async()=>{const c=await caches.open(V);try{const res=await timeout(fetch(r),3000);if(res.ok&&u.origin===location.origin)c.put(key,res.clone());return res}
       catch(err){return (await c.match(key,{ignoreSearch:true}))||(app?await c.match('./'):null)||(await c.match('index.html'))||Response.error()}})());return}
-  if(u.origin===location.origin&&u.pathname.includes('/tiles/cine/')){e.respondWith((async()=>{const c=await caches.open(CINE),hit=await c.match(r);if(hit)return hit;
-    try{const res=await fetch(r);if(res.ok){c.put(r,res.clone()).then(async()=>{if(Math.random()<.04){const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-900)))await c.delete(k)}}).catch(()=>{})}return res}catch(err){return Response.error()}})());return}
+  if(u.origin===location.origin&&/\/tiles\/(cine|dem)\//.test(u.pathname)){e.respondWith((async()=>{const c=await caches.open(CINE),hit=await c.match(r);if(hit)return hit;
+    try{const res=await fetch(r);if(res.ok){c.put(r,res.clone()).then(async()=>{if(Math.random()<.04){const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-1200)))await c.delete(k)}}).catch(()=>{})}return res}catch(err){return Response.error()}})());return}
   // 其他：地圖圖磚、圖片、3D 程式庫、字體 → 先用手機裡的，沒有才上網抓並存起來
   const cacheable=u.origin===location.origin||/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
   if(!cacheable)return;
