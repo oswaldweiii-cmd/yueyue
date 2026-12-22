@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.1.1">
+<meta name="yy-ver" content="2027.1.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1764,6 +1764,7 @@ body.rmon{overflow:hidden}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pgg{background:rgba(14,26,48,.94)}}
 .app[data-tab="plan"] .hdsky{display:none}.pgk h3{color:#F4EFE6}.pg .pyr button[aria-pressed="true"]{color:#F4C152;font-weight:700}
 .pg .pnmeta{margin:14px 0 0}.pg .pnnote{margin:10px 0 0}.pg .pnwx{margin-top:16px}.pg .plgh{margin:22px 0 0}.pg .plgs{margin-top:0}.pgd>div .pnsc{border-top:0}.pgd>div .pnsc>div:first-child{padding-top:4px}.pgd>div .pnsc>div{padding-top:4px}
+.pgn.d b{font-size:64px;letter-spacing:0}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -4423,14 +4424,15 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   let h='<div class="pg">';
   // ① 下一趟：名字和倒數直接壓在山景上，玻璃裡只放現在該做的一件事
   const t=st.k==='none'||st.k==='due'?null:st.t,nx=NXT[0],W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],arrow='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const hero=(eye,sub,name,big,small)=>'<section class="pgh"><p class="pge"><b>'+eye+'</b><span>'+sub+'</span></p><h1'+(name.length>9?' class="xs"':name.length>6?' class="s"':'')+'>'+esc(name)+'</h1>'+(big!==''?'<p class="pgn"><b>'+big+'</b><span>'+small+'</span></p>':small?'<p class="pgq">'+small+'</p>':'')+'</section>';
+  const hero=(eye,sub,name,big,small)=>'<section class="pgh"><p class="pge"><b>'+eye+'</b><span>'+sub+'</span></p><h1'+(name.length>9?' class="xs"':name.length>6?' class="s"':'')+'>'+esc(name)+'</h1>'+(big!==''?'<p class="pgn'+(isNaN(big)?' d':'')+'"><b>'+big+'</b><span>'+small+'</span></p>':small?'<p class="pgq">'+small+'</p>':'')+'</section>';
   const go=(id,txt,x)=>'<button type="button" class="pgb" id="'+id+'"'+(x||'')+'>'+txt+arrow+'</button>';
-  const more=up.filter(x=>!t||x.id!==t.id).slice(0,3).map((x,i)=>'<button type="button" class="pgr" data-trip="'+x.id+'"><span><small>'+(i||!t?W1(x.start):'再下一趟')+'</small><b>'+esc(tNames(x,2))+'</b></span><em>'+(i||!t?'':mdTxt(x.start)+'・')+'還有 '+dDiff(T,x.start)+' 天</em></button>').join('');
+  const more=up.filter(x=>!t||x.id!==t.id).slice(0,3).map((x,i)=>'<button type="button" class="pgr" data-trip="'+x.id+'"><span><small>'+(x.start<=T?'同時段':i||!t?W1(x.start):'再下一趟')+'</small><b>'+esc(tNames(x,2))+'</b></span><em>'+(x.start<=T?trTxt(x)+'・進行中':(i||!t?'':mdTxt(x.start)+'・')+'還有 '+dDiff(T,x.start)+' 天')+'</em></button>').join('');
   if(st.k==='due'){h+=hero('爬完了嗎',trTxt(st.t)+' 的行程',tNames(st.t,2),'','')+'<section class="pgg g1"><h2>上傳這次的軌跡</h2><p>把手錶的 GPX 傳上來，通過就拿金章。</p>'+go('pvGpx','上傳 GPX')+more+'</section>'}
   else if(!t){h+=nx?hero('推薦你下一座','難度 '+(nx.grade||1)+'・'+fmt(nx.h)+' 公尺',nx.name,'','還沒排行程')+'<section class="pgg g1"><h2>排一趟'+esc(nx.name)+'</h2><p>路線、出發時間、天黑前來不來得及，都會幫你算好。</p>'+go('pvSug','開始排',' data-rank="'+nx.rank+'"')+'</section>':hero('行前','','想去哪座山？','','')}
   else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0],days=dDiff(t.start,t.end)+1;
-    h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':1-n,n>0?'天後出發':n===0?'出發':'天，注意安全');
-    h+='<section class="pgg g1"><div class="pgk"><span>'+(nd?'現在該做':'準備')+'</span><span>準備好 '+done+' / '+pl.todo.length+'</span></div>'+(pl.todo.length<=14?'<div class="pgs" aria-hidden="true">'+pl.todo.map((x,i)=>'<i'+(i<done?' class="y"':'')+'></i>').join('')+'</div>':'')+
+    h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':'第 '+(1-n)+' 天',n>0?'天後出發':n===0?'出發':'注意安全');
+    if(st.k==='on')h+='<section class="pgg g1"><h2>平安下山最重要</h2><p>到山頂可以打卡，下山後再上傳軌跡拿金章。</p>'+go('pvRec','記錄登頂')+'<button type="button" class="pgr" id="pvPlan"><span><b>看計劃和準備清單</b></span><em>'+done+' / '+pl.todo.length+'</em></button>';
+    else h+='<section class="pgg g1"><div class="pgk"><span>'+(nd?'現在該做':'準備')+'</span><span>準備好 '+done+' / '+pl.todo.length+'</span></div>'+(pl.todo.length<=14?'<div class="pgs" aria-hidden="true">'+pl.todo.map((x,i)=>'<i'+(i<done?' class="y"':'')+'></i>').join('')+'</div>':'')+
       '<h2>'+(nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(nd?(dueOf(t,nd)<T?'原本該在 '+mdTxt(dueOf(t,nd))+' 前完成，先處理這件。':dueOf(t,nd)===T?'今天要完成。':mdTxt(dueOf(t,nd))+'（週'+WK[pymd(dueOf(t,nd)).getDay()]+'）前完成就好。'):'出發前再看一次天氣。')+'</p>'+go('pvPlan',nd?'去處理':'看準備清單');
     // 時程和天氣：平常一行，點開看細節；會摸黑、天數不夠的提醒一直看得到
     const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;let sum='',det='',warn='';
@@ -4491,6 +4493,7 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(b.dataset.lg!=null){const g=PV.log&&PV.log[+b.dataset.lg];if(!g)return;if(g.hike||g.es.length>1){if(g.f.r.track&&hikeOf(g.f.r,g.f.p))tripSheet(g.f.r,g.f.p);else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true)}else if(g.f.p.rank!=null)openPeak(g.f.p.rank,true);return}
   if(b.dataset.trip){planOpen(b.dataset.trip);return}
   if(b.id==='pvSug'){mapOpen({peak:byRank[+b.dataset.rank]});return}
+  if(b.id==='pvRec'){$('recFab').click();return}
   if(b.id==='pvNew'||b.id==='pvDayNew'){rmFresh();mapOpen(b.id==='pvDayNew'?{date:PV.day}:undefined);return}
   if(b.id==='pvGpx'){pickGPX(f=>importGPX(f));return}
   if(b.id==='pvPlan'&&st.t){planOpen(st.t.id);return}
@@ -4777,6 +4780,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.1.2',['行程進行中時，行前頁改成提醒記錄登頂，不再催申請入山']],
   ['2027.1.1',['行前頁換新：背景是下一趟那座山的晨光，最上面只放現在該做的一件事','時間天氣、日曆、年度統計收進玻璃裡，點了才展開']],
   ['2026.12.31',['首頁變成立體地圖：可以轉、可以傾斜，點一座山會飛過去並畫出路線','還沒爬的山是夜色，爬過的周圍會亮起晨光；雲淡了很多','山頭頁的小地圖可以點了：直接飛到立體地圖上的那座山，路線幫你畫好']],
   ['2026.12.30',['朋友區換新：頭像外圈是百岳進度，金點代表最近有登頂','山頭頁會顯示哪些朋友登過這座山','點朋友可以看他爬過的山，你也爬過的會標成金色']],
