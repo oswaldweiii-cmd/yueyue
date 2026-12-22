@@ -17,8 +17,8 @@ def clouds(h):            # 3 倍格上的雲：貼著山腳與谷地的長條�
     base=gaussian_filter(h,42); dev=np.sqrt(np.maximum(gaussian_filter((h-base)**2,42),1)); land=gaussian_filter((h>.3).astype(np.float32),8)
     low=np.clip((760+230*st-h)/480,0,1)                                    # 平地到山腳
     val=np.clip((base-.15*dev+.75*dev*st-h)/(.8*dev+80),0,1)*np.clip(.45+.5*st,0,1)   # 山谷裡的雲海
-    d=np.maximum(low*np.clip(.5+.42*st,0,1)*np.clip((gaussian_filter(h,14)-8)/120,.22,1),val*np.clip((dev-90)/200,0,1))*np.clip((land-.6)/.35,0,1)
-    return gaussian_filter(d,3)*.86,st
+    d=np.clip((base-.62*dev+.30*dev*st-h)/(.55*dev+60),0,1)*np.clip(.30+.55*st,0,1)*np.clip((land-.6)/.35,0,1)
+    return gaussian_filter(np.where(h>0,d*np.clip((dev-150)/220,0,1),0),2)*.46,st
 def grade(im,veil):
     x=im.astype(np.float32)/255; g=x.mean(-1,keepdims=True)
     if veil: x=(g+(x-g)*.80)*np.array([.84,.90,1.0],np.float32)*.96+np.array([.010,.018,.034],np.float32)
