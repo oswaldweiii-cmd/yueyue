@@ -4366,7 +4366,7 @@ const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
 const CINE_BB=[120.9265,23.2017,121.0869,23.3426]; // 試作區：向陽山、嘉明湖一帶，曙光雲海已預先算好
 function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
   return {version:8,sources:{
-    land:{type:'vector',url:T('land'),attribution:A},
+    land:{type:'vector',url:T('land')},
     hs:{type:'raster-dem',url:T('terrain-rgb-v2')},
     ct:{type:'vector',url:T('contours-v2')},
     om:{type:'vector',url:T('v3')},
