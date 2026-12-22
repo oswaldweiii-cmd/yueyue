@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.30">
+<meta name="yy-ver" content="2026.12.31">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1719,6 +1719,9 @@ body.rmon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.frsh,.frcard{animation:none}}
 .frpk>span:nth-child(2){flex:1;min-width:0}.frpk>i{font-style:normal;color:#A9BCD6}
 .frcard .dbtn{width:100%;min-height:54px;border:0;border-radius:27px;background:#F4C152!important;color:#0E1B31!important;font:700 17px var(--body);box-shadow:none}
+.locb{position:relative;display:block;width:100%;margin-top:12px;padding:0;border:0;border-radius:16px;background:none;cursor:pointer}.locb .loc{margin-top:0;border-radius:16px}.locgo{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;font:600 14px var(--body);color:#F4EFE6;background:rgba(16,30,56,.72);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(244,227,180,.26),inset 0 0 0 1px rgba(170,196,236,.18)}
+.ctrl #zfit,.ctrl #zhelp{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.mk.far .lb,.mk.cl .lb{color:#C6D2E2}.mk .lb{text-shadow:0 0 3px #060C16,0 0 3px #060C16,0 0 7px #060C16,0 1px 8px #060C16}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1990,7 +1993,7 @@ function locator(ranks,cur){
   if(w/h<1.9)w=h*1.9;else h=w/1.9;const vx=cx-w/2,vy=cy-h/2,u=w/320,f=n=>n.toFixed(1);
   const near=P.filter(p=>p.x>vx&&p.x<vx+w&&p.y>vy&&p.y<vy+h&&!ranks.includes(p.rank));
   // real relief behind the dots (same DEM image as the main map), dimmed so the dots stay on top
-  let g='<svg class="loc" viewBox="'+f(vx)+' '+f(vy)+' '+f(w)+' '+f(h)+'" role="img" aria-label="這些走法在台灣的位置"><defs><clipPath id="lc'+cur+'"><path d="'+GEO.land+'"/></clipPath></defs>'+
+  let g='<button type="button" class="locb" data-loc="'+cur+'" aria-label="在立體地圖看'+esc(byRank[cur].name)+'的路線"><svg class="loc" viewBox="'+f(vx)+' '+f(vy)+' '+f(w)+' '+f(h)+'" role="img" aria-label="這些走法在台灣的位置"><defs><clipPath id="lc'+cur+'"><path d="'+GEO.land+'"/></clipPath></defs>'+
     '<path d="'+GEO.land+'" fill="#1c2b42"/><image href="lit.jpg" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="none" opacity=".62" clip-path="url(#lc'+cur+')"/>'+
     '<path d="'+GEO.land+'" fill="none" stroke="#5a7396" stroke-width="'+(u*0.8).toFixed(2)+'"/>';
   near.forEach(p=>g+='<circle cx="'+f(p.x)+'" cy="'+f(p.y)+'" r="'+(u*1.9).toFixed(2)+'" fill="#c3ccd8" fill-opacity=".55" stroke="#0f1a2b" stroke-width="'+(u*0.6).toFixed(2)+'"/>');
@@ -2003,7 +2006,7 @@ function locator(ranks,cur){
     g+='<rect x="'+f(ix-u*4)+'" y="'+f(iy-u*4)+'" width="'+f(iw+u*8)+'" height="'+f(ih+u*8)+'" rx="'+f(u*6)+'" fill="#0b1422" fill-opacity=".86" stroke="#3a4f6b" stroke-width="'+(u*0.8).toFixed(2)+'"/>'+
     '<svg x="'+f(ix)+'" y="'+f(iy)+'" width="'+f(iw)+'" height="'+f(ih)+'" viewBox="0 0 '+W+' '+H+'"><path d="'+GEO.land+'" fill="#3a4f6b"/>'+
     '<rect x="'+f(vx)+'" y="'+f(vy)+'" width="'+f(w)+'" height="'+f(h)+'" fill="#f4c152" fill-opacity=".25" stroke="#f4c152" stroke-width="'+f(sw*1.3)+'"/></svg>'}
-  g+='</svg>';
+  g+='</svg><span class="locgo">'+((PEAK_ROUTES[cur]||[]).some(k=>ROUTES[k].rline||ROUTES[k].line)?'看路線':'看位置')+' ›</span></button>';
   const others=pts.length-1;
   return g+'<p class="lkey"><span><i class="k-me'+(RECS[cur]?' dn':'')+'"></i>這座山</span>'+(others>0?'<span><i class="k-rt"></i>同一趟會經過的百岳</span>':'')+(near.length?'<span><i class="k-ot"></i>附近其他'+(byRank[cur]&&byRank[cur].set!=='bai'?'百岳（參考）':'百岳')+'</span>':'')+'</p>';
 }
@@ -4515,7 +4518,7 @@ function rmDraw(){if(!RM)return;const g=TG,m=RM.map;
   if(D===1){const sm=go+st.hr[st.ti]*60+(st.ti<RM.path.length-1?0:0),bk=go+st.hrs*60+(st.ti>0&&st.ti<RM.path.length-1?30:0),late=sun&&bk>sun.set-30,need=sun?Math.floor((sun.set-60-(bk-go))/15)*15:null;
     if(st.hrs>13){msg='一天要走約 '+Math.round(st.hrs)+' 小時，太長了，建議排 '+rmAutoDays(st)+' 天。';warn=true}
     else if(late){msg='這樣會摸黑下山。'+(need!=null&&need>=150?'建議 '+hm(need)+' 前出發，':'')+'或排兩天。';warn=true}
-    else msg='一天可以來回，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
+    else msg=(st.oneWay?'一天走得完':'一天可以來回')+'，約 '+(Math.round(st.hrs*2)/2)+' 小時，天黑前下得了山。';
     RM.facts={行程:'一天來回',出發:hm(go),登頂:hm(sm),回到:hm(bk),日落:sun?hm(sun.set):null,天黑前回不來:!!late,總時數:+st.hrs.toFixed(1)};
     h+='<div class="rmtimes"><div><small>出發</small><b>'+hm(go)+'</b></div>'+(st.ti>0&&st.ti<RM.path.length-1?'<div><small>登頂</small><b>'+hm(sm)+'</b></div>':'')+'<div><small>'+(st.oneWay?'抵達':'回登山口')+'</small><b'+(late?' class="warn"':'')+'>'+hm(bk)+'</b></div><div><small>日落</small><b>'+(sun?hm(sun.set):'—')+'</b></div></div>'}
   else{const sp=rmSplit(st,D);const long=sp.filter(x=>x.h>9.5),lates=[];RM.facts={行程:D+' 天',每天:sp.map((x,k)=>({第幾天:k+1,出發:hm(go),到:x.to,抵達:hm(go+x.h*60),走幾小時:+x.h.toFixed(1),公里:+x.km.toFixed(1),爬升:x.up}))};
@@ -4567,8 +4570,8 @@ function rmOwn(r,p){const g=TG,ids=g.own.get(r.n);if(!ids||ids.length<2)return n
   const loop=hvKm(g.la[ids[0]],g.lo[ids[0]],g.la[ids[ids.length-1]],g.lo[ids[ids.length-1]])<.6;let b=-1,bd=1e9;ds.forEach((d,i)=>{if(d>mn+.06)return;const c=loop?Math.min(cum[i],T-cum[i]):cum[i];if(c<bd){bd=c;b=i}});if(b<1&&!(loop&&b===0))return null;
   const go=loop&&T-cum[b]<cum[b]?ids.slice(b).reverse():ids.slice(0,b+1);return go.length>1?[go,go.slice().reverse()]:null}
 // 找山：百岳有常走路線就自動畫（登山口 → 山頂，來回再走回來）
-function rmPick(p){if(!p||!TG)return;RM.wps=[];RM.legs=[];RM.daysSet=false;const top=tgNear(p.lat,p.lon,.8);
-  const rs=p.rank<=100?(PEAK_ROUTES[p.rank]||[]).map(k=>ROUTES[k]).filter(x=>x.rline||x.line):[],r=rs.sort((a,b)=>(parseInt(a.d)||1)-(parseInt(b.d)||1)||(+(a.rkm||a.km)||99)-(+(b.rkm||b.km)||99))[0],L=r&&(r.rline||r.line);let ok=false;
+function rmPick(p,key){if(!p||!TG)return;RM.wps=[];RM.legs=[];RM.daysSet=false;const top=tgNear(p.lat,p.lon,.8);
+  const all=PEAK_ROUTES[p.rank]||[],rs=(all.includes(key)?[key]:all).map(k=>ROUTES[k]).filter(x=>x.rline||x.line),r=rs.sort((a,b)=>(parseInt(a.d)||1)-(parseInt(b.d)||1)||(+(a.rkm||a.km)||99)-(+(b.rkm||b.km)||99))[0],L=r&&(r.rline||r.line);let ok=false;
   const own=r&&rmOwn(r,p);
   if(own){RM.legs=own;RM.wps=[own[0][0],own[1][0],own[1][own[1].length-1]];ok=true;RM.name=p.name+(r.kt&&r.kt!=='來回'?'（'+r.n+'）':'（來回）')}
   else if(top>=0&&L&&L.length>1){const s=tgNear(L[0][0],L[0][1],.8);const leg=s>=0?tgPath(s,top):null;
@@ -4634,7 +4637,7 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   if(CL.user&&CL.sb)CL.sb.rpc('yy_ai_used').then(r=>{if(!r.error&&typeof r.data==='number'){RM.left=Math.max(0,5-r.data);if(RM.st)rmDraw()}}).catch(()=>{});
   try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),trailGraph()])}
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載入失敗，請確認有網路再試一次。</p>';return}
-  const after=()=>{if(o.peak)rmPick(o.peak);else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
+  const after=()=>{if(o.peak){$('rmQ').value=o.peak.name;rmPick(o.peak,o.route)}else{rmDraw();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
   if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:innerWidth>=900?[120.6,23.7]:[120.98,23.38];
     const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:innerWidth>=900?7.4:7,pitch:40,bearing:8,minZoom:6,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
@@ -4659,9 +4662,12 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
   const t=cleanTrip({id:'t'+Date.now().toString(36),start:RM.date,end:dAdd(RM.date,RM.days-1),ranks:st.pk.map(String),created:Date.now(),plan:{go:RM.go},route});if(!t)return;
   TRIPS=TRIPS.filter(x=>x.id!==t.id);TRIPS.push(t);saveTrips();RM.wps=[];RM.legs=[];RM.name='';RM.daysSet=false;rmRebuild();mapClose();
   const n=dDiff(todayS(),t.start);say('排好了'+(n>0?'，還有 '+n+' 天':''));setTimeout(()=>planOpen(t.id),450)}
+// 山頭頁的小地圖：點了直接飛到立體地圖上的這座山，畫好目前選的那條走法；關掉回到原本看的位置
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.locb');if(!b)return;const p=byRank[b.dataset.loc];if(!p)return;const box=b.closest('.dp')||sheet,t=box.querySelector('[data-rt][aria-selected="true"]');mapOpen({peak:p,route:(PEAK_ROUTES[p.rank]||[])[t?+t.dataset.rt:0]})});
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.31',['首頁地圖換成曙光雲海：還沒爬的山籠罩在雲海裡，爬過之後雲散開、晨光照亮','山頭頁的小地圖可以點了：直接飛到立體地圖上的那座山，路線幫你畫好']],
   ['2026.12.30',['朋友區換新：頭像外圈是百岳進度，金點代表最近有登頂','山頭頁會顯示哪些朋友登過這座山','點朋友可以看他爬過的山，你也爬過的會標成金色']],
   ['2026.12.29',['排行程的地圖全面換新：用內政部 20 公尺地形算出全台灣的晨光、山影和雲海，一打開就是立體的','常走的步道和百岳附近，雲會自動讓開','路線資訊面板可以上拉展開、下拉收起，地圖看得更大','修正自動路線的距離：以前平均少算一成，現在改用實測里程，時間也會跟著變長、比較準','選好山之後整條路線會完整放在畫面裡，山名不再互相重疊','搜尋可以打俗名，例如「合歡北峰」','已經登頂的百岳在地圖上是金色']],
   ['2026.12.26',['星座圖鑑：百岳分成 8 個山域，各配一隻台灣高山動物；一顆星＝一座百岳，登頂哪座就點亮哪顆星和它那段輪廓','點一顆星可以看是哪座山、登頂日期，還沒去的可以直接排行程']],
