@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2026.12.27">
+<meta name="yy-ver" content="2026.12.28">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -4363,17 +4363,20 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- 地圖排行程：找山 → 自動畫常走路線（或自己點步道）→ 時程、日落、幾天 → 三個問題 → 排進行程 ---------- */
 const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
 /* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
+const CINE_BB=[120.9265,23.2017,121.0869,23.3426]; // 試作區：向陽山、嘉明湖一帶，曙光雲海已預先算好
 function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
   return {version:8,sources:{
     land:{type:'vector',url:T('land'),attribution:A},
     hs:{type:'raster-dem',url:T('terrain-rgb-v2')},
     ct:{type:'vector',url:T('contours-v2')},
-    om:{type:'vector',url:T('v3')}},
+    om:{type:'vector',url:T('v3')},
+    cine:{type:'raster',tiles:[new URL('tiles/cine/xy/',location.href).href+'{z}/{x}/{y}.webp'],tileSize:256,minzoom:10,maxzoom:14,bounds:CINE_BB}},
   layers:[
     {id:'sea',type:'background',paint:{'background-color':'#081220'}},
     {id:'land',type:'fill',source:'land','source-layer':'land',paint:{'fill-color':'#2A3446'}},
     {id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:8,paint:{'fill-color':'#0E1A2C'}},
     {id:'hs',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':['interpolate',['linear'],['zoom'],6,.85,12,.7],'hillshade-shadow-color':'#060D18','hillshade-highlight-color':'#E8D6AC','hillshade-accent-color':'#3C4A60','hillshade-illumination-direction':315}},
+    {id:'cine',type:'raster',source:'cine',paint:{'raster-fade-duration':0}},
     {id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['%',['to-number',['get','height']],500],0],.2,.08],'line-width':['case',['==',['%',['to-number',['get','height']],500],0],.9,.5]}},
     {id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}}]}}
 let RM=null,TG=null,PENDROUTE=null;
@@ -4472,7 +4475,7 @@ function rmPick(p){if(!p||!TG)return;RM.wps=[];RM.legs=[];RM.daysSet=false;const
       if(e>=0&&e!==top){const b=ow?tgPath(top,e):leg.slice().reverse();if(b){RM.wps.push(e);RM.legs.push(b)}}ok=true;RM.name=p.name+(ow?'（'+r.n+'）':'（來回）')}}
   if(!ok&&top>=0){RM.wps=[top];RM.name=''}
   rmRebuild();rmDraw();
-  if(RM.map){const g=TG,c=RM.path.length?RM.path:[top];if(c.length>1&&c[0]>=0){let a=90,b=-90,cc=180,d=-180;c.forEach(i=>{a=Math.min(a,g.la[i]);b=Math.max(b,g.la[i]);cc=Math.min(cc,g.lo[i]);d=Math.max(d,g.lo[i])});RM.map.fitBounds([[cc,a],[d,b]],{padding:innerWidth>=900?{top:90,bottom:40,left:480,right:60}:{top:80,bottom:Math.round(innerHeight*.6),left:30,right:30},duration:800,maxZoom:14})}else RM.map.flyTo({center:[p.lon,p.lat],zoom:13})}
+  if(RM.map){const g=TG,c=RM.path.length?RM.path:[top];if(c.length>1&&c[0]>=0){let a=90,b=-90,cc=180,d=-180;c.forEach(i=>{a=Math.min(a,g.la[i]);b=Math.max(b,g.la[i]);cc=Math.min(cc,g.lo[i]);d=Math.max(d,g.lo[i])});RM.map.fitBounds([[cc,a],[d,b]],{pitch:$('rm3d')&&$('rm3d').getAttribute('aria-pressed')==='true'?58:0,bearing:15,padding:innerWidth>=900?{top:90,bottom:40,left:480,right:60}:{top:80,bottom:Math.round(innerHeight*.6),left:30,right:30},duration:800,maxZoom:14})}else RM.map.flyTo({center:[p.lon,p.lat],zoom:13})}
   if(!ok)say(top>=0?'這座山沒有現成路線，點地圖上的登山口當起點':'這座山附近沒有步道資料')}
 const rmAll=()=>[...P,...XB,...SH];
 function rmSug(){const q=$('rmQ').value.replace(/\s/g,''),ul=$('rmSug');if(!q){ul.hidden=true;return}
@@ -4511,6 +4514,8 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
     const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:7.2,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
     m.on('load',()=>{m.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT_KEY});
+      m.setTerrain({source:'dem',exaggeration:1.4});$('rm3d')&&$('rm3d').setAttribute('aria-pressed','true');
+      try{m.setSky({'sky-color':'#1B2A44','horizon-color':'#C9A37A','fog-color':'#22364E','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],7,1,12,.4]})}catch(e){}
       m.addSource('rmtrails',{type:'geojson',data:TG.geo});
       m.addLayer({id:'rmosm',type:'line',source:'rmtrails',filter:['==',['get','o'],1],minzoom:9,paint:{'line-color':'#EDE0C2','line-opacity':.38,'line-dasharray':[2,1.5],'line-width':['interpolate',['linear'],['zoom'],9,.6,14,2]},layout:{'line-join':'round'}});
       m.addLayer({id:'rmtrails',type:'line',source:'rmtrails',filter:['!=',['get','o'],1],paint:{'line-color':'#EDE0C2','line-opacity':.62,'line-width':['interpolate',['linear'],['zoom'],8,1,14,3]},layout:{'line-cap':'round','line-join':'round'}});
@@ -4530,6 +4535,7 @@ function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2026.12.28',['試作：向陽山、嘉明湖一帶換成「曙光雲海」地形，稜線有晨光、谷底有雲海','排行程的地圖預設打開立體地形']],
   ['2026.12.27',['排行程的地圖換成光影地形：用海拔算出山的明暗，不再是衛星照片；加了等高線','已經登頂的百岳在地圖上是金色','搜尋、路線資訊和地圖按鈕改成半透明的玻璃面板']],
   ['2026.12.26',['星座圖鑑：百岳分成 8 個山域，各配一隻台灣高山動物；一顆星＝一座百岳，登頂哪座就點亮哪顆星和它那段輪廓','點一顆星可以看是哪座山、登頂日期，還沒去的可以直接排行程']],
   ['2026.12.25',['修正行程時程的排版：攻頂那一行不會再變成直排']],
