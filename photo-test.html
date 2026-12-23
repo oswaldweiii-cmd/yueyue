@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>月岳 照片找山（測試）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0B1626;color:#F4EFE6;font:400 17px/1.7 "PingFang TC","Noto Sans TC",system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:48px 24px calc(48px + env(safe-area-inset-bottom))}
+h1,h2,b{font-family:"Songti TC","Noto Serif TC",serif;font-weight:700}h1{font-size:34px;line-height:1.4;margin:0 0 12px}p{margin:0 0 24px;color:#C3D1E6}
+.go{position:relative;display:grid;place-items:center;height:60px;border-radius:30px;background:#F4C152;color:#0B1626;font-weight:700;font-size:18px}
+.go input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.go:focus-within{outline:3px solid #fff;outline-offset:3px}
+.nt{font-size:15px;margin-top:14px}#out{margin-top:28px}h2{font-size:24px;margin:0 0 8px}
+.r{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(244,227,180,.16)}.r img,.r i{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#22385C;flex:none}
+.r b{display:block;font-size:21px;line-height:1.4}.r span{font-size:15px;color:#C3D1E6}
+.s{margin-top:20px;padding-top:16px;border-top:1px solid rgba(244,227,180,.16);font-size:15px;color:#C3D1E6}.s div{display:flex;justify-content:space-between}
+</style></head><body><main>
+<h1>從照片，<br>找回爬過的山</h1>
+<p>選幾張以前在山頂拍的照片，看看月岳認不認得出是哪一座。</p>
+<label class="go"><span id="lb">選照片</span><input id="f" type="file" accept="image/*" multiple aria-describedby="nt"></label>
+<p class="nt" id="nt">照片只在你的手機裡讀取，不會上傳。這是測試頁，不會更動你的紀錄。</p>
+<div id="out" role="status" aria-live="polite"></div>
+</main><script>
+const P=[["玉山",3952.4,23.47,120.9573],["雪山",3884.6,24.3834,121.2319],["玉山東峰",3872.7,23.4706,120.9652],["玉山南峰",3856.7,23.4466,120.9588],["玉山北峰",3854.9,23.4878,120.9594],["秀姑巒山",3826.1,23.4968,121.0576],["馬博拉斯山",3774.6,23.5203,121.0672],["南湖大山",3740.9,24.3618,121.4394],["東小南山",3707.9,23.439,120.9634],["雪山北峰",3703,24.4147,121.2404],["中央尖山",3697.7,24.31022,121.41627],["關山",3667.4,23.2281,120.9117],["大水窟山",3642.6,23.4738,121.0386],["南湖大山東峰",3639.4,24.3659,121.4507],["東郡大山",3617.2,23.6267,121.0921],["奇萊北峰",3605.6,24.11834,121.33455],["向陽山",3601.1,23.2843,120.9924],["大劍山",3593.3,24.3408,121.2006],["雲峰",3561.8,23.3537,120.9758],["馬利加南山",3560.9,23.5216,121.1172],["奇萊主山",3560.4,24.0863,121.3234],["南湖北山",3534.2,24.3836,121.4372],["大雪山",3529.6,24.3308,121.1214],["品田山",3527.9,24.4283,121.26677],["玉山西峰",3519.1,23.4719,120.9337],["頭鷹山",3509.1,24.3594,121.1406],["南湖大山南峰",3504.9,24.3478,121.4346],["三叉山",3494.6,23.2972,121.0289],["大霸尖山",3489.8,24.45774,121.258],["東巒大山",3480.8,23.6487,121.0814],["無明山",3449.2,24.25536,121.38471],["巴巴山",3448.2,24.34239,121.43783],["馬西山",3442.6,23.4837,121.1739],["北合歡山",3421.8,24.1814,121.2813],["合歡山東峰",3419.3,24.1356,121.2811],["小霸尖山",3418.9,24.4556,121.25212],["合歡山",3416.6,24.1425,121.2711],["南玉山",3380.8,23.42924,120.92494],["畢祿山",3369.9,24.2136,121.3472],["卓社大山",3368,23.8345,121.1158],["南雙頭山",3358.7,23.34589,121.01058],["奇萊南峰",3357.3,24.0613,121.2801],["能高山南峰",3348.5,23.9653,121.2781],["白姑大山",3341.3,24.2026,121.109],["新康山",3339.9,23.3164,121.1275],["八通關山",3335,23.4903,121.0094],["丹大山",3329,23.6004,121.21344],["桃山",3323.5,24.4325,121.305],["佳陽山",3313.7,24.3067,121.188],["火石山",3308.9,24.3819,121.175],["池有山",3300.2,24.4311,121.2882],["伊澤山",3296.3,24.4701,121.2441],["卑南主山",3293.7,23.0511,120.8742],["志佳陽大山",3290.8,24.3578,121.2506],["太魯閣大山",3282.3,24.079,121.4209],["干卓萬山",3281.8,23.876,121.139],["轆轆山",3279,23.3913,120.9983],["內嶺爾山",3277.7,23.5794,121.1961],["郡大山",3277.6,23.5772,120.9625],["喀西帕南山",3276.6,23.46321,121.19261],["鈴鳴山",3271.2,24.2444,121.3517],["能高山",3260.8,23.9923,121.26],["萬東山西峰",3257.3,23.8519,121.1856],["劍山",3256.5,24.29549,121.17032],["義西請馬至山",3252,23.5864,121.1533],["小關山",3248.1,23.1517,120.8761],["屏風山",3247.5,24.14923,121.34301],["無雙山",3242.8,23.5915,121.0594],["牧山",3239.3,23.8628,121.16],["石門山",3235.9,24.1525,121.2844],["玉山前峰",3233,23.4753,120.9178],["塔關山",3218.5,23.25194,120.94124],["馬比杉山",3211,24.34823,121.48564],["達芬尖山",3206.4,23.43273,121.0132],["雪山東峰",3199,24.3887,121.272],["南華山",3181.6,24.0393,121.286],["關山嶺山",3173.7,23.2708,120.9595],["海諾南山",3173.2,23.1856,120.9114],["中雪山",3172.4,24.3366,121.078],["閂山",3167.5,24.2591,121.3099],["甘薯峰",3157.1,24.29,121.3897],["西合歡山",3144.1,24.1776,121.2445],["審馬陣山",3139.3,24.3803,121.4175],["喀拉業山",3132.5,24.4502,121.3213],["庫哈諾辛山",3114,23.26274,120.90002],["加利山",3111.9,24.4594,121.2161],["白石山",3106.5,23.9075,121.2747],["磐石山",3104.9,24.1047,121.3883],["帕托魯山",3102.1,24.0995,121.4664],["北大武山",3089.1,22.6269,120.7614],["西巒大山",3084.9,23.6942,120.9472],["立霧主山",3070.6,24.1248,121.44563],["塔芬山",3068.8,23.406,121.0268],["光頭山",3066.8,23.9381,121.2719],["安東軍山",3066.5,23.8728,121.2661],["羊頭山",3032.8,24.20869,121.37973],["駒盆山",3027,23.5485,121.0325],["布拉克桑山",3020.9,23.2328,121.079],["六順山",3009.1,23.7244,121.2394],["鹿山",2981.4,23.45063,120.98862]];
+/* 讀照片裡的拍攝時間與位置（JPEG、HEIC 都把這段放在 "Exif" 標記後面） */
+function exif(buf){
+  const u=new Uint8Array(buf),v=new DataView(buf),n=u.length;
+  for(let i=0;i<n-20;i++){
+    if(u[i]!==69||u[i+1]!==120||u[i+2]!==105||u[i+3]!==102||u[i+4]||u[i+5])continue;
+    const b=i+6,le=u[b]===73&&u[b+1]===73;if(!le&&!(u[b]===77&&u[b+1]===77))continue;
+    try{
+      if(v.getUint16(b+2,le)!==42)continue;
+      const dir=o=>{const m={},c=v.getUint16(b+o,le);for(let k=0;k<c;k++){const e=b+o+2+k*12;m[v.getUint16(e,le)]={n:v.getUint32(e+4,le),e:e+8}}return m};
+      const off=x=>v.getUint32(x.e,le),str=x=>{let p=x.n>4?b+off(x):x.e,s='';for(let k=0;k<x.n&&u[p+k];k++)s+=String.fromCharCode(u[p+k]);return s};
+      const dms=x=>{const p=b+off(x);let r=0;[1,60,3600].forEach((d,k)=>{const q=v.getUint32(p+k*8+4,le);if(q)r+=v.getUint32(p+k*8,le)/q/d});return r};
+      const d0=dir(off({e:b+4})),ex=d0[0x8769]?dir(off(d0[0x8769])):{},g=d0[0x8825]?dir(off(d0[0x8825])):{},r={};
+      const t=ex[0x9003]||ex[0x9004]||d0[0x132];if(t){const m=/^(\d{4}):(\d\d):(\d\d) (\d\d:\d\d)/.exec(str(t));if(m&&+m[1])r.d=m[1]+'.'+m[2]+'.'+m[3],r.t=m[4]}
+      if(g[2]&&g[4]){const la=dms(g[2])*(g[1]&&str(g[1])==='S'?-1:1),ln=dms(g[4])*(g[3]&&str(g[3])==='W'?-1:1);if(la||ln){r.la=la;r.ln=ln}}
+      return r;
+    }catch(e){}
+  }
+  return {};
+}
+const km=(a,b,c,d)=>{const R=Math.PI/180,x=(d-b)*R*Math.cos((a+c)/2*R),y=(c-a)*R;return Math.hypot(x,y)*6371};
+const near=r=>P.map(p=>[p,km(r.la,r.ln,p[2],p[3])]).sort((a,b)=>a[1]-b[1])[0];
+const $=s=>document.getElementById(s);
+$('f').onchange=async e=>{
+  const fs=[...e.target.files];if(!fs.length)return;
+  const G=new Map();let noLoc=0,far=0,i=0;
+  for(const f of fs){
+    $('out').textContent='正在看第 '+(++i)+' 張，共 '+fs.length+' 張';
+    let r={};try{r=exif(await f.arrayBuffer())}catch(x){}
+    if(r.la==null){noLoc++;continue}
+    const [p,d]=near(r);if(d>3){far++;continue}
+    const k=p[0]+(r.d||''),g=G.get(k)||{p,d:r.d,t:[],n:0,km:9};g.n++;if(r.t)g.t.push(r.t);if(d<g.km){g.km=d;g.f=f}G.set(k,g);
+  }
+  const o=$('out');o.textContent='';const add=(p,t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;p.append(n);return n};
+  const L=[...G.values()].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  add(o,'h2','',L.length?'找到 '+new Set(L.map(g=>g.p[0])).size+' 座山':'這些照片認不出是哪座山');
+  for(const g of L){const r=add(o,'div','r'),m=add(r,'img');m.alt='';m.onerror=()=>m.replaceWith(document.createElement('i'));m.src=URL.createObjectURL(g.f);
+    const x=add(r,'div');add(x,'b','',g.p[0]);g.t.sort();
+    add(x,'span','',(g.d||'日期不明')+(g.t[0]?'　'+g.t[0]:'')+'　'+g.n+' 張');x.append(document.createElement('br'));
+    add(x,'span','',g.km<.3?'在山頂附近拍的':'離山頂 '+g.km.toFixed(1)+' 公里，可能只是路過')}
+  const s=add(o,'div','s');[['選了',fs.length],['沒有位置資料',noLoc],['不在百岳附近',far]].forEach(([a,b])=>{const d=add(s,'div');add(d,'span','',a);add(d,'span','',b+' 張')});
+  if(noLoc)add(s,'p','nt','iPhone 選照片時，可以點畫面上的「選項」，確認「位置」有打開，再選一次。');
+  $('lb').textContent='再選一批';e.target.value='';
+};
+</script></body></html>
