@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.1.5">
+<meta name="yy-ver" content="2027.1.6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1770,6 +1770,36 @@ body.rmon{overflow:hidden}
 .sh .shr{position:static;grid-template-columns:34px minmax(0,1fr) 38px;justify-items:stretch;font-size:13px}.sh .shr.ax em{font-size:12px}
 .pkf>div{padding:2px 0 18px}.pkf p.s-note{margin:10px 0 0}.pkf h3.s-sub{margin:20px 0 0}.pkf p.s-foot,.pkf p.rsrc,.pkf p.rnote,.pkf .shcard p,.pkf p.offs{margin-top:10px}.pkf p.gnote{margin:10px 0 0}
 .pkf .rfold{background:rgba(6,13,26,.44)}.pkf .rfold>summary{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;width:auto;min-height:0;padding:14px;font:400 13px/1.4 var(--body);color:#B4C4DB}.pkf .rfold>summary small{font-size:13px;color:#B4C4DB}
+/* ---------- 共用零件：主按鈕、彈窗、提示，跟玻璃頁同一套 ---------- */
+.dbtn{min-height:56px;border:0;background:#F4C152;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);color:#0B1626;cursor:pointer}.dbtn:active{transform:scale(.985)}.dbtn:disabled{background:rgba(200,211,226,.16)!important;box-shadow:none;color:#B4C4DB!important;opacity:1!important;cursor:default}
+#charView .dbtn{border:1.5px solid var(--gold);background:rgba(11,22,38,.25);box-shadow:none;color:var(--gold)}
+.help{align-items:end;padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(4,9,18,.5);-webkit-backdrop-filter:none;backdrop-filter:none}body>.help{position:fixed;z-index:62}body>.help.ask{z-index:120}
+.hcard{position:relative;width:100%;max-width:440px;max-height:min(86vh,100%);box-sizing:border-box;padding:28px 24px 18px;border:0;border-radius:28px;color:#F4EFE6;background:linear-gradient(180deg,rgba(24,42,74,.82),rgba(10,20,40,.93));-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(244,227,180,.3),inset 0 0 0 1px rgba(170,196,236,.15),0 24px 60px rgba(0,0,0,.5);overscroll-behavior:contain}.shr .hcard{width:100%;max-width:440px;padding-bottom:18px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hcard,.ce-card{background:#0F1D35}}
+.hcard h2,.rcard h2{margin:0;font:700 26px/1.35 var(--display);letter-spacing:.01em}.hcard>p,.mcard>p,.lcard>p:not(.mkick){margin:10px 0 0;font:400 15px/1.67 var(--body);color:#C3D1E6}.mcard .mbig{font:500 17px/1.7 var(--body);color:#F4EFE6}
+.hcard .mkick,.mcard .mkick,.ce-k{display:flex;align-items:center;gap:12px;margin:0 0 8px;font:500 14px/20px var(--body);letter-spacing:.1em;color:#F4C152}.hcard .mkick::before,.ce-k::before{content:"";width:24px;height:1px;flex:none;background:#F4C152}
+.hcard .dbtn,.mcard .dbtn{margin:20px 0 0;font:700 18px/1 var(--body)}
+.hcard .dghost,.ce-card .dghost,.mlater,.celog,.hcard .mlater{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:4px 0 0;padding:0;border:0;background:none;font:500 16px/1.4 var(--body);letter-spacing:0;color:#DCE4EE;text-decoration:none;cursor:pointer}.hcard .dghost.bad{color:#F0B49A}.celog.off{min-height:32px;color:var(--sub);font-weight:400}
+.hcard .dpair,.ce-card .dpair{display:flex;flex-direction:column-reverse;gap:0;margin:0}.hcard .dpair>.dbtn{margin:20px 0 0!important}.ce-card .dpair>.dbtn{margin:0!important}
+.askb{gap:4px;margin-top:20px}.askb .dbtn{margin:0}
+.hokbar{bottom:-18px;z-index:1;margin:14px -24px -18px;padding:22px 24px 18px;background:linear-gradient(180deg,rgba(12,24,47,0),#0C182F 34%)}.hokbar .dbtn.hok{width:100%;min-height:56px;margin:0;border-radius:28px;font:700 18px/1 var(--body);color:#0B1626}
+.hl .hi{border:0;border-radius:17px;background:rgba(6,13,26,.44)}.hl b{font:700 17px/1.5 var(--display)}.hl small{font:400 14px/1.67 var(--body);color:#C3D1E6}.hcard .hlead{margin-top:8px;font:400 16px/1.67 var(--body)!important}
+.hcard .hsrc{margin:0;border:0;border-top:1px solid rgba(244,227,180,.13);border-radius:0;background:none}.hcard .hl+.hsrc{margin-top:18px}.hcard .hsrc>summary,.rchow summary,.chgs summary{display:flex;align-items:center;min-height:54px;padding:0;font:500 16px/1.5 var(--body);color:#F4EFE6}.hcard .hsrc ul:not(.hl){padding:0 0 14px 18px;font-size:13px;line-height:1.7;color:#B4C4DB}.hcard .hsrc ul.hl{padding:0 0 14px;margin:0}
+.rcopt{grid-template-columns:44px minmax(0,1fr) 16px;column-gap:14px;min-height:74px;margin:0;padding:10px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid rgba(244,227,180,.13)}.rcopt:active,.rcopt:hover{background:none}.rcopt b{font:700 18px/1.5 var(--display)}.rcopt span{font:400 14px/1.5 var(--body);color:#C3D1E6}.rcopt i{font-size:12px}.rcopt em{font-size:20px;color:#A9BCD6}
+#rcHere{margin:16px 0 8px;padding:12px 14px;border:0;border-radius:22px;background:rgba(244,193,82,.1);box-shadow:inset 0 0 0 1.5px rgba(244,193,82,.6)}#rcHere+.rcopt{border-top:0}#rcHere em{color:#F4C152}.rchow{margin:0;border-top:1px solid rgba(244,227,180,.13)}.rchow ul{padding-bottom:10px}.rcard{padding-bottom:10px}
+.gbtn{min-height:56px;border-radius:28px;font:700 17px var(--body);box-shadow:none}.lcard .gbtn{margin-top:20px}.lterms{font-size:13px!important}.lterms a{display:inline-block;padding:12px 2px;color:#F4EFE6}
+.mered{min-width:44px;min-height:44px;margin-left:4px;text-decoration:none;font:500 15px var(--body)}.mecnt{border-color:rgba(244,227,180,.13)}.mecnt span,.mest{font-size:14px!important;color:#C3D1E6}.mest.ok{color:#8FD3A8}.mest.err{color:#F2A37B}.mex{top:12px;right:12px}
+.merow{margin-top:14px}.merow>*{display:flex;align-items:center;width:100%;min-height:54px;box-sizing:border-box;padding:0;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;text-align:left;text-decoration:none;font:500 16px/1.5 var(--body);letter-spacing:0;color:#F4EFE6;cursor:pointer}.merow .bad,.merow .meout.sure{color:#F0B49A}
+.shf{gap:28px}.shf button,.shc{font-size:15px}.shc{color:#DCE4EE}.trh{font-size:14px;color:#C3D1E6}.trh b{flex:none;white-space:nowrap}.trd{border-top-color:rgba(244,227,180,.13)}.chv,.chgs summary small{font:500 13px var(--body);letter-spacing:.04em}.chg ul{font-size:15px;line-height:1.7}
+.ce-card{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:440px;margin:0 auto;box-sizing:border-box;padding:28px 24px 14px;border:0;border-radius:28px;background:linear-gradient(180deg,rgba(24,42,74,.8),rgba(10,20,40,.93));-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(244,227,180,.3),inset 0 0 0 1px rgba(170,196,236,.15),0 24px 60px rgba(0,0,0,.5);transform:translateY(calc(100% + 40px))}
+.cele.card{background:rgba(4,9,18,.42);-webkit-backdrop-filter:none;backdrop-filter:none}.ce-card .ce-n{margin:0;font:700 44px/1.3 var(--display)}.ce-d{margin:2px 0 0;font-size:16px;color:#DCE4EE}.ce-lines,.ce-lines p{border-color:rgba(244,227,180,.13)}.ce-lines small{letter-spacing:.04em;font-size:13px;color:#C3D1E6}.ce-lv{font-size:15px}.ce-bar i{background:#F4C152}
+.ce-card .cefoot{bottom:-14px;margin:18px -24px -14px;padding:24px 24px 12px;background:linear-gradient(180deg,rgba(12,24,47,0),#0C182F 26px)}.cesh,.cesh button{font-size:14px;color:#C3D1E6}.cesh button{color:#F4C152}
+.toast,.gb-toast{border-radius:22px}
+body>.toast,body>.undot{border:0;border-radius:24px;background:#16263F;box-shadow:inset 0 1px 0 rgba(244,227,180,.34),inset 0 0 0 1px rgba(170,196,236,.18),0 12px 30px rgba(0,0,0,.5);font:500 15px/1.5 var(--body);color:#F4EFE6}body>.toast{padding:12px 20px;right:16px;max-width:440px;margin:0 auto;text-align:center;box-sizing:border-box}body:has(>.undot)>.toast:not(.top){transform:translateY(-64px)}.shp{min-height:0}.shp img{max-height:min(42vh,380px)}
+.hcard .hsrc>summary::after,.rchow summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 6px 0 auto;border:solid #A9BCD6;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}.hcard .hsrc[open]>summary::after,.rchow[open] summary::after{transform:rotate(225deg)}.hcard summary::-webkit-details-marker{display:none}.hcard summary{list-style:none}
+body>.undot{padding:4px 8px 4px 20px}body>.toast.err{background:#43200F;color:#FFE2D2;box-shadow:inset 0 1px 0 rgba(242,163,123,.7),0 12px 30px rgba(0,0,0,.5)}
+.offl{top:auto;bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom,0px) + 92px);padding:8px 18px;border:0;border-radius:20px;background:#16263F;box-shadow:inset 0 1px 0 rgba(244,227,180,.3),0 8px 24px rgba(0,0,0,.4);font:500 13px/1.5 var(--body);letter-spacing:0;color:#DCE4EE}
+@media (min-width:900px){.help{align-items:center}.ce-card{bottom:24px}}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1795,7 +1825,7 @@ body.rmon{overflow:hidden}
     </div>
   </div>
 
-  <p class="offl" id="offl" role="status" hidden>離線中・紀錄先存在手機</p>
+  <p class="offl" id="offl" role="status" hidden>沒有網路，紀錄先存在手機</p>
   <button type="button" class="avb" id="meBtn" aria-label="登入"><i class="mei"></i><span>登入</span></button>
   <button class="player" id="player" type="button" aria-label="看等級與數據">
     <span class="moonav"><svg aria-hidden="true" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#F4E3B4" opacity=".08"/><circle cx="36" cy="36" r="30" fill="none" stroke="#2A3B55" stroke-width="3"/><circle id="pRing" cx="36" cy="36" r="30" fill="none" stroke="#A9C3E6" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 188.5" transform="rotate(-90 36 36)"/><circle cx="36" cy="36" r="23" fill="#24344E"/><path id="pMoon" d="" fill="#F4E3B4"/></svg><span class="lvb"><b id="pLv">1</b> 級</span></span>
@@ -1929,7 +1959,7 @@ body.rmon{overflow:hidden}
   </div>
   <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" hidden>
     <div class="hcard">
-      <h2 id="helpT">爬過的山，點亮它</h2>
+      <p class="mkick">第一次來月岳</p><h2 id="helpT">爬過的山，點亮它</h2>
       <p class="hlead">把你爬過的山記下來，地圖就會一座座亮起來。</p>
       <ul class="hl">
         <li><span class="hi c-done"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 21L12 6.5 21.5 21z"/><path d="M12 6.5V1.2h5.2l-1.5 1.9 1.5 1.9H12" fill="none" stroke-width="1.4"/></svg></span>
@@ -1959,7 +1989,7 @@ body.rmon{overflow:hidden}
         <li><b>名山成就</b>：維基百科「台灣百岳」、蕃薯藤旅遊。</li>
         <li><b>你的軌跡與照片</b>：你自己的 Garmin 紀錄與上傳的照片，只有你能修改。</li>
       </ul></details>
-      <div class="hokbar"><button type="button" class="hok" id="helpOk">開始</button></div>
+      <div class="hokbar"><button type="button" class="dbtn hok" id="helpOk">開始</button></div>
     </div>
   </div>
 </div>
@@ -2270,9 +2300,9 @@ function tripTitle(t){return t.days.length>1?t.days.length+' 天縱走':'一趟�
 function tripSheet(r,p){const t=hikeOf(r,p);if(!t)return;window.__wake&&window.__wake();
   const w=document.createElement('div');w.className='help shr trp';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',tripTitle(t));
   const d0=t.days[0].date.replace(/-/g,'.'),d1=t.days[t.days.length-1].date.slice(5).replace('-','.');
-  w.innerHTML='<div class="hcard mcard"><p class="shk">'+d0+(t.days.length>1?' – '+d1:'')+'</p><h2>'+tripTitle(t)+'・'+t.peaks.length+' 座</h2>'+
+  w.innerHTML='<div class="hcard mcard"><p class="mkick">'+d0+(t.days.length>1?' – '+d1:'')+'</p><h2>'+tripTitle(t)+'・'+t.peaks.length+' 座</h2>'+
     '<p class="trs">整趟 '+(+r.distanceKm).toFixed(1)+' 公里・爬升 '+fmt(+r.gainM||0)+' 公尺・行走 '+durTxt(t.moving)+'</p>'+
-    t.days.map((d,i)=>'<div class="trd"><p class="trh"><b>第 '+(i+1)+' 天</b><span>'+d.date.slice(5).replace('-','/')+'・'+d.km.toFixed(1)+' km・↑'+fmt(d.gain)+' m・'+durTxt(d.min)+'</span></p>'+
+    t.days.map((d,i)=>'<div class="trd"><p class="trh"><b>第 '+(i+1)+' 天</b><span>'+d.date.slice(5).replace('-','/')+'・'+d.km.toFixed(1)+' 公里・爬升 '+fmt(d.gain)+' 公尺・'+durTxt(d.min)+'</span></p>'+
       (d.peaks.length?'<ul>'+d.peaks.map(x=>'<li><button type="button" data-rank="'+x.p.rank+'"'+(x.p===p?' aria-current="true"':'')+'><span class="trt">'+esc(x.time||'—')+'</span><span class="trn">'+esc(x.p.name)+'</span><span class="trm">'+SETN[x.p.set]+'・'+(t.days.length>1?'當天出發後 ':'出發後 ')+durTxt(x.atDay!=null?x.atDay:x.at)+'</span></button></li>').join('')+'</ul>':'<p class="trn0">這天沒有經過名單上的山頂</p>')+'</div>').join('')+
     '<button type="button" class="celog" data-ok>關閉</button></div>';
   document.body.appendChild(w);w.addEventListener('click',e=>{const b=e.target.closest('[data-rank]');if(b){w.remove();openPeak(+b.dataset.rank,true);return}if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
@@ -2929,7 +2959,7 @@ function shareLanding(){let q;try{q=new URLSearchParams(location.search)}catch(e
   const d=/^\d{4}-\d{2}-\d{2}$/.test(q.get('d')||'')?q.get('d').replace(/-/g,'.'):'',m=MEDALN[q.get('m')]||'',n=(q.get('n')||'').normalize('NFKC').replace(/[\u0000-\u001f<>]/g,'').slice(0,20);
   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
   const w=document.createElement('div');w.className='help';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML='<div class="hcard mcard"><p class="shk">'+(d?esc(d)+'・':'')+(m?esc(m):'登頂')+'</p><h2>'+(n?esc(n)+' 登頂了':'有人登頂了')+'<br>'+esc(p.name)+'</h2><p>海拔 '+fmt(p.h)+' 公尺。月岳把台灣百岳、小百岳和郊山做成一張破關地圖，每爬一座就點亮一座。</p>'+
+  w.innerHTML='<div class="hcard mcard"><p class="mkick">'+(d?esc(d)+'・':'')+(m?esc(m):'登頂')+'</p><h2>'+(n?esc(n)+' 登頂了':'有人登頂了')+'<br>'+esc(p.name)+'</h2><p>海拔 '+fmt(p.h)+' 公尺。月岳把台灣百岳、小百岳和郊山做成一張破關地圖，每爬一座就點亮一座。</p>'+
     '<button type="button" class="dbtn" data-ok>開始記錄你的百岳</button><button type="button" class="celog" data-see>先看看這座山</button></div>';
   document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('[data-see]')){w.remove();openPeak(p.rank,true);return}if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
 /* ---------- 登頂分享卡：在手機上畫成一張圖（不經過伺服器） ---------- */
@@ -2990,7 +3020,7 @@ function celeCard(p,r,prev,ps){
   if(bai)BADGES.forEach(([nm,rs])=>{if(rs.includes(p.rank)){const d=rs.filter(x=>RECS[x]).length;lines.push(['成就',nm+' '+d+' / '+rs.length,d===rs.length?'全部集滿！':'再 '+(rs.length-d)+' 座'])}});
   if(bai&&NXT[0])lines.push(['下一關',esc(NXT[0].name),'難度 '+NXT[0].grade+' / 5']);
   if(ps.length>1){const src=x=>{const q=(!x.set||x.set==='bai')?RECS[x.rank]:REC(x);return q&&q.source||''},s0=src(p),one=!!s0&&ps.every(x=>src(x)===s0);lines.push([one?'同一趟':'這次也',ps.filter(x=>x!==p).map(x=>esc(x.name)).join('、'),'也一起點亮了'])}
-  return '<div class="ce-card yytex"><button type="button" class="ce-snd" id="ceSnd"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><p class="ce-k">登頂成功・'+(r.verified==='checkin'?'銀章':'金章')+'</p><h2 class="ce-n">'+esc(p.name)+'</h2><p class="ce-d">'+esc(r.date||'')+'・海拔 '+fmt(p.h)+' 公尺</p>'+
+  return '<div class="ce-card yytex"><button type="button" class="ce-snd" id="ceSnd"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><p class="ce-k">登頂成功・'+(r.verified==='checkin'?'銀章':'金章')+'</p><h2 class="ce-n">'+esc(p.name)+'</h2><p class="ce-d">'+esc(r.date||'').replace(/-/g,'.')+'・'+fmt(p.h)+' 公尺</p>'+
     '<div class="ce-xp"><b data-cnt="'+gain+'">+0</b><span>點</span></div>'+
     '<div class="ce-lv"><span>'+(lvUp?'升級！':'')+'第 '+G.lv+' 級・'+titleOf(G.lv)+'</span><span>'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升級')+'</span></div><div class="ce-bar"><i style="width:'+(from*100).toFixed(1)+'%" data-to="'+(to*100).toFixed(1)+'%"></i></div>'+
     (lines.length?'<div class="ce-lines">'+lines.map(l=>'<p><small>'+l[0]+'</small><b>'+l[1]+'</b><em>'+l[2]+'</em></p>').join('')+'</div>':'')+
@@ -3541,7 +3571,7 @@ async function importBackup(file){
   let d;try{d=JSON.parse(await file.text())}catch(e){say('這個檔案讀不出來，請選「月岳備份」的 .json 檔。',true);return}
   if(!d||d.app!=='yueyue'||typeof d.climbs!=='object'){say('這不是月岳的備份檔。',true);return}
   const n=Object.keys(d.climbs).length,cur=Object.keys(LDB.raw()).length;
-  if(cur&&!confirm('匯入會用備份裡的 '+n+' 筆紀錄，取代手機上現有的 '+cur+' 筆。要繼續嗎？'))return;
+  if(cur&&await askChoice('用備份取代現在的紀錄？','備份裡有 '+n+' 筆，會取代手機上現有的 '+cur+' 筆。',[['no','先不要'],['yes','取代']])!=='yes')return;
   for(const [id,u] of Object.entries(d.photos||{})){if(!RID.test(id)||typeof u!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(u))continue;try{const blob=await (await fetch(u)).blob();await IDB.put(id,blob);PH[id]=URL.createObjectURL(blob)}catch(e){}}
   if(Array.isArray(d.trips)){TRIPS=d.trips.map(cleanTrip).filter(Boolean);try{localStorage.setItem(TKEY,JSON.stringify(TRIPS))}catch(e){}}
   LDB.replace(cleanClimbs(d.climbs));say('匯入完成：'+n+' 筆紀錄');
@@ -3814,7 +3844,7 @@ function calFoot(){const f=$('calFoot');let h='';
   on('cfDate',()=>{SEL={start:null,end:null,ranks:EDIT.ranks.slice(),len:dDiff(EDIT.start,EDIT.end)+1};calRender();say('在日曆上點新的出發日')});
   on('cfPeak',()=>pickOpen(SEL?SEL.ranks:EDIT.ranks));
   on('cfPlan',()=>planOpen(EDIT.id));
-  on('cfDel',()=>{if(!confirm('刪除 '+trTxt(EDIT)+' 的行程？'))return;TRIPS=TRIPS.filter(x=>x.id!==EDIT.id);EDIT=null;saveTrips();say('行程刪除了')});
+  on('cfDel',async()=>{const t=EDIT;if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();say('行程刪除了')});
   on('cfGo',()=>{if(!SEL.ranks.length){pickOpen([]);return}if(!SEL.start)return;tripCommit()});
   f.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>{calClose();openPeak(+b.dataset.rank,true)});
 }
@@ -3930,6 +3960,7 @@ async function guardShare(t,x,save){const gd=t.end>t.start?null:dayPlan(t);if(gd
   if(navigator.share)try{await navigator.share({text});if(x&&!x.done){x.done=true;save()}planRender();say('傳出去了，記得確認對方有看到。');return}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);say('計劃複製好了，貼給留守人就可以。')}catch(e){say('沒辦法複製，請再按一次。',true)}}
 function plBg(t){$('plan').style.setProperty('--im',peakImg(+t.ranks.find(r=>r>=1&&r<=100)||0)+','+peakImg(0))}
+const askTripDel=async t=>await askChoice('刪除這趟行程？',tNames(t,3)+'，'+trTxt(t)+'。準備清單和寫的細節也會一起刪掉。',[['no','先不要'],['yes','刪除行程']])==='yes';
 function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);
   const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),isG=x=>/留守/.test(x.txt);
   const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>{const d=dueOf(t,x);return n<=0?'出發前':d<T?mdTxt(d)+' 前・該做了':d===T?'今天':mdTxt(d)+' 前'};
@@ -3974,7 +4005,7 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   $('plGo').onchange=e=>setGo(e.target.value);
   if($('plFix'))$('plFix').onclick=e=>{const v=e.currentTarget.dataset.go;v?setGo(v):date()};
   $('plDate').onclick=date;
-  $('plDel').onclick=()=>{if(!confirm('刪除 '+trTxt(t)+' 的行程？'))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')};
+  $('plDel').onclick=async()=>{if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')};
 }
 $('plan').addEventListener('scroll',()=>$('plan').style.setProperty('--dk',Math.min(.42,$('plan').scrollTop/900).toFixed(2)),{passive:true});
 $('planX').onclick=planClose;
@@ -4105,9 +4136,9 @@ async function cloudPhotos(){if(!CL.user||!CL.sb||CL.phBusy)return;CL.phBusy=tru
 // 雲端上確定有的紀錄／行程（存在手機）：用來分辨「別台刪掉的」和「這台新建的」，刪掉的才不會跑回來
 const synced=(kind,set)=>{const k='yy-'+kind+'-'+(CL.user&&CL.user.id);if(set){try{localStorage.setItem(k,JSON.stringify([...set]))}catch(e){}return set}try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
 // App 內的選擇視窗（不用瀏覽器的 confirm，有些手機會擋）
-function askChoice(title,body,opts){return new Promise(res=>{const w=document.createElement('div');w.className='help';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+function askChoice(title,body,opts){return new Promise(res=>{const w=document.createElement('div');w.className='help ask';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
   w.back=()=>{const b=w.querySelector('[data-v="no"],[data-v="ok"]');if(b)b.click()}; // 返回＝先不要；一定要選的視窗就不關
-  w.innerHTML='<div class="hcard mcard"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="askb">'+opts.map(([v,t],i)=>'<button type="button" class="'+(i?'meout':'dbtn')+'" data-v="'+esc(v)+'">'+esc(t)+'</button>').join('')+'</div></div>';
+  w.innerHTML='<div class="hcard mcard"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="askb">'+opts.map(([v,t],i)=>'<button type="button" class="'+(i?'dghost'+(opts[0][0]==='no'?' bad':''):'dbtn')+'" data-v="'+esc(v)+'">'+esc(t)+'</button>').join('')+'</div></div>';
   document.body.appendChild(w);w.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;w.remove();res(b.dataset.v)});setTimeout(()=>{const b=w.querySelector('[data-v]');b&&b.focus()},50)})}
 // 清掉這支手機上的月岳資料（保留新手導覽等小設定）
 async function wipeLocal(){const keep=new Set(['baiyue.guide','yy-verify-v1','yy-offline','yy-gear-base-v1']);
@@ -4228,12 +4259,11 @@ $('meBtn').onclick=()=>{if(CL.user)meOpen();else loginOpen()};
 function meOpen(){try{$('toast').classList.add('hide')}catch(e){}const m=$('meS'),u=CL.user,pf=CL.profile||{},av=avUrl(pf.avatar_url||(u.user_metadata&&u.user_metadata.avatar_url)),raw=LDB.raw();
   const cnt={gps:0,checkin:0,self:0};Object.values(raw).forEach(r=>{if(cnt[r.verified]!=null)cnt[r.verified]++});
   const st=CL.state==='sync'?'同步中…':CL.state==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步'):CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
-  $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'<button type="button" class="mered" id="meNick">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
+  $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'<button type="button" class="mered" id="meNick" aria-label="改暱稱">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
     '<div class="mecnt"><div><b class="au">'+cnt.gps+'</b><span>金章</span></div><div><b class="ag">'+cnt.checkin+'</b><span>銀章</span></div><div><b class="un">'+cnt.self+'</b><span>補登</span></div></div>'+
     '<p class="mest '+CL.state+'">'+st+'</p>'+
     '<label class="mesw" style="display:none"><span><b>讓山友看到我</b><small>打開後，「也爬過這座山」會出現你的暱稱、大頭貼、等級、章別和登頂年月。軌跡、照片、定位不會公開。</small></span><input type="checkbox" id="mePub"'+(pf.is_public===true?' checked':'')+'><i aria-hidden="true"></i></label>'+
-    '<div class="meact"><button type="button" class="meout" id="meOut">登出</button></div>'+
-    '<p class="mefoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><button type="button" id="meDel">刪除帳號</button></p>';
+    '<div class="merow"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><button type="button" class="meout" id="meOut">登出</button><button type="button" class="bad" id="meDel">刪除帳號</button></div>';
   $('meIn').insertAdjacentHTML('afterbegin','<button type="button" class="mex" id="meX" aria-label="關閉">×</button>');
   m.hidden=false;try{$('meX').focus({preventScroll:true})}catch(e){}
   $('meX').onclick=()=>{m.hidden=true};
@@ -4727,6 +4757,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.1.6',['按鈕、彈窗和提示換成同一套玻璃設計：一個畫面只有一顆金色主按鈕','記錄登頂、登入、分享、帳號設定、登頂慶祝都換新','刪除行程前的確認寫得更清楚','提示不會再疊在文字上看不清楚']],
   ['2027.1.5',['修正改了山之後，路線和登山口還是舊的那座','修正小百岳從地圖排，只算了上山的時間和距離','修正爬完的行程收不掉，一直問「爬完了嗎」','一天走不完的行程，會先請你改天數，再傳給留守人','地圖、登山計劃、行前頁對同一趟的建議一致了','手機的返回鍵只會關掉最上面那一頁，不會跳出月岳','「把計劃傳給留守人」不用等前面的準備做完，隨時可以傳','修正登頂慶祝少了蓋章、山頭頁「每一站」排版跑掉']],
   ['2027.1.4',['山頭頁換新：還沒爬是夜色，爬過之後同一座山會天亮','還沒爬的山可以直接「排這座山的行程」，會帶你到立體地圖並畫好路線','爬過的山最先看到你那天幾點出發、登頂、下山','每一站、速度和軌跡細節收起來，點了才展開','修正上河速度的圖疊在文字上']],
   ['2027.1.3',['「登山計劃」換成跟行前頁一樣的山景和玻璃面板，下一件該做的事放最大','可以把計劃傳給留守人：路線、時間和幾點沒消息要聯絡，一次傳出去','時程多了真實的海拔起伏，也會告訴你離日落還有多久','修正時間太趕時「最晚幾點要到」比登頂時間還早的錯誤，改成直接建議幾點前出發','修正小百岳和郊山的下山時間：以前沒有算到下山要走的路','修正重新打開後，地圖上排的路線、小百岳和郊山的行程會不見']],
@@ -4758,7 +4789,7 @@ function changesNag(){let seen='';try{seen=localStorage.getItem('yy-seen-ver')||
   if(!seen||seen>=cur||!Object.keys(LDB.raw()).length)return; // 第一次用的人不用看；看過的不再跳
   if(document.querySelector('.cele,[role=dialog]:not([hidden])'))return;
   const w=document.createElement('div');w.className='help';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML='<div class="hcard mcard"><p class="shk">月岳更新了</p><h2>這次改了什麼</h2>'+changesHTML(CHANGES.findIndex(c=>c[0]<=seen)<0?CHANGES.length:Math.max(1,CHANGES.findIndex(c=>c[0]<=seen)))+'<button type="button" class="dbtn" data-ok>知道了</button></div>';
+  w.innerHTML='<div class="hcard mcard"><p class="mkick">月岳更新了</p><h2>這次改了什麼</h2>'+changesHTML(CHANGES.findIndex(c=>c[0]<=seen)<0?CHANGES.length:Math.max(1,CHANGES.findIndex(c=>c[0]<=seen)))+'<div class="hokbar"><button type="button" class="dbtn hok" data-ok>知道了</button></div></div>';
   document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
 function reportUrl(){const ver=(document.querySelector('meta[name=yy-ver]')||{}).content||'';const b='請描述遇到的問題（可以附上截圖）：\n\n\n——以下是自動附上的資訊，方便我們找問題——\n版本：'+ver+'\n裝置：'+navigator.userAgent+'\n畫面：'+innerWidth+'×'+innerHeight+'\n加到主畫面：'+(standalone()?'是':'否')+'\n登入：'+(CL.user?'是':'否');
   return 'mailto:'+REPORT+'?subject='+encodeURIComponent('月岳問題回報')+'&body='+encodeURIComponent(b)}
