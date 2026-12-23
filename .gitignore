@@ -1,0 +1,8 @@
+*.dem
+e.in
+e.out
+r3
+ero
+__pycache__
+proj2.json
+data/*.jpg
