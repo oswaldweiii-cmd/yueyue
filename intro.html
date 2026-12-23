@@ -9,8 +9,8 @@ a{color:inherit;text-decoration:none}h1,h2,.ser{font-family:var(--s);font-weight
 :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 #st{position:fixed;inset:0;height:100lvh;overflow:hidden;background:#050B16}
 #st>div{position:absolute;inset:0;opacity:0;will-change:opacity}#st img,#st video,#st svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#st .z{position:absolute;inset:0;will-change:transform}#st .sh{position:absolute;inset:0}
-#L-film .sh{background:linear-gradient(180deg,rgba(5,11,22,.72),rgba(5,11,22,.12) 46%,rgba(5,11,22,.05) 62%,rgba(5,11,22,.78))}
+#st video{opacity:0}#st .z{position:absolute;inset:0;will-change:transform}#st .sh{position:absolute;inset:0}
+#L-film .sh{background:linear-gradient(180deg,rgba(5,11,22,.56),rgba(5,11,22,.06) 44%,rgba(5,11,22,0) 64%,rgba(5,11,22,.62))}
 #L-yu .sh{background:linear-gradient(180deg,rgba(9,18,40,.62),rgba(9,18,40,0) 42%,rgba(5,11,22,.05) 55%,rgba(5,11,22,.82))}
 #L-xue .sh,#L-fr .sh{background:linear-gradient(180deg,rgba(14,20,46,.74),rgba(14,20,46,.1) 42%,rgba(5,11,22,0) 60%,rgba(5,11,22,.72))}
 #L-dk{background:radial-gradient(120% 70% at 50% 0,#14264A,#0A1528 55%,#070F1D)}
@@ -22,7 +22,7 @@ h1{font-size:clamp(42px,6.3vw,96px);line-height:1.34;letter-spacing:.01em;text-s
 .sub{margin-top:14px;font-size:clamp(17px,1.5vw,21px);color:#E3E8F1;text-shadow:0 1px 16px rgba(4,9,18,.85);max-width:26em}
 .btn{display:grid;place-items:center;height:60px;padding:0 40px;border-radius:30px;background:var(--g);color:var(--i);font-weight:700;font-size:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 40px rgba(0,0,0,.3)}.btn:hover{background:#F9CF6E}
 .foot{margin-top:auto;display:flex;flex-direction:column;gap:18px}
-.cap{display:flex;align-items:baseline;justify-content:space-between;gap:20px;text-shadow:0 1px 14px rgba(4,9,18,.9)}
+.cap{min-height:36px;opacity:0;transition:opacity .35s;display:flex;align-items:baseline;justify-content:space-between;gap:20px;text-shadow:0 1px 14px rgba(4,9,18,.9)}
 .cap .n{font:700 22px/1.4 var(--s)}.cap .h{font-size:15px;color:#D5DEEC;margin-left:10px;font-variant-numeric:tabular-nums}.cap .c{white-space:nowrap;font-size:15px;color:#D5DEEC}.cap .c b{font:700 40px/1 var(--s);color:var(--g);font-variant-numeric:tabular-nums;margin-right:4px}
 .re{align-self:center;height:44px;padding:0 12px;font-size:15px;color:#E3E8F1;visibility:hidden}.re.on{visibility:visible}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{height:50px;padding:0 20px;border-radius:25px;font:700 18px/1 var(--s);background:linear-gradient(180deg,rgba(40,62,102,.46),rgba(12,24,48,.6));-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,240,206,.3),inset 0 0 0 1px rgba(190,212,244,.2);transition:background .3s,color .3s,transform .2s}
@@ -36,13 +36,13 @@ h1{font-size:clamp(42px,6.3vw,96px);line-height:1.34;letter-spacing:.01em;text-s
 .tag.t div{left:0;right:auto;bottom:66px;transform:translateX(-50%);text-align:center}
 .next{min-height:100svh;padding:120px max(24px,5vw);display:flex;flex-direction:column;justify-content:center}.row{display:grid;gap:0;margin-top:44px}.row p{padding:24px 0;border-top:1px solid rgba(200,216,244,.18);font:600 clamp(21px,2.1vw,30px)/1.5 var(--s)}.row p span{display:block;font:400 16px/1.7 "Noto Sans TC","PingFang TC",sans-serif;color:#BCC9DE;margin-top:4px}
 .scr{display:flex;gap:18px;margin:64px calc(-1*max(24px,5vw)) 0;padding:0 max(24px,5vw) 20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.scr figure{flex:none;width:min(66vw,270px);scroll-snap-align:center}.scr img{display:block;width:100%;aspect-ratio:600/1066;border-radius:30px;box-shadow:inset 0 0 0 1px #fff,0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(190,212,244,.22)}.scr figcaption{margin-top:14px;font-size:16px;color:#D5DEEC}
-footer{display:flex;justify-content:space-between;font-size:15px;line-height:44px;margin-top:8px}footer span{display:flex;gap:22px}
+footer{display:flex;justify-content:space-between;font-size:15px;line-height:44px;margin-top:8px}footer small{font-size:13px;color:#D5DEEC}footer span+span{display:flex;gap:22px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
-@media(min-width:900px){.nx h2{font-size:clamp(36px,3.7vw,58px)}.next{padding-block:90px}.row{margin-top:28px}.row p{padding:18px 0}.foot.w{flex-direction:row;align-items:flex-end;justify-content:space-between}.foot .btn{align-self:flex-start}.hero .foot{display:grid;grid-template-columns:auto 1fr;align-items:end}.hero .cap{grid-column:2;grid-row:1;justify-content:flex-end;gap:60px}.hero .re{position:absolute;right:5vw;bottom:100px}.chips{max-width:640px}.xp{flex-direction:column;align-items:flex-end}.nx{display:grid;grid-template-columns:1fr 1.25fr;gap:7vw;align-items:center}.scr{margin:0;padding:0;overflow:visible;justify-content:flex-end}.scr figure{width:min(15.5vw,250px)}.scr figure:nth-child(2){margin-top:56px}.end .btn{align-self:flex-start}}
+@media(min-width:900px){.nx h2{font-size:clamp(36px,3.7vw,58px)}.next{padding-block:90px}.row{margin-top:28px}.row p{padding:18px 0}.foot.w{flex-direction:row;align-items:flex-end;justify-content:space-between}.foot .btn{align-self:flex-start}.hero .foot{display:grid;grid-template-columns:auto 1fr;align-items:end}.hero .cap{grid-column:2;grid-row:1;justify-content:flex-end;gap:60px}.chips{max-width:640px}.xp{flex-direction:column;align-items:flex-end}.nx{display:grid;grid-template-columns:1fr 1.25fr;gap:7vw;align-items:center}.scr{margin:0;padding:0;overflow:visible;justify-content:flex-end}.scr figure{width:min(15.5vw,250px)}.scr figure:nth-child(2){margin-top:56px}.end .btn{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 </style></head><body>
 <div id="st" aria-hidden="true">
-<div id="L-film" style="opacity:1"><div class="z"><video id="vd" muted playsinline preload="auto"></video></div><div class="sh"></div></div>
+<div id="L-film" style="opacity:1"><div class="z"><img id="po"><video id="va" muted playsinline preload="auto"></video><video id="vb" muted playsinline preload="auto"></video></div><div class="sh"></div></div>
 <div id="L-yu"><div class="z"><img data-s="yu0"><img data-s="yu1" id="yu1" style="opacity:0;transition:opacity 1.1s"></div><div class="sh"></div></div>
 <div id="L-xue"><div class="z"><img data-s="xue"><svg id="tr" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="t0" stroke="rgba(5,11,22,.5)" stroke-width="7" vector-effect="non-scaling-stroke"/><path id="t1" stroke="#F4C152" stroke-width="3.2" vector-effect="non-scaling-stroke"/></svg></div><div class="sh"></div></div>
 <div id="L-fr"><div class="z"><img data-s="fr"></div><div class="sh"></div></div>
@@ -54,9 +54,8 @@ footer{display:flex;justify-content:space-between;font-size:15px;line-height:44p
 <main>
 <section class="hero" data-l="film" style="height:150svh"><div class="pin">
 <h1>爬了很多山，<br>卻都忘記了嗎？</h1><p class="sub">你走過的每一座山，都是經驗值。</p>
-<div class="foot"><div class="cap" aria-hidden="true"><span><span class="n" id="pn"></span><span class="h" id="ph"></span></span><span class="c"><b id="pc">0</b>座亮起</span></div>
-<a class="btn" href="https://oswaldweiii-cmd.github.io/yueyue/">點亮我的第一座山</a></div><button class="re" id="re" type="button">再飛一次</button>
-</div></section>
+<div class="foot"><div class="cap" id="cp" aria-hidden="true"><span><span class="n" id="pn"></span><span class="h" id="ph"></span></span></div>
+<a class="btn" href="https://oswaldweiii-cmd.github.io/yueyue/">點亮我的第一座山</a></div></div></section>
 <section data-l="yu" style="height:200svh"><div class="pin">
 <h2 class="rv">你爬過哪幾座？</h2><p class="sub rv">先點想得起來的，看看玉山會怎麼樣。</p>
 <div class="foot"><div class="xp" role="status"><span id="xs">還沒點亮</span><b id="xn"></b></div><div class="chips" id="ch"></div></div>
@@ -73,19 +72,19 @@ footer{display:flex;justify-content:space-between;font-size:15px;line-height:44p
 <div class="scr" tabindex="0" aria-label="月岳的畫面"><figure><img src="intro/app-map.webp" alt="月岳地圖，爬過的山亮著光" loading="lazy"><figcaption>你的百岳地圖</figcaption></figure><figure><img src="intro/app-day.webp" alt="登頂紀錄的分享圖" loading="lazy"><figcaption>登頂那天，做成一張圖</figcaption></figure><figure><img src="intro/app-friends.webp" alt="朋友和最近動態" loading="lazy"><figcaption>朋友最近爬了哪座</figcaption></figure></div></div></section>
 <section class="end" data-l="end" style="height:130svh"><div class="pin">
 <h2 class="rv">你的第一座山，<br>是哪一座？</h2>
-<div class="foot"><a class="btn" href="https://oswaldweiii-cmd.github.io/yueyue/">點亮我的第一座山</a><footer><span>月岳</span><span><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html">隱私權與條款</a></span></footer></div>
+<div class="foot"><a class="btn" href="https://oswaldweiii-cmd.github.io/yueyue/">點亮我的第一座山</a><footer><span>月岳　<small>衛星影像：Copernicus Sentinel</small></span><span><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html">隱私權與條款</a></span></footer></div>
 </div></section>
 </main>
 <script>
-const D={"tl":[[0.48,"卑南主山",3293.7],[1.28,"小關山",3248.1],[1.84,"海諾南山",3173.2],[2.52,"關山",3667.4],[2.76,"塔關山",3218.5],[2.81,"庫哈諾辛山",3114],[2.86,"布拉克桑山",3020.9],[3.0,"關山嶺山",3173.7],[3.32,"向陽山",3601.1],[3.48,"三叉山",3494.6],[3.88,"南雙頭山",3358.7],[3.93,"雲峰",3561.8],[4.24,"轆轆山",3279],[4.4,"塔芬山",3068.8],[4.45,"南玉山",3380.8],[4.6,"達芬尖山",3206.4],[4.65,"東小南山",3707.9],[4.7,"鹿山",2981.4],[4.74,"玉山南峰",3856.7],[4.79,"玉山前峰",3233],[4.84,"玉山西峰",3519.1],[4.92,"玉山",3952.4],[4.97,"玉山東峰",3872.7],[5.04,"玉山北峰",3854.9],[5.09,"大水窟山",3642.6],[5.14,"八通關山",3335],[5.32,"秀姑巒山",3826.1],[5.52,"馬博拉斯山",3774.6],[5.57,"駒盆山",3027],[5.62,"馬利加南山",3560.9],[5.66,"郡大山",3277.6],[5.92,"無雙山",3242.8],[6.12,"義西請馬至山",3252],[6.17,"內嶺爾山",3277.7],[6.36,"東郡大山",3617.2],[6.41,"丹大山",3329],[6.46,"西巒大山",3084.9],[6.5,"東巒大山",3480.8],[7.24,"六順山",3009.1],[7.84,"卓社大山",3368],[8.04,"萬東山西峰",3257.3],[8.09,"牧山",3239.3],[8.14,"干卓萬山",3281.8],[8.24,"安東軍山",3066.5],[8.48,"白石山",3106.5],[8.68,"光頭山",3066.8],[8.96,"能高山南峰",3348.5],[9.01,"雪山",3884.6],[9.06,"雪山東峰",3199],[9.11,"南湖大山南峰",3504.9],[9.17,"南湖大山",3740.9],[9.22,"能高山",3260.8],[9.27,"雪山北峰",3703],[9.32,"南湖大山東峰",3639.4],[9.38,"審馬陣山",3139.3],[9.43,"南湖北山",3534.2],[9.49,"品田山",3527.9],[9.55,"池有山",3300.2],[9.6,"桃山",3323.5],[9.66,"小霸尖山",3418.9],[9.72,"加利山",3111.9],[9.78,"大霸尖山",3489.8],[9.84,"喀拉業山",3132.5],[9.9,"伊澤山",3296.3],[9.97,"南華山",3181.6],[10.03,"奇萊南峰",3357.3],[10.09,"太魯閣大山",3282.3],[10.16,"奇萊主山",3560.4],[10.23,"磐石山",3104.9],[10.3,"帕托魯山",3102.1],[10.37,"立霧主山",3070.6],[10.44,"奇萊北峰",3605.6],[10.51,"合歡山東峰",3419.3],[10.59,"合歡山",3416.6],[10.67,"石門山",3235.9],[10.75,"屏風山",3247.5],[10.83,"西合歡山",3144.1],[10.91,"白姑大山",3341.3],[11.0,"北合歡山",3421.8],[11.09,"羊頭山",3032.8],[11.2,"畢祿山",3369.9],[11.37,"鈴鳴山",3271.2],[11.47,"閂山",3167.5],[11.64,"無明山",3449.2],[11.76,"劍山",3256.5],[11.89,"佳陽山",3313.7],[12.03,"甘薯峰",3157.1],[12.19,"中雪山",3172.4],[12.36,"大雪山",3529.6],[12.72,"中央尖山",3697.7],[13.05,"大劍山",3593.3]],"xue":{"p":[[432.7,878.7],[426.8,860.4],[424.8,853.7],[420.9,843.5],[414.0,831.0],[403.5,797.3],[394.6,782.9],[375.3,768.5],[388.2,750.6],[416.8,729.0],[426.1,705.1],[436.4,677.1],[434.9,652.6],[408.1,630.7],[402.7,620.6],[399.9,613.4],[395.6,608.7],[396.1,606.0],[396.4,605.2],[396.0,604.0],[391.4,598.2],[389.3,594.2],[394.2,591.2],[399.9,590.5],[407.9,590.7],[414.1,585.2],[413.8,570.7],[413.5,560.4],[403.1,558.7],[396.0,558.1],[389.9,555.7],[381.3,550.2],[370.1,546.5],[355.4,536.0],[332.9,525.3],[308.1,509.7],[299.4,506.8]],"d":[[1201.9,820.7],[1192.8,788.5],[1189.6,776.7],[1183.8,759.5],[1172.9,737.5],[1157.2,679.9],[1143.3,654.4],[1113.2,628.2],[1134.4,600.8],[1181.1,570.0],[1197.1,533.0],[1214.8,489.6],[1213.3,450.5],[1171.1,413.3],[1162.8,396.6],[1158.2,384.5],[1151.6,376.4],[1152.4,372.0],[1152.8,370.7],[1151.9,368.5],[1144.9,358.9],[1141.7,352.3],[1149.3,347.8],[1158.1,347.0],[1170.5,347.6],[1180.2,339.3],[1180.3,317.1],[1180.1,301.1],[1163.8,297.8],[1152.9,296.4],[1143.5,292.4],[1130.6,283.8],[1113.8,277.7],[1092.1,261.5],[1058.9,244.7],[1023.0,221.0],[1010.4,216.4]]},"fr":{"p":{"雪山":[188.2,569.2],"南湖大山":[480.6,567.0],"中央尖山":[482.5,575.8],"奇萊主山":[519.2,654.5]},"d":{"雪山":[751.9,208.6],"南湖大山":[1243.7,212.9],"中央尖山":[1246.2,228.4],"奇萊主山":[1303.3,365.5]}}},$=s=>document.getElementById(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let K='';const SZ={p:[720,1280],d:[1600,900]},vd=$('vd');
-/* 影片先整支抓下來再播，手機瀏覽器比較穩 */
-async function film(){const k=K;vd.poster='intro/film-'+k+(RM?'-end':'')+'.webp';if(RM){$('pc').textContent=D.tl.length;return}
-  try{const b=await(await fetch('intro/film-'+k+'.mp4')).blob();if(k!==K)return;vd.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}catch(e){vd.src='intro/film-'+k+'.mp4'}
-  const go=()=>vd.play().catch(()=>{});go();addEventListener('touchstart',function f(){if(vd.paused&&!vd.ended)go();removeEventListener('touchstart',f)},{passive:true})}
-let ln=0;function tick(){const t=vd.currentTime||0;let i=0;while(i<D.tl.length&&D.tl[i][0]<=t)i++;if(!RM)$('pc').textContent=i;
-  if(i&&(t-ln>.55||t<ln)){ln=t;$('pn').textContent=D.tl[i-1][1];$('ph').textContent=Math.round(D.tl[i-1][2]).toLocaleString()+' 公尺'}if(!i){$('pn').textContent='';$('ph').textContent='';ln=0}}
-vd.onended=()=>{$('re').classList.add('on');$('pn').textContent='';$('ph').textContent=''};$('re').onclick=()=>{$('re').classList.remove('on');vd.currentTime=0;vd.play()};
+const D={"xue":{"p":[[-4.1,1448.3],[23.9,1400.1],[88.6,1365.2],[121.5,1322.9],[149.6,1284.7],[159.7,1268.4],[182.1,1253.3],[213.4,1240.2],[236.3,1226.9],[246.3,1217.9],[264.6,1199.2],[275.1,1182.9],[267.3,1164.9],[286.2,1144.2],[290.8,1135.2],[285.4,1124.5],[283.5,1115.4],[280.0,1105.3],[284.1,1092.0],[295.7,1083.2],[334.8,1062.4],[401.6,1046.3],[433.0,1039.5],[469.5,1017.1],[492.8,995.5],[460.8,974.4],[438.4,956.1],[427.7,947.2],[410.7,927.0],[429.2,915.3],[472.8,902.1],[503.8,892.3],[501.4,870.0],[502.9,863.6],[503.9,847.1],[496.5,827.5],[496.7,812.8],[488.9,763.4],[471.2,772.5],[469.0,748.6],[458.1,762.0],[453.9,760.2],[443.0,752.1],[444.4,720.8]],"d":[[229.5,782.6],[293.3,767.7],[349.9,767.3],[393.8,749.2],[439.1,733.0],[455.0,724.4],[490.8,724.1],[522.3,726.2],[549.6,725.0],[568.0,722.9],[603.9,717.3],[632.0,710.2],[658.1,697.1],[694.3,688.3],[725.5,687.3],[746.3,680.1],[762.6,673.9],[778.7,666.4],[803.6,658.7],[825.5,656.2],[870.6,650.5],[935.0,658.3],[965.9,663.0],[1028.5,656.6],[1081.0,645.8],[1085.1,615.6],[1112.6,594.8],[1133.3,586.0],[1154.3,562.6],[1199.2,559.0],[1259.2,559.6],[1308.4,560.3],[1344.3,536.9],[1362.9,531.6],[1407.9,516.9],[1432.7,493.3],[1466.8,478.6],[1494.8,414.5],[1480.3,422.7],[1486.2,391.0],[1479.5,407.0],[1480.0,404.0],[1482.4,392.2],[1504.6,352.9]]},"fr":{"p":{"玉山":[248.9,827.7],"秀姑巒山":[680.3,795.8],"雲峰":[630.8,1055.3]},"d":{"玉山":[871.2,496.5],"秀姑巒山":[1476.4,461.1],"雲峰":[1395.8,823.2]}},"tl":{"p":[[0.0,"南雙頭山",3359],[4.0,"雲峰",3562],[12.0,"南玉山",3381],[16.0,"玉山西峰",3519],[20.0,"郡大山",3278],[24.0,"東巒大山",3481],[28.0,"東郡大山",3617],[32.0,"無雙山",3243],[36.0,"馬利加南山",3561],[44.0,"三叉山",3495]],"d":[[0.0,"南雙頭山",3359],[4.0,"雲峰",3562],[12.0,"南玉山",3381],[16.0,"玉山西峰",3519],[20.0,"郡大山",3278],[24.0,"東郡大山",3617],[28.0,"東巒大山",3481],[32.0,"無雙山",3243],[36.0,"馬博拉斯山",3775],[44.0,"三叉山",3495]]}},$=s=>document.getElementById(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let K='';const SZ={p:[900,1600],d:[1920,1080]},LEN=48,FADE=.7;let A=$('va'),B=$('vb');
+/* 影片尾端多接了開頭一秒，兩支影片在相同畫面上交疊，所以看不到接點 */
+function film(){const k=K;$('po').src='intro/film-'+k+'.webp';if(RM)return;for(const v of[A,B]){v.src='intro/film-'+k+'.mp4';v.style.opacity=0}
+  const go=()=>A.play().then(()=>{A.style.opacity=1}).catch(()=>{});go();addEventListener('touchstart',go,{once:true,passive:true})}
+function swap(){if(!RM&&K&&!document.hidden){const o=A.currentTime-LEN;if(o>=0){if(B.paused&&!B.dataset.on){B.dataset.on=1;B.currentTime=Math.min(o+.03,.9);B.play().catch(()=>{});B.style.zIndex=2;A.style.zIndex=1}
+    if(B.dataset.on&&B.readyState>2&&!B.seeking)B.style.opacity=cl(o/FADE);if(o>=FADE&&B.currentTime>0){B.style.opacity=1;A.pause();A.style.opacity=0;A.currentTime=0;delete B.dataset.on;[A,B]=[B,A]}}}requestAnimationFrame(swap)}
+let lt=-9,li=-1;function tick(){const E=D.tl[K]||[],t=A.currentTime%LEN,n=performance.now()/1000;if(!E.length||A.paused)return;let i=-1;for(let q=0;q<E.length;q++)if(E[q][0]+.4<=t)i=q;if(i<0)i=E.length-1;
+  if(i!==li&&n-lt>1.5){li=i;lt=n;const c=$('cp');c.style.opacity=0;setTimeout(()=>{$('pn').textContent=E[i][1];$('ph').textContent=E[i][2].toLocaleString()+' 公尺';c.style.opacity=1},350)}}
 /* 場景 */
 const LY={};['film','yu','xue','fr','dk','end'].forEach(n=>LY[n]=$('L-'+n));const SEC=[...document.querySelectorAll('section')];
 function size(){const k=innerWidth/innerHeight<.8?'p':'d';if(k===K)return;K=k;document.querySelectorAll('[data-s]').forEach(m=>m.src='intro/'+m.dataset.s+'-'+k+'.webp');
@@ -93,8 +92,8 @@ function size(){const k=innerWidth/innerHeight<.8?'p':'d';if(k===K)return;K=k;do
   ['t0','t1'].forEach(i=>{$(i).setAttribute('d',d);$(i).setAttribute('pathLength',1);$(i).style.strokeDasharray='1 1'});film()}
 const at=(x,y,z)=>{const[w,h]=SZ[K],H=$('st').offsetHeight,s=Math.max(innerWidth/w,H/h);return[((x-w/2)*s)*z+innerWidth/2,((y-h/2)*s)*z+H/2]};
 const T=[];function tag(sec,key,a,b,cls,ini,on){const e=document.createElement('div');e.className='tag '+(cls||'');e.innerHTML='<i>'+(ini||'')+'</i><div><b>'+a+'</b><span>'+b+'</span></div>';$('tags').append(e);T.push({e,sec,key,on,c:cls||''})}
-tag('xue',k=>D.xue[k][24],'02:10','三六九山莊出發','pl','',.36);tag('xue',k=>D.xue[k][D.xue[k].length-1],'05:48','雪山主峰','l','',.74);
-tag('fr',k=>D.fr[k]['雪山'],'雪山','小安，也爬過','pal tp','安',.14);tag('fr',k=>D.fr[k]['南湖大山'],'南湖大山','阿哲，昨天','pal l tp','哲',.3);tag('fr',k=>D.fr[k]['奇萊主山'],'奇萊主山','Mei，上週','pal l','M',.46);
+tag('xue',k=>D.xue[k][35],'02:40','排雲山莊出發','pl','',.55);tag('xue',k=>D.xue[k][D.xue[k].length-1],'05:48','玉山主峰','l','',.74);
+tag('fr',k=>D.fr[k]['玉山'],'玉山','小安，也爬過','pal tp','安',.14);tag('fr',k=>D.fr[k]['秀姑巒山'],'秀姑巒山','阿哲，昨天','pal l tp','哲',.3);tag('fr',k=>D.fr[k]['雲峰'],'雲峰','Mei，上週','pal l','M',.46);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));let rq=0;
 function draw(){rq=0;const vh=innerHeight,Z={};
   SEC.forEach((s,i)=>{const r=s.getBoundingClientRect(),n=s.dataset.l,o=i?cl((vh*.92-r.top)/(vh*.62)):1;LY[n].style.opacity=o;LY[n].style.visibility=o>0&&(i===SEC.length-1||SEC[i+1].getBoundingClientRect().top>-vh*.1)?'visible':'hidden';
@@ -109,5 +108,5 @@ C.forEach(([n,g])=>{const b=document.createElement('button');b.type='button';b.t
   $('yu1').style.opacity=cl(S.size/3);$('xs').textContent=S.size?'點亮 '+S.size+' 座，得到經驗值':'還沒點亮';num(x)};$('ch').append(b)});
 let cur=0,ni=0;function num(x){cancelAnimationFrame(ni);const a=cur,t0=performance.now();(function f(t){const u=cl((t-t0)/600),v=Math.round(a+(x-a)*(1-(1-u)**3));cur=v;$('xn').textContent=v?v.toLocaleString():'';if(u<1)ni=requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.25});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-size();draw();setInterval(tick,90);
+size();draw();setInterval(tick,150);swap();
 </script></body></html>
