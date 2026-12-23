@@ -41,7 +41,8 @@ def comp(gb,its,name,step):
     with ThreadPoolExecutor(12 if H<4000 else 6) as ex:S=[a for a in ex.map(one,its) if a is not None]
     out=np.zeros((H,W,3),'float32')
     for y in range(0,H,64):
-        q=np.stack([a[y:y+64] for a in S]).astype('float32');q[q==0]=np.nan;out[y:y+64]=np.nan_to_num(np.nanpercentile(q,42,axis=0))
+        q=np.sort(np.stack([a[y:y+64] for a in S]),axis=0);n=len(S);z=(q==0).sum(0);ix=np.clip(z+((n-z)*.42).astype(int),0,n-1);out[y:y+64]=np.take_along_axis(q,ix[None],0)[0]
+    print('median',round(time.time()-t0),flush=True)
     ok=(out.sum(-1)>0).astype('float32')
     if ok.min()<1:
         f=out.copy()
@@ -49,5 +50,5 @@ def comp(gb,its,name,step):
             w=cv2.GaussianBlur(ok,(0,0),s);q=cv2.GaussianBlur(out,(0,0),s)/np.maximum(w,1e-4)[...,None];hole=(f.sum(-1)<=0)&(w>.02);f[hole]=q[hole]
         out=f
     v=np.sqrt(np.clip(out/10000,0,.45)/.45)*255;cv2.imwrite(f'data/{name}.jpg',np.clip(v[...,::-1]+.5,0,255).astype('uint8'),[1,96,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,0x111111]);print(name,out.shape,'missing',1-ok.mean())
-a=grid(24000,13,2);bb=a.geographic_extent.boundingbox;comp(a,items([bb.left,bb.bottom,bb.right,bb.top],35,(3,4,5,6,7,8,9,10),9),'near',1826)
+a=grid(24000,13,2);bb=a.geographic_extent.boundingbox;comp(a,items([bb.left,bb.bottom,bb.right,bb.top],35,(3,4,5,6,7,8,9,10),6),'near',1826)
 b=grid(110000,11,1);bb=b.geographic_extent.boundingbox;comp(b,items([bb.left,bb.bottom,bb.right,bb.top],25,(3,4,5,6,7,8,9,10,11),5),'mid',1000)
