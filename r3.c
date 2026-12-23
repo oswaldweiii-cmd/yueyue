@@ -57,7 +57,7 @@ static void*wk(void*_){for(;;){pthread_mutex_lock(&mx);int y=row++;pthread_mutex
    V fo=mix(broad,conif,ss(1700,2500,alt+nz*700));fo=mul(fo,.62f+1.5f*(.5f+n2*.9f)*(.45f+1.1f*tc));
    V op=mix(mul(gr,.75f+.9f*(.5f+n2)),ro,ss(.62f,.40f,sl+n2*.22f+nz*.1f));
    V al=mix(op,fo,forest);
-   {int lq=lev(p.x,p.y);if(lq<2&&g[lq].rgb){V t=tex(lq,p.x,p.y);float R=g[lq].n*.5f*g[lq].m,ed=ss(R*.97f,R*.88f,fmaxf(fabsf(p.x),fabsf(p.y)));if(lq==0){V t1=tex(1,p.x,p.y);t=mix(t1,t,ed);ed=1;}
+   {int lq=lev(p.x,p.y);if(lq<2&&g[lq].rgb){V t=tex(lq,p.x,p.y);float R=g[lq].n*.5f*g[lq].m,ed=ss(R*.97f,R*.88f,fmaxf(fabsf(p.x),fabsf(p.y)));if(lq==0){if(g[1].rgb){V t1=tex(1,p.x,p.y);t=mix(t1,t,ed);ed=1;}}
      float lu=dot(t,v(.3f,.5f,.2f));forest=ss(.115f,.055f,lu)*ss(.30f,.50f,sl+n2*.2f);
      float mo=mix(v(.80f+.40f*a0,0,0),v(.40f+1.2f*tc,0,0),forest).x;t=mul(t,mo*P[50+18]);al=mix(al,t,ed);}}n=nrm(add(n,mul(v(-tx,-ty,0),2.6f*forest)));
    float Hs=SHD(p.x,p.y),lit=ss(-14,46,p.z-Hs+6),nl=mix(v(cl(dot(n,SUN),0,1),0,0),v(cl(dot(n,SUN)*.82f+.18f,0,1),0,0),forest).x;

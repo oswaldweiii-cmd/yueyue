@@ -7,6 +7,12 @@ def ao(h,m,sc):
         q=max(1,int(s/m/4));d=cv2.resize(h,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA) if q>1 else h
         bl=cv2.resize(cv2.GaussianBlur(d,(0,0),max(s/m/q,.8)),h.shape[::-1]);o+=w*np.clip((h-bl)/k,-1,1)
     return .5+.5*o
+def clean(r):
+    """去雜點，並把各景之間的偏色拉平"""
+    md=cv2.medianBlur(r,7);d=np.abs(r.astype('int16')-md).max(2);k=cv2.dilate(((d>30)|(r.max(2)<22)).astype('uint8'),np.ones((3,3),'uint8')).astype(bool);r[k]=md[k]
+    f=(r.astype('float32')/255)**2;q=cv2.resize(f,(342,342),interpolation=cv2.INTER_AREA);lo=np.minimum(q,np.percentile(q.reshape(-1,3),85,0));lo=cv2.GaussianBlur(lo.astype('float32'),(0,0),13)
+    ref=np.median(lo.reshape(-1,3),0);g=(ref/lo);g=(g/g[...,1:2])**.85*g[...,1:2]**.45;g=cv2.resize(np.clip(g,.4,1.8).astype('float32'),(r.shape[1],r.shape[0]),interpolation=cv2.INTER_CUBIC)
+    return (np.sqrt(np.clip(f*g,0,1))*255+.5).astype('uint8')
 def build():
     with open('loop.dem','wb') as f:
         for n,z,up,er,sc in(('near',13,2,(320,14,150,8,70,4),((45,.25,12),(120,.3,34),(400,.25,110),(1200,.2,300))),('mid',11,2,(420,26,210,15,110,7),((120,.4,34),(400,.35,110),(1200,.25,300))),('far',9,1,None,((800,1,300),))):
@@ -19,8 +25,8 @@ def build():
                 subprocess.run(['./ero','e.in','e.out',*map(str,er)],check=True);a=a+(np.fromfile('e.out','float32').reshape(N,N)-a)*land;a=a.astype('float32')
             np.array([N],'int32').tofile(f);np.array([m],'float32').tofile(f);a.tofile(f);ao(a,m,sc).astype('float32').tofile(f)
             t=f'data/{n}.jpg'
-            if os.path.exists(t):
-                r=cv2.imread(t)[...,::-1]
+            if n=='near' and os.path.exists(t):
+                r=clean(cv2.imread(t)[...,::-1].copy())
                 if r.shape[0]!=N:r=cv2.resize(r,(N,N),interpolation=cv2.INTER_CUBIC)
                 np.array([1],'int32').tofile(f);np.ascontiguousarray(r).astype('uint8').tofile(f)
             else:np.array([0],'int32').tofile(f)
@@ -67,11 +73,11 @@ _E=[]
 def eng():
     if not _E:_E.append(subprocess.Popen(['./r3','loop.dem'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True))
     return _E[0]
-def tone(x,sat=1.08):
+def tone(x,sat=.99):
     x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);x=np.clip(x,0,1)**(1/2.2);g=x.mean(2,keepdims=True);return np.clip(g+(x-g)*sat,0,1)
 def frame(t,f,LG,scale=1.,sm=SM,ex=1.34,tag='0',sun=(108,9)):
     w,h=int(f['w']*scale)//2*2,int(f['h']*scale)//2*2;P=[0.]*80;P[0]=1;P[2]=230000;P[3],P[4]=sun;P[8]=.7;P[10]=1.55e-5;P[11]=2900;P[12]=.24;P[20]=4;P[21]=5;P[22]=11;P[24]=sun[0];P[25]=.34;P[26]=int(round(t*FPS))%997;P[27]=sm
-    P[30:40]=[CTOP,430,.0045,.00006,5.05,620,320,.455,0,190000];P[40]=9000;P[42]=.055;P[43],P[44],P[45]=1.5,.5,.62;P[46]=6.5;P[47]=1.1;P[48]=60;P[49]=.006;P[68]=1.25
+    P[30:40]=[CTOP,430,.0045,.00006,5.05,620,320,.455,0,190000];P[40]=9000;P[42]=.055;P[43],P[44],P[45]=1.5,.5,.62;P[46]=6.5;P[47]=1.1;P[48]=60;P[49]=.006;P[68]=1.5
     for i,n in enumerate(('sc','amb','zen','hor','glo','haz')):P[50+3*i:53+3*i]=PAL[n]
     P[75]=.5/math.tan(math.radians(f['fov'])/2);P[76]=P[77]=.5
     act=[(n,H,x,y,inten(L,t)) for n,(H,x,y,L,_) in LG.items()];act=[a for a in act if a[4]>.002]
