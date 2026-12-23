@@ -3,20 +3,20 @@ on:
   push:
     branches: [render]
     paths: [GO]
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 jobs:
   chunk:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    strategy: {fail-fast: false, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}}
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch -q --depth 1 origin render-data2 && git checkout FETCH_HEAD -- data/near.jpg data/mid.jpg || echo no-imagery
+      - run: test -s data/near.jpg
       - run: sudo apt-get install -yqq ffmpeg >/dev/null; pip install -q numpy opencv-python-headless
       - run: gcc -O3 -march=native -ffast-math -DNT=4 r3.c -o r3 -lm -lpthread && gcc -O3 -march=native -ffast-math ero.c -o ero -lm -lpthread && mkdir -p out
-      - run: python chunk.py ${{ matrix.i }} 20
+      - run: python fix.py ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
-        with: {name: 'c${{ matrix.i }}', path: out, retention-days: 3}
+        with: {name: 'fix${{ matrix.i }}', path: out, retention-days: 3}
   join:
     needs: chunk
     runs-on: ubuntu-latest
@@ -24,7 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {path: c, merge-multiple: true}
+        with: {path: c, merge-multiple: true, pattern: 'c*', run-id: 51379711579, github-token: '${{ github.token }}'}
+      - run: rm -f c/?_09.mp4 c/?_11.mp4 && ls c | wc -l
+      - uses: actions/download-artifact@v4
+        with: {path: c, merge-multiple: true, pattern: 'fix*'}
       - run: sudo apt-get install -yqq ffmpeg >/dev/null; bash join.sh
       - run: |
           git config user.name render-bot && git config user.email render@users.noreply.github.com
