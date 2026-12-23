@@ -13,7 +13,7 @@ cat=pystac_client.Client.open('https://earth-search.aws.element84.com/v1')
 def items(bbox,cc,months,n):
     it=list(cat.search(collections=['sentinel-2-l2a'],bbox=bbox,datetime='2019-01-01/2026-11-30',query={'eo:cloud_cover':{'lt':cc}},max_items=1500).items())
     it=[i for i in it if i.datetime.month in months];by={}
-    for i in it:by.setdefault(i.properties.get('s2:mgrs_tile') or i.properties.get('grid:code') or i.id.split('_')[1],[]).append(i)
+    for i in it:by.setdefault(i.id.split('_')[1],[]).append(i)
     o=[]
     for k,v in by.items():
         v.sort(key=lambda i:i.properties['eo:cloud_cover']);o+=v[:n];print(k,len(v),[ (i.id,round(i.properties['eo:cloud_cover'])) for i in v[:3]],flush=True)
@@ -22,7 +22,7 @@ import rasterio,time
 from rasterio.vrt import WarpedVRT
 from rasterio.enums import Resampling
 from concurrent.futures import ThreadPoolExecutor
-ENV=dict(AWS_NO_SIGN_REQUEST='YES',GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MULTIPLEX='YES',GDAL_HTTP_TIMEOUT='40',GDAL_HTTP_MAX_RETRY='3',VSI_CACHE='TRUE',GDAL_CACHEMAX='1500')
+ENV=dict(AWS_NO_SIGN_REQUEST='YES',GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MULTIPLEX='YES',GDAL_HTTP_TIMEOUT=40,GDAL_HTTP_MAX_RETRY=3,VSI_CACHE=True,GDAL_CACHEMAX=1500)
 def band(i,b,gb):
     for _ in range(3):
         try:
