@@ -1,0 +1,80 @@
+MGRS-50QRL 181 [('S2B_50QRL_20230301_0_L2A', 0), ('S2C_50QRL_20250325_0_L2A', 0), ('S2A_50QRL_20200301_1_L2A', 1)]
+MGRS-51QTF 166 [('S2B_51QTF_20230301_0_L2A', 0), ('S2C_51QTF_20250325_0_L2A', 1), ('S2A_51QTF_20220311_0_L2A', 1)]
+MGRS-50QRM 181 [('S2A_50QRM_20220311_0_L2A', 0), ('S2A_50QRM_20210316_1_L2A', 0), ('S2A_50QRM_20230306_0_L2A', 0)]
+MGRS-51QTG 184 [('S2A_51QTG_20220311_0_L2A', 0), ('S2A_51QTG_20210316_0_L2A', 0), ('S2A_51QTG_20210316_1_L2A', 0)]
+MGRS-51QUG 130 [('S2C_51QUG_20250325_0_L2A', 0), ('S2B_51QUG_20230301_0_L2A', 2), ('S2B_51QUG_20251016_0_L2A', 3)]
+MGRS-51QUF 123 [('S2B_51QUF_20201002_0_L2A', 1), ('S2B_51QUF_20201002_1_L2A', 1), ('S2B_51QUF_20251016_0_L2A', 1)]
+50QRM 2 [('S2B_50QRM_20220813_0_L2A', 10), ('S2A_50QRM_20221027_0_L2A', 16)]
+51QUG 2 [('S2A_51QUG_20221027_0_L2A', 6), ('S2B_51QUG_20220823_0_L2A', 12)]
+51QTG 2 [('S2A_51QTG_20220917_0_L2A', 10), ('S2A_51QTG_20220410_0_L2A', 10)]
+51QUF 2 [('S2A_51QUF_20220311_0_L2A', 10), ('S2B_51QUF_20220823_0_L2A', 25)]
+51QTF 2 [('S2B_51QTF_20220813_0_L2A', 18), ('S2A_51QTF_20220619_0_L2A', 35)]
+50QRL 1 [('S2B_50QRL_20220724_0_L2A', 33)]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 0 0 32 1.0
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 0 1826 48 0.998
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 0 3652 32 0.986
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 1826 0 63 1.0
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 1826 1826 95 0.996
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 1826 3652 64 0.999
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 3652 0 63 0.998
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 3652 1826 79 0.998
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+near 3652 3652 48 1.0
+near (5476, 5476, 3) missing 0.0028890967
+MGRS-50QRM 86 [('S2B_50QRM_20250323_0_L2A', 0), ('S2C_50QRM_20261108_0_L2A', 0), ('S2A_50QRM_20261001_1_L2A', 0)]
+MGRS-51QTG 84 [('S2C_51QTG_20260909_0_L2A', 0), ('S2C_51QTG_20250914_0_L2A', 0), ('S2B_51QTG_20250323_0_L2A', 0)]
+MGRS-50RQN 84 [('S2C_50RQN_20260926_0_L2A', 0), ('S2B_50RQN_20250323_0_L2A', 0), ('S2C_50RQN_20261105_0_L2A', 0)]
+MGRS-50RRN 80 [('S2B_50RRN_20250323_0_L2A', 0), ('S2C_50RRN_20260412_0_L2A', 0), ('S2C_50RRN_20261105_0_L2A', 0)]
+MGRS-51RTH 77 [('S2B_51RTH_20250323_0_L2A', 0), ('S2A_51RTH_20250320_1_L2A', 0), ('S2C_51RTH_20260412_0_L2A', 0)]
+MGRS-50QQL 50 [('S2C_50QQL_20250514_0_L2A', 0), ('S2B_50QQL_20261031_0_L2A', 0), ('S2C_50QQL_20250325_0_L2A', 0)]
+MGRS-50QRL 41 [('S2C_50QRL_20250325_0_L2A', 0), ('S2C_50QRL_20250514_0_L2A', 5), ('S2B_50QRL_20261130_0_L2A', 6)]
+MGRS-51QTF 39 [('S2C_51QTF_20250325_0_L2A', 1), ('S2B_51QTF_20251016_0_L2A', 6), ('S2B_51QTF_20260414_0_L2A', 7)]
+MGRS-50QQM 72 [('S2B_50QQM_20250323_0_L2A', 0), ('S2B_50QQM_20260318_0_L2A', 0), ('S2C_50QQM_20250514_0_L2A', 0)]
+MGRS-51RUH 23 [('S2C_51RUH_20250325_0_L2A', 0), ('S2C_51RUH_20261105_0_L2A', 1), ('S2B_51RUH_20261130_0_L2A', 3)]
+MGRS-51QUG 68 [('S2A_51QUG_20250930_0_L2A', 0), ('S2C_51QUG_20260705_0_L2A', 0), ('S2B_51QUG_20260411_0_L2A', 0)]
+MGRS-51QVG 76 [('S2B_51QVG_20251006_0_L2A', 0), ('S2B_51QVG_20261001_0_L2A', 0), ('S2C_51QVG_20261105_0_L2A', 1)]
+MGRS-51RVH 25 [('S2B_51RVH_20261001_0_L2A', 0), ('S2C_51RVH_20261105_0_L2A', 2), ('S2A_51RVH_20261117_1_L2A', 5)]
+MGRS-50QQK 53 [('S2C_50QQK_20250514_0_L2A', 0), ('S2B_50QQK_20260414_0_L2A', 0), ('S2B_50QQK_20251016_0_L2A', 1)]
+MGRS-50QRK 47 [('S2C_50QRK_20250325_0_L2A', 0), ('S2B_50QRK_20251016_0_L2A', 0), ('S2B_50QRK_20260414_0_L2A', 0)]
+MGRS-51QTE 44 [('S2C_51QTE_20250325_0_L2A', 0), ('S2B_51QTE_20251016_0_L2A', 0), ('S2B_51QTE_20260414_0_L2A', 0)]
+MGRS-51QUE 81 [('S2C_51QUE_20261013_0_L2A', 0), ('S2C_51QUE_20260317_0_L2A', 0), ('S2B_51QUE_20260511_0_L2A', 0)]
+MGRS-51QVE 96 [('S2C_51QVE_20261105_0_L2A', 0), ('S2B_51QVE_20261001_0_L2A', 0), ('S2C_51QVE_20261013_0_L2A', 0)]
+MGRS-51QUF 75 [('S2B_51QUF_20260720_1_L2A', 0), ('S2A_51QUF_20250930_0_L2A', 0), ('S2A_51QUF_20250910_0_L2A', 0)]
+MGRS-51QVF 78 [('S2B_51QVF_20260414_0_L2A', 0), ('S2B_51QVF_20250416_0_L2A', 0), ('S2C_51QVF_20250404_0_L2A', 0)]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 0 0 42 0.423
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 0 1000 13 0.259
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 0 2000 14 0.215
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 0 3000 28 0.724
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 1000 0 35 0.548
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+mid 1000 1000 14 0.363
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
