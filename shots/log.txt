@@ -1,0 +1,21 @@
+0 {"ready":true,"good":true,"why":"","ft":3.3833333333333333,"tc":3.374302485599279,"qs":1,"way":0,"vd":true,"wc":[true,222,16],"A":null,"lit":1,"vfc":true,"cv":"visible"}
+1 {"ready":true,"good":true,"why":"","ft":8.666666666666666,"tc":8.660954884602166,"qs":0.85,"way":0,"vd":true,"wc":[true,539,16],"A":null,"lit":2,"vfc":true,"cv":"visible"}
+2 {"ready":true,"good":true,"why":"","ft":11.3,"tc":11.302902240409223,"qs":0.85,"way":0,"vd":true,"wc":[true,697,7],"A":null,"lit":6,"vfc":true,"cv":"visible"}
+3 {"ready":true,"good":true,"why":"","ft":15.133333333333333,"tc":15.136555214129002,"qs":1,"way":0,"vd":true,"wc":[true,927,11],"A":null,"lit":6,"vfc":true,"cv":"visible"}
+4 {"ready":true,"good":true,"why":"","ft":19,"tc":19.00117282000351,"qs":1,"way":0,"vd":true,"wc":[true,1159,11],"A":null,"lit":7,"vfc":true,"cv":"visible"}
+5 {"ready":true,"good":true,"why":"","ft":22.783333333333335,"tc":22.786700671607207,"qs":1,"way":0,"vd":true,"wc":[true,1386,16],"A":null,"lit":8,"vfc":true,"cv":"visible"}
+6 {"ready":true,"good":true,"why":"","ft":26.666666666666668,"tc":26.665763731918815,"qs":1,"way":0,"vd":true,"wc":[true,59,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3",0]
+7 {"ready":true,"good":true,"why":"","ft":31.083333333333332,"tc":31.07876373191882,"qs":1,"way":0,"vd":true,"wc":[true,324,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3",0]
+8 {"ready":true,"good":true,"why":"","ft":35.88333333333333,"tc":35.87847404536602,"qs":1,"way":0,"vd":true,"wc":[true,612,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3",0]
+9 {"ready":true,"good":true,"why":"","ft":36.15,"tc":36.178474045366016,"qs":1,"way":0,"vd":true,"wc":[true,628,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3",0]
+10 {"ready":true,"good":true,"why":"","ft":36.15,"tc":36.178474045366016,"qs":1,"way":0,"vd":true,"wc":[true,628,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3",0]
+11 {"ready":true,"good":true,"why":"","ft":36.15,"tc":36.178474045366016,"qs":1,"way":0,"vd":true,"wc":[true,628,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3 fin",0]
+12 {"ready":true,"good":true,"why":"","ft":36.15,"tc":36.178474045366016,"qs":1,"way":0,"vd":true,"wc":[true,628,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
+t3 [true,true,"b1 t3 fin",0]
+13 {"ready":true,"good":true,"why":"","ft":36.15,"tc":36.178474045366016,"qs":1,"way":0,"vd":true,"wc":[true,628,16],"A":null,"lit":9,"vfc":true,"cv":"visible"}
