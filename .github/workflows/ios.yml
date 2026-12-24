@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - run: npm i playwright >/dev/null 2>&1 && npx playwright install --with-deps webkit >/dev/null 2>&1; git worktree add -q /tmp/old f77431a172dee05fec5e2186ffef4d5a2b36808f; cp -r /tmp/old/intro3 old; (npx -y serve -l 3000 -n . --cors >/dev/null 2>&1 &); sleep 12; node ios-wk.js 2>&1 | tee shots.txt; mkdir -p shots; cp shots.txt shots/log.txt
+      - run: npm i playwright >/dev/null 2>&1 && npx playwright install --with-deps webkit >/dev/null 2>&1; git worktree add -q /tmp/old f77431a172dee05fec5e2186ffef4d5a2b36808f; cp -r /tmp/old/intro3 old; (npx -y serve -l 3000 -n . --cors >/dev/null 2>&1 &); sleep 12; node ios-wk.js 2>&1 | tee shots.txt; mkdir -p shots; cp shots.txt shots/run.txt
       - run: |
           git config user.name ci-bot && git config user.email ci@users.noreply.github.com
           rm -rf old; git checkout -B ios-shots && git add -f shots && git commit -qm "WebKit 截圖" && git push -qf origin ios-shots
