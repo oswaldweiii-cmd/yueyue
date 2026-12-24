@@ -44,7 +44,7 @@ def pack(c,a,b):
     h,w=a.shape;r=np.vstack([cv2.resize(x,(w,h//2),interpolation=cv2.INTER_AREA) for x in(a,b)]);return np.hstack([c,cv2.merge([r]*3)])
 # ---- 航線三：從阿里山那側飛向玉山主峰，縱谷燈火和太平洋在後面 ----
 D5=26.
-FM5=dict(d=dict(w=1600,h=900,fov=52,me=8.6,pit=.4,yo=-5.),p=dict(w=864,h=1536,fov=37,me=8.6,pit=-2.6,yo=-1.))
+FM5=dict(d=dict(w=1600,h=900,fov=52,me=8.6,pit=4.4,yo=-5.),p=dict(w=864,h=1536,fov=37,me=8.6,pit=-2.6,yo=-1.))
 def cam5(t,f):
     w=2*math.pi*(t%D5)/D5;c,s=math.cos(w),math.sin(w)
     g=4300*s;l=1700*c;x=-8700+.5*g-.866*l;y=-7600+.866*g+.5*l;h=1-math.cos(w-.55);z=3360+690*h
