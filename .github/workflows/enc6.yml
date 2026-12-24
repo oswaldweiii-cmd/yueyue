@@ -1,0 +1,18 @@
+name: encode-hero
+on:
+  push:
+    branches: [render]
+    paths: [ENC6]
+permissions: {contents: write, actions: read}
+jobs:
+  enc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: c, pattern: 'c*', merge-multiple: true, run-id: 51574088809, github-token: '${{ secrets.GITHUB_TOKEN }}'}
+      - run: sudo apt-get install -yqq ffmpeg >/dev/null; bash join6.sh
+      - run: |
+          git config user.name render-bot && git config user.email render@users.noreply.github.com
+          git checkout -B render-enc6 && git add -f film6 && git commit -qm "影片：從母帶一次壓製" && git push -qf origin render-enc6
