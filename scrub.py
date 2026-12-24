@@ -14,8 +14,37 @@ def scam(s,f,dp=0):
 
 FS=dict(d=dict(w=1600,h=900,fov=56,dp=4.5,dy=0),p=dict(w=720,h=1280,fov=38,dp=5.5,dy=9.5))
 ALL={n:(H,x,y,np.ones(480),None) for n,H,x,y in PK}
+FIRST3=['合歡山東峰','奇萊北峰','太魯閣大山']
+# 每座山的點亮時刻（捲動進度）：開場只有三盞，飛過去的山跟著亮，最後從左到右整排亮完
+def _ig():
+    o={};D={n:(H,x,y) for n,H,x,y in PK}
+    for n,(H,x,y) in D.items():
+        if n in FIRST3:o[n]=-1;continue
+        best=None
+        for s in np.arange(.02,.80,.01):
+            q=proj((x,y,H),s,1.6,None) if 0 else pj(s,(x,y,H))
+            if q and abs(q[0]-.5)<.44 and q[2]<21000:best=s+.012;break
+        o[n]=best
+    rest=sorted([n for n in D if o[n] is None],key=lambda n:-D[n][2]) # 從海上往西看，北在右
+    for i,n in enumerate(rest):o[n]=.905+.075*i/max(1,len(rest)-1)
+    # 同時亮的錯開
+    last=-1
+    for n in sorted([n for n in o if 0<o[n]<.85],key=o.get):o[n]=max(o[n],last+.006);last=o[n]
+    return o
+def pj(s,p):
+    O,F,R,U=scam(s,dict(dp=4.5));d=np.array(p,float)-O;z=d@F
+    if z<=0:return None
+    fl=.5/math.tan(math.radians(28));return d@R/z*fl+.5,.5-(d@U)/z*fl*16/9,float(np.linalg.norm(d))
+IG=_ig()
+_in=sea.inten
+def lset(s):
+    o={}
+    for n,H,x,y in PK:
+        a=(s-IG[n])/.016
+        if a>0:o[n]=(H,x,y,min(1.,a)**.6*(1+1.0*math.exp(-a*.9)*min(1,a*2)) if IG[n]>0 else 1.,None)
+    return o
 def sframe(s,k,scale=1,sm=6):
-    sea.cam=lambda t,f:scam(s+(t-0)*0,f);return sea.frame(0,FS[k],ALL,scale,sm,1.62,'s')
+    sea.inten=lambda L,t:L;sea.cam=lambda t,f:scam(s,f);r=sea.frame(0,FS[k],lset(s),scale,sm,1.62,'s');sea.inten=_in;return r
 def iframe(t,k,scale=1,sm=6):
     """待機：在起點附近緩慢漂移，8 秒一個循環"""
-    sea.cam=lambda q,f:scam(.012*(1-math.cos(2*math.pi*(q)/8)),f);return sea.frame(t,FS[k],ALL,scale,sm,1.62,'s')
+    sea.inten=lambda L,t:L;sea.cam=lambda q,f:scam(.012*(1-math.cos(2*math.pi*(q)/8)),f);r=sea.frame(t,FS[k],lset(0),scale,sm,1.62,'s');sea.inten=_in;return r

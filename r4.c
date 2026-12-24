@@ -49,7 +49,10 @@ static void*wk(void*_){for(;;){pthread_mutex_lock(&mx);int y=row++;pthread_mutex
    V n=nrm(v(w1*.10f*A+w2*.10f*A,w1*.07f*A-w2*.09f*A,1));float nv=fmaxf(.03f,-dot(d,n));V rf=add(d,mul(n,2*nv));rf.z=fmaxf(rf.z,.03f);rf=nrm(rf);
    float F=.02f+.98f*powf(1-nv,5)*.75f;V deep=v(.0020f,.0062f,.0125f);c=add(mul(sky(rf),F*(.75f+.5f*sw)),mul(mv(deep,AMB),6));
    V hv=nrm(add(SUN,mul(d,-1)));float s2=(hv.x*hv.x+hv.y*hv.y)/(hv.z*hv.z+1e-5f),sg=P[69];float D=expf(-s2/sg)/(3.1416f*sg*hv.z*hv.z*hv.z*hv.z),vh=fmaxf(0,-dot(d,hv)),FF=.02f+.98f*powf(1-vh,5);
-   float sp=D*FF/(4*fmaxf(nv,.06f))*ss(-14,60,-SHD(p.x,p.y)+20);sp*=(.8f+.4f*sw)*(1+A*(w1*3.2f+w2*2.2f));{float st=fb(p.x*.0060f/(1+fp*.012f),p.y*.0013f/(1+fp*.012f),11,4);sp=sp*(.45f+1.25f*ss(.36f,.70f,st));sp=1.35f*(1-expf(-sp*P[7]*1.6f));c=add(c,mul(SC,fmaxf(0,sp)));}
+   float sp=D*FF/(4*fmaxf(nv,.06f))*ss(-14,60,-SHD(p.x,p.y)+20);sp*=(.8f+.4f*sw)*(1+A*(w1*3.2f+w2*2.2f));{float sc=1+fp*.010f,st=fb(p.x*.0075f/sc,p.y*.0016f/sc,11,4),s3=fb(p.x*.030f/sc,p.y*.0060f/sc,17,3);
+    float az=atan2f(d.x,-d.y)-atan2f(SUN.x,-SUN.y);float wd=.030f+.050f*ss(110000,9000,hit),fall=expf(-(az*az)/(2*wd*wd));
+    float gl=ss(.62f-.34f*fall,.90f-.30f*fall,st*.6f+s3*.4f)*fall; // 中央連成一片，往外碎成波光
+    c=add(c,mul(SC,P[7]*(gl*1.0f+fall*.10f)*ss(210000,60000,hit)*(.8f+.4f*sw)));}
   }else if(hit>0){V p=add(O,mul(d,hit));float e=fmaxf(g[lev(p.x,p.y)].m*.55f,hit*.00045f);
    float hx=HC(p.x+e,p.y)-HC(p.x-e,p.y),hy=HC(p.x,p.y+e)-HC(p.x,p.y-e);V n=nrm(v(-hx/(2*e),-hy/(2*e),1));V gn=n;
    // 岩理：細節雜訊擾動法線，遠處減弱
