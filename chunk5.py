@@ -1,7 +1,7 @@
 import sys,subprocess,time,json
 i,n=int(sys.argv[1]),int(sys.argv[2])
 import film5;from film5 import *
-sea.build();t0=time.time();N=int(D5*FPS);OF=dict(p=2.,d=18.);V={}
+sea.build();t0=time.time();N=int(D5*FPS);OF=dict(p=30.,d=30.);V={}
 for k in 'pd':
     f=FM5[k];w,h=f['w']*2,f['h'];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','60','-i','-','-c:v','libx264','-crf','8','-preset','fast','-bf','0','-pix_fmt','yuv420p',f'out/{k}_{i:02d}.mp4'],stdin=subprocess.PIPE)
     for j in range(N*i//n,N*(i+1)//n):

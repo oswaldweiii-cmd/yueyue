@@ -40,13 +40,13 @@ def vis(t,f,D):
 def pack(c,a,b):
     """並排：左＝彩色，右上＝燈光、右下＝月光（各壓一半高）"""
     h,w=a.shape;r=np.vstack([cv2.resize(x,(w,h//2),interpolation=cv2.INTER_AREA) for x in(a,b)]);return np.hstack([c,cv2.merge([r]*3)])
-# ---- 新航線：合歡西側的扁長環形，永遠朝著月亮和太平洋 ----
-D5=40.
+# ---- 航線二：開頭往前飛，之後繞回來；永遠朝著月亮和太平洋 ----
+D5=32.
 FM5=dict(d=dict(w=1600,h=900,fov=52,me=6.4,pit=-4.5,yo=-4.),p=dict(w=864,h=1536,fov=38,me=7.0,pit=-6.4,yo=0.))
 def cam5(t,f):
     w=2*math.pi*(t%D5)/D5;c,s=math.cos(w),math.sin(w)
-    x=-30200+1900*c+500*math.cos(2*w);y=7900+4500*s;z=5020+240*math.sin(w+.9)+90*math.sin(2*w)
-    yaw=math.radians(100.5+f['yo']+6.5*math.sin(w+.35));pit=math.radians(f['pit']+.7*math.sin(w+2.1));roll=math.radians(1.3*math.cos(w+.35))
+    x=-30600+4200*s;y=7300+3100*c;z=4930-190*math.sin(w+.3)+70*math.sin(2*w)
+    yaw=math.radians(101+f['yo']+5.*math.cos(w-.25));pit=math.radians(f['pit']+.6*math.sin(w+2.6));roll=math.radians(1.2*math.sin(w+.6))
     F=np.array([math.sin(yaw)*math.cos(pit),-math.cos(yaw)*math.cos(pit),math.sin(pit)]);R=np.array([math.cos(yaw),math.sin(yaw),0]);U=np.cross(R,F);U=U if U[2]>0 else -U
     return np.array([x,y,z]),F,R*math.cos(roll)-U*math.sin(roll),U*math.cos(roll)+R*math.sin(roll)
 sea.cam=cam5;cam=cam5
