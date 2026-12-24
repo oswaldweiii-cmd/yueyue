@@ -3,7 +3,7 @@ import warnings;warnings.filterwarnings('ignore')
 import json,math,numpy as np,cv2,pystac_client
 from odc.geo.geobox import GeoBox
 from affine import Affine
-LA,LN=23.47,121.0;C=20037508.342789244
+LA,LN=24.24,121.50;C=20037508.342789244
 def grid(rad,z,up):
     n=2**z;fx=(LN+180)/360*n;fy=(1-math.asinh(math.tan(math.radians(LA)))/math.pi)/2*n
     mpp=40075016.7*math.cos(math.radians(LA))/n/256;R=int(rad/mpp/256)+1;x0,y0=int(fx)-R,int(fy)-R
@@ -50,5 +50,5 @@ def comp(gb,its,name,step):
             w=cv2.GaussianBlur(ok,(0,0),s);q=cv2.GaussianBlur(out,(0,0),s)/np.maximum(w,1e-4)[...,None];hole=(f.sum(-1)<=0)&(w>.02);f[hole]=q[hole]
         out=f
     v=np.sqrt(np.clip(out/10000,0,.45)/.45)*255;cv2.imwrite(f'data/{name}.jpg',np.clip(v[...,::-1]+.5,0,255).astype('uint8'),[1,96,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,0x111111]);print(name,out.shape,'missing',1-ok.mean())
-a=grid(24000,13,2);bb=a.geographic_extent.boundingbox;comp(a,items([bb.left,bb.bottom,bb.right,bb.top],35,(3,4,5,6,7,8,9,10),6),'near',1826)
-b=grid(110000,11,1);bb=b.geographic_extent.boundingbox;comp(b,items([bb.left,bb.bottom,bb.right,bb.top],25,(3,4,5,6,7,8,9,10,11),5),'mid',1000)
+a=grid(28000,13,2);bb=a.geographic_extent.boundingbox;comp(a,items([bb.left,bb.bottom,bb.right,bb.top],35,(3,4,5,6,7,8,9,10),6),'near',1826)
+
