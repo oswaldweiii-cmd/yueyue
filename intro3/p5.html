@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#040A17">
+<title>月岳｜記錄台灣百岳的 App</title><meta name="description" content="台灣有一百座名山，叫百岳。爬過一座，月岳就在地圖上幫你亮一座。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" fetchpriority="high" href="a/loop-p.webp" media="(max-aspect-ratio:4/5)"><link rel="preload" as="image" fetchpriority="high" href="a/st-p0.webp" media="(max-aspect-ratio:4/5)"><link rel="preload" as="image" fetchpriority="high" href="a/loop-d.webp" media="(min-aspect-ratio:4/5)"><link rel="preload" as="image" fetchpriority="high" href="a/st-d0.webp" media="(min-aspect-ratio:4/5)"><style>
+:root{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h16M12.5 4.5 19 11l-6.5 6.5'/%3E%3C/svg%3E");--bg:#040A17;--p:#F3EFE6;--m:#B9C6DC;--g:#F4C152;--se:"Noto Serif TC","Songti TC",serif;--sa:"Noto Sans TC","PingFang TC",system-ui,sans-serif;--x:max(24px,6vw);--e:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}body{color:var(--p);font:400 17px/1.8 var(--sa);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{text-wrap:pretty}.k{white-space:nowrap}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}img{display:block}h1,h2{text-wrap:balance;font-weight:500}
+:focus-visible{outline:2px solid var(--g);outline-offset:6px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 按鈕：近黑的本體，兩道月光在對角繞著邊緣跑，光往外暈、底下有一小片柔光。
+   只轉一張漸層（transform），不重畫，手機才不會卡 */
+.mb{position:relative;isolation:isolate;display:inline-grid;place-items:center;min-height:60px;min-width:236px;padding:0 34px;border-radius:99px;font:500 18px/1.3 var(--sa);letter-spacing:.04em;color:#FFFCF4;transition:transform .35s var(--e)}
+.mb i{position:absolute;border-radius:inherit;pointer-events:none}
+.mb .b,.mb .r{overflow:hidden;transform:translateZ(0)}.mb .b{z-index:-3;inset:-4px;filter:blur(9px);opacity:.95;transition:opacity .5s}.mb .r{z-index:-2;inset:-1.5px;background:rgba(190,206,238,.26)}
+.mb .b:before,.mb .r:before{content:"";position:absolute;left:50%;top:50%;width:max(110%,280px);aspect-ratio:1;margin:0;translate:-50% -50%;background:conic-gradient(rgba(232,164,52,0) 0 4%,rgba(226,152,40,.75) 13%,#FFD98C 21%,#FFFDF6 25%,rgba(255,236,190,.42) 29%,rgba(232,164,52,0) 39% 54%,rgba(226,152,40,.75) 63%,#FFD98C 71%,#FFFDF6 75%,rgba(255,236,190,.42) 79%,rgba(232,164,52,0) 89%);animation:rn 4.6s linear infinite;will-change:transform}@keyframes rn{to{transform:rotate(360deg)}}
+.mb .k{z-index:-1;inset:0;background:linear-gradient(180deg,#141A29,#0A0E19 60%,#0C111D);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -10px 18px -12px rgba(244,193,82,.16);transition:background .4s,box-shadow .4s}
+.mb:after{content:"";position:absolute;z-index:-4;left:14%;right:14%;bottom:-20px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,164,58,.24),rgba(236,164,58,0));transition:opacity .5s,transform .5s var(--e);pointer-events:none}
+.mb span{white-space:nowrap}
+/* 次要：同一顆，光比較安靜 */
+.mb.s{min-height:44px;min-width:0;padding:0 20px;font-size:15px}.mb.s .b{opacity:.4;filter:blur(6px);inset:-2px}.mb.s .r{inset:-1px}.mb.s:after{display:none}.mb.s .b:before,.mb.s .r:before{width:150%;animation-duration:8s}
+/* 滑過／按下／聚焦／載入中 */
+@media(hover:hover){.mb:hover .b{opacity:1;filter:blur(12px)}.mb:hover .k{background:linear-gradient(180deg,#181F30,#0B101C 60%,#0E1421)}.mb:hover:after{transform:scale(1.18,1.3)}footer a:hover,#pz:hover{color:var(--p)}}
+.mb:active{transform:scale(.965)}.mb:active .k{background:#070A12;box-shadow:inset 0 3px 12px rgba(0,0,0,.7)}.mb:active .b{opacity:.55}
+.mb:focus-visible{outline:2px solid #FFF3D0;outline-offset:7px}
+.mb.ld{pointer-events:none}.mb.ld .b:before,.mb.ld .r:before{animation-duration:1s}.mb.ld span{opacity:.72}
+header .mb{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,transform .35s var(--e)}header .mb.on{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.mb,.mb i,.mb:after{transition:none}.mb i:before{animation:none!important}}.off .mb i:before{animation-play-state:paused}
+
+body{background:var(--bg)}
+header{position:fixed;z-index:9;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) var(--x) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header>*{pointer-events:auto}header b{font:600 22px/48px var(--se);letter-spacing:.14em}
+:root{--pw:min(304px,78vw);--s:calc(var(--pw)/390)}
+.hero{position:relative;height:100svh;min-height:600px;padding:0 var(--x)}#film{position:absolute;inset:0 0 -30svh;overflow:hidden}#film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#film video{opacity:0}
+.hero:after{content:"";position:absolute;inset:0 0 -30svh;background:linear-gradient(180deg,rgba(4,10,23,.62),rgba(4,10,23,.34) 40%,rgba(4,10,23,.3) 70%,#040A17)}
+.hero .in{position:relative;z-index:3;padding-top:calc(76px + env(safe-area-inset-top))}
+h1{font:500 clamp(36px,10.6vw,46px)/1.28 var(--se);text-shadow:0 2px 40px rgba(4,10,23,.7)}h1 em{font-style:normal;color:#FFD98C}
+.hero .l{margin:12px 0 20px;font-size:17px;line-height:1.7;color:#E6ECF6;text-shadow:0 1px 12px rgba(4,10,23,.9)}.hero .mb{min-height:56px}
+/* 手機：同一支，從首屏一路跟到最後 */
+#ph{position:fixed;z-index:4;left:50%;top:0;width:calc(var(--pw) + 12px);margin-left:calc(var(--pw)/-2 - 6px);padding:6px;border-radius:calc(50*var(--s) + 6px);background:linear-gradient(150deg,#5b6780,#1a2132 22%,#0b1020 60%,#465069);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 80px rgba(2,6,16,.75),0 0 90px rgba(120,160,230,.16);will-change:transform;visibility:hidden}
+#sc{position:relative;overflow:hidden;border-radius:calc(50*var(--s));width:var(--pw);height:min(calc(844*var(--s)),var(--vh,900px));background:#050B18}
+#pan{position:absolute;inset:0 0 auto;height:calc(844*var(--s));transition:transform .7s var(--e)}#pan img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .28s}#pan img.on{opacity:1}
+#rg{position:absolute;left:calc(36*var(--s));top:calc(416*var(--s));width:calc(112*var(--s));height:calc(112*var(--s));border-radius:50%;opacity:0;touch-action:none;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#rg.on{opacity:1}#rg svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg);filter:drop-shadow(0 0 6px rgba(244,193,82,.8))}#rg circle{fill:none;stroke:#F9CF6C;stroke-width:4;stroke-linecap:round}
+#dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.3);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 2px 14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s var(--e)}#dot i{position:absolute;inset:0;border-radius:50%;background:rgba(255,236,190,.75);transform:scale(.3);opacity:0;transition:transform .16s,opacity .16s}#dot.dn i{transform:scale(1);opacity:1}
+/* 舞台 */
+#stage{position:relative;z-index:1;height:620svh}.sk{position:sticky;top:0;height:100svh;overflow:hidden;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,var(--a,1)),#000 40svh);mask:linear-gradient(180deg,rgba(0,0,0,var(--a,1)),#000 40svh)}
+#fb{position:absolute;inset:0;overflow:hidden}#fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#fb img+img{opacity:0;transition:opacity .8s}#gl{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;display:block}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,23,.72),rgba(4,10,23,.45) 24%,transparent 50%)}
+#vp{position:absolute;z-index:3;left:0;right:0;top:calc(66px + env(safe-area-inset-top));height:176px;overflow:hidden}#vp .st{height:100%;will-change:transform}
+.t{height:100%;padding:8px var(--x) 0;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start}
+.t>b{grid-row:1/3;font:500 92px/.86 yynum,var(--se);color:#FFD98C;min-width:.52em;text-shadow:0 0 34px rgba(244,193,82,.35)}@font-face{font-family:yynum;src:url(a/num.woff2) format('woff2');font-display:block}
+h2{font:500 clamp(27px,7.6vw,34px)/1.35 var(--se);text-shadow:0 2px 24px rgba(4,10,23,.8)}.t p{margin-top:6px;font-size:17px;line-height:1.65;color:#E1E8F3;text-shadow:0 1px 12px rgba(4,10,23,.9)}
+.t small{display:block;font-size:14px;color:#BECBE0;margin-top:2px}
+/* 收尾 */
+#end{position:absolute;z-index:3;left:var(--x);right:var(--x);bottom:calc(18px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .8s var(--e),visibility 0s .6s}#end.on{visibility:visible;opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e)}
+#n{position:absolute;z-index:2;left:var(--x);right:var(--x);top:calc(74px + env(safe-area-inset-top));visibility:hidden;text-shadow:0 0 50px rgba(4,10,23,.7)}#n.on{visibility:visible}#n{white-space:nowrap}#n b{font:500 min(33vw,22svh)/.95 yynum,var(--se);color:#F8EFDA;font-variant-numeric:lining-nums tabular-nums}#n span{font:500 24px/1 var(--se);margin-left:10px}
+#end h2{margin-bottom:14px}#end dl{margin:0 0 22px;border-top:1px solid rgba(206,220,248,.28)}#end dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;line-height:1.5;border-bottom:1px solid rgba(206,220,248,.2)}#end dt{color:#C6D2E8;white-space:nowrap}#end dd{margin:0;text-align:right}
+footer{display:flex;flex-wrap:wrap;gap:0 22px;font-size:14px;line-height:44px;color:#C6D1E4;margin-top:8px}
+#pz{position:fixed;z-index:8;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;opacity:.8}#pz i{width:10px;height:13px;border:solid #E6EDF8;border-width:0 3px;filter:drop-shadow(0 0 5px #040A17)}#pz[aria-pressed=true] i{border-width:7px 0 7px 11px;border-color:transparent transparent transparent #E6EDF8;width:0;height:0}
+#sh2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,10,23,.95),rgba(4,10,23,.86) 44%,transparent 58%);opacity:0;transition:opacity .6s}.e4 #sh2{opacity:1}
+@media(max-width:360px){.t>b{font-size:70px}h2{font-size:25px}}
+@media(min-width:760px) and (min-aspect-ratio:4/5){:root{--pw:min(calc((100svh - 150px)*390/844),340px)}#ph{left:auto;right:14vw;margin:0}h1{font-size:clamp(52px,5.4vw,92px)}.hero .in{padding-top:25svh;max-width:52vw}.hero .l{font-size:21px;margin:20px 0 32px}
+#vp{top:0;height:100svh;right:auto;width:52vw}.t{align-content:center;padding-top:0;column-gap:34px}.t>b{font-size:min(17vw,300px)}h2{font-size:clamp(38px,3.7vw,62px);align-self:end}.t p{font-size:20px;max-width:23em;align-self:start}
+#sh{background:linear-gradient(90deg,rgba(4,10,23,.7),rgba(4,10,23,.35) 45%,transparent)}#n{top:12svh}#n b{font-size:min(22vw,44svh)}#end{right:auto;width:min(520px,44vw);bottom:5svh}#sh2{background:linear-gradient(90deg,rgba(4,10,23,.8),transparent 60%)}}
+</style></head><body>
+<header><b>月岳</b><a class="mb s" href="https://oswaldweiii-cmd.github.io/yueyue/"><i class="b"></i><i class="r"></i><i class="k"></i><span>打開月岳</span></a></header><button id="pz" type="button" aria-label="暫停動畫" aria-pressed="false"><i></i></button>
+<main><section class="hero"><div id="film" aria-hidden="true"><img alt=""><video muted playsinline preload="auto"></video><video muted playsinline preload="none"></video></div>
+<div class="in"><h1>爬過的百岳，<br><em>一座一座亮起來</em></h1><p class="l">台灣有一百座名山，叫百岳。<br>月岳是幫你記錄的 App。</p><a class="mb " href="https://oswaldweiii-cmd.github.io/yueyue/"><i class="b"></i><i class="r"></i><i class="k"></i><span>免費開始記錄</span></a></div></section>
+<section id="stage"><div class="sk"><div id="fb" aria-hidden="true"><img alt=""><img alt=""></div><canvas id="gl" aria-hidden="true"></canvas><div id="sh"></div><div id="sh2"></div>
+<div id="vp"><div class="st"><div class="t"><b aria-hidden="true">1</b><h2>勾選爬過的山</h2><p>以前爬的也算。打個勾，地圖就亮。<small>畫面是真的 App，資料是示範。</small></p></div><div class="t"><b aria-hidden="true">2</b><h2>到山頂，按住打卡</h2><p>定位確認，再拍一張，就記下來。<small>下面的圈圈，你也可以按按看。</small></p></div><div class="t"><b aria-hidden="true">3</b><h2>那一天，都留著</h2><p>日期、時間、心得，點開就有。</p></div><div class="t"><b aria-hidden="true">4</b><h2>朋友登頂，也看得到</h2><p>加了好友，就能看到彼此的紀錄。</p></div></div></div>
+<div id="n" aria-hidden="true"><b>29</b><span>／100 座</span></div>
+<div id="end"><h2>你爬過幾座了？</h2><dl><div><dt>要下載嗎</dt><dd>不用，打開網頁就能用</dd></div><div><dt>要註冊嗎</dt><dd>先記再說，加朋友才要登入</dd></div><div><dt>有手錶軌跡</dt><dd>上傳 GPX 檔就能記</dd></div></dl><a class="mb " href="https://oswaldweiii-cmd.github.io/yueyue/"><i class="b"></i><i class="r"></i><i class="k"></i><span>免費開始記錄</span></a><footer><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html#terms">使用條款</a><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html#privacy">隱私權政策</a><span>畫面為示範資料</span></footer></div>
+</div></section></main>
+<div id="ph" role="img" aria-label="月岳 App 的操作示範：勾選爬過的山，地圖上的山就亮起來"><div id="sc"><div id="pan"><img alt="" id="s-map0" src="a/s-map0.webp"><img alt="" id="s-map3" src="a/s-map3.webp"><img alt="" id="s-map12" src="a/s-map12.webp"><img alt="" id="s-map20" src="a/s-map20.webp"><img alt="" id="s-map28" src="a/s-map28.webp"><img alt="" id="s-rec" data-src="a/s-rec.webp"><img alt="" id="s-pick0" data-src="a/s-pick0.webp"><img alt="" id="s-pick1" data-src="a/s-pick1.webp"><img alt="" id="s-pick2" data-src="a/s-pick2.webp"><img alt="" id="s-pick3" data-src="a/s-pick3.webp"><img alt="" id="s-peak" data-src="a/s-peak.webp"><img alt="" id="s-hold" data-src="a/s-hold.webp"><img alt="" id="s-win" data-src="a/s-win.webp"><img alt="" id="s-done" data-src="a/s-done.webp"><img alt="" id="s-fr" data-src="a/s-fr.webp"><div id="rg"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="52.6" pathLength="100" stroke-dasharray="0 200"/></svg></div></div><div id="dot"><i></i></div></div></div>
+<script>
+/* 環繞影片：尾端多接了開頭一秒，兩支影片在相同畫面上交疊，看不到接點 */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=s=>document.querySelector(s);
+const K=()=>innerWidth/innerHeight<.8?'p':'d';
+function loopFilm(box,src,len){let A=box.querySelector('video'),B=A.nextElementSibling,k='';let off=false;const st={get t(){return A.currentTime%len},rate(r){A.playbackRate=r;B.playbackRate=r},play(x){if(x){if(!off)A.play().catch(()=>{})}else{A.pause();B.pause()}},toggle(){off=!off;if(off){A.pause();B.pause()}else A.play();return off}};
+ function set(){const q=K();if(q===k)return;k=q;box.querySelector('img').src=src.poster(k);if(RM)return;for(const v of[A,B]){v.src=src.film(k);v.style.opacity=0}const go=()=>off||A.play().then(()=>A.style.opacity=1).catch(()=>{});go();addEventListener('touchstart',go,{once:true,passive:true})}
+ (function f(){if(!RM&&!document.hidden){const o=A.currentTime-len;if(o>=0){if(!B.dataset.on){B.dataset.on=1;B.currentTime=Math.min(o+.03,.9);B.play().catch(()=>{});B.style.zIndex=2;A.style.zIndex=1}if(B.readyState>2&&!B.seeking)B.style.opacity=cl(o/.6);if(o>=.6&&B.currentTime>0){B.style.opacity=1;A.pause();A.style.opacity=0;A.currentTime=0;delete B.dataset.on;[A,B]=[B,A]}}}requestAnimationFrame(f)})();
+ set();addEventListener('resize',set);return st}
+
+let F={play(){},toggle(){}},off=false;const startFilm=()=>{F=loopFilm($('#film'),{poster:k=>'a/loop-'+k+'.webp',film:k=>'a/l'+k+'.mp4'},48);if(!fon||off)F.play(false)};let fon=true;$('#film img').src='a/loop-'+K()+'.webp';
+const ease=x=>x*x*(3-2*x);
+const DATA={"d":[["奇萊北峰",0.7859,0.5805,13.7,3606],["北合歡山",0.1236,0.7366,8.7,3422],["合歡山東峰",0.7274,0.7456,8.1,3419],["合歡山",0.6495,0.7967,7.0,3417],["畢祿山",0.0839,0.5869,16.2,3370],["太魯閣大山",0.8749,0.5338,23.4,3282],["屏風山",0.5394,0.6099,14.2,3248],["石門山",0.5023,0.7655,8.3,3236],["磐石山",0.7889,0.5726,19.4,3105],["帕托魯山",0.7331,0.5213,27.2,3102],["立霧主山",0.6412,0.5332,24.7,3071],["羊頭山",0.194,0.5837,19.1,3033]],"p":[["奇萊北峰",0.6169,0.5045,12.6,3606],["合歡山東峰",0.6823,0.5937,7.0,3419],["合歡山",0.6142,0.6299,5.8,3417],["太魯閣大山",0.6607,0.4818,22.4,3282],["屏風山",0.2046,0.5296,12.6,3248],["石門山",0.2754,0.6226,6.8,3236],["磐石山",0.5612,0.5021,18.3,3105],["帕托魯山",0.4368,0.4795,26.0,3102],["立霧主山",0.3017,0.4873,23.3,3071]]},CAST={"d":{"b":["北合歡山","石門山","合歡山"],"c":["奇萊北峰"],"f":[["畢祿山","阿哲"],["屏風山","Jane"],["太魯閣大山","Mei"]],"n":["合歡山東峰"]},"p":{"b":["石門山","合歡山","屏風山"],"c":["奇萊北峰"],"f":[["立霧主山","阿哲"],["帕托魯山","Jane"],["太魯閣大山","Mei"]],"n":["合歡山東峰"]}},MOON={d:[.738,.143],p:[.345,.29]};
+/* ---- 舞台：全暗、全亮、深度三張圖，用顯示卡即時合成 ---- */
+const cv=$('#gl'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let U={},ready=false,k='',IM={d:[16/9],p:[9/16]};
+const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D A,B,Z;uniform vec4 fit;uniform vec3 mv;uniform float T,asp;uniform vec4 P[12];uniform vec4 Q[12];uniform vec2 moon;uniform float hz;uniform sampler2D N;uniform vec4 nb;uniform float ny;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 q=v*fit.xy+fit.zw;float z=texture2D(Z,q).r;
+ /* 近的山動得多、遠的山動得少，等於鏡頭真的在往前 */
+ vec2 c=vec2(.5,.52);vec2 u=c+(q-c)*(1.-mv.z*(.015+.13*z))+mv.xy*(.12+z);
+ vec3 a=texture2D(A,u).rgb,b=texture2D(B,u).rgb;float zz=texture2D(Z,u).r;
+ float S=1e-5,W=0.,Wf=0.;vec3 add=vec3(0.);
+ for(int i=0;i<12;i++){vec4 p=P[i];if(p.z<=0.)continue;vec2 d=(u-p.xy)*vec2(asp,1.);d.y*=d.y>0.?.8:1.5;float r=length(d),o=exp(-r*r/(p.z*p.z*.5)*1.7)+1e-7;S+=o;
+  float g=Q[i].x,m=g<=0.?0.:1.-smoothstep(p.z*3.2*Q[i].w*.5,p.z*3.2*Q[i].w+.002,r);W+=o*g*m;Wf+=o*Q[i].y*m;add+=vec3(1.,.72,.34)*Q[i].z*(exp(-r*r*2600.)*.9+exp(-r*14.)*.24)+vec3(.78,.92,1.12)*Q[i].y*(exp(-r*r*26000.)*.95+exp(-r*46.)*.34);}
+ W/=S;Wf/=S;vec3 df=max(b-a,0.);float l=dot(df,vec3(.5,.4,.1));
+ vec3 o=a+df*W+l*vec3(1.7,2.1,2.8)*Wf+add;
+ if(zz<.004&&u.y<.44){vec2 e=vec2(.0032/asp,.0032);vec3 nb=(texture2D(A,u+e).rgb+texture2D(A,u-e).rgb+texture2D(A,u+vec2(e.x,-e.y)).rgb+texture2D(A,u+vec2(-e.x,e.y)).rgb)*.25;float st=max(dot(a-nb,vec3(.33))-.02,0.)*step(.075,length((u-moon)*vec2(asp,1.))),s=h(floor(u*vec2(asp,1.)*60.));o+=st*sin(T*(1.+s*2.5)+s*40.)*.75;}
+ /* 海面月光的閃動 */
+ float sx=abs(u.x-moon.x)*asp,L2=dot(a,vec3(.33));if(zz<.12&&u.y>hz&&sx<.16&&L2>.3){float w=n(vec2(u.x*asp*260.,u.y*620.-T*1.3))*n(vec2(u.x*asp*90.+T*.5,u.y*300.));o*=1.+(w-.28)*.55*smoothstep(.16,.08,sx);}
+ vec2 nv=(v-nb.xy)/nb.zw;nv.y-=ny;if(nv.x>0.&&nv.x<1.&&nv.y>0.&&nv.y<1.){float t=texture2D(N,nv).r*(1.-smoothstep(.075,.13,zz));vec3 nc=mix(vec3(1.,.985,.94),vec3(.80,.87,1.),smoothstep(.25,.95,nv.y+ny));o=mix(o,nc,t*.95);}
+ o+=(h(gl_FragCoord.xy+fract(T))-.5)/255.;gl_FragColor=vec4(o,1.);}`;
+let nt=null;const init=()=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);for(const n of['A','B','Z','fit','mv','T','asp','P','Q','moon','hz','N','nb','ny'])U[n]=gl.getUniformLocation(pr,n);['A','B','Z','N'].forEach((n,i)=>gl.uniform1i(U[n],i));nt=null;if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr)};
+let good=!!gl,why=gl?'':'no webgl';if(gl)try{init()}catch(e){good=false;why=String(e)}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;why='lost';cv.style.visibility='hidden'});cv.addEventListener('webglcontextrestored',()=>{try{init();good=true;k='';load()}catch(e){good=false;why=String(e)}});
+const pic=async(s,n=3)=>{for(;;)try{return await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(s);i.src=s})}catch(e){if(--n<1)throw e;await new Promise(r=>setTimeout(r,1200))}};
+let pics;const imgs=q=>pics=Promise.all([0,1,'z'].map(i=>pic('a/st-'+q+i+'.webp')));
+
+let S=[];const LIT={0:['石門山','合歡山','屏風山','羊頭山'],1:['合歡山東峰']},FR=['奇萊北峰','帕托魯山','太魯閣大山'];
+async function load(){const q=K();if(q===k)return;k=q;ready=false;S=DATA[k].map(p=>({n:p[0],x:p[1],y:p[2],r:Math.min(.17,.94*(k=='d'?1:.82)*1.15/p[3]),i:0,c:0,f:0,g:0}));cv.style.visibility='hidden';const g=$('#fb').children;g[0].src='a/st-'+k+'0.webp';g[1].src='a/st-'+k+'1.webp';const me=k,im=await imgs(k).catch(e=>{why='img '+e});if(me!==k||!im||!good)return;im.forEach((m,i)=>{gl.activeTexture(gl.TEXTURE0+i);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)});ready=true}
+/* 手機裡的操作：[秒, 畫面, 往下移(以 390 寬計), 手指x, 手指y, 0 移過去 1 按下] ，都是 App 真的畫面 */
+const ACT={h:[8,[[0,'map0',0],[.9,'map3',0],[1.8,'map12',0],[2.7,'map20',0],[3.6,'map28',0]]],
+0:[9.6,[[0,'rec',240,195,760,0],[.5,'rec',240,195,680,0],[1.1,'rec',240,195,680,1],[1.35,'pick0',90,195,700,0],[1.7,'pick0',90,345,278,0],[2.25,'pick1',90,345,278,1],[2.5,'pick1',90,345,334,0],[2.95,'pick2',90,345,334,1],[3.2,'pick2',90,345,390,0],[3.65,'pick3',90,345,390,1],[3.9,'pick3',260,195,797,0],[4.8,'pick3',260,195,797,1],[5.05,'map0',0],[5.45,'map3',0]]],
+1:[9.4,[[0,'peak',150],[1.2,'hold',250,200,640,0],[1.7,'hold',250,116,502,0],[2.3,'hold',250,116,502,1],[4,'hold',250,116,502,1],[4.2,'win',190]]],
+2:[8,[[0,'done',0],[1.8,'done',190]]],3:[8,[[0,'fr',0],[.8,'fr',200]]]};
+const im=Object.fromEntries([...document.querySelectorAll('#pan img')].map(e=>[e.id.slice(2),e])),pan=$('#pan'),dot=$('#dot'),rg=$('#rg'),rc=rg.querySelector('circle'),ph=$('#ph');let act='h',tl=0,held=0,holding=false,sn='',vis=0,s1=1,maxP=0;
+const setS=n=>{if(n!==sn){for(const x in im)im[x].classList.toggle('on',x===n);sn=n}};
+function play(dt){const[D,K0]=ACT[act];if(holding){held+=dt/1.4;if(held>=1){holding=false;tl=4.2;held=0;navigator.vibrate&&navigator.vibrate(30)}}else{held=Math.max(0,held-dt*3);tl+=dt;if(tl>=D)tl=0}
+ if(holding&&act===1)tl=1.75;let c=K0[0];for(const x of K0)if(tl>=x[0])c=x;if(RM&&!holding&&tl<4.2)c=K0[K0.length-1];setS(c[1]);const m=Math.max(0,844-vis/s1),o=Math.min(m,c[2]);pan.style.transform='translate3d(0,'+(-o*s1).toFixed(1)+'px,0)';
+ const on=c[3]&&!holding&&!RM;dot.style.opacity=on?1:0;if(on)dot.style.transform='translate3d('+(c[3]*s1).toFixed(1)+'px,'+((c[4]-o)*s1).toFixed(1)+'px,0)';dot.classList.toggle('dn',!!c[5]);
+ const h=act===1&&c[1]==='hold';rg.classList.toggle('on',h);rg.style.pointerEvents=h?'auto':'none';const r=h?Math.max(held,cl((tl-2.35)/1.6)):0;rc.setAttribute('stroke-dasharray',(r*100).toFixed(1)+' 200');rc.style.opacity=r>.01?1:0}
+rg.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;held=0});for(const t of['pointerup','pointercancel','pointerleave'])rg.addEventListener(t,()=>{holding=false});rg.addEventListener('contextmenu',e=>e.preventDefault());
+const later=()=>document.querySelectorAll('#pan img[data-src]').forEach(e=>{e.src=e.dataset.src;e.removeAttribute('data-src')});
+let qs=1,qacc=0,qn=0,W=1,HH=1,top0=0,len=1,heroH=1,Th=0,Ts=0,desk=false;
+function size(){load();W=innerWidth;HH=$('.sk').offsetHeight;desk=W>=760&&W/innerHeight>=.8;const st=$('#stage');top0=st.offsetTop;len=st.offsetHeight-HH;heroH=top0;const hb=$('.hero .in').getBoundingClientRect(),vb=$('#vp').getBoundingClientRect();Th=desk?84:hb.height+26;const sf=parseFloat(getComputedStyle($('#vp')).top);Ts=desk?84:sf+176;const pw=$('#sc').offsetWidth;s1=pw/390;const full=844*s1;vis=desk?full:Math.min(full,innerHeight-Ts-6);ph.style.setProperty('--vh',full+'px');ph.style.visibility='visible';
+ const r=Math.max(1,Math.min(devicePixelRatio||1,W<700?2:1.5)*qs),w=Math.round(W*r),h=Math.round(HH*r);if(cv.width!==w||Math.abs(cv.height-h)>2){cv.width=w;cv.height=h;gl&&gl.viewport(0,0,w,h)}}
+size();addEventListener('resize',size);addEventListener('load',()=>{size();later()});document.fonts&&document.fonts.ready.then(size);setTimeout(later,3500);
+document.querySelectorAll('a.mb').forEach(a=>a.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey)a.classList.add('ld')}));addEventListener('pageshow',()=>document.querySelectorAll('.ld').forEach(a=>a.classList.remove('ld')));
+$('#pz').onclick=()=>{off=!off;F.toggle();document.body.classList.toggle('off',off);$('#pz').setAttribute('aria-pressed',off)};
+const hm=$('header .mb'),reel=$('#vp .st'),nb=$('#n b'),nn=$('#n'),en=$('#end'),sk=$('.sk'),pa=new Float32Array(48),qa=new Float32Array(48),CAM={d:[[.5,.6,0],[.727,.62,.1],[.55,.55,.03],[.6,.5,.06],[.5,.6,0]],p:[[.5,.55,0],[.66,.56,.1],[.5,.5,.03],[.45,.5,.05],[.5,.92,.21]]};let pt=0,clock=0,fz=0,fX=.5,fY=.6,cn=29,rowT=0;
+Promise.race([pics.catch(()=>{}),new Promise(r=>setTimeout(r,6000))]).then(startFilm);
+(function f(t){requestAnimationFrame(f);const dt=Math.min(.05,(t-pt)/1000||.016);pt=t;if(document.hidden)return;const y=scrollY,p=cl((y-top0)/len),h=cl(y/heroH),v=y>top0-HH;
+ const a=p*5,b=Math.min(4,Math.floor(a)),q=b>=4?4:b+ease(cl((a-b-.72)/.28)),at=Math.round(q);
+ const na=h<.55?'h':Math.min(3,at);if(na!==act){act=na;tl=0;held=0;holding=false}if(!off||holding)play(dt);
+ const e=ease(h),out=ease(cl(q-3)),Y=desk?Ts:Th+(Ts-Th)*e;ph.style.transform='translate3d(0,'+(Y+out*(innerHeight-Y+60)).toFixed(1)+'px,0)';ph.style.visibility=out>.995?'hidden':'visible';
+ const fo=y<heroH*.99;if(fo!==fon){fon=fo;if(!off)F.play(fo)}if(!v)return;hm.classList.toggle('on',y>heroH*.6&&p<.8);sk.style.setProperty('--a',y<top0?cl((y-top0+HH*.3)/(HH*.3)).toFixed(3):1);
+ reel.style.transform='translate3d(0,'+(-Math.min(q,4)*100)+'%,0)';reel.style.opacity=ease(cl((y-top0+HH*.35)/(HH*.3)));const E=q>3.72;en.classList.toggle('on',E);nn.classList.toggle('on',E);document.body.classList.toggle('e4',E);
+ const e4=E?cl((a-3.98)/.8):0,want=29+Math.round(71*e4);if(want!==cn){cn=want;nb.textContent=cn}
+ const R=1-Math.exp(-dt*3.2);S.forEach((s,i)=>{let I=0,C=0;const o=LIT[0].indexOf(s.n);if(o>=0&&(q>.6||(at===0&&y>top0-HH*.2&&act===0&&tl>5.4+o*.22)))I=.9;if(LIT[1].includes(s.n)&&(q>1.6||(act===1&&tl>4.2)))I=1;else if(LIT[1].includes(s.n)&&act===1&&sn==='hold')I=Math.max(held,cl((tl-2.35)/1.6))*.6;const fr=FR.indexOf(s.n);if(fr>=0&&(q>3.3||act===3&&tl>1+fr*.4)&&!e4)C=.95;if(e4>0){const w=cl(e4*1.6-s.x*.6);if(w>0)I=Math.max(I,w*1.3)}if(I+C>.7&&!s.was)s.f=LIT[1].includes(s.n)&&!e4?2:.7;s.was=I+C>.7;s.i+=(I-s.i)*R;s.c+=(C-s.c)*R;s.g+=((I+C>.05?1:0)-s.g)*R*.8;s.f*=Math.exp(-dt*1.9);if(s.f<.004)s.f=0;pa.set([s.x,s.y,s.r,0],i*4);qa.set([s.i,s.c,s.f,Math.max(.001,s.g)],i*4)});for(let i=S.length;i<12;i++)pa.set([0,0,0,0],i*4);
+ if(!RM&&!off)clock+=dt;const c0=CAM[k][Math.floor(q)],c1=CAM[k][Math.min(4,Math.floor(q)+1)],cq=q-Math.floor(q),rr=1-Math.exp(-dt*3);fz+=((RM?0:c0[2]+(c1[2]-c0[2])*cq)-fz)*rr;fX+=(c0[0]+(c1[0]-c0[0])*cq-fX)*rr;fY+=(c0[1]+(c1[1]-c0[1])*cq-fY)*rr;
+ if(!ready){$('#fb').children[1].style.opacity=(q/4).toFixed(2);return}const ia=IM[k][0],wa=W/HH,f0=(wa>ia?1:wa/ia),f1=(wa>ia?ia/wa:1),fx=f0*(1-fz),fy=f1*(1-fz),o0=(1-f0)*.5,o1=(1-f1)*.6;
+ gl.uniform4f(U.fit,fx,fy,fX-(1-fz)*(fX-o0),fY-(1-fz)*(fY-o1));gl.uniform3f(U.mv,0,0,RM?0:p*.6);gl.uniform1f(U.T,clock);gl.uniform1f(U.asp,ia);gl.uniform4fv(U.P,pa);gl.uniform4fv(U.Q,qa);gl.uniform2f(U.moon,...MOON[k]);gl.uniform4f(U.nb,3,3,1,1);gl.uniform1f(U.ny,0);gl.uniform1f(U.hz,k=='d'?.482:.464);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(qs>.5&&dt<.2){qacc+=dt;if(++qn>=45){if(qacc/qn>.0215){qs*=.8;size()}qacc=qn=0}}if(cv.style.visibility!=='visible')cv.style.visibility='visible'})(0);
+</script></body></html>
