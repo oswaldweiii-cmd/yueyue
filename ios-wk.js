@@ -1,5 +1,5 @@
 const {webkit,devices}=require('playwright');const fs=require('fs');(async()=>{const b=await webkit.launch();fs.mkdirSync('shots',{recursive:true});let i=0;
-for(const [u,slow] of [['old/a2.html',0],['old/a2.html',1],['intro3/a2.html#d',0],['intro3/a2.html#d',1],['intro3/a2.html#d',2]]){const c=await b.newContext({...devices['iPhone 15 Pro']}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log('C',m.text().slice(0,300)));
+for(const [u,slow] of [['intro3/p4.html#d',0],['intro3/p4.html#d',1],['intro3/p4.html#d',2]]){const c=await b.newContext({...devices['iPhone 15 Pro']}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log('C',m.text().slice(0,300)));
 if(slow==1)await p.route(/st-p[1z]\.webp|old.*st-p0/,r=>r.abort());
 if(slow==2)await p.addInitScript(()=>{setTimeout(()=>{const g=document.querySelector('#gl').getContext('webgl'),x=g.getExtension('WEBGL_lose_context');window.X=x;x.loseContext()},6000)});
 await p.goto('http://localhost:3000/'+u,{waitUntil:'commit'});await p.waitForTimeout(5000);
