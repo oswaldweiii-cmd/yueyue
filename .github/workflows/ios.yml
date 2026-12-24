@@ -1,0 +1,20 @@
+name: ios-check
+on:
+  push:
+    branches: [intro3]
+    paths: [IOS]
+permissions: {contents: write}
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p shots; U=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; sleep 20
+          i=0; while read -r u w; do [ -z "$u" ] && continue; i=$((i+1)); xcrun simctl openurl "$U" "$u"; sleep "$w"; xcrun simctl io "$U" screenshot "shots/$i.png" >/dev/null; xcrun simctl terminate "$U" com.apple.mobilesafari; sleep 3; done < IOS
+          for f in shots/*.png; do sips -Z 1000 "$f" >/dev/null; done; ls -la shots
+      - run: |
+          git config user.name ci-bot && git config user.email ci@users.noreply.github.com
+          git checkout -B ios-shots && git add -f shots && git commit -qm "iPhone 模擬器截圖" && git push -qf origin ios-shots
