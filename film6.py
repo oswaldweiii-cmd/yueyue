@@ -8,7 +8,7 @@ def eng5():
     if not _e:_e.append(subprocess.Popen(['./r6','loop.dem'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,CITY='city.txt')))
     return _e[0]
 PK=json.load(open('data/peaks.json'));sea.PK=PK
-MOON=(149.6,9.5);CTOP=2420;COV=.47
+MOON=(149.6,9.5);CTOP=2380;COV=.40
 ALLP=[(x,y,h) for n,h,x,y in PK]
 def layers(t,f,scale=1.,sm=SM,tag='5'):
     sun=(MOON[0],f.get('me',MOON[1]));w,h=int(f['w']*scale)//2*2,int(f['h']*scale)//2*2;P=[0.]*80;P[0]=1;P[2]=230000;P[3],P[4]=sun;P[8]=.7;P[10]=1.55e-5;P[11]=2900;P[12]=.24;P[20]=4;P[21]=5;P[22]=11;P[24]=sun[0];P[25]=.34;P[26]=int(round(t*FPS))%997;P[27]=sm
@@ -43,12 +43,12 @@ def pack(c,a,b):
     """並排：左＝彩色，右上＝燈光、右下＝月光（各壓一半高）"""
     h,w=a.shape;r=np.vstack([cv2.resize(x,(w,h//2),interpolation=cv2.INTER_AREA) for x in(a,b)]);return np.hstack([c,cv2.merge([r]*3)])
 # ---- 航線三：從阿里山那側飛向玉山主峰，縱谷燈火和太平洋在後面 ----
-D5=28.
-FM5=dict(d=dict(w=1600,h=900,fov=54,me=8.6,pit=-1.6,yo=-5.),p=dict(w=864,h=1536,fov=40,me=8.2,pit=-4.2,yo=-1.5))
+D5=26.
+FM5=dict(d=dict(w=1600,h=900,fov=52,me=8.6,pit=.4,yo=-5.),p=dict(w=864,h=1536,fov=37,me=8.6,pit=-2.6,yo=-1.))
 def cam5(t,f):
     w=2*math.pi*(t%D5)/D5;c,s=math.cos(w),math.sin(w)
-    g=5000*s;l=2100*c;x=-9700+.40*g-.917*l;y=-11200+.917*g+.40*l;z=4420-560*math.cos(w-.12)
-    yaw=math.radians(47+f['yo'])+.68*math.atan2(-4360-x,y+400);pit=math.radians(f['pit']-2.3*(1-math.cos(w-.12)));roll=math.radians(-1.3*math.sin(w+.6))
+    g=4300*s;l=1700*c;x=-8700+.5*g-.866*l;y=-7600+.866*g+.5*l;h=1-math.cos(w-.55);z=3360+690*h
+    yaw=math.radians(42+f['yo'])+.72*math.atan2(-4360-x,y+300);pit=math.radians(f['pit']-2.6*h);roll=math.radians(-1.2*math.sin(w+.6))
     F=np.array([math.sin(yaw)*math.cos(pit),-math.cos(yaw)*math.cos(pit),math.sin(pit)]);R=np.array([math.cos(yaw),math.sin(yaw),0]);U=np.cross(R,F);U=U if U[2]>0 else -U
     return np.array([x,y,z]),F,R*math.cos(roll)-U*math.sin(roll),U*math.cos(roll)+R*math.sin(roll)
 sea.cam=cam5;cam=cam5
