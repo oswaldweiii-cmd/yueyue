@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#040A17">
+<title>月岳｜記錄台灣百岳的 App</title><meta name="description" content="台灣有一百座名山，叫百岳。爬過一座，月岳就在地圖上幫你亮一座。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+<style>
+:root{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h16M12.5 4.5 19 11l-6.5 6.5'/%3E%3C/svg%3E");--bg:#040A17;--p:#F3EFE6;--m:#B9C6DC;--g:#F4C152;--se:"Noto Serif TC","Songti TC",serif;--sa:"Noto Sans TC","PingFang TC",system-ui,sans-serif;--x:max(24px,6vw);--e:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}body{color:var(--p);font:400 17px/1.8 var(--sa);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{text-wrap:pretty}.k{white-space:nowrap}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}img{display:block}h1,h2{text-wrap:balance;font-weight:500}
+:focus-visible{outline:2px solid var(--g);outline-offset:6px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 按鈕：近黑的本體，兩道月光在對角繞著邊緣跑，光往外暈、底下有一小片柔光。
+   只轉一張漸層（transform），不重畫，手機才不會卡 */
+.mb{position:relative;isolation:isolate;display:inline-grid;place-items:center;min-height:60px;min-width:236px;padding:0 34px;border-radius:99px;font:500 18px/1.3 var(--sa);letter-spacing:.04em;color:#FFFCF4;transition:transform .35s var(--e)}
+.mb i{position:absolute;border-radius:inherit;pointer-events:none}
+.mb .b,.mb .r{overflow:hidden;transform:translateZ(0)}.mb .b{z-index:-3;inset:-4px;filter:blur(9px);opacity:.95;transition:opacity .5s}.mb .r{z-index:-2;inset:-1.5px;background:rgba(190,206,238,.26)}
+.mb .b:before,.mb .r:before{content:"";position:absolute;left:50%;top:50%;width:max(110%,280px);aspect-ratio:1;margin:0;translate:-50% -50%;background:conic-gradient(rgba(232,164,52,0) 0 4%,rgba(226,152,40,.75) 13%,#FFD98C 21%,#FFFDF6 25%,rgba(255,236,190,.42) 29%,rgba(232,164,52,0) 39% 54%,rgba(226,152,40,.75) 63%,#FFD98C 71%,#FFFDF6 75%,rgba(255,236,190,.42) 79%,rgba(232,164,52,0) 89%);animation:rn 4.6s linear infinite;will-change:transform}@keyframes rn{to{transform:rotate(360deg)}}
+.mb .k{z-index:-1;inset:0;background:linear-gradient(180deg,#141A29,#0A0E19 60%,#0C111D);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -10px 18px -12px rgba(244,193,82,.16);transition:background .4s,box-shadow .4s}
+.mb:after{content:"";position:absolute;z-index:-4;left:14%;right:14%;bottom:-20px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,164,58,.24),rgba(236,164,58,0));transition:opacity .5s,transform .5s var(--e);pointer-events:none}
+.mb span{white-space:nowrap}
+/* 次要：同一顆，光比較安靜 */
+.mb.s{min-height:44px;min-width:0;padding:0 20px;font-size:15px}.mb.s .b{opacity:.4;filter:blur(6px);inset:-2px}.mb.s .r{inset:-1px}.mb.s:after{display:none}.mb.s .b:before,.mb.s .r:before{width:150%;animation-duration:8s}
+/* 滑過／按下／聚焦／載入中 */
+@media(hover:hover){.mb:hover .b{opacity:1;filter:blur(12px)}.mb:hover .k{background:linear-gradient(180deg,#181F30,#0B101C 60%,#0E1421)}.mb:hover:after{transform:scale(1.18,1.3)}footer a:hover,#pz:hover{color:var(--p)}}
+.mb:active{transform:scale(.965)}.mb:active .k{background:#070A12;box-shadow:inset 0 3px 12px rgba(0,0,0,.7)}.mb:active .b{opacity:.55}
+.mb:focus-visible{outline:2px solid #FFF3D0;outline-offset:7px}
+.mb.ld{pointer-events:none}.mb.ld .b:before,.mb.ld .r:before{animation-duration:1s}.mb.ld span{opacity:.72}
+header .mb{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,transform .35s var(--e)}header .mb.on{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.mb,.mb i,.mb:after{transition:none}.mb i:before{animation:none!important}}.off .mb i:before{animation-play-state:paused}
+
+body{background:#040A17}
+@font-face{font-family:yynum;src:url(a/num.woff2) format('woff2');font-display:block}
+header{position:fixed;z-index:9;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) var(--x) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header>*{pointer-events:auto}header b{font:600 22px/48px var(--se);letter-spacing:.14em;text-shadow:0 0 14px rgba(4,10,23,.8)}
+#hero{height:260svh;position:relative}#sk{position:sticky;top:0;height:100svh;overflow:hidden;background:#040A17}
+#cam{position:absolute;inset:0;transform-origin:50% 0;will-change:transform,clip-path;touch-action:pan-y;-webkit-user-select:none;user-select:none}#cam canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#bk{position:absolute;inset:-60px;background:50% 30%/cover;filter:blur(26px) brightness(.5) saturate(1.1)}#bk:after{content:"";position:absolute;inset:0;background:rgba(4,10,23,.35)}#po{position:absolute;inset:0;background:#040A17 50% 50%/cover}
+#sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,22,.34),rgba(4,9,22,.04) 26%,transparent 34%,transparent 58%,rgba(4,9,22,.62) 86%,rgba(4,9,22,.8))}
+#ct .mb .b{opacity:.5;filter:blur(7px)}#hi{font-size:17px;color:#FFE3A8}#tx{position:absolute;z-index:3;left:var(--x);right:var(--x);top:calc(62px + env(safe-area-inset-top));pointer-events:none}
+h1{font:500 clamp(37px,10.9vw,50px)/1.26 var(--se);letter-spacing:.01em;text-shadow:0 2px 40px rgba(4,10,23,.55)}h1 span{display:block}
+#tx p{margin-top:6px;font-size:17px;line-height:1.7;color:#E6ECF6;text-shadow:0 1px 12px rgba(4,10,23,.9)}
+#ct{position:absolute;z-index:3;left:var(--x);right:var(--x);bottom:calc(20px + env(safe-area-inset-bottom));pointer-events:none}#ct a{pointer-events:auto}
+#nm{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px}#nm b{font:500 min(29vw,19svh)/.8 yynum,var(--se);color:#FBF1DA;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 46px rgba(244,193,82,.32)}#nm div{padding-bottom:1px;font-size:16px;line-height:1.6;color:#DCE4F0;text-shadow:0 1px 10px #040A17}#nm strong{display:block;font:500 21px/1.4 var(--se);color:#FBF1DA}
+.lb{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .7s}.lb.on{opacity:1;transition:opacity .35s}.lb:before{content:"";position:absolute;left:-.5px;bottom:12px;width:1px;height:38px;background:linear-gradient(0deg,rgba(255,226,160,.95),rgba(255,226,160,.12));transform-origin:0 100%;transform:scaleY(0);transition:transform .5s var(--e)}.lb.on:before{transform:none}
+.lb span{position:absolute;bottom:52px;left:0;transform:translateX(var(--tx,-50%));white-space:nowrap;font:600 18px/1.3 var(--se);color:#FFF4DA;text-shadow:0 0 14px #040A17,0 0 5px #040A17,0 1px 3px #040A17}
+.dt{position:absolute;z-index:1;left:0;top:0;width:0;height:0;pointer-events:none}.dt i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.72;box-shadow:0 0 8px 1px rgba(190,215,255,.75);transition:opacity .5s}.dt:after{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(214,228,255,.75);opacity:0;animation:rg 3.2s var(--e) infinite;animation-delay:var(--dl)}@keyframes rg{0%{transform:scale(.3);opacity:.9}60%,100%{transform:scale(1.25);opacity:0}}.dt.lit i,.dt.lit:after{opacity:0;animation:none}
+/* 手機 */
+#ph{position:absolute;z-index:4;left:50%;top:0;pointer-events:none;opacity:0;border-radius:52px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 90px rgba(2,6,16,.8),0 0 110px rgba(120,160,230,.2)}#ph:before{content:"";position:absolute;inset:-6px;border-radius:inherit;padding:6px;background:linear-gradient(150deg,#6a7690,#1a2132 22%,#0b1020 60%,#4b566f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#map{position:absolute;z-index:3;left:50%;top:0;overflow:hidden;opacity:0;pointer-events:none;background:#050B18}#map img{width:100%;height:100%;display:block}#map u{position:absolute;text-decoration:none;font-family:var(--sa);font-weight:500;color:#C8D3E2;white-space:nowrap;line-height:1}
+#fl{position:absolute;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+#nx{position:absolute;z-index:3;left:var(--x);right:var(--x);top:calc(72px + env(safe-area-inset-top));opacity:0;pointer-events:none}#nx h2{font:500 clamp(30px,8.4vw,40px)/1.34 var(--se);text-shadow:0 2px 24px rgba(4,10,23,.8)}#nx p{margin-top:8px;font-size:17px;color:#E1E8F3;text-shadow:0 1px 12px rgba(4,10,23,.9)}
+#iv{position:absolute;inset:0;z-index:8;background:#040A17;pointer-events:none;animation:iv 1.8s .1s var(--e) forwards}@keyframes iv{to{opacity:0;visibility:hidden}}h1 span,#tx p,#ct{animation:up 1.3s var(--e) both}h1 span{animation-delay:.5s}h1 span+span{animation-delay:.72s}#tx p{animation-delay:1s}#ct{animation-delay:1.2s}@keyframes up{from{opacity:0;transform:translateY(26px)}}
+#pz{position:fixed;z-index:8;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;opacity:.8}#pz i{width:10px;height:13px;border:solid #E6EDF8;border-width:0 3px;filter:drop-shadow(0 0 5px #040A17)}#pz[aria-pressed=true] i{border-width:7px 0 7px 11px;border-color:transparent transparent transparent #E6EDF8;width:0;height:0}
+@media(max-height:640px){#nm b{font-size:18vw}#tx{top:calc(58px + env(safe-area-inset-top))}h1{font-size:34px}}
+@media(min-width:760px) and (min-aspect-ratio:4/5){h1{font-size:clamp(54px,5.7vw,104px)}#tx{top:13svh}#tx p{font-size:21px;margin-top:16px}#ct{bottom:7svh;display:flex;align-items:flex-end;justify-content:space-between}#nm{margin:0;gap:20px}#nm b{font-size:min(15vw,28svh)}#nm div{font-size:18px}#nm strong{font-size:28px}.lb span{font-size:23px}#nx{top:36svh;right:auto;width:42vw}#nx h2{font-size:clamp(44px,4.3vw,72px)}#nx p{font-size:20px}#sh{background:radial-gradient(70% 60% at 0 30%,rgba(4,9,22,.42),transparent),linear-gradient(180deg,rgba(4,9,22,.12),transparent 20%,transparent 60%,rgba(4,9,22,.6))}}
+@media(prefers-reduced-motion:reduce){#iv,h1 span,#tx p,#ct,.dt:after{animation:none}#iv{display:none}}
+</style></head><body>
+<header><b>月岳</b><a class="mb s" href="https://oswaldweiii-cmd.github.io/yueyue/"><i class="b"></i><i class="r"></i><i class="k"></i><span>免費開始</span></a></header><button id="pz" type="button" aria-label="暫停動畫" aria-pressed="false"><i></i></button>
+<main><section id="hero"><div id="sk"><div id="bk" aria-hidden="true"></div><div id="cam"><div id="po"></div><canvas id="gl" aria-hidden="true"></canvas><div id="sh"></div><div id="pk" aria-hidden="true"></div></div>
+<div id="tx"><h1><span>爬過的百岳，</span><span>一座一座亮起來</span></h1><p>月岳，記錄台灣一百座名山的 App</p></div>
+<div id="ct"><div id="nm"><b id="n">0</b><div aria-live="polite"><strong>／100 座</strong><span id="hi">手指滑過光點，把山點亮</span></div></div><a class="mb " href="https://oswaldweiii-cmd.github.io/yueyue/"><i class="b"></i><i class="r"></i><i class="k"></i><span>免費開始記錄</span></a></div>
+<div id="map" aria-hidden="true"><img alt="" src="a/h-map.webp"><u id="mc">0 / 100</u></div><canvas id="fl" aria-hidden="true"></canvas><div id="ph" role="img" aria-label="月岳 App 的百岳地圖，剛點亮的山出現在地圖上"></div>
+<div id="nx"><h2>你點亮的山，<br>都在這張地圖上</h2><p>真的爬過的，打個勾就留在這裡。</p></div><div id="iv"></div></div></section></main>
+<script>
+const PK=[["中央尖山",3697.7,-8499,-7819,280.8,293.6],["奇萊北峰",3605.6,-16794,13537,272.2,325.2],["奇萊主山",3560.4,-17926,17100,271.2,330.5],["無明山",3449.2,-11702,-1710,276.8,302.6],["北合歡山",3421.8,-22199,6522,259,316.2],["合歡山東峰",3419.3,-22219,11617,260.7,323.5],["合歡山",3416.6,-23234,10849,258.4,322.6],["畢祿山",3369.9,-15510,2939,270.9,309.9],["太魯閣大山",3282.3,-8029,17911,291.3,329.7],["鈴鳴山",3271.2,-15053,-490,270.6,305],["屏風山",3247.5,-15935,10101,272.7,320.1],["石門山",3235.9,-21884,9737,260.7,320.7],["閂山",3167.5,-19296,-2126,261.7,303.5],["甘薯峰",3157.1,-11196,-5567,276.4,297.2],["西合歡山",3144.1,-25934,6945,251.7,317.6],["磐石山",3104.9,-11338,15054,283.6,326.2],["帕托魯山",3102.1,-3411,15632,299.6,325.5],["立霧主山",3070.6,-5519,12818,294.3,321.9],["羊頭山",3032.8,-12208,3485,277.6,310]],IV={"p":[[],[0.0,20.3,36.5,40.0],[1.0,16.1],[25.3,28.5],[17.4,37.3],[0.0,5.5,9.7,19.5,38.2,40.0],[0.0,3.4,11.8,19.8,38.1,40.0],[19.8,34.3],[0.0,20.2,35.7,40.0],[24.5,29.5],[0.0,2.7,11.9,27.2,29.3,40.0],[0.0,1.6,13.4,22.1,35.5,40.0],[],[],[17.8,23.7,34.6,35.2],[0.0,15.8,16.3,16.6,16.7,21.5,34.6,40.0],[0.0,27.1,28.1,40.0],[0.0,40.0],[18.5,35.6]],"d":[[9.5,11.5],[0.0,5.6,19.5,40.0],[0.0,1.2,24.1,40.0],[3.2,18.0],[0.0,22.7,39.1,40.0],[0.0,4.3,21.7,40.0],[0.0,4.6,21.6,22.9,26.1,40.0],[0.3,21.1],[0.0,5.9,18.1,40.0],[3.5,17.8],[0.0,40.0],[0.0,7.2,18.7,28.4,33.6,40.0],[8.6,12.8],[7.4,13.8],[0.3,8.5],[0.0,7.4,16.9,40.0],[0.0,40.0],[0.0,40.0],[0.0,22.8,38.6,40.0]]},MC=[193.453125, 36, 45.5625, 14];
+const SRC=k=>'a/h-'+k+'.mp4',PO=k=>'a/h-'+k+'0.webp',PV=k=>'a/h-'+k+'1.webp';
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),es=x=>x*x*(3-2*x),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D5=40,OF={p:2,d:18},FM={p:[864,1536,38,-6.4,0],d:[1600,900,52,-4.5,-4]},K=()=>innerWidth/innerHeight<.8?'p':'d',rad=Math.PI/180;
+/* 和算圖同一支鏡頭：每一刻都算得出每座山在畫面哪裡 */
+function camera(t,k){const f=FM[k],w=2*Math.PI*(t%D5)/D5,c=Math.cos(w),s=Math.sin(w),O=[-30200+1900*c+500*Math.cos(2*w),7900+4500*s,5020+240*Math.sin(w+.9)+90*Math.sin(2*w)],y=(100.5+f[4]+6.5*Math.sin(w+.35))*rad,p=(f[3]+.7*Math.sin(w+2.1))*rad,r=1.3*Math.cos(w+.35)*rad,F=[Math.sin(y)*Math.cos(p),-Math.cos(y)*Math.cos(p),Math.sin(p)],R=[Math.cos(y),Math.sin(y),0];let U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]];if(U[2]<0)U=U.map(v=>-v);const a=Math.cos(r),b=Math.sin(r);return[O,F,R.map((v,i)=>v*a-U[i]*b),U.map((v,i)=>v*a+R[i]*b),.5/Math.tan(f[2]*rad/2),f[0]/f[1]]}
+function proj(C,x,y,h){const d=[x-C[0][0],y-C[0][1],h-C[0][2]],D=Math.hypot(...d);d[2]-=(d[0]**2+d[1]**2)/1.49e7;const z=d[0]*C[1][0]+d[1]*C[1][1]+d[2]*C[1][2];if(z<=0)return null;return[(d[0]*C[2][0]+d[1]*C[2][1])/z*C[4]+.5,.5-(d[0]*C[3][0]+d[1]*C[3][1]+d[2]*C[3][2])/z*C[4]*C[5],D]}
+const seen=(k,i,t)=>{const a=IV[k][i];for(let j=0;j<a.length;j+=2)if(t>=a[j]&&t<a[j+1])return true;return false};
+/* ---- 合成 ---- */
+const N=16,cv=$('#gl'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let U={},good=!!gl,why='',ready=false;
+const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D V;uniform vec4 fit;uniform vec2 px;uniform float T,asp,fade;uniform vec4 P[${N}];uniform vec4 Q[${N}];uniform vec4 M[4];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 g(vec3 c){return pow(c,vec3(2.2));}
+void main(){vec2 u=v*fit.xy+fit.zw;vec2 q=clamp(u,vec2(.0015),vec2(.9985));
+ vec3 a=g(texture2D(V,vec2(q.x*.5,q.y)).rgb);a*=1.+.12*smoothstep(.30,.62,dot(a,vec3(.3,.5,.2)));
+ float yy=clamp(q.y*.5,.0,.4990-px.y),L=texture2D(V,vec2(.5+q.x*.5,yy)).g,K=texture2D(V,vec2(.5+q.x*.5,.5+max(q.y*.5,px.y))).g;
+ L=pow(max(L-.012,0.),2.2)*.8;K=pow(max(K-.012,0.),2.2)*.12;
+{float k=smoothstep(.12,.36,q.y)*(1.-smoothstep(.40,.47,q.y))*(1.-smoothstep(.35,.6,a.g));a=mix(a,mix(vec3(dot(a,vec3(.3,.5,.2))),a,.86)*.74,k);}
+ /* 每座山各管自己腳下的光 */
+ float S=1e-6,W=0.;vec3 add=vec3(0.);
+ for(int i=0;i<${N};i++){vec4 p=P[i];if(p.z<=0.)continue;vec2 d=(u-p.xy)*vec2(asp,1.);vec2 e=d;e.y*=e.y>0.?.62:1.7;float r=length(e)/p.z,o=exp(-r*r*.9)+1e-7;S+=o;float R=Q[i].z,m=R<=0.?0.:1.-smoothstep(R*.55,R,r);W+=o*Q[i].x*m;
+  float s=length(d),l=Q[i].w;add+=vec3(1.,.70,.36)*l*(exp(-s*s*90000.*p.w)*3.4+exp(-s*s*9000.*p.w)*.24+exp(-s*20.)*.055)+vec3(1.,.72,.40)*Q[i].y*(exp(-s*s*900.)*.55+exp(-s*9.)*.16+exp(-abs(d.y)*420.)*exp(-abs(d.x)*7.)*.30);}
+ W/=S;
+ /* 手指底下的月光，後面拖一點餘暉 */
+ float m=0.;for(int i=0;i<4;i++){vec2 d=(u-M[i].xy)*vec2(asp,1.);d.y*=1.25;m=max(m,M[i].z*exp(-dot(d,d)*70.));}
+ vec3 c=a*(1.+m*.7)+L*W*vec3(2.5,1.24,.40)+K*m*vec3(2.0,3.5,6.2)*1.75+add+vec3(.10,.15,.26)*m*.05;
+ float mx=max(c.r,max(c.g,c.b));if(mx>1.)c=mix(c/mx,vec3(1.,.97,.88),clamp((mx-1.)*.5,0.,.85));c=pow(max(c,0.),vec3(1./2.2));
+ c+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.022;gl_FragColor=vec4(c*fade,1.);}`;
+let tex;const mkT=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t};
+const init=()=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o},p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);for(const n of['V','fit','px','T','asp','fade','P','Q','M'])U[n]=gl.getUniformLocation(p,n);tex=mkT()};
+if(gl)try{init()}catch(e){good=false;why=String(e);console.error(e)}
+const up=s=>{if(!good)return;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);const h=s.videoHeight||s.naturalHeight;gl.uniform2f(U.px,1/h,1.5/h);ready=true};
+/* ---- 影片：兩支接力，尾端一秒和開頭完全相同，換手看不出來 ---- */
+let k='',ft=0,A=null,Bv=null,still=null,off=false,vfc='requestVideoFrameCallback'in HTMLVideoElement.prototype;
+const mk=()=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.crossOrigin='anonymous';return v};
+const pull=(v,m)=>{if(v!==A||v.readyState<2)return;try{up(v)}catch(e){why=String(e);return}ft=(m==null?v.currentTime:m)%D5};
+const arm=v=>{const f=(n,m)=>{if(v.dead)return;pull(v,m.mediaTime);v.requestVideoFrameCallback(f)};vfc&&v.requestVideoFrameCallback(f)};
+const go=()=>{if(A&&!off&&A.paused&&!document.hidden&&vis0)A.play().catch(()=>{})};let vis0=true;
+function load(){const q=K();if(q===k)return;k=q;ready=false;for(const v of[A,Bv])if(v){v.dead=1;v.pause();v.removeAttribute('src');v.load()}A=Bv=null;build();$('#po').style.backgroundImage=$('#bk').style.backgroundImage='url('+PV(k)+')';const me=k,im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(me!==k)return;if(!A||A.readyState<2){try{up(im)}catch(e){why=String(e)}ft=0}if(!RM&&!A){A=mk();Bv=mk();for(const v of[A,Bv]){v.src=SRC(k);arm(v)}Bv.preload='none';go()}};im.src=PO(k)}
+for(const e of['touchend','click'])addEventListener(e,go,{passive:true});document.addEventListener('visibilitychange',go);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;good=false});cv.addEventListener('webglcontextrestored',()=>{try{init();good=true}catch(e){why=String(e)}});
+/* ---- 山 ---- */
+let S=[],lit=new Set(),W=1,H=1,fit=[1,1,0,0],qs=1;
+function build(){const o=$('#pk');o.innerHTML='';S=PK.map((p,i)=>{const d=document.createElement('div'),l=document.createElement('div');d.className='dt';d.innerHTML='<i></i>';d.style.setProperty('--dl',(i*.7%3.2).toFixed(1)+'s');l.className='lb';l.innerHTML='<span>'+p[0]+'</span>';d.hidden=l.hidden=true;o.append(d,l);if(lit.has(i))d.classList.add('lit');return{i,d,l,on:lit.has(i),b:lit.has(i)?1:0,f:0,g:lit.has(i)?4:0,x:0,y:0,X:0,Y:0,v:false,sv:0,until:0,lz:0}})}
+const nE=$('#n'),hi=$('#hi');function light(s,mine){if(s.on)return;s.on=true;lit.add(s.i);const nw=performance.now(),o=S.filter(x=>x.on&&x!==s&&x.until>nw);for(const x of o)x.until=Math.min(x.until,nw+(Math.hypot(x.X-s.X,x.Y-s.Y)<130||o.length>1?0:900));s.f=1;s.until=performance.now()+3200;s.d.classList.add('lit');nE.textContent=lit.size;$('#mc').textContent=lit.size+' / 100';if(mine){hi.textContent=PK[s.i][0]+'，亮了';navigator.vibrate&&navigator.vibrate(9)}}
+/* ---- 手指／游標；沒人碰時月光自己找下一座 ---- */
+const mo={x:.5,y:.5,tx:.5,ty:.5,s:0,ts:0,last:-1e9,user:false,tr:[]};let gs=null,gt=0;
+const pt=(e)=>{const r=$('#cam').getBoundingClientRect();if(sp>.02)return;mo.tx=(e.clientX-r.left)/W;mo.ty=(e.clientY-r.top)/H;mo.ts=1;mo.last=performance.now();if(!mo.user){mo.user=true;if(mo.s<.05){mo.x=mo.tx;mo.y=mo.ty}}hit(e.clientX-r.left,e.clientY-r.top,e.pointerType==='mouse'?40:46,true)};
+function hit(x,y,R,mine){let b=null,bd=R;for(const s of S)if(s.v&&!s.on){const d=Math.hypot(s.X-x,(s.Y-y)*.8);if(d<bd){bd=d;b=s}}if(b)light(b,mine)}
+const cam=$('#cam');cam.addEventListener('pointermove',pt,{passive:true});cam.addEventListener('pointerdown',pt,{passive:true});cam.addEventListener('touchmove',e=>{const t=e.touches[0];pt({clientX:t.clientX,clientY:t.clientY,pointerType:'touch'})},{passive:true});
+/* ---- 版面 ---- */
+const fc=$('#fl'),fx=fc.getContext('2d');let PH={},sp=0,heroL=1,dpr=1;
+function size(){load();W=$('#sk').clientWidth;H=$('#sk').clientHeight;dpr=Math.min(devicePixelRatio||1,W<700?2:1.5);const r=Math.max(.8,dpr*qs),w=Math.round(W*r),h=Math.round(H*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl&&gl.viewport(0,0,w,h)}fc.width=W*dpr;fc.height=H*dpr;const ia=FM[k][0]/FM[k][1],wa=W/H,z=k==='p'?.955:.985,a=(wa>ia?1:wa/ia)*z,b=(wa>ia?ia/wa:1)*z;fit=[a,b,(1-a)/2,(1-b)*(k==='p'?.04:.42)];heroL=$('#hero').offsetHeight-H;
+ const desk=W>=760&&wa>=.8,tp=desk?84:Math.max(210,$('#nx').offsetTop+$('#nx').offsetHeight+22),ph=desk?H-150:Math.min(H-tp+90,(W*.8)*844/390),pw=ph*390/844;PH={x:desk?W*.7-pw/2:(W-pw)/2,y:tp,w:pw,h:ph};for(const e of[$('#ph'),$('#map')]){e.style.width=pw+'px';e.style.height=ph+'px';e.style.left=PH.x+'px';e.style.top=PH.y+'px';e.style.borderRadius=50*pw/390+'px'}const m=$('#mc'),q=pw/390;m.style.left=MC[0]*q+'px';m.style.top=MC[1]*q+'px';m.style.fontSize=14*q+'px';$('#mc').textContent=lit.size+' / 100'}
+size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);
+$('#pz').onclick=()=>{off=!off;$('#pz').setAttribute('aria-pressed',off);document.body.classList.toggle('off',off);if(off){A&&A.pause();Bv&&Bv.pause()}else go()};
+document.querySelectorAll('a.mb').forEach(a=>a.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey)a.classList.add('ld')}));addEventListener('pageshow',()=>document.querySelectorAll('.ld').forEach(a=>a.classList.remove('ld')));
+const Pa=new Float32Array(N*4),Qa=new Float32Array(N*4),Ma=new Float32Array(16);let p0=0,clk=0,acc=0,an=0,hdr=$('header .mb'),t0=performance.now();
+function paint(now){requestAnimationFrame(paint);const dt=Math.min(.05,(now-p0)/1000||.016);p0=now;if(document.hidden)return;if(!off)clk+=dt;sp=cl(scrollY/heroL);
+ const nv=scrollY<heroL+H;if(nv!==vis0){vis0=nv;if(nv)go();else{A&&A.pause()}}hdr.classList.toggle('on',sp>.45);if(!nv)return;
+ if(A&&!vfc)pull(A);
+ if(A&&Bv&&!off){const t=A.currentTime;if(t>D5-4&&Bv.preload==='none'){Bv.preload='auto';Bv.load()}if(t>=D5&&!Bv.go){Bv.go=1;Bv.currentTime=cl(t-D5+.02,0,.9);Bv.play().catch(()=>{})}if(Bv.go&&Bv.readyState>2&&!Bv.seeking&&(Bv.currentTime>.05&&t>D5+.25||A.ended)){const o=A;A=Bv;Bv=o;A.go=0;o.pause();o.currentTime=0;o.go=0}else if(A.ended&&!Bv.go){A.currentTime=0;A.play().catch(()=>{})}}
+ const C=camera(ft+OF[k],k),tt=ft,ox=RM?0:(mo.x-.5)*.008,oy=RM?0:(mo.y-.5)*.006,fz=fit[2]+ox,fw=fit[3]+oy;
+ const L=[];for(const s of S){const p=PK[s.i],q=proj(C,p[2],p[3],p[1]+22);if(!q||q[2]>42000){s.v=false;if(!s.d.hidden)s.d.hidden=true;if(!s.l.hidden)s.l.hidden=true;continue}s.x=q[0];s.y=q[1];s.X=(q[0]-fz)/fit[0]*W;s.Y=(q[1]-fw)/fit[1]*H;const v=seen(k,s.i,tt);s.v=v&&s.X>6&&s.X<W-6&&s.Y>H*.12&&s.Y<H*.8;s.sv+=((v?1:0)-s.sv)*(1-Math.exp(-dt*7));
+  if(s.d.hidden===s.v)s.d.hidden=!s.v;const sl=s.v&&s.on&&now<s.until&&sp<.1;s.l.classList.toggle('on',sl);if(s.v||!s.l.hidden){const h=!s.v;if(s.l.hidden!==h)s.l.hidden=h;const T='translate3d('+s.X.toFixed(1)+'px,'+s.Y.toFixed(1)+'px,0)';s.d.style.transform=T;s.l.style.transform=T;const tx=s.X<70?'-14px':s.X>W-70?'calc(-100% + 14px)':'-50%';if(tx!==s.tx){s.tx=tx;s.l.style.setProperty('--tx',tx)}}
+  s.b+=((s.on?1:0)-s.b)*(1-Math.exp(-dt*2.6));s.g+=((s.on?4.2:0)-s.g)*(1-Math.exp(-dt*1.5));s.f*=Math.exp(-dt*2.1);if(s.x>-.35&&s.x<1.35&&s.y<1.5)L.push([q[2],s,q])}
+ L.sort((a,b)=>a[0]-b[0]);Pa.fill(0);Qa.fill(0);L.slice(0,N).forEach(([D,s],i)=>{Pa.set([s.x,s.y,1900/D*C[4]*C[5],cl(D/9000,.55,3.2)],i*4);Qa.set([s.b*(1+s.f*1.1),s.f*s.sv,s.g,s.b*s.sv*cl(15000/D+.15,.3,1.1)],i*4)});
+ /* 月光自動示範 */
+ const idle=now-mo.last>(mo.user?5000:0);if(idle&&!off&&sp<.02&&now-t0>1500){if(mo.user&&now-mo.last>5000)mo.user=false;if(!gs||gs.on||!gs.v){if(now>gt){const c=S.filter(s=>s.v&&!s.on&&s.X>W*.08&&s.X<W*.92);gs=c.sort((a,b)=>Math.hypot(a.X-mo.x*W,a.Y-mo.y*H)-Math.hypot(b.X-mo.x*W,b.Y-mo.y*H))[0]||null;if(mo.s<.05&&gs){mo.x=mo.tx=cl(gs.X/W-.3,.05,.9);mo.y=mo.ty=gs.Y/H+.12}}else mo.ts=Math.max(0,mo.ts-dt*.5)}if(gs&&!gs.on&&now>gt){mo.ts=.85;const e=1-Math.exp(-dt*1.7);mo.tx+=(gs.X/W-mo.tx)*e;mo.ty+=(gs.Y/H-mo.ty)*e;if(Math.hypot(gs.X-mo.x*W,gs.Y-mo.y*H)<16){light(gs,false);gt=now+2300}}}else if(sp>.02)mo.ts=0;
+ const e1=1-Math.exp(-dt*(mo.user?16:9));mo.x+=(mo.tx-mo.x)*e1;mo.y+=(mo.ty-mo.y)*e1;mo.s+=(mo.ts-mo.s)*(1-Math.exp(-dt*5));mo.tr.unshift([mo.x,mo.y]);if(mo.tr.length>24)mo.tr.pop();for(let i=0;i<4;i++){const q=mo.tr[Math.min(mo.tr.length-1,i*6)];Ma.set([q[0]*fit[0]+fz,q[1]*fit[1]+fw,mo.s*[1,.62,.36,.18][i],0],i*4)}
+ if(good&&ready&&sp<.93){gl.uniform4f(U.fit,fit[0],fit[1],fz,fw);gl.uniform1f(U.T,clk);gl.uniform1f(U.asp,C[5]);gl.uniform1f(U.fade,1);gl.uniform4fv(U.P,Pa);gl.uniform4fv(U.Q,Qa);gl.uniform4fv(U.M,Ma);gl.drawArrays(gl.TRIANGLES,0,3);if(cv.style.visibility!=='visible')cv.style.visibility='visible';if(!RM&&dt<.2){acc+=dt;if(++an>=60){if(acc/an>.0215&&qs>.55){qs*=.82;size()}acc=an=0}}}else if(!ready||!good)cv.style.visibility='hidden';
+ move(now)}
+/* ---- 往上滑：整片山縮進手機，剛點亮的山飛到地圖上 ---- */
+let ls=-1;function move(){if(sp===ls&&sp===0)return;ls=sp;const a=es(cl(sp/.5)),b=es(cl((sp-.52)/.16)),f=cl((sp-.46)/.36),s0=PH.h/H,s=1+(s0-1)*a,cw=PH.w/s0,ix=((W-cw)/2+1)*a,cx=W/2+(PH.x+PH.w/2-W/2)*a;
+ cam.style.transform=sp?'translate3d('+(cx-W/2).toFixed(2)+'px,'+(PH.y*a).toFixed(2)+'px,0) scale('+s.toFixed(4)+')':'';cam.style.clipPath=sp?'inset(0 '+ix.toFixed(1)+'px round '+(50*PH.w/390/s0*a).toFixed(1)+'px)':'';cam.style.opacity=b>=1?0:1;
+ const o=1-cl(sp/.16);for(const e of[$('#tx'),$('#ct')]){e.style.opacity=o;e.style.transform='translate3d(0,'+(-sp*220).toFixed(1)+'px,0)';e.style.visibility=o?'':'hidden'}$('#sh').style.opacity=1-a;$('#ph').style.opacity=cl((sp-.485)/.05);$('#map').style.opacity=b;$('#nx').style.opacity=es(cl((sp-.5)/.16));$('#nx').style.transform='translate3d(0,'+(1-es(cl((sp-.46)/.24)))*30+'px,0)';$('#pk').style.opacity=1-cl(sp/.12);
+ fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,W,H);if(f<=0||!lit.size)return;const q=PH.w/390,l=[...lit];fx.globalCompositeOperation='lighter';l.forEach((i,n)=>{const p=PK[i],s1=S[i],g=es(cl(f*1.5-.5*n/l.length)),X0=cx+(cl(s1.X||W/2,W*.1,W*.9)-W/2)*s,Y0=PH.y*a+cl(s1.Y||H*.5,H*.35,H*.7)*s,X1=PH.x+p[4]*q,Y1=PH.y+p[5]*q,x=X0+(X1-X0)*g,y=Y0+(Y1-Y0)*g-Math.sin(g*Math.PI)*46,al=cl(f*6),r=(9-4.6*g+Math.sin(clk*2+n)*.4*g+7*Math.exp(-((g-.97)**2)*260)*(g<1?1:0))*Math.max(q,.8);const G=fx.createRadialGradient(x,y,0,x,y,r*1.9);G.addColorStop(0,'rgba(255,240,200,'+al+')');G.addColorStop(.16,'rgba(255,205,110,'+.85*al+')');G.addColorStop(.4,'rgba(244,170,70,'+.26*al+')');G.addColorStop(1,'rgba(244,160,60,0)');fx.fillStyle=G;fx.beginPath();fx.arc(x,y,r*1.9,0,7);fx.fill()})}
+if(matchMedia('(hover:hover)').matches)hi.textContent='滑過光點，把山點亮';
+requestAnimationFrame(paint);
+</script></body></html>
