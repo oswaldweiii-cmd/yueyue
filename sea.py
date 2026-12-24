@@ -31,7 +31,7 @@ def build():
                 np.array([1],'int32').tofile(f);np.ascontiguousarray(r).astype('uint8').tofile(f)
             else:np.array([0],'int32').tofile(f)
 PK=json.load(open('data2/peaks.json'))
-FM=dict(d=dict(w=1600,h=900,fov=56,pit=-5.2,inw=27),p=dict(w=720,h=1280,fov=38,pit=-7.5,inw=27))
+FM=dict(d=dict(w=1600,h=900,fov=56,me=7.4,pit=-4.6,inw=27),p=dict(w=720,h=1280,fov=38,pit=-7.5,inw=27))
 CXY=(-10500,1500);AX=(10500,15000)
 _u=np.linspace(0,2*math.pi,20001);_p=np.stack([AX[0]*np.cos(_u),AX[1]*np.sin(_u)],1);_s=np.concatenate([[0],np.cumsum(np.hypot(*np.diff(_p,axis=0).T))]);PER=_s[-1]
 def cam(t,f):
@@ -97,12 +97,12 @@ def heaven(c,D,t,f,sun):
     a,e=math.radians(sun[0]),math.radians(sun[1]);d=np.array([math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)]);z=d@F
     if z>.1:
         x,y=(d@R/z*fl+.5)*w,h/2-(d@U)/z*fl*w;r=math.radians(MOONR)*fl*w
-        yy,xx=np.mgrid[0:h,0:w].astype('float32');q=np.sqrt((xx-x)**2+(yy-y)**2);c+=(np.exp(-q/(r*2.2))*.060+np.exp(-q/(r*9))*.016)[...,None]*np.array([.62,.78,1.],'float32')*(.35+.65*sky[...,None])
+        yy,xx=np.mgrid[0:h,0:w].astype('float32');q=np.sqrt((xx-x)**2+(yy-y)**2);c+=(np.exp(-q/(r*2.0))*.095+np.exp(-q/(r*9))*.018)[...,None]*np.array([.62,.78,1.],'float32')*(.35+.65*sky[...,None])
         if -r<x<w+r and -r<y<h+r:
-            u=(((xx-x)/r+1)*128).astype('float32');v_=(((yy-y)/r+1)*128).astype('float32');c+=(cv2.remap(_M,u,v_,cv2.INTER_LINEAR,borderValue=0)*sky)[...,None]*np.array([.98,.97,.92],'float32')*.62
+            u=(((xx-x)/r+1)*128).astype('float32');v_=(((yy-y)/r+1)*128).astype('float32');c+=(cv2.remap(_M,u,v_,cv2.INTER_LINEAR,borderValue=0)*sky)[...,None]*np.array([.98,.97,.92],'float32')*.95
     return c
 def frame(t,f,LG,scale=1.,sm=SM,ex=1.62,tag='0',sun=None):
-    sun=sun or MOON;w,h=int(f['w']*scale)//2*2,int(f['h']*scale)//2*2;P=[0.]*80;P[0]=1;P[2]=230000;P[3],P[4]=sun;P[8]=.7*0+.7;P[10]=1.55e-5;P[11]=2900;P[12]=.24;P[20]=4;P[21]=5;P[22]=11;P[24]=sun[0];P[25]=.34;P[26]=int(round(t*FPS))%997;P[27]=sm
+    sun=sun or (MOON[0],f.get('me',MOON[1]));w,h=int(f['w']*scale)//2*2,int(f['h']*scale)//2*2;P=[0.]*80;P[0]=1;P[2]=230000;P[3],P[4]=sun;P[8]=.7*0+.7;P[10]=1.55e-5;P[11]=2900;P[12]=.24;P[20]=4;P[21]=5;P[22]=11;P[24]=sun[0];P[25]=.34;P[26]=int(round(t*FPS))%997;P[27]=sm
     P[30:40]=[CTOP,430,.0045,.00006,5.05,620,320,COV,0,190000];P[40]=9000;P[42]=.055;P[43],P[44],P[45]=1.5,.5,.62;P[46]=6.5;P[47]=1.1;P[48]=60;P[49]=.006;P[68]=1.5;P[28]=0;P[69]=.0075;P[7]=.62
     for i,n in enumerate(('sc','amb','zen','hor','glo','haz')):P[50+3*i:53+3*i]=PAL[n]
     P[75]=.5/math.tan(math.radians(f['fov'])/2);P[76]=P[77]=.5
