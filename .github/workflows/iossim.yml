@@ -6,14 +6,15 @@ on:
 permissions: {contents: write}
 jobs:
   sim:
-    runs-on: macos-14
+    strategy: {fail-fast: false, matrix: {os: [macos-15-intel, macos-26, macos-15]}}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p sim; (python3 -m http.server 8080 >/dev/null 2>&1 &)
           xcrun simctl list devices available | grep iPhone | tee sim/devs.txt
-          U=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          U=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
           i=0; for h in "" "y0.55d" "y1.5" "y1.97d" "y3"; do
             xcrun simctl openurl $U "http://localhost:8080/intro3/h2.html?$i#$h"; sleep $([ $i = 0 ] && echo 40 || echo 22)
