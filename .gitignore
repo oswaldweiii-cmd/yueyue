@@ -1,8 +1,15 @@
 *.dem
 e.in
 e.out
+e2.in
+e2.out
 r3
+r4
 ero
 __pycache__
 proj2.json
 film/
+film2/
+t1.py
+t2.py
+t3.py
