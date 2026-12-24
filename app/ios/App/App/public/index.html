@@ -1808,14 +1808,14 @@ body>.help.yrv{display:block;padding:0;overflow-y:auto;overscroll-behavior:conta
 .yrs{position:relative;width:100%;box-sizing:border-box;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 24px 0}
 .yrt{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;min-height:44px}.yrys{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:-8px}.yrys button,.yrys span{flex:none;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;font:500 16px/44px var(--display);color:#B4C1D6;cursor:pointer}.yrys button[aria-pressed=true]{color:#F7D48C;font-weight:700}
 .yrx{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:#F7F1E4;background:rgba(150,176,220,.16);cursor:pointer}
-.yrh{position:relative;height:min(132vw,640px,74svh);min-height:430px}.yrm{position:absolute;right:-20px;top:-20px;height:calc(100% + 6px);width:auto;overflow:visible}.yrm .q{fill:rgba(214,226,246,.34)}.yrm .o{fill:rgba(232,196,124,.7)}.yrm .n{fill:#FFF3D2}
+.yrh{position:relative;height:min(132vw,640px,74svh);min-height:430px}.yrnt{margin:8px 0 0;font:400 14px/1.6 var(--body);color:#B9C5D9}.yrm{position:absolute;right:-14px;top:12px;height:calc(100% - 26px);width:auto;overflow:visible}.yrm .q{fill:rgba(214,226,246,.34)}.yrm .o{fill:rgba(232,196,124,.7)}.yrm .n{fill:#FFF3D2}
 .yl{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(2.4)}.yl.on{opacity:1;transform:none;transition:opacity .35s,transform .9s cubic-bezier(.2,1,.3,1)}
 .yrn{position:absolute;left:0;bottom:6px;text-shadow:0 0 24px #081226,0 0 10px #081226}.yrn p{margin:0;font:500 17px/1.6 var(--body);color:#F7D48C}.yrn h2{margin:0;display:flex;align-items:baseline;gap:8px;font:700 24px/1 var(--display)}.yrn h2 b{font:900 clamp(108px,34vw,148px)/1.02 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}.yrn .yrb{color:#E3E8F2}
 .yrg{display:flex;justify-content:space-between;gap:14px;margin-top:26px}.yrg>:only-child{margin-right:auto}.yrg small,.yrr small{display:block;font:500 14px/1.5 var(--body);color:#B9C5D9}.yrg b{font:700 clamp(25px,7.6vw,32px)/1.4 var(--display);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.yrg u{margin-left:4px;font:500 14px var(--body);text-decoration:none;color:#B9C5D9}
 .yrr{padding:36px 0 0}.yrr h3{margin:4px 0 0;font:700 24px/1.5 var(--display)}.yrr h3 b{font:900 40px/1.1 var(--display);color:#F7D48C;font-variant-numeric:lining-nums}.yrr p{margin:4px 0 0;font:400 15px/1.7 var(--body);color:#D3DBE8}.yrr.last{padding-bottom:28px}
 .yrmo{display:grid;grid-template-columns:repeat(12,1fr);margin-top:14px}.yrmo span{display:grid;justify-items:center;gap:7px}.yrmo svg{width:min(20px,100%);height:auto}.yrmo i{font:500 12px/1 var(--body);font-style:normal;color:#B9C5D9}
 .yrp{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}.yrp button,.yrp span{min-height:44px;padding:0;border:0;background:none;font:700 17px/44px var(--display);color:#F7F1E4;cursor:pointer}.yrp span{color:#D3DBE8;cursor:default}
-.yrbar{position:sticky;width:100%;box-sizing:border-box;bottom:0;z-index:4;padding:24px 24px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,transparent,rgba(24,24,50,.94) 46%)}.yrbar .pgb{max-width:472px;margin:0 auto}
+.yrbar{position:sticky;width:100%;box-sizing:border-box;bottom:0;z-index:4;padding:24px 24px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,transparent,rgba(24,24,50,.98) 24px)}.yrbar .pgb{max-width:472px;margin:0 auto}
 @media(min-width:900px){body>.help.yrv .yrs{max-width:620px}.yrbar{width:620px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}}
 @media(prefers-reduced-motion:reduce){.yl,.yl.on{transition:none}}
 </style>
@@ -2941,7 +2941,7 @@ function shareUI(q){window.__wake&&window.__wake(); // 分享視窗：登頂卡�
   const w=document.createElement('div');w.className='help shr';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',q.title);
   w.innerHTML='<div class="hcard mcard"><h2>'+esc(q.title)+'</h2><div class="shp"><img alt="'+esc(q.alt)+'"><p class="shw">畫卡片中…</p></div>'+
     '<div class="shf" role="group" aria-label="尺寸"><button type="button" data-f="story" aria-pressed="true">IG 限動</button><button type="button" data-f="post" aria-pressed="false">貼文・LINE</button></div>'+
-    '<label class="shc"><input type="checkbox" id="shNick" checked> 顯示暱稱'+(myNick()?'（'+esc(myNick())+'）':'')+'</label>'+
+    (myNick()?'<label class="shc"><input type="checkbox" id="shNick" checked> 顯示暱稱（'+esc(myNick())+'）</label>':'')+
     (q.photo?'<label class="shc"><input type="checkbox" id="shPh" checked> 用山頂照片當背景</label>':'')+
     '<div class="dpair"><button type="button" class="dghost" id="shSave">存到相簿</button><button type="button" class="dbtn" id="shGo">分享</button></div><button type="button" class="celog" data-ok>關閉</button></div>';
   document.body.appendChild(w);const img=w.querySelector('img'),wait=w.querySelector('.shw');
@@ -2957,7 +2957,7 @@ function shareUI(q){window.__wake&&window.__wake(); // 分享視窗：登頂卡�
     if(navigator.share)try{await navigator.share({text});save();return}catch(e){if(e&&e.name==='AbortError')return}
     save()};
   w.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{o.fmt=b.dataset.f;w.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  w.querySelector('#shNick').onchange=e=>{o.nick=e.target.checked;draw()};{const ph=w.querySelector('#shPh');if(ph)ph.onchange=e=>{o.photo=e.target.checked;draw()}}
+  {const nk=w.querySelector('#shNick');if(nk)nk.onchange=e=>{o.nick=e.target.checked;draw()}}{const ph=w.querySelector('#shPh');if(ph)ph.onchange=e=>{o.photo=e.target.checked;draw()}}
   w.querySelector('#shSave').onclick=save;w.querySelector('#shGo').onclick=go;
   w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-ok]')){seq++;if(url)URL.revokeObjectURL(url);w.remove()}});draw()}
 function shareOpen(rank){const p=byRank[rank],r=p&&REC(p);if(!p||!r)return;
@@ -2973,7 +2973,7 @@ function yearOf(y){const L=climbLog().filter(g=>+g.start.slice(0,4)===y),K=new M
   const sum=f=>L.reduce((s,g)=>s+g[f],0),mon=Array(12).fill(0);
   {const seen=new Set();L.forEach(g=>{for(let d=g.start,c=0;d<=g.end&&c<20;d=dAdd(d,1),c++)if(+d.slice(0,4)===y&&!seen.has(d)){seen.add(d);mon[+d.slice(5,7)-1]++}})}
   const sp=L.map(g=>({g,v:paceOf(g.f.r,g.f.p).shanghe||0})).filter(x=>x.v>0).sort((a,b)=>a.v-b.v);
-  return{y,L,pk,bai,neu:bai.filter(x=>x.neu).length,old,tot:old.length+bai.length,days:mon.reduce((a,b)=>a+b,0),km:sum('km'),gain:sum('gain'),mon,
+  return{y,L,pk,bai,neu:bai.filter(x=>x.neu).length,old,tot:old.length+bai.length,days:mon.reduce((a,b)=>a+b,0),kmN:L.filter(g=>g.km).length,km:sum('km'),gain:sum('gain'),mon,
     top:pk.filter(x=>x.p.h).sort((a,b)=>b.p.h-a.p.h)[0]||null,pace:sp.length?sp[sp.length>>1].v:0,paceN:sp.length,fast:sp[0]||null}}
 const yrFast=v=>Math.round((1-v)*100);
 const yrMoon=(m,max,r)=>'<svg width="'+r*2+'" height="'+r*2+'" viewBox="0 0 '+r*2+' '+r*2+'" aria-hidden="true"><circle cx="'+r+'" cy="'+r+'" r="'+(r-.5)+'" fill="rgba(200,214,240,.13)"/>'+(m?'<path d="'+moonPath(r,r,r-.5,Math.max(.22,m/max))+'" fill="#F7DFA2"/>':'')+'</svg>';
@@ -2986,10 +2986,10 @@ function yearOpen(y0){const Y=yearList();if(!Y.length){say('有日期的登頂�
       '<section class="yrh"><svg class="yrm" viewBox="'+GEO.VB+'" role="img" aria-label="'+y+' 年爬過的 '+n+' 座山在台灣的位置"><defs><clipPath id="yrc"><path d="'+GEO.land+'"/></clipPath><radialGradient id="yrg"><stop offset="0" stop-color="#FFE6A8" stop-opacity=".8"/><stop offset=".35" stop-color="#F7B65A" stop-opacity=".28"/><stop offset="1" stop-color="#F09A4A" stop-opacity="0"/></radialGradient></defs><path d="'+GEO.land+'" fill="#15233A"/><image href="lit.jpg" width="'+GEO.W+'" height="'+GEO.H+'" preserveAspectRatio="none" clip-path="url(#yrc)" opacity=".5"/><path d="'+GEO.land+'" fill="none" stroke="rgba(170,196,236,.34)" stroke-width="1.6"/>'+
         P.filter(p=>!R.bai.some(x=>x.p===p)&&!R.old.includes(p)).map(p=>dot(p,'q')).join('')+R.old.map(p=>dot(p,'o')).join('')+R.pk.map((x,i)=>'<g class="yl" data-i="'+i+'"><circle cx="'+x.p.x.toFixed(1)+'" cy="'+x.p.y.toFixed(1)+'" r="44" fill="url(#yrg)"/>'+dot(x.p,'n')+'</g>').join('')+'</svg>'+
         '<div class="yrn"><p>'+y+' 年，我爬了</p><h2><b data-n="'+n+'">'+n+'</b><span>座山</span></h2><p class="yrb">'+(R.bai.length?'百岳 '+R.bai.length+' 座'+(R.neu?'<br>'+(R.neu===R.bai.length?'都是':'其中 '+R.neu+' 座是')+'第一次登頂':''):'這年走的是小百岳和郊山')+'</p></div></section>'+
-      '<div class="yrg">'+cell('上山',R.days,'天')+(R.km?cell('走了',fmt(R.km),'公里'):'')+(R.gain?cell('爬升',fmt(R.gain),'公尺'):'')+'</div>'+
-      '<section class="yrr"><small>速度</small>'+(R.pace?'<h3>'+(f>0?'比標準時間省 <b>'+f+'%</b>':f<0?'標準時間的 <b>'+R.pace.toFixed(1)+'</b> 倍':'剛好跟標準時間一樣')+'</h3><p>'+(R.paceN>1?R.paceN+' 趟手錶軌跡的中間值':'依這年的 1 趟手錶軌跡')+(R.fast&&R.paceN>1&&yrFast(R.fast.v)>0?'。最快的是'+esc(logTitle(R.fast.g).replace(/^(.*?)・(\d+) 座$/,'$1'))+'，省 '+yrFast(R.fast.v)+'%':'')+'</p>':'<h3>還沒有手錶軌跡</h3><p>上傳 GPX，就看得到你比標準時間快多少。</p>')+'</section>'+
+      '<div class="yrg">'+cell('上山',R.days,'天')+(R.km?cell('走了',fmt(R.km),'公里'):'')+(R.gain?cell('爬升',fmt(R.gain),'公尺'):'')+'</div>'+(R.km&&R.kmN<R.L.length?'<p class="yrnt">公里和爬升只算有軌跡的 '+R.kmN+' 趟，這年一共 '+R.L.length+' 趟。</p>':'')+
+      '<section class="yrr"><small>速度</small>'+(R.pace?'<h3>'+(f>0?'比標準時間省 <b>'+f+'%</b>':f<0?'比標準時間多 <b>'+(-f)+'%</b>':'剛好跟標準時間一樣')+'</h3><p>'+(R.paceN>1?R.paceN+' 趟手錶軌跡的中間值':'依這年的 1 趟手錶軌跡')+(R.fast&&R.paceN>1&&yrFast(R.fast.v)>0?'。最快的是'+esc(logTitle(R.fast.g).replace(/^(.*?)・(\d+) 座$/,'$1'))+'，省 '+yrFast(R.fast.v)+'%':'')+'</p>':'<h3>還沒有手錶軌跡</h3><p>上傳 GPX，就看得到你比標準時間快多少。</p>')+'</section>'+
       (R.top?'<section class="yrr"><small>最高的一座</small><h3>'+esc(R.top.p.name)+'</h3><p>'+fmt(R.top.p.h)+' 公尺'+(R.top.bai?'，百岳第 '+R.top.p.rank+' 高':'')+'・'+mdTxt(R.top.d)+' 登頂</p></section>':'')+
-      '<section class="yrr"><small>'+(mx>1&&bs.length<3?'最常上山的月份':'上山的月份')+'</small><h3>'+(mx>1&&bs.length<3?bs.map(i=>(i+1)+' 月').join('和 ')+'，'+(bs.length>1?'各 ':'')+mx+' 天':'有 '+R.mon.filter(Boolean).length+' 個月上過山')+'</h3><div class="yrmo" role="img" aria-label="'+R.mon.map((v,i)=>(i+1)+' 月 '+v+' 天').join('，')+'">'+R.mon.map((v,i)=>'<span>'+yrMoon(v,mx,10)+'<i>'+(i+1)+'</i></span>').join('')+'</div></section>'+
+      '<section class="yrr"><small>'+(mx>1&&bs.length<3?'最常上山的月份':'上山的月份')+'，月亮越圓天數越多</small><h3>'+(mx>1&&bs.length<3?bs.map(i=>(i+1)+' 月').join('和 ')+'，'+(bs.length>1?'各 ':'')+mx+' 天':'有 '+R.mon.filter(Boolean).length+' 個月上過山')+'</h3><div class="yrmo" role="img" aria-label="'+R.mon.map((v,i)=>(i+1)+' 月 '+v+' 天').join('，')+'">'+R.mon.map((v,i)=>'<span>'+yrMoon(v,mx,10)+'<i>'+(i+1)+'</i></span>').join('')+'</div></section>'+
       '<section class="yrr"><small>到這年為止</small><h3>百岳 <b>'+R.tot+'</b> / 100</h3></section><section class="yrr last"><small>這年的山</small><div class="yrp">'+R.pk.map(x=>x.p.rank!=null?'<button type="button" data-pk="'+x.p.rank+'">'+esc(x.p.name)+'</button>':'<span>'+esc(x.p.name)+'</span>').join('')+'</div></section>'+
       '</div><div class="yrbar"><button type="button" class="pgb" data-share>分享我的 '+y+' 年</button></div>';
     w.scrollTop=0;const G2=[...w.querySelectorAll('.yl')],nb=w.querySelector('[data-n]');
@@ -3007,20 +3007,20 @@ async function yearCard(y,o){o=Object.assign({fmt:'story',nick:true},o||{});cons
   const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0A1630');bg.addColorStop(.55,'#0B1A33');bg.addColorStop(.82,'#231F3E');bg.addColorStop(1,'#4A2C44');c.fillStyle=bg;c.fillRect(0,0,W,H);
   let rnd=y;const Rn=()=>(rnd=(rnd*16807)%2147483647)/2147483647;for(let i=0;i<20;i++)Rn();for(let i=0;i<190;i++){c.globalAlpha=.12+Rn()*.5;c.fillStyle='#dfe6f0';c.beginPath();c.arc(Rn()*W,Rn()*H*.7,Rn()<.08?2:1,0,7);c.fill()}c.globalAlpha=1;
   /* 右邊一整座台灣，這年的山亮著 */
-  const B=GEO.VB.split(' ').map(Number),mh=story?1290:930,k=mh/B[3],ox=W-(story?20:36)-B[2]*k-B[0]*k,oy=(story?190:70)-B[1]*k;let lit=null;try{lit=await loadImg('lit.jpg')}catch(e){}
+  const B=GEO.VB.split(' ').map(Number),mh=story?1090:770,k=mh/B[3],ox=W-(story?20:36)-B[2]*k-B[0]*k,oy=(story?210:60)-B[1]*k;let lit=null;try{lit=await loadImg('lit.jpg')}catch(e){}
   c.save();c.translate(ox,oy);c.scale(k,k);const land=new Path2D(GEO.land);c.fillStyle='#172741';c.fill(land);if(lit){c.save();c.clip(land);c.globalAlpha=.55;c.drawImage(lit,0,0,GEO.W,GEO.H);c.restore()}c.lineWidth=1.6/k;c.strokeStyle='rgba(170,196,236,.36)';c.stroke(land);c.restore();
   const XY=p=>[ox+p.x*k,oy+p.y*k],dot=(p,r,f)=>{const[x,z]=XY(p);c.fillStyle=f;c.beginPath();c.arc(x,z,r,0,7);c.fill()};
   R.old.forEach(p=>dot(p,3.6,'rgba(226,190,120,.55)'));c.globalCompositeOperation='lighter';R.pk.forEach(({p})=>{const[x,z]=XY(p),g=c.createRadialGradient(x,z,0,x,z,46);g.addColorStop(0,'rgba(255,214,140,.75)');g.addColorStop(.3,'rgba(246,176,84,.26)');g.addColorStop(1,'rgba(240,150,70,0)');c.fillStyle=g;c.beginPath();c.arc(x,z,46,0,7);c.fill()});c.globalCompositeOperation='source-over';R.pk.forEach(({p})=>dot(p,6.2,'#FFF3D2'));
   const L=84,sp=(t,x,z,ls)=>{let cx=x;for(const ch of String(t)){c.fillText(ch,cx,z);cx+=c.measureText(ch).width+ls}return cx},IN='#F7F1E4',S2='rgba(238,232,222,.74)';
   const sh=c.createLinearGradient(0,0,W*.72,0);sh.addColorStop(0,'rgba(9,20,42,.82)');sh.addColorStop(1,'rgba(9,20,42,0)');c.fillStyle=sh;c.fillRect(0,0,W,H);
   c.textBaseline='alphabetic';c.fillStyle=IN;c.font='700 40px '+SERIF;c.fillText('月岳',L,story?150:112);
-  const ny=story?760:540;c.font='500 34px '+SANS;c.fillStyle='#F7D48C';sp(y+' 年，我爬了',L,ny-(story?300:250),3);
+  const ny=story?760:540;c.font='500 42px '+SANS;c.fillStyle='#F7D48C';sp(y+' 年，我爬了',L,ny-(story?300:250),2);
   c.fillStyle=IN;let fs=story?330:270;c.font='900 '+fs+'px '+SERIF;while(c.measureText(String(n)).width>W*.62)c.font='900 '+(fs-=10)+'px '+SERIF;c.fillText(String(n),L-8,ny);const nw=c.measureText(String(n)).width;c.font='700 52px '+SERIF;c.fillText('座山',L+nw+8,ny);
-  c.font='500 32px '+SANS;c.fillStyle=S2;if(R.bai.length){c.fillText('百岳 '+R.bai.length+' 座',L,ny+76);if(R.neu)c.fillText((R.neu===R.bai.length?'都是':'其中 '+R.neu+' 座是')+'第一次登頂',L,ny+124)}
+  c.font='500 38px '+SANS;c.fillStyle=S2;if(R.bai.length){c.fillText('百岳 '+R.bai.length+' 座',L,ny+76);if(R.neu)c.fillText((R.neu===R.bai.length?'都是':'其中 '+R.neu+' 座是')+'第一次登頂',L,ny+130)}
   /* 下半：三個數字、速度、累積 */
   const base=H-(story?190:84),r1=base-(story?300:236);const g=c.createLinearGradient(0,r1-330,0,H);g.addColorStop(0,'rgba(12,18,40,0)');g.addColorStop(.42,'rgba(18,19,42,.74)');g.addColorStop(1,'rgba(44,27,58,.86)');c.fillStyle=g;c.fillRect(0,r1-330,W,H-r1+330);
-  const st=[['上山',R.days,'天']];if(R.km)st.push(['走了',fmt(R.km),'公里']);if(R.gain)st.push(['爬升',fmt(R.gain),'公尺']);const cw=(W-L*2)/3;st.forEach((x,i)=>{const X=L+i*cw;c.font='500 26px '+SANS;c.fillStyle=S2;c.fillText(x[0],X,r1-62);c.font='900 60px '+SERIF;c.fillStyle=IN;c.fillText(String(x[1]),X,r1);const a=c.measureText(String(x[1])).width;c.font='500 26px '+SANS;c.fillStyle=S2;c.fillText(x[2],X+a+10,r1)});
-  const f=R.pace?yrFast(R.pace):0;c.font='700 40px '+SERIF;c.fillStyle='#F7D48C';const l2=f>0?'速度比標準時間省 '+f+'%':R.top?'最高到'+R.top.p.name+'，'+fmt(R.top.p.h)+' 公尺':'';if(l2)c.fillText(l2,L,r1+(story?96:80));
+  const st=[['上山',R.days,'天']];const full=R.kmN*2>=R.L.length;if(R.km&&full)st.push(['走了',fmt(R.km),'公里']);if(R.gain&&full)st.push(['爬升',fmt(R.gain),'公尺']);if(!full)st.push(['百岳',R.bai.length,'座']);const cw=(W-L*2)/3;st.forEach((x,i)=>{const X=L+i*cw;c.font='500 36px '+SANS;c.fillStyle=S2;c.fillText(x[0],X,r1-72);c.font='900 60px '+SERIF;c.fillStyle=IN;c.fillText(String(x[1]),X,r1);const a=c.measureText(String(x[1])).width;c.font='500 32px '+SANS;c.fillStyle=S2;c.fillText(x[2],X+a+8,r1)});
+  const f=R.pace?yrFast(R.pace):0;c.font='700 46px '+SERIF;c.fillStyle='#F7D48C';const l2=f>0?'速度比標準時間省 '+f+'%':R.top?'最高到'+R.top.p.name+'，'+fmt(R.top.p.h)+' 公尺':'';if(l2)c.fillText(l2,L,r1+(story?96:80));
   c.fillStyle='rgba(238,241,236,.22)';c.fillRect(L,base-(story?130:100),W-L*2,1.5);c.fillStyle=IN;c.font='700 40px '+SERIF;c.fillText('百岳 '+R.tot+' / 100',L,base-(story?56:34));
   const nk=o.nick?myNick():'';if(nk){c.textAlign='right';c.fillText(nk,W-L,base-(story?56:34));c.textAlign='left'}return cv}
 /* 山頂打卡時還在半路：下山後（3 小時後再打開）提醒一次 */
