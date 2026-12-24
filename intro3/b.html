@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#040A17">
+<title>月岳｜台灣百岳的登山紀錄 App</title><meta name="description" content="月岳是記錄台灣百岳的 App。補登爬過的山、記下每次登頂，和朋友一起點亮 100 座。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+<style>
+:root{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h16M12.5 4.5 19 11l-6.5 6.5'/%3E%3C/svg%3E");--bg:#040A17;--p:#F3EFE6;--m:#B9C6DC;--g:#F4C152;--se:"Noto Serif TC","Songti TC",serif;--sa:"Noto Sans TC","PingFang TC",system-ui,sans-serif;--x:max(24px,6vw);--e:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}body{color:var(--p);font:400 17px/1.8 var(--sa);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{text-wrap:pretty}.k{white-space:nowrap}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}img{display:block}h1,h2{text-wrap:balance;font-weight:500}
+:focus-visible{outline:2px solid var(--g);outline-offset:6px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#cv{position:fixed;inset:0;height:100lvh;overflow:hidden;z-index:0;background:var(--bg)}#cv canvas,#cv img,#cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cv #idle{position:absolute;inset:0}#cv #idle video{opacity:0}
+#cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,23,.45),rgba(4,10,23,0) 34%,rgba(4,10,23,0) 60%,var(--bg) 104%)}@media(min-width:900px){#cv:after{background:linear-gradient(90deg,rgba(4,10,23,.66),transparent 50%),linear-gradient(180deg,rgba(4,10,23,0),rgba(4,10,23,0) 34%,rgba(4,10,23,0) 60%,var(--bg) 104%)}}
+header{position:fixed;z-index:9;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) var(--x) 0;display:flex;justify-content:space-between;align-items:center}header b{font:600 22px/48px var(--se);letter-spacing:.14em}
+/* 唯一的按鈕：金色膠囊。首屏看得到主按鈕時，右上角的就先收起來 */
+.pl{display:inline-grid;place-items:center;min-height:56px;padding:0 32px;border-radius:28px;background:var(--g);color:#0A1426;font:600 17px/1 var(--sa);transition:background .3s,transform .3s var(--e)}@media(hover:hover){.pl:hover{background:#FFD272}}.pl:active{transform:scale(.97)}
+header .pl{min-height:44px;padding:0 20px;font-size:15px;opacity:0;transform:translateY(-10px);pointer-events:none;visibility:hidden;transition:opacity .4s,transform .4s var(--e),visibility .4s}header .pl.on{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+main{position:relative;z-index:3}.st{height:132svh}#vp+.st{height:112svh}.st:nth-last-of-type(2){height:190svh}
+/* 文字和手機螢幕是同一條膠卷：一起往上推，不淡入淡出 */
+#vp{position:fixed;z-index:3;left:0;right:0;top:calc(76px + env(safe-area-inset-top));height:280px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent,#000 9%,#000 90%,transparent);mask:linear-gradient(180deg,transparent,#000 9%,#000 90%,transparent)}#vp .in{height:100%;will-change:transform}
+.tx{height:100%;padding:22px var(--x) 0;pointer-events:auto}.tx .pl{pointer-events:auto}
+h1,h2{font:600 clamp(35px,4.3vw,72px)/1.32 var(--se);letter-spacing:.005em;text-shadow:0 2px 34px rgba(4,10,23,.65)}.tx p{margin-top:12px;font-size:clamp(17px,1.4vw,21px);line-height:1.7;color:#DCE4F0;text-shadow:0 1px 14px rgba(4,10,23,.9)}.tx .pl{margin-top:16px}.nt{font-size:15px;color:#D5DEEC;text-shadow:0 1px 10px #040A17}.tx .nt{display:none}.end .nt{display:block;margin-top:14px}
+#ph{position:fixed;z-index:2;left:50%;top:calc(358px + env(safe-area-inset-top));width:min(66vw,280px);margin-left:calc(min(66vw,280px)/-2);aspect-ratio:640/1385;border-radius:40px;overflow:hidden;background:#060D1C;box-shadow:0 0 0 1.5px rgba(200,216,246,.32),0 0 0 8px #050A15,0 0 0 9.5px rgba(200,216,246,.2),0 50px 110px rgba(0,0,0,.6);will-change:transform}
+#ph div{will-change:transform}#ph img{width:100%;height:auto;aspect-ratio:640/1385}
+.lb{position:fixed;z-index:1;left:0;top:0;transition:opacity .4s;white-space:nowrap;font:500 15px/1.4 var(--sa);text-shadow:0 1px 10px #040A17,0 0 20px #040A17}.lb span{position:absolute;bottom:26px;left:0;padding-left:10px;border-left:1px solid var(--g)}.lb small{display:block;font-size:14px;color:#DCE4F0;font-variant-numeric:tabular-nums}.lb:before{content:"";position:absolute;left:0;bottom:4px;height:24px;border-left:1px solid var(--g)}
+.end{min-height:112svh;padding:0 var(--x) calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}.end .c{margin-top:21svh}.end h2{margin-bottom:28px}
+footer{width:100%;display:flex;flex-wrap:wrap;gap:2px 26px;justify-content:center;margin-top:auto;font-size:15px;line-height:46px;color:var(--m)}footer small{font-size:14px}
+@media(max-width:899px){.lb{display:none}}
+@media(min-width:900px){.tx .nt{display:block}.m{display:none}#vp{top:50vh;translate:0 -50%;height:440px;right:auto;width:54vw}.tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:0}.tx p{margin-top:20px}.tx .pl{margin-top:30px}.tx .nt{margin:14px 0 0}#ph{left:auto;right:25.5vw;margin:0;top:50vh;width:min(20vw,41vh);translate:0 -50%}}
+@media(orientation:landscape) and (max-height:500px){#vp{top:50vh;translate:0 -50%;height:270px;right:auto;width:58vw}#ph{left:auto;right:9vw;margin:0;top:64px;width:190px;translate:none}h1,h2{font-size:32px}}
+</style></head><body>
+<div id="cv" aria-hidden="true"><canvas></canvas><div id="idle"><img alt="" src="a/loop-d.webp"><video muted playsinline preload="auto"></video><video muted playsinline preload="none"></video></div></div>
+<div id="lbs" aria-hidden="true"></div>
+<div id="ph" aria-hidden="true"><div><img src="a/map.webp" alt="" width="640" height="1385"><img src="a/pick.webp" alt="" width="640" height="1385"><img src="a/win.webp" alt="" width="640" height="1385"><img src="a/friends.webp" alt="" width="640" height="1385"><img src="a/plan.webp" alt="" width="640" height="1385"></div></div>
+<header><b>月岳</b><a class="pl " href="https://oswaldweiii-cmd.github.io/yueyue/">免費開始記錄</a></header>
+<main>
+<div id="vp"><div class="in"><div class="tx"><h1>台灣 100 座高山，<br>你點亮幾座了？</h1><p>月岳是記錄百岳的 App<span class="m">，免下載</span>。<br>爬過的山，會在地圖上亮起來。</p><a class="pl " href="https://oswaldweiii-cmd.github.io/yueyue/">免費開始記錄</a><span class="nt">網頁版，免下載</span></div><div class="tx"><h2>爬了很多山，<br>卻都忘記了嗎？</h2><p>搜尋山名打勾，<span class="k">或匯入手錶的軌跡，</span><span class="k">一次補回來。</span></p></div><div class="tx"><h2>登頂那一刻，<br>變成經驗值。</h2><p>越難的山分數越高，<span class="k">日期和路線一起留下。</span></p></div><div class="tx"><h2>朋友站上過哪裡，<br>你看得到。</h2><p>互加好友，看彼此的登頂紀錄。</p></div><div class="tx"><h2>下一座，<br>先算好再出發。</h2><p>出發、登頂、下山時間，<span class="k">一次傳給家人。</span></p></div></div></div><section class="st"></section><section class="st"></section><section class="st"></section><section class="st"></section><section class="st"></section><section class="end"><div class="c"><h2>整排中央山脈，<br>等你點亮。</h2><a class="pl " href="https://oswaldweiii-cmd.github.io/yueyue/">免費開始記錄</a><span class="nt">網頁版，免下載</span></div><footer><span>月岳</span><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html">隱私權與條款</a><small>地形：衛星影像 Copernicus Sentinel</small></footer></section>
+</main>
+<script>
+/* 環繞影片：尾端多接了開頭一秒，兩支影片在相同畫面上交疊，看不到接點 */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=s=>document.querySelector(s);
+const K=()=>innerWidth/innerHeight<.8?'p':'d';
+function loopFilm(box,src,len){let A=box.querySelector('video'),B=A.nextElementSibling,k='';let off=false;const st={get t(){return A.currentTime%len},rate(r){A.playbackRate=r;B.playbackRate=r},toggle(){off=!off;if(off){A.pause();B.pause()}else A.play();return off}};
+ function set(){const q=K();if(q===k)return;k=q;box.querySelector('img').src=src.poster(k);if(RM)return;for(const v of[A,B]){v.src=src.film(k);v.style.opacity=0}const go=()=>off||A.play().then(()=>A.style.opacity=1).catch(()=>{});go();addEventListener('touchstart',go,{once:true,passive:true})}
+ (function f(){if(!RM&&!document.hidden){const o=A.currentTime-len;if(o>=0){if(!B.dataset.on){B.dataset.on=1;B.currentTime=Math.min(o+.03,.9);B.play().catch(()=>{});B.style.zIndex=2;A.style.zIndex=1}if(B.readyState>2&&!B.seeking)B.style.opacity=cl(o/.6);if(o>=.6&&B.currentTime>0){B.style.opacity=1;A.pause();A.style.opacity=0;A.currentTime=0;delete B.dataset.on;[A,B]=[B,A]}}}requestAnimationFrame(f)})();
+ set();addEventListener('resize',set);return st}
+
+const LB={"d": [["太魯閣大山", "3,282", 0.8401, 0.6478]], "p": [["合歡山東峰", "3,419", 0.396, 0.7145], ["奇萊北峰", "3,606", 0.5773, 0.6203]]};
+loopFilm($('#idle'),{poster:k=>'a/hero-'+k+'.webp',film:k=>'a/i'+k+'.mp4'},8);
+/* 捲動鏡頭：300 格連續航線，先載稀疏的格，再補滿 */
+const N=300,cv=$('canvas'),cx=cv.getContext('2d');let k='',F=[],cur=0,last=-1;
+function load(){const q=K();if(q===k)return;k=q;F=[];last=-1;const me=k,o=[];for(const s of[24,12,6,3,1])for(let i=0;i<N;i+=s)if(!o.includes(i))o.push(i);o.unshift(N-1);let j=0;const nx=()=>{if(me!==k||j>=o.length)return;const i=o[j++],m=new Image();m.onload=()=>{F[i]=m;last=-1;nx()};m.onerror=nx;m.src='a/s'+k+'/'+String(i+1).padStart(3,'0')+'.webp'};for(let c=0;c<6;c++)nx();lab()}
+function paint(p){let i=Math.round(p*(N-1)),b=-1;for(let d=0;d<N;d++){if(F[i-d]){b=i-d;break}if(F[i+d]){b=i+d;break}}if(b<0||b===last)return;last=b;const m=F[b];if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.drawImage(m,0,0)}
+const p1=$('.tx .pl'),vi=$('#vp .in'),vp=$('#vp'),se=[...document.querySelectorAll('.st')],strip=$('#ph div'),ph=$('#ph'),hb=$('header .pl');
+function lab(){$('#lbs').innerHTML=LB[k].map(l=>'<div class="lb"><span>'+l[0]+'<small>'+l[1]+' 公尺</small></span></div>').join('');pos()}
+function pos(){const a=k==='p'?[720,1280]:[1600,900],W=innerWidth,H=$('#cv').offsetHeight,s=Math.max(W/a[0],H/a[1]);[...$('#lbs').children].forEach((e,i)=>{const l=LB[k][i];e.style.transform='translate('+((l[2]-.5)*a[0]*s+W/2)+'px,'+((l[3]-.5)*a[1]*s+H/2)+'px)'})}
+const ease=x=>x*x*(3-2*x);
+(function f(){const h=innerHeight,max=document.documentElement.scrollHeight-h,p=cl(scrollY/max);cur+=(p-cur)*(RM?1:.12);if(Math.abs(p-cur)<.0004)cur=p;paint(RM?0:cur);$('#idle').style.opacity=1-cl(cur/.012);for(const e of $('#lbs').children)e.style.opacity=1-cl(scrollY/(h*.12));
+ let q=0;se.forEach((s,j)=>{if(j)q+=ease(cl((h*.80-s.getBoundingClientRect().top)/(h*.62)))});if(RM)q=Math.round(q);const bx=ease(cl((h*1.42-$('.end').getBoundingClientRect().top)/(h*.42)));vi.style.transform='translateY('+(-(q+bx)*100)+'%)';
+ strip.style.transform='translateY('+(-q*100/se.length)+'%)';const e=$('.end').getBoundingClientRect(),o=ease(cl((h*1.42-e.top)/(h*.5)));ph.style.transform='translateY('+o*125+'vh)';vp.style.visibility=o>=1?'hidden':'visible';hb.classList.toggle('on',q>.95&&e.top>h*.72);p1.style.visibility=q>.95?'hidden':'visible';requestAnimationFrame(f)})();
+load();addEventListener('resize',()=>{load();pos()});
+</script></body></html>

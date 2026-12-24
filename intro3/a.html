@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#040A17">
+<title>月岳｜台灣百岳的登山紀錄 App</title><meta name="description" content="月岳是記錄台灣百岳的 App。補登爬過的山、記下每次登頂，和朋友一起點亮 100 座。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+<style>
+:root{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h16M12.5 4.5 19 11l-6.5 6.5'/%3E%3C/svg%3E");--bg:#040A17;--p:#F3EFE6;--m:#B9C6DC;--g:#F4C152;--se:"Noto Serif TC","Songti TC",serif;--sa:"Noto Sans TC","PingFang TC",system-ui,sans-serif;--x:max(24px,6vw);--e:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}body{color:var(--p);font:400 17px/1.8 var(--sa);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{text-wrap:pretty}.k{white-space:nowrap}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}img{display:block}h1,h2{text-wrap:balance;font-weight:500}
+:focus-visible{outline:2px solid var(--g);outline-offset:6px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--e),transform 1.1s var(--e)}.rv.on{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+#film{position:fixed;inset:0;height:100lvh;z-index:0;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.88),#000 26%,#000 66%,transparent 99%);mask:linear-gradient(180deg,rgba(0,0,0,.88),#000 26%,#000 66%,transparent 99%)}
+#film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#film video{opacity:0}
+#dim{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--bg);opacity:0}
+header{position:fixed;z-index:9;inset:0 0 auto;padding:calc(18px + env(safe-area-inset-top)) var(--x) 0;display:flex;justify-content:space-between;align-items:center}header:before{content:"";position:absolute;inset:0 0 -46px;z-index:-1;background:linear-gradient(180deg,rgb(10,22,48) 62%,rgba(10,22,48,.75) 78%,rgba(10,22,48,0));opacity:var(--h,0);pointer-events:none}header b{font:600 22px/48px var(--se);letter-spacing:.14em}
+/* 月亮按鈕：同一種膠囊。實心滿月＝主要動作，空心新月＝次要動作 */
+.mb{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 28px 0 7px;border-radius:99px;background:rgba(8,16,32,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(244,193,82,.55);font:600 18px/1.3 var(--sa);transition:background .4s,box-shadow .4s}
+.mb span{white-space:nowrap}.mb i{position:relative;width:50px;height:50px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.35),transparent 42%),radial-gradient(circle at 66% 68%,rgba(150,96,10,.28),transparent 34%),radial-gradient(circle at 30% 72%,rgba(150,96,10,.2),transparent 24%),var(--g);box-shadow:0 0 34px rgba(244,193,82,.34);transition:box-shadow .4s}
+.mb i:after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;background:#0A1426;-webkit-mask:var(--ar) center/contain;mask:var(--ar) center/contain}
+.mb.s{min-height:46px;gap:10px;padding:0 18px 0 6px;font-size:15px}.mb.s i{width:34px;height:34px;background:none;box-shadow:inset 0 0 0 1.5px var(--g)}.mb.s i:after{width:14px;height:14px;margin:-7px;background:var(--g)}
+@media(hover:hover){.mb:hover{background:rgba(24,38,66,.8);box-shadow:inset 0 0 0 1px var(--g)}.mb:hover i{box-shadow:0 0 0 5px rgba(244,193,82,.16),0 0 44px rgba(244,193,82,.5)}.mb.s:hover i{box-shadow:inset 0 0 0 1.5px var(--g),0 0 20px rgba(244,193,82,.35)}}.mb:active{background:rgba(24,38,66,.95);transform:scale(.98)}header .mb{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,background .4s}header .mb.on{opacity:1;visibility:visible}@media(hover:hover){footer a:hover,footer button:hover{color:var(--p)}}
+.nt{display:block;margin-top:12px;font-size:15px;color:#D5DEEC;text-shadow:0 1px 10px #040A17}
+main{position:relative;z-index:2;overflow-x:clip}section{padding:0 var(--x)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+.what{font:500 clamp(17px,1.6vw,23px)/1.7 var(--sa);color:var(--p);margin-bottom:14px;text-shadow:0 0 14px rgba(4,10,23,.95),0 1px 4px rgba(4,10,23,.8)}
+h1{font:500 clamp(46px,7.4vw,124px)/1.26 var(--se);letter-spacing:-.005em;text-shadow:0 2px 50px rgba(4,10,23,.7)}.hero p.l{margin:18px 0 34px;font-size:clamp(17px,1.4vw,20px);color:#DCE4F0;max-width:24em;text-shadow:0 1px 16px rgba(4,10,23,.9)}
+.ch{display:grid;align-content:center;gap:34px;padding-block:88px}.ch h2{font:500 clamp(36px,4.6vw,76px)/1.34 var(--se);text-shadow:0 2px 40px rgba(4,10,23,.8)}.ch p{margin-top:18px;max-width:24em;font-size:clamp(17px,1.35vw,20px);color:#DCE4F0;text-shadow:0 1px 14px rgba(4,10,23,.9)}
+/* 產品畫面只留文字和線條，直接浮在夜空上 */
+.sc{position:relative;width:min(100%,470px);justify-self:center}.sc:before{content:"";position:absolute;inset:-16% -18%;background:radial-gradient(closest-side,rgba(4,10,23,.74),rgba(4,10,23,.5) 55%,transparent)}.sc img{position:relative;width:100%;height:auto}
+.end{background:linear-gradient(transparent 12%,rgba(4,10,23,.42) 52%,var(--bg) 97%);min-height:106svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}.end h2{font:500 clamp(42px,6.4vw,108px)/1.28 var(--se);margin-bottom:36px;text-shadow:0 2px 50px rgba(4,10,23,.7)}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:72px;padding-top:10px;border-top:1px solid rgba(190,210,244,.18);font-size:15px;line-height:48px;color:var(--m)}footer small{font-size:14px}
+#ph{display:none;position:fixed;z-index:5;right:calc(var(--x)/2 - 10px);top:50%;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--g);overflow:hidden}#ph:after{content:"";position:absolute;inset:0;background:var(--g);border-radius:50%;transform:translateX(calc(-100% + var(--s,0)*100%))}
+#pz{min-height:44px;font-size:15px;color:var(--m);text-decoration:underline;text-underline-offset:5px;margin-left:auto}
+@media(min-width:700px){.ch{grid-template-columns:1.1fr 1fr;align-items:center;min-height:104svh;padding-block:0;gap:5vw}.ch.rev .sc{order:-1}.ch.big{grid-template-columns:1fr 1.15fr}.ch.big h2{font-size:clamp(40px,5.5vw,96px);white-space:nowrap}.ch.big .sc{width:min(100%,540px)}.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:60px}.hero .row>div{flex:none}.hero p.l{margin-bottom:0}}
+@media(min-width:1100px){#ph{display:block}}
+@media(max-width:374px){h1{font-size:38px}.ch h2{font-size:32px}.end h2{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.mb,.mb i{transition:none}}
+</style></head><body>
+<div id="film" aria-hidden="true"><img alt="" src="a/loop-d.webp"><video muted playsinline preload="auto"></video><video muted playsinline preload="none"></video></div><div id="dim"></div><div id="ph" aria-hidden="true"></div>
+<header><b>月岳</b><a class="mb s" href="https://oswaldweiii-cmd.github.io/yueyue/"><i aria-hidden="true"></i><span>打開月岳</span></a></header>
+<main>
+<section class="hero"><p class="what">台灣百岳的登山紀錄 App</p><h1>爬了很多山，<br>卻都忘記了嗎？</h1><div class="row"><p class="l">月岳替你記得：爬過哪些山、<span class="k">哪一天、和誰一起。</span></p><div><a class="mb " href="https://oswaldweiii-cmd.github.io/yueyue/"><i aria-hidden="true"></i><span>開始補登我的百岳</span></a><span class="nt">網頁版免費，打開就能用</span></div></div></section>
+<section class="ch"><div class="rv"><h2>先把以前爬過的，<br>一次補回來。</h2><p>搜尋山名打勾就好。<span class="k">手錶裡的 GPX 軌跡，</span><span class="k">也能一次匯入。</span></p></div><div class="sc rv" role="img" aria-label="補登畫面，已勾選三座山"><img src="a/t-pick.webp" alt="" loading="lazy"></div></section>
+<section class="ch big"><div class="rv"><h2>每登頂一座，<br>就多亮一盞燈。</h2><p>日期、路線和爬升都留著，<span class="k">換成經驗值和等級。</span></p></div><div class="sc rv" role="img" aria-label="登頂合歡山東峰，得到 148 點經驗值"><img src="a/t-win.webp" alt="" loading="lazy"></div></section>
+<section class="ch rev"><div class="rv"><h2>看看朋友<br>也站上過哪裡。</h2><p>互加好友後，看得到彼此爬過的山<span class="k">和最近的登頂。</span></p></div><div class="sc rv" role="img" aria-label="朋友列表和最近動態"><img src="a/t-friends.webp" alt="" loading="lazy"></div></section>
+<section class="ch"><div class="rv"><h2>下一座，<br>出發前先算好。</h2><p>幾點登頂、天黑前下不下得來，<span class="k">再把計劃傳給家人。</span></p></div><div class="sc rv" role="img" aria-label="合歡山東峰的行前計劃，列出出發、登頂和回程時間"><img src="a/t-plan.webp" alt="" loading="lazy"></div></section>
+<section class="end"><h2 class="rv">100 座高山，<br>從第一盞燈開始。</h2><div><a class="mb " href="https://oswaldweiii-cmd.github.io/yueyue/"><i aria-hidden="true"></i><span>開始補登我的百岳</span></a><span class="nt">網頁版免費，打開就能用</span></div><footer><span>月岳</span><a href="https://oswaldweiii-cmd.github.io/yueyue/legal.html">隱私權與條款</a><small>地形：衛星影像 Copernicus Sentinel</small><button id="pz" type="button">暫停背景</button></footer></section>
+</main>
+<script>
+/* 環繞影片：尾端多接了開頭一秒，兩支影片在相同畫面上交疊，看不到接點 */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=s=>document.querySelector(s);
+const K=()=>innerWidth/innerHeight<.8?'p':'d';
+function loopFilm(box,src,len){let A=box.querySelector('video'),B=A.nextElementSibling,k='';let off=false;const st={get t(){return A.currentTime%len},rate(r){A.playbackRate=r;B.playbackRate=r},toggle(){off=!off;if(off){A.pause();B.pause()}else A.play();return off}};
+ function set(){const q=K();if(q===k)return;k=q;box.querySelector('img').src=src.poster(k);if(RM)return;for(const v of[A,B]){v.src=src.film(k);v.style.opacity=0}const go=()=>off||A.play().then(()=>A.style.opacity=1).catch(()=>{});go();addEventListener('touchstart',go,{once:true,passive:true})}
+ (function f(){if(!RM&&!document.hidden){const o=A.currentTime-len;if(o>=0){if(!B.dataset.on){B.dataset.on=1;B.currentTime=Math.min(o+.03,.9);B.play().catch(()=>{});B.style.zIndex=2;A.style.zIndex=1}if(B.readyState>2&&!B.seeking)B.style.opacity=cl(o/.6);if(o>=.6&&B.currentTime>0){B.style.opacity=1;A.pause();A.style.opacity=0;A.currentTime=0;delete B.dataset.on;[A,B]=[B,A]}}}requestAnimationFrame(f)})();
+ set();addEventListener('resize',set);return st}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const F=loopFilm($('#film'),{poster:k=>'a/loop-'+k+'.webp',film:k=>'a/l'+k+'.mp4'},48);if(RM)$('#pz').hidden=true;$('#pz').onclick=e=>{const p=F.toggle();e.target.textContent=p?'播放背景':'暫停背景'};
+/* 捲動越快，飛得越快；停下來就回到巡航速度 */
+let y=scrollY,v=0;(function f(){const d=Math.abs(scrollY-y);y=scrollY;v+=(Math.min(d/28,1.6)-v)*.08;if(!RM)F.rate(1+Math.round(v*20)/20);const h=innerHeight,s=scrollY/(document.documentElement.scrollHeight-h);$('#ph').style.setProperty('--s',s.toFixed(3));const M=document.querySelectorAll('main .mb');$('header .mb').classList.toggle('on',M[0].getBoundingClientRect().bottom<0&&M[1].getBoundingClientRect().top>h*.95);$('header').style.setProperty('--h',cl((scrollY-h*.2)/(h*.15)));$('#dim').style.opacity=(innerWidth<700?.56:.38)*cl(scrollY/(h*.5))*(1-cl((s-.86)/.12));requestAnimationFrame(f)})();
+</script></body></html>
