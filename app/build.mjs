@@ -3,7 +3,7 @@
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const src = new URL('../', import.meta.url), out = new URL('./www/', import.meta.url), nm = new URL('./node_modules/', import.meta.url);
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
-for (const f of ['index.html', 'legal.html', 'others.json', 'trails.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'lit.jpg', 'veil.jpg', 'tiles'])
+for (const f of ['index.html', 'legal.html', 'others.json', 'trails.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'lit.jpg', 'veil.jpg', 'tiles', 'y3'])
   cpSync(new URL(f, src), new URL(f, out), { recursive: true, filter: p => !/tiles[\\/](cine|dem|peak)/.test(p) }); // 地形圖磚從網站拿，不放進 App
 const V = { 'three/build/three.module.js': 'vendor/three/three.module.js',
   'three/examples/jsm/controls/OrbitControls.js': 'vendor/three/addons/controls/OrbitControls.js',
