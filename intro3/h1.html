@@ -83,7 +83,7 @@ const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Po
 const HD=`precision highp float;varying vec2 v;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`;
 /* 一、每座山腳下的光、手指的月光：只算 1/6 大小，本來就是柔的 */
 const FM1=HD+`uniform vec4 fit;uniform float asp;uniform vec4 P[${N}];uniform vec4 Q[${N}];uniform vec4 M[4];
-void main(){vec2 u=vec2(v.x,1.-v.y)*fit.xy+fit.zw;float S=1e-6,W=0.,G=0.;
+void main(){vec2 u=v*fit.xy+fit.zw;float S=1e-6,W=0.,G=0.;
  for(int i=0;i<${N};i++){vec4 p=P[i];if(p.z<=0.)continue;vec2 d=(u-p.xy)*vec2(asp,1.);vec2 e=d;e.y*=e.y>0.?.62:1.7;float r=length(e)/p.z,o=exp(-r*r*.9)+1e-7;S+=o;float R=Q[i].z,m=R<=0.?0.:1.-smoothstep(R*.55,R,r);W+=o*Q[i].x*m;float s=length(d);G+=Q[i].w*exp(-s*22.)*.06+Q[i].y*(exp(-s*s*700.)*.34+exp(-s*9.)*.15);}
  float m=0.;for(int i=0;i<4;i++){vec2 d=(u-M[i].xy)*vec2(asp,1.);d.y*=1.25;m=max(m,M[i].z*exp(-dot(d,d)*70.));}
  gl_FragColor=vec4(sqrt(W/S/3.),sqrt(min(G,1.)),m,1.);}`;
