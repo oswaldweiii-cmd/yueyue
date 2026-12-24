@@ -1,0 +1,24 @@
+name: ios-sim
+on:
+  push:
+    branches: [intro3]
+    paths: [SIM]
+permissions: {contents: write}
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p sim; (python3 -m http.server 8080 >/dev/null 2>&1 &)
+          xcrun simctl list devices available | grep iPhone | tee sim/devs.txt
+          U=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
+          i=0; for h in "" "y0.55d" "y1.5" "y1.97d" "y3"; do
+            xcrun simctl openurl $U "http://localhost:8080/intro3/h2.html?$i#$h"; sleep $([ $i = 0 ] && echo 40 || echo 22)
+            xcrun simctl io $U screenshot sim/$i.png; i=$((i+1)); done
+      - if: always()
+        run: |
+          git config user.name ci-bot && git config user.email ci@users.noreply.github.com
+          git checkout -B ios-sim && git add -f sim && git commit -qm "iOS 模擬器截圖" && git push -qf origin ios-sim
