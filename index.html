@@ -4283,7 +4283,7 @@ const askTripDel=async t=>{const y=await askChoice('刪除這趟行程？',tName
 /* 多天行程每天走到哪：地圖排的才有；太長或會摸黑的那天標出來 */
 function dayRows(t){const D=dDiff(t.start,t.end)+1,L0=t.route&&t.route.ds&&t.route.ds[D];if(!L0)return null;const cf=t.route.ds.v===2?1:CAMP,L=L0.map(x=>[x[0],x[1]*cf,...x.slice(2)]),go=toMin(planOf(t).go),pk=tripPeak(t),bad=[];
   const html='<ol class="tpl tpd">'+L.map((x,i)=>{const s=pk&&isFinite(pk.lat)?sunOf(dAdd(t.start,i),pk.lat,pk.lon):null,end=go+x[1]*60,late=x[1]>9.5||(s&&end>s.set-30);if(late)bad.push(i+1);const last=i===L.length-1;
-    return '<li'+(x[5]!=null?' class="top"':'')+'><time>第 '+(i+1)+' 天</time><b>'+(x[5]!=null?'登頂，':'')+(last?(t.route.ow?'走完全程':'回到登山口'):(x[4]?'住':'走到')+esc(x[0]))+'</b><span'+(late?' class="w"':'')+'>'+(Math.round(x[1]*2)/2)+' 小時・'+x[2].toFixed(1)+' 公里・爬升 '+fmt(x[3])+' 公尺</span>'+(last?'':'<span class="ck">'+(x[4]?'先確認床位和水源':'先找好紮營的地方和水源')+'</span>')+'</li>'}).join('')+'</ol>';
+    return '<li'+(x[5]!=null?' class="top"':'')+'><time>第 '+(i+1)+' 天</time><b>'+(x[5]!=null?'登頂，':'')+(last?(t.route.ow?'走完全程':'回到登山口'):(x[4]?'住':'走到')+esc(x[0]))+'</b><span'+(late?' class="w"':'')+'>'+(Math.round(x[1]*2)/2)+' 小時・'+x[2].toFixed(1)+' 公里・爬升 '+fmt(x[3])+' 公尺</span>'+(last?'':'<span class="ck">'+(x[4]?'先確認'+(/營地/.test(x[0])?'營位':'床位')+'和水源':'先找好紮營的地方和水源')+'</span>')+'</li>'}).join('')+'</ol>';
   return{html,bad}}
 /* 先看這趟：排進行程後的第一頁。多難、要多久、每天怎麼走，都對了才進準備清單 */
 // 最早來得及申請（要抽籤就算到抽籤前）的那個週六
@@ -5330,7 +5330,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
-  ['2027.2.4',['過夜行程的時間加上休息和背重裝，不再太樂觀','每晚住宿旁邊會提醒先確認床位和水源']],
+  ['2027.2.4',['過夜行程的時間加上休息和背重裝，不再太樂觀','每晚住宿旁邊會提醒先確認床位或營位、水源']],
   ['2027.2.3',['準備清單先提醒會讓你去不成的申請，「去申請」變成大按鈕','難的山和要過夜的山，要有金章或銀章才會說適合你','排行程的山頂改用正式高度，爬升和時間不再少算']],
   ['2027.2.2',['修好網路慢的時候，剛加的紀錄或行程可能暫時從畫面上消失']],
   ['2027.2.1',['有上傳軌跡的山，可以「重飛你那天的路」：照你真正走過的路線飛，顯示當時幾點、幾點登頂、在哪裡休息']],
