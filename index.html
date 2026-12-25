@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.6">
+<meta name="yy-ver" content="2027.2.7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -5318,6 +5318,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.7',['修正部分步道的高度，新康山、能高山、塔芬山等路線的爬升更準']],
   ['2027.2.6',['朋友、帳號和備份移到右上角的頭像，不用再往下找','「數據」變短：等級放到最上面，沒有資料的格子先不顯示']],
   ['2027.2.5',['第一次打開更快，之後更新只下載有改的檔案','地圖被蓋住時會停下動畫，比較省電','太大的軌跡檔會先提醒，不會卡住畫面']],
   ['2027.2.4',['過夜行程的時間加上休息和背重裝，不再太樂觀','每晚住宿旁邊會提醒先確認床位或營位、水源']],
