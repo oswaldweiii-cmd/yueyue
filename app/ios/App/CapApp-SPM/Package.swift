@@ -12,10 +12,10 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", exact: "8.6.2"),
-        .package(name: "CapacitorApp", path: "../../plugins/app"),
-        .package(name: "CapacitorBrowser", path: "../../plugins/browser"),
-        .package(name: "CapacitorFilesystem", path: "../../plugins/filesystem"),
-        .package(name: "CapacitorShare", path: "../../plugins/share")
+        .package(name: "CapacitorApp", path: "../../../../../../home/claude/yueyue/app/node_modules/@capacitor/app"),
+        .package(name: "CapacitorBrowser", path: "../../../../../../home/claude/yueyue/app/node_modules/@capacitor/browser"),
+        .package(name: "CapacitorFilesystem", path: "../../../../../../home/claude/yueyue/app/node_modules/@capacitor/filesystem"),
+        .package(name: "CapacitorShare", path: "../../../../../../home/claude/yueyue/app/node_modules/@capacitor/share")
     ],
     targets: [
         .target(
