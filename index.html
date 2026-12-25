@@ -1981,7 +1981,7 @@ body>.undot{padding:4px 8px 4px 20px}body>.toast.err{background:#43200F;color:#F
         <li><b>百岳名單、海拔、難度分級</b>：中文維基百科「台灣百岳列表」，分級為國家公園署 2021 年步道分級（0–6 級）。</li>
         <li><b>座標</b>：依內政部 20 m 數值地形逐座核對；偏離山頂的 39 座百岳、19 座小百岳已改用 OpenStreetMap 山頂點或地形最高點。百岳海拔是三角點高度，少數山（如志佳陽大山最高點約 3,340 m、三角點 3,287 m）的三角點不在最高處，座標以三角點為準。</li>
         <li><b>百岳路線</b>：國家公園署步道分級表、林業署；標「參考」的取自登山文章，每條附連結。實際海拔剖面依 OpenStreetMap 步道與內政部 20 m 地形計算，只在距離與官方里程或其他公開軌跡差距 25% 以內時顯示；志佳陽大山用你自己的 GPS 軌跡。</li>
-        <li><b>畫路線的步道與山屋</b>：© OpenStreetMap 貢獻者（ODbL）；海拔取自 AWS Terrain Tiles（Mapzen Terrarium）。排行程的地形圖由內政部 20 m 數值地形模型（政府資料開放授權條款第 1 版，圖磚整理：OsmHackTW）計算光影，雲海是示意，不是即時天氣；等高線與立體地形 © MapTiler。</li>
+        <li><b>畫路線的步道與山屋</b>：© OpenStreetMap 貢獻者（ODbL）；海拔取自 AWS Terrain Tiles（Mapzen Terrarium）。排行程的地形圖由內政部 20 m 數值地形模型（政府資料開放授權條款第 1 版，圖磚整理：OsmHackTW）計算光影，雲海是示意，不是即時天氣；立體地形和等高線也由同一份資料計算。道路與湖泊 © MapTiler © OpenStreetMap 貢獻者。</li>
         <li><b>小百岳</b>：中文維基百科「臺灣小百岳」、Wikidata；部分座標取自 OpenStreetMap。官方步程、登山口與登頂時間：運動部全民運動署 i運動資訊平台（依其政府網站資料開放宣告註明出處）。</li>
         <li><b>郊山</b>：本地圖精選；海拔與座標取自 OpenStreetMap 與 Wikidata。</li>
         <li><b>底圖地形</b>：AWS Terrain Tiles（Terrarium，Mapzen 整理，含 SRTM 等公開高程資料），本地圖自行渲染陰影與色階。</li>
@@ -4480,19 +4480,23 @@ const MT_KEY='MbJtzp4FoZu76yniYQ6l',ML_V='4.7.1';
 /* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
 const CINE_BB=[119.97,21.86,122.03,25.33]; // 曙光雲海：全島預先算好的地形圖磚（tools/cine/bake_all.py，內政部 20 m DTM）
 const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/')+'cine/2/{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
-function rmStyle(){const T=t=>'https://api.maptiler.com/tiles/'+t+'/tiles.json?key='+MT_KEY,A='<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
+const DEM_URL=CINE_URL.replace('cine/2/','dem/1/'),DEM_SRC={type:'raster-dem',tiles:[DEM_URL],tileSize:256,minzoom:7,maxzoom:11,bounds:CINE_BB,encoding:'mapbox'};
+/* 等高線：不用外部服務，手機拿自己的高度圖（內政部 20 m DTM）在背景算 */
+let CTD=null;function ctUrl(){try{if(!CTD){CTD=new mlcontour.DemSource({url:DEM_URL,encoding:'mapbox',maxzoom:11,worker:true,cacheSize:60});CTD.setupMaplibre(maplibregl)}return CTD.contourProtocolUrl({overzoom:1,thresholds:{11:[100,500],13:[50,500]},elevationKey:'e',levelKey:'l',contourLayer:'contour'})}catch(e){return ''}}
+/* 道路與湖泊還是 MapTiler（資料來自 OpenStreetMap）：地圖開好之後才補上。額度用完或連不上，只會少了這兩層，不會卡住 */
+async function rmRoads(m){let j;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);j=await fetch('https://api.maptiler.com/tiles/v3/tiles.json?key='+MT_KEY,{signal:c.signal}).then(r=>r.ok?r.json():null);clearTimeout(t)}catch(e){}
+  if(!j||!j.tiles||!RM||RM.map!==m||m.getSource('om'))return;try{const at=m.getLayer('ct')?'ct':m.getLayer('rmosm')?'rmosm':undefined;
+  m.addSource('om',{type:'vector',tiles:j.tiles,minzoom:j.minzoom||0,maxzoom:j.maxzoom||14,attribution:'<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>'});
+  m.addLayer({id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:9,filter:['!=',['get','class'],'ocean'],paint:{'fill-color':'#14304A','fill-opacity':.7}},at);
+  m.addLayer({id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}},at)}catch(e){}}
+function rmStyle(){const ct=ctUrl();
   return {version:8,sources:{
-    land:{type:'vector',url:T('land')},
-    ct:{type:'vector',url:T('contours-v2')},
-    om:{type:'vector',url:T('v3')},
+    ...(ct?{ct:{type:'vector',tiles:[ct],minzoom:11,maxzoom:15,bounds:CINE_BB}}:{}),
     cine:{type:'raster',tiles:[CINE_URL],tileSize:256,minzoom:6,maxzoom:13,bounds:CINE_BB}},
   layers:[
     {id:'sea',type:'background',paint:{'background-color':'#081220'}},
-    {id:'land',type:'fill',source:'land','source-layer':'land',paint:{'fill-color':'#2A3446'}},
     {id:'cine',type:'raster',source:'cine',paint:{'raster-fade-duration':200}},
-    {id:'lake',type:'fill',source:'om','source-layer':'water',minzoom:9,filter:['!=',['get','class'],'ocean'],paint:{'fill-color':'#14304A','fill-opacity':.7}},
-    {id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['%',['to-number',['get','height']],500],0],.2,.08],'line-width':['case',['==',['%',['to-number',['get','height']],500],0],.9,.5]}},
-    {id:'road',type:'line',source:'om','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['primary','secondary','trunk','tertiary']]],paint:{'line-color':'#C9B48A','line-opacity':.22,'line-width':['interpolate',['linear'],['zoom'],9,.5,14,1.4]}}]}}
+    ...(ct?[{id:'ct',type:'line',source:'ct','source-layer':'contour',minzoom:11,layout:{'line-join':'round'},paint:{'line-color':'#EDE0C2','line-opacity':['case',['==',['get','l'],1],.26,.1],'line-width':['case',['==',['get','l'],1],.9,.5]}}]:[])]}}
 let RM=null,TG=null,PENDROUTE=null;
 const RES={};function loadRes(u,css){return RES[u]||(RES[u]=new Promise((ok,no)=>{const e=document.createElement(css?'link':'script');if(css){e.rel='stylesheet';e.href=u}else{e.src=u;e.async=true}e.onload=()=>ok();e.onerror=()=>{delete RES[u];e.remove();no(new Error('載入失敗'))};document.head.appendChild(e)}))}
 const hvKm=(a1,o1,a2,o2)=>{const t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t,x=Math.sin(dl/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
@@ -4667,13 +4671,13 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
   if(o.date&&RDATE.test(o.date))RM.date=o.date<todayS()?todayS():o.date;
   $('rmInfo').innerHTML='<p class="rmlead">載入地圖中…</p>';
   if(CL.user&&CL.sb)CL.sb.rpc('yy_ai_used').then(r=>{if(!r.error&&typeof r.data==='number'){RM.left=Math.max(0,5-r.data);if(RM.st)rmDraw()}}).catch(()=>{});
-  try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),trailGraph()])}
+  try{await Promise.all([loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.css',1),loadRes('https://cdn.jsdelivr.net/npm/maplibre-gl@'+ML_V+'/dist/maplibre-gl.js'),loadRes('https://cdn.jsdelivr.net/npm/maplibre-contour@0.2.0/dist/index.min.js').catch(()=>{}),trailGraph()])}
   catch(e){$('rmInfo').innerHTML='<p class="rmlead">地圖載不進來，可能是沒有網路。</p><button type="button" class="pgb" id="rmCal">改用日曆排</button>';$('rmCal').onclick=()=>{mapClose();calOpen(o.peak?{ranks:[o.peak.rank]}:{});if(o.peak)say('在日曆上點出發日')};return}
   const after=()=>{if(o.peak){$('rmQ').value=o.peak.name;rmPick(o.peak,o.route)}else{rmDraw();if(RM.path.length>1)rmFit();if(!RM.wps.length)setTimeout(()=>{try{$('rmQ').focus()}catch(e){}},300)}};
   if(!RM.map){const f=o.peak&&isFinite(o.peak.lat)?[o.peak.lon,o.peak.lat]:innerWidth>=900?[120.6,23.7]:[120.98,23.38];
     const m=new maplibregl.Map({container:'rmMap',style:rmStyle(),center:f,zoom:o.peak?12:innerWidth>=900?7.4:7,pitch:40,bearing:8,minZoom:6,maxPitch:75,attributionControl:{compact:true}});
     RM.map=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');m.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
-    m.on('load',()=>{m.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT_KEY});
+    m.on('load',()=>{m.addSource('dem',DEM_SRC);
       m.setTerrain({source:'dem',exaggeration:1.4});$('rm3d')&&$('rm3d').setAttribute('aria-pressed','true');
       try{m.setSky({'sky-color':'#1B2A44','horizon-color':'#C9A37A','fog-color':'#22364E','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],7,1,12,.4]})}catch(e){}
       m.addSource('rmtrails',{type:'geojson',data:TG.geo});
@@ -4682,7 +4686,7 @@ async function mapOpen(o){o=o||{};let ov=$('rmap');
       m.addSource('rmroute',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmroute-c',type:'line',source:'rmroute',paint:{'line-color':'#060D18','line-opacity':.7,'line-width':['interpolate',['linear'],['zoom'],8,6,14,11],'line-blur':1.5},layout:{'line-cap':'round','line-join':'round'}});m.addLayer({id:'rmroute',type:'line',source:'rmroute',paint:{'line-color':'#F4C152','line-width':['interpolate',['linear'],['zoom'],8,3,14,6]},layout:{'line-cap':'round','line-join':'round'}});
       m.addSource('rmwp',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'rmwp',type:'circle',source:'rmwp',paint:{'circle-radius':8,'circle-color':'#0B1626','circle-stroke-color':'#F4C152','circle-stroke-width':3}});
       for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;const el=document.createElement('div');el.className='rmpkm'+(RECS[r]?' dn':'');el.innerHTML='<i></i><em><b></b><span>'+esc(q.name)+'</span></em>';new maplibregl.Marker({element:el,anchor:'center'}).setLngLat([q.lon,q.lat]).addTo(m);(RM.mk=RM.mk||[]).push({q,el})}
-      m.on('moveend',rmLabels);m.on('idle',rmLabels);
+      m.on('moveend',rmLabels);m.on('idle',rmLabels);rmRoads(m);
       after()});
     const zc=()=>$('rmap').classList.toggle('far',m.getZoom()<9.5);m.on('zoomend',zc);zc();
     let gl=0;m.on('idle',()=>{if(!m.getTerrain()||m.isMoving()||performance.now()-gl<400)return;gl=performance.now();m.fire('move')}); // 地形載入後把山名標籤對回正確高度
