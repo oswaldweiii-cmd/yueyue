@@ -2717,7 +2717,7 @@ $('quest').onclick=()=>{const n=nextList()[0];if(n)openPeak(n.rank,true)};
 /* ---------- sheet ---------- */
 const sheet=$('sheet');let lastFocus=null;
 function dur(min){const h=Math.floor(min/60),m=Math.round(min%60);return h+'<u>小時</u> '+m+'<u>分</u>'}
-function openPeak(rank,fly){
+function openPeak(rank,fly){hintOff();
   const p=byRank[rank];if(!p)return;if(p.set!==S.set)setSet(p.set,true);
   if(S.sel==null)lastFocus=document.activeElement;
   S.sel=rank;renderSheet();frPeak();sheet.classList.add('open');sheet.scrollTop=0;
@@ -3638,7 +3638,7 @@ $('charBody').addEventListener('click',e=>{
 
 /* ---------- tabs ---------- */
 const HASH={map:'map',list:'peaks',char:'stats',plan:'plan',gear:'gear'};
-function setTab(t,fromHash){if(t==='gear')t='plan'; // 裝備頁已拿掉
+function setTab(t,fromHash){hintOff();if(t==='gear')t='plan'; // 裝備頁已拿掉
   S.tab=t;$('app').dataset.tab=t;$('app').scrollTop=0;
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
@@ -3665,6 +3665,8 @@ window.addEventListener('hashchange',readHash);
 
 /* ---------- data ---------- */
 const toast=$('toast');let toastT=0;
+/* 地圖手勢提示只屬於地圖：離開地圖就收掉，不要擋到別的面板 */
+function hintOff(){if(/轉動/.test(toast.textContent)&&/傾斜/.test(toast.textContent))toast.classList.add('hide')}
 function say(msg,err){window.__wake&&window.__wake();const hp=document.getElementById('help');if(hp&&!hp.hidden&&!err){S.pend=msg;return}S.msg=msg;toast.textContent=msg;toast.classList.toggle('err',!!err);
   // 有對話框或全頁面板開著時，提示改到畫面上方，不蓋住按鈕
   toast.classList.toggle('top',!!document.querySelector('[role=dialog]:not([hidden]):not(#gbag):not(#gedit)')||document.body.classList.contains('bagopen')||(S.sel!=null&&!isDesk()));
@@ -4009,7 +4011,7 @@ function tripRender(){try{
   const pk=$('tripPack');if(pk)pk.onclick=()=>planOpen(st.t.id);
 }catch(e){}}
 /* ---------- 月曆：點一天、或按住往右滑選好幾天 → 挑山（可複選）→ 排好了 ---------- */
-function calOpen(o){o=o||{};calFocus=document.activeElement;EDIT=null;SEL=null;
+function calOpen(o){hintOff();o=o||{};calFocus=document.activeElement;EDIT=null;SEL=null;
   if(o.trip){EDIT=o.trip}else if(o.ranks){SEL={start:null,end:null,ranks:o.ranks.slice()}}
   const st=tripState(),base=o.trip?pymd(o.trip.start):st.t?pymd(st.t.start):new Date();calM=new Date(base.getFullYear(),base.getMonth(),1);
   $('cal').hidden=false;$('pick').hidden=true;calRender();try{$('calX').focus({preventScroll:true})}catch(e){}}
@@ -4150,7 +4152,7 @@ function dayPlan(t){const ms=mySched(t);if(!ms)return null;const p=tripPeak(t),s
 let PLAN=null,planEditing=false,planNote=null,planDone=false,planAdd=false,planSolo=false;
 const NOTE_PH={'申請入山入園':'例如：排雲入園 11/12 抽籤、入山證已申請（申請編號、領隊）','訂交通、住宿':'例如：台中 06:10 豐原客運 → 環山\n住 ○○山莊／民宿，電話 04-2xxx-xxxx','找留守人':'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡','看天氣':'例如：中央氣象署 山區預報、windy 連結'};
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">打開連結</a>').replace(/(?<![\d-])(0\d{1,3}-?\d{3,4}-?\d{3,4})(?![\d-])/g,'<a href="tel:$1">打電話 $1</a>').split('\n').filter(l=>/<a /.test(l)).map(l=>l.match(/<a [^>]+>[^<]+<\/a>/g).join(' ')).join(' ')}
-function planOpen(id){const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
+function planOpen(id){hintOff();const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
 function planClose(){$('plan').hidden=true;PLAN=null;if(planSolo){planSolo=false;calClose();if(S.sel!=null&&$('tEdit')){renderSheet();frPeak()}}else calRender()}
 const TODO_TIP={'申請入山入園':'先確認這條路線要不要申請，名額和期限每座山不一樣。','訂交通、住宿':'怎麼到登山口、前一晚住哪裡。','找留守人':'讓一個人知道你走哪條路、幾點該下山。','看天氣':'山上變天快，出發前再看一次預報。','打包':'頭燈、雨衣、保暖衣物、水和食物。'};
 const hmD=m=>(m>=1440?'隔天 ':'')+hhmm(m);
@@ -4869,7 +4871,7 @@ function rmSug(){const q=$('rmQ').value.replace(/\s/g,''),ul=$('rmSug');if(!q){u
   const core=q.replace(/[峰山]$/,''),sc=n=>n.startsWith(q)?3:n.includes(q)?2:[...q].every(c=>n.includes(c))?1:core.length>1&&[...core].every(c=>n.includes(c))?.5:0; // 「合歡北峰」也找得到「北合歡山」
   const L=rmAll().map(p=>({p,s:sc(p.name)})).filter(o=>o.s).sort((a,b)=>b.s-a.s||(a.p.rank>100)-(b.p.rank>100)||a.p.rank-b.p.rank).slice(0,6);
   ul.innerHTML=L.length?L.map((o,k)=>'<li role="option" data-k="'+o.p.rank+'"><b>'+esc(o.p.name)+'</b><span>'+(o.p.rank<=100?'百岳':o.p.set==='xiao'?'小百岳':'郊山')+'・'+fmt(Math.round(o.p.h))+' m</span></li>').join(''):'<li class="none">找不到「'+esc(q)+'」</li>';ul.hidden=false}
-async function mapOpen(o){o=o||{};let ov=$('rmap');
+async function mapOpen(o){hintOff();o=o||{};let ov=$('rmap');
   if(!ov){ov=document.createElement('div');ov.id='rmap';ov.className='rmap';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','排行程');
     ov.innerHTML='<div id="rmMap" class="rmmap"></div><div class="rmtop"><button type="button" class="rmx" id="rmX" aria-label="關閉">✕</button><div class="rmsearch"><input id="rmQ" type="search" placeholder="要爬哪座山？例如 志佳陽" autocomplete="off" aria-label="找山"><ul id="rmSug" role="listbox" hidden></ul></div></div>'+
       '<div class="rmbar" id="rmBar" data-h="peek"><button type="button" class="rmgrab" id="rmGrab" aria-expanded="false" aria-label="展開設定"><i></i></button><div id="rmInfo"></div><div class="rmbtn"><button type="button" class="dbtn" id="rmUse" disabled>排進行程</button></div><div class="rmsub"><button type="button" id="rmUndo" hidden>復原上一步</button><button type="button" id="rmClear" hidden>重畫</button><button type="button" id="rm3d" aria-pressed="false">立體地形</button></div></div>';
