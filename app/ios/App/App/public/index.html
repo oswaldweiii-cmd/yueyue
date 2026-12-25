@@ -4366,7 +4366,7 @@ $('plan').addEventListener('scroll',()=>$('plan').style.setProperty('--dk',Math.
 $('planX').onclick=planClose;
 /* ---------- 地圖上的「＋ 記錄」：三種記錄方式 ---------- */
 {const m=$('recs'),close=()=>{m.hidden=true};
-  $('recFab').onclick=()=>{m.style.setProperty('--rim',peakImg((NXT[0]&&NXT[0].rank)||0));m.hidden=false;try{$('rcGpx').focus({preventScroll:true})}catch(e){}};
+  $('recFab').onclick=()=>{hintOff();toast.classList.add('hide');m.style.setProperty('--rim',peakImg((NXT[0]&&NXT[0].rank)||0));m.hidden=false;try{$('rcGpx').focus({preventScroll:true})}catch(e){}};
   $('recsX').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
   $('rcGpx').onclick=()=>{close();pickGPX(f=>importGPX(f))};
   $('rcSelf').onclick=()=>{close();$('cal').hidden=false;calFocus=$('recFab');SEL=null;EDIT=null;if(!calM){const d=new Date();calM=new Date(d.getFullYear(),d.getMonth(),1)}calRender();pickOpen([],'log')};
