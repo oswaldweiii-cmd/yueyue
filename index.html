@@ -1724,10 +1724,10 @@ body.rmon{overflow:hidden}
 .pkn{display:flex;justify-content:space-between;gap:12px}.pkn small{display:block;font:400 14px/22px var(--body);color:var(--sub)}.pkn b{font:700 28px/40px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.pkn u{margin-left:4px;font:400 14px/1 var(--body);color:var(--sub);text-decoration:none}
 .pkp .tppf{margin:14px 0 6px}.pke{display:flex;justify-content:space-between;gap:12px;font:400 13px/20px var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pks{margin-top:10px!important;font:400 15px/1.67 var(--body);color:var(--sub)}.pkp .pgb{margin:18px 0 12px}.pkt{margin:-4px 0 12px!important;text-align:center;font:400 14px/1.6 var(--body);color:var(--sub)}
 .pkr2{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;box-sizing:border-box;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;text-align:left;text-decoration:none;font:500 16px/1.6 var(--body);color:#F4EFE6;cursor:pointer}.pkr2 span,.pkf summary span{flex:1;min-width:0}.pkr2 em{flex:none;font:400 14px/1.5 var(--body);color:var(--sub)}.pkr2 i{flex:none;width:8px;height:8px;margin-right:6px;border:solid #A9BCD6;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.pkr2.pkx{color:#F0B49A}
-.pkf summary{min-height:58px;font:500 16px/1.6 var(--body);color:#F4EFE6}.pgd.pkf summary em{flex:none}.pkl{padding-top:2px!important;padding-bottom:2px!important}.pkl>:first-child{border-top:0}
+.pkf summary{min-height:58px;font:500 16px/1.6 var(--body);color:#F4EFE6}.pgd.pkf summary em{flex:none}.pkfo{padding-top:2px!important;padding-bottom:2px!important}.pkfo>:first-child{border-top:0}
 .pkd{display:flex;justify-content:space-between}.pkd b{display:block;font:700 22px/32px var(--display);font-variant-numeric:tabular-nums}.pkd small{font:400 14px/22px var(--body);color:var(--sub)}.pkd .top b{color:#F4C152}
 .pkph{display:block;margin-top:14px;border-radius:18px;overflow:hidden}.pkph img{display:block;width:100%;max-height:420px;object-fit:cover}.pkq{margin-top:14px!important;font:500 17px/1.7 var(--display);color:#F4EFE6}
-.pkp #dFr{padding:0}.pkp #dFr:empty{display:none}.pkp>#dFr{padding:2px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(26,44,76,.42),rgba(10,20,40,.66));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 22px 50px rgba(0,0,0,.38)}.pkp .frpk{border-top-color:rgba(244,227,180,.13)}.pkp>#dFr .frpk{border-top:0}.pkl #dFr .frpk{border-top:1px solid rgba(244,227,180,.13)}
+.pkp #dFr{padding:0}.pkp #dFr:empty{display:none}.pkp>#dFr{padding:2px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(26,44,76,.42),rgba(10,20,40,.66));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 22px 50px rgba(0,0,0,.38)}.pkp .frpk{border-top-color:rgba(244,227,180,.13)}.pkp>#dFr .frpk{border-top:0}.pkfo #dFr .frpk{border-top:1px solid rgba(244,227,180,.13)}
 .pkp .dverify{align-items:stretch;margin-top:6px;padding-bottom:14px}.pkv{display:flex;align-items:center;gap:18px}.pkv p{flex:1;font:400 15px/1.67 var(--body);color:var(--sub)}.pkv:has(.hold[hidden]){display:none}.pkp .hold{flex:none;padding:6px 0}.pkp .holdb{width:112px;height:112px;gap:5px;text-align:center}.pkp .holdb small{max-width:84px;font-size:13px;line-height:1.35;letter-spacing:.04em}
 .pkhs{padding-top:18px!important}.pkhs .dhist{margin:0;padding:0;max-width:none}.pkhs .dhist .dk{text-align:left}
 .pkf .s-sub{font-size:14px;letter-spacing:.06em;line-height:1.5}.pkf .s-foot,.pkf .rsrc,.pkf .rnote,.pkf .shcard p{font-size:13px;color:#B4C4DB}.pkf .rtc,.pkf .shcard,.pkf .rtabs button{background:rgba(6,13,26,.44)}.pkf .rtc .rtc{background:none}
@@ -3240,7 +3240,7 @@ function renderDPage(p){
   const fr='<div id="dFr" data-k="'+keyOfP(p)+'"></div>',links=link('https://www.google.com/search?q='+encodeURIComponent('健行筆記 '+p.name),'查健行筆記')+link('https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon,'在 Google 地圖開啟');
   if(!r){const tr=tripOf(p.rank),n=tr?dDiff(todayS(),tr.start):0;
     h+=(S.atTop===p.rank?chk:'')+'<section class="pgg g1">'+guide+(tr?'<button type="button" class="pgb" id="tEdit">'+ic('M4 5.5h12v11H4zM4 9h12M7 3.5v3M13 3.5v3')+'看登山計劃</button><p class="pkt">'+trTxt(tr)+' 出發'+(n>0?'，還有 '+n+' 天':'')+'</p>':'<button type="button" class="pgb" id="tEdit">'+ic('M4 5.5h12v11H4zM4 9h12M7 3.5v3M13 3.5v3')+'排這座山的行程</button>')+row('toMap','在立體地圖'+(pf?'看路線':'看位置'))+'</section>'+
-      fr+(S.atTop===p.rank?'':chk)+'<section class="pgg g3 pkl">'+fold('每一站和路線說明','',says)+links+'</section>'}
+      fr+(S.atTop===p.rank?'':chk)+'<section class="pgg g3 pkfo">'+fold('每一站和路線說明','',says)+links+'</section>'}
   else{
     // 你那天：出發、登頂、下山
     const T=parseTrack(r.track),tm=x=>/^\d{1,2}:\d{2}$/.test(x||'')?(+x.split(':')[0])*60+(+x.split(':')[1]):null,sm=tm(r.summitTime),trp=hikeOf(r,p),multi=trp&&trp.multi;let ti=-1,s0=null,e0=null,l0='出發',l1='下山';
@@ -3261,8 +3261,8 @@ function renderDPage(p){
     more+=trackBlock(r);if(r.note)more+='<p class="s-note">心得：'+esc(r.note)+'</p>';if(more&&r.source)more+='<p class="s-foot">資料來源：'+esc(r.source)+'</p>';
     if(more)h+=fold('速度和軌跡細節',sp,more);
     h+='</section>'+(r.hist&&r.hist.length?'<section class="pgg g2 pkhs">'+histList(r)+'</section>':'')+
-      '<section class="pgg g2 pkl">'+fold('路線和每一站',bai?'難度 '+p.grade+(days?'・'+(days==='0.5'?'半天':esc(days)+(t.tm?'':' 天')):''):'',guide+says)+row('toMap','在立體地圖'+(pf?'看路線':'看位置'))+fr+'</section>'+chk+
-      '<section class="pgg g3 pkl">'+links+(DBH&&!(r.hist&&r.hist.length)?'<button type="button" class="pkr2 pkx" id="xDel"><span>記錯了，刪除這筆紀錄</span></button>':'')+'</section>'}
+      '<section class="pgg g2 pkfo">'+fold('路線和每一站',bai?'難度 '+p.grade+(days?'・'+(days==='0.5'?'半天':esc(days)+(t.tm?'':' 天')):''):'',guide+says)+row('toMap','在立體地圖'+(pf?'看路線':'看位置'))+fr+'</section>'+chk+
+      '<section class="pgg g3 pkfo">'+links+(DBH&&!(r.hist&&r.hist.length)?'<button type="button" class="pkr2 pkx" id="xDel"><span>記錯了，刪除這筆紀錄</span></button>':'')+'</section>'}
   return h+'</div>'}
 
 function wireDPage(p){
@@ -4957,12 +4957,13 @@ function rmPick(p,key){if(!p||!TG)return;const r=rmRoute(p,key),ok=r.ok,top=r.to
 function rmPad(){return innerWidth>=900?{top:90,bottom:40,left:480,right:110}:{top:96,bottom:($('rmBar')?$('rmBar').offsetHeight:300)+40,left:36,right:84}}
 // 用海拔在複製的鏡頭上試算，把 P（[經緯度, 高度]）整組放進 pad 留下的空間，一次飛到位
 function camSolve(m,P,pad,pit,brg,on,zCap){const las=P.map(q=>q[0].lat),los=P.map(q=>q[0].lng),W=m.getContainer().clientWidth,H=m.getContainer().clientHeight,t=m.transform.clone(),w=Math.max(60,W-pad.left-pad.right),h=Math.max(60,H-pad.top-pad.bottom),cx=pad.left+w/2,cy=pad.top+h/2;
-  t.pitch=pit;t.bearing=brg;t.padding={top:0,bottom:0,left:0,right:0};let la=(Math.min(...las)+Math.max(...las))/2,lo=(Math.min(...los)+Math.max(...los))/2,z=Math.min(11,zCap);
+  t.pitch=pit;t.bearing=brg;t.padding={top:0,bottom:0,left:0,right:0};let la=(Math.min(...las)+Math.max(...las))/2,lo=(Math.min(...los)+Math.max(...los))/2,z=Math.min(6.2,zCap);const la0=la,lo0=lo; // 從遠處往近算：太近時有些點會跑到鏡頭後面，越算越偏
   const e0=on?m.transform.elevation||0:0,topE=Math.max(...P.map(q=>q[1])),r=brg*Math.PI/180;
   const zMax=Math.min(zCap,Math.log2(Math.cos(pit*Math.PI/180)*t.cameraToCenterDistance*40075016*Math.cos(la*Math.PI/180)/512/Math.max(1500,topE+2200-e0))); // 鏡頭至少比山頂高 2 公里，不會貼到山壁
   const see=()=>{t.zoom=z;t.center=new maplibregl.LngLat(lo,la);t.elevation=e0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;P.forEach(([l,e])=>{const q=t.locationPoint(l,{getElevationForLngLatZoom:()=>e});x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)});return[x0,x1,y0,y1]};
-  for(let n=0;n<28;n++){const[x0,x1,y0,y1]=see();const k=Math.min(w/Math.max(x1-x0,30),h/Math.max(y1-y0,30));z=clamp(z+clamp(Math.log2(k),-1,1)*.7,5.6,zMax);
-    const px=360/(512*2**z),dx=(x0+x1)/2-cx,dy=((y0+y1)/2-cy)/Math.max(.5,Math.cos(pit*Math.PI/180)),ex=dx*Math.cos(r)-dy*Math.sin(r),ny=dx*Math.sin(r)+dy*Math.cos(r);lo+=ex*px*.7;la-=ny*px*Math.cos(la*Math.PI/180)*.7}
+  const lim=()=>{const s=Math.max(Math.max(...las)-Math.min(...las),(Math.max(...los)-Math.min(...los)),.12)*.9;la=clamp(la,la0-s,la0+s);lo=clamp(lo,lo0-s,lo0+s)};
+  for(let n=0;n<36;n++){const[x0,x1,y0,y1]=see();const k=Math.min(w/Math.max(x1-x0,30),h/Math.max(y1-y0,30));z=clamp(z+clamp(Math.log2(k),-1,1)*.7,5.6,zMax);
+    const px=360/(512*2**z),dx=(x0+x1)/2-cx,dy=((y0+y1)/2-cy)/Math.max(.5,Math.cos(pit*Math.PI/180)),ex=dx*Math.cos(r)-dy*Math.sin(r),ny=dx*Math.sin(r)+dy*Math.cos(r);lo+=ex*px*.7;la-=ny*px*Math.cos(la*Math.PI/180)*.7;lim()}
   return{center:[lo,la],zoom:z,pitch:pit,bearing:brg,freezeElevation:on}}
 const camPts=(c,ex)=>{const g=TG,st=Math.max(1,c.length>>6),hi=c.reduce((x,i)=>g.el[i]>g.el[x]?i:x,c[0]);return c.filter((_,i)=>i%st===0||i===c.length-1).concat(hi).map(i=>[new maplibregl.LngLat(g.lo[i],g.la[i]),Math.max(0,g.el[i]||0)*ex])};
 // O={fit}：手指一動就停止自動校正；地形載入後再校正一次
