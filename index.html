@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.2">
+<meta name="yy-ver" content="2027.2.3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1710,7 +1710,7 @@ body.rmon{overflow:hidden}
 .tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.pgh h1{text-wrap:balance}.tdin .dghost{margin-top:14px}.pvdue{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.gob .goh{margin:2px 0 6px;font:700 30px/1.4 var(--display);color:#9ED6B4}.gob .goh.mid{color:#FFD08A}.gob .goh.bad{color:#FFAE8C}.gol{margin:0;padding:0;list-style:none}.gol li{display:flex;gap:14px;padding:9px 0;border-top:1px solid rgba(244,227,180,.13);font:400 15px/1.6 var(--body)}.gol b{flex:none;width:2.4em;font:700 16px/1.5 var(--display)}.gol .l1 span{color:#FFD08A}.gol .l2 span{color:#FFBE9F}.pgg>.gos{margin:6px 0 0;font:400 14px/1.7 var(--body);color:var(--sub)}
 .lkq{padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.lkq b{display:block;font:700 17px/1.6 var(--display)}.lkq span{display:block;font:400 15px/1.7 var(--body);color:var(--sub)}.lkq.off span,.lkq.back span{color:#FFC4A6}.tpn .tpnt{width:100%;margin:0 0 6px;font:400 15px/1.7 var(--body);color:var(--sub)}.tp a.tplk{text-decoration:none}
 .crw{--pin:#F4EFE6;--plab:#A9BCD6}.crw .frask{border-bottom:0;border-top:1px solid rgba(244,227,180,.13)}.crw .cra{display:flex;justify-content:space-between;margin-top:4px}.crq .pgb+.tplk{display:block;margin:4px auto 0}.frask em{flex:none;font:400 14px var(--body);color:var(--plab)}
-.tpfb .tplk+.tplk{margin-left:20px}
+.tpfb .tplk+.tplk{margin-left:20px}.tp a.pgb{text-decoration:none}.tpap{display:flex;justify-content:center;width:100%;margin:-4px 0 10px}
 .pkst{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0!important;font:400 14px/1.6 var(--body);color:var(--sub)}.pkst i,.flt i{display:inline-block;width:14px;height:4px;margin-right:7px;border-radius:2px;vertical-align:middle}
 .pkfly{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;border:0;border-radius:26px;background:rgba(170,196,236,.12);box-shadow:inset 0 0 0 1px rgba(170,196,236,.28);font:500 16px/1 var(--body);color:#F4EFE6;cursor:pointer}.pkfly svg{color:#F4C152}.pkfly:disabled{opacity:.7}
 .flying .tabs,.flying #sheet,.flying .player,.flying .settitle,.flying .quest,.flying .trip,.flying .me,.flying .h3c,.flying .zoom,.flying .markers,.flying #zfit,.flying #zhelp,.flying #zin,.flying #zout,.flying #meBtn{visibility:hidden!important}
@@ -2027,7 +2027,7 @@ html:not([data-kb]) :focus-visible:not(input):not(textarea):not(select),.rcard:f
       </ul>
       <details class="hsrc hmore"><summary>看懂地圖上的符號</summary><ul class="hl">
         <li><span class="hi c-ok"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 16.5L10 3.5l7.5 13z"/></svg></span>
-          <div><b>三角形的顏色，是現在適不適合去</b><small><em class="c-ok">綠色</em> 可以挑戰　<em class="c-stretch">橘色</em> 有點勉強　<em class="c-far">灰色</em> 還太早。用你的等級對照山的難度（1 到 5）判斷。拿過同難度的金章或銀章，或補登過 3 座，也算可以挑戰。顏色只看難度，不看天氣和路況。</small></div></li>
+          <div><b>三角形的顏色，是現在適不適合去</b><small><em class="c-ok">綠色</em> 可以挑戰　<em class="c-stretch">橘色</em> 有點勉強　<em class="c-far">灰色</em> 還太早。用你的等級對照山的難度（1 到 5）判斷。拿過同難度的金章或銀章，或補登過 3 座，也算可以挑戰；難度 4 以上和要過夜的山，只看金章和銀章。顏色只看難度，不看天氣和路況。</small></div></li>
         <li><span class="hi"><span class="cn num">6</span></span>
           <div><b>圓圈裡的數字，是那一帶有幾座山</b><small>點一下就會放大。</small></div></li>
         <li><span class="hi c-ok"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 9 9H1Z" fill="currentColor"/><circle cx="14" cy="6" r="3.2" fill="currentColor"/><path d="M10 12.5 13 15.5 10 18.5 7 15.5Z" fill="currentColor"/></svg></span>
@@ -2286,17 +2286,22 @@ function trackBlock(r){
 }
 /* 走得來的難度：有金章、銀章證明的算；補登沒有證據，同難度（或更難）要有 3 座才算 */
 function provedGrade(){let g=0;const n=[0,0,0,0,0,0];for(const k in RECS){const q=byRank[k];if(!q||!q.grade)continue;if(isVerified(RECS[k])){if(q.grade>g)g=q.grade}else for(let i=1;i<=q.grade&&i<6;i++)n[i]++}for(let i=5;i>g;i--)if(n[i]>=3)return i;return g}
-function statusOf(p){if(p.set!=='bai')return RS(p.set)[p.no]?'done':'ok';if(RECS[p.rank])return'done';const s=SUGGEST_LV[p.grade];return G.lv>=s||provedGrade()>=p.grade?'ok':G.lv>=s-3?'stretch':'far'}
+/* 難度 4 以上、或難度 3 又要過夜的山：補登和等級不能當證明，要有金章或銀章（同難度 2 座，或低一級 1 座再加上等級夠）才說適合 */
+const realN=g=>{let n=0;for(const k in RECS){const q=byRank[k];if(q&&q.grade>=g&&isVerified(RECS[k]))n++}return n}; // 難度 g 以上，有幾座金章或銀章
+const NIGHT={},daysOf=p=>{if(NIGHT[p.rank]==null){const m=mainRoute(p,null);NIGHT[p.rank]=m&&parseFloat(m.d)||1}return NIGHT[p.rank]}; // 一般走幾天；4 天以上當成難度 5 來看
+function gradeOk(g,serious){const lv=G.lv>=SUGGEST_LV[g];if(!serious)return lv||provedGrade()>=g;return realN(g)>=2||(lv&&realN(g-1)>=1)}
+function statusOf(p){if(p.set!=='bai')return RS(p.set)[p.no]?'done':'ok';if(RECS[p.rank])return'done';const s=SUGGEST_LV[p.grade];
+  const dn=daysOf(p);if(gradeOk(dn>=4?5:p.grade,p.grade>=4||dn>=4||(p.grade===3&&dn>1)))return'ok';return G.lv>=s-3||provedGrade()>=p.grade?'stretch':'far'}
 // The next quests: the recommended route first (peaks the current level already covers come first),
 // and once that route is finished, the easiest peaks that are still unclimbed.
 let NXT=[];
 function nextList(){return NXT}
 /* 推薦跟著實力走：已經爬過幾顆星的山、等級夠爬幾顆星，就推那個難度（同級最優先，其次高一級，再來才是比較簡單的）。
    同分時照新手路線的順序，再挑排名後面（比較好親近）的。 */
-function abilityGrade(){let g=1;for(const k in SUGGEST_LV)if(G.lv>=SUGGEST_LV[k])g=Math.max(g,+k);return Math.max(g,provedGrade())}
+function abilityGrade(){let g=1;for(const k in SUGGEST_LV)if(gradeOk(+k,+k>=4))g=Math.max(g,+k);return g}
 function buildNext(){
   const t=abilityGrade(),ord=r=>{const i=NEXT.indexOf(r);return i<0?99:i};
-  const cost=p=>{const d=p.grade-t;return d===0?0:d===1?1:d<0?1.5*-d:3*d};
+  const cost=p=>{const d=p.grade-t;return(d===0?0:d===1?1:d<0?1.5*-d:3*d)+(statusOf(p)==='ok'?0:.6)};
   const a=P.filter(p=>!RECS[p.rank]).sort((x,y)=>cost(x)-cost(y)||ord(x.rank)-ord(y.rank)||y.rank-x.rank);
   const fit=a.filter(p=>{const s=statusOf(p);return s==='ok'||(s==='stretch'&&p.grade<=t+1)});
   NXT=fit.slice(0,6);if(!NXT.length)NXT=a.slice(0,3);
@@ -4186,7 +4191,9 @@ const permOf=(t,x)=>isPerm(x.kind)?permits(t).find(q=>q.k===x.kind):null;
 function dueTxt(t,x){const T=todayS(),q=permOf(t,x),n=dDiff(T,t.start);if(q&&n>=0){const s=permSt(q);return s==='off'?'已截止':s==='wait'?mdTxt(q.open)+' 開放':s==='draw'?mdTxt(q.draw)+' 前送件':s==='back'?'候補到 '+mdTxt(q.last):'最晚 '+mdTxt(q.last)}const d=dueOf(t,x);return n<=0?'出發前':d<T?'該做了':d===T?'今天':mdTxt(d)+' 前'}
 function dueLate(t,x){const T=todayS(),q=permOf(t,x);if(dDiff(T,t.start)<=0)return false;if(q){const s=permSt(q);return s==='off'||s==='back'||(s==='go'&&dDiff(T,q.last)<=7)}return dueOf(t,x)<=T}
 const dueOf=(t,x)=>dAdd(t.start,-x.days);
-function todoDue(t){const p=planOf(t),T=todayS();if(p.look)return;return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort((a,b)=>b.days-a.days)[0]}
+/* 先後順序：沒辦好就去不成的申請（已經開放或快截止）排最前面，其他照該做的日子 */
+const todoSort=t=>{const K=new Map(),v=x=>{if(!K.has(x)){const q=permOf(t,x);K.set(x,q&&permSt(q)!=='wait'?1000+x.days:x.days)}return K.get(x)};return(a,b)=>v(b)-v(a)};
+function todoDue(t){const p=planOf(t),T=todayS();if(p.look)return;return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort(todoSort(t))[0]}
 function goPack(t){if(t)planOpen(t.id)} // 裝備頁已拿掉：打包改成行程裡的一般待辦
 const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const toMin=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
@@ -4281,7 +4288,7 @@ function dayRows(t){const D=dDiff(t.start,t.end)+1,L=t.route&&t.route.ds&&t.rout
 /* 先看這趟：排進行程後的第一頁。多難、要多久、每天怎麼走，都對了才進準備清單 */
 // 最早來得及申請（要抽籤就算到抽籤前）的那個週六
 function lookMove(t,Q){const D=dDiff(t.start,t.end);let d=dAdd(todayS(),1);for(let i=0;i<200;i++,d=dAdd(d,1)){if(pymd(d).getDay()!==6)continue;const x={...t,start:d,end:dAdd(d,D)};if(permits(x).every(q=>{const s=permSt(q);return s!=='off'&&s!=='back'}))return d}return t.start}
-const FIT={done:['ok','你爬過這座了。'],ok:['ok','適合你現在的程度。'],stretch:['mid','對你有點吃力，先爬幾座簡單的比較穩。'],far:['far','以你目前的紀錄還太早，建議跟有經驗的人去，或先爬簡單一點的。']};
+const FIT={done:['ok','你爬過這座了。'],ok:['ok','適合你現在的程度。'],stretch:['mid','對你有點吃力。先看清楚天數和路況再決定，或先爬幾座簡單的。'],far:['far','以你目前的紀錄還太早，建議跟有經驗的人去，或先爬簡單一點的。']};
 function lookRender(t){const p=planOf(t),D=dDiff(t.start,t.end)+1,nm=tNames(t),W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],box=$('planIn'),first=!!p.look;
   const L=t.ranks.map(k=>byRank[k]).filter(Boolean),hard=L.filter(q=>q.set==='bai'&&q.grade).sort((a,b)=>b.grade-a.grade)[0],sc=schedOf(t),ms=mySched(t),dp=ms?dayPlan(t):null,q=t.route,km=sc?sc.km:0,up=sc?Math.round(sc.up):0,hrs=ms?(ms.upM+ms.dnM)/60:0,rec=!sc?1:q?Math.min(8,Math.max(+q.rd||1,pkDays(t.ranks,km))):sc.days;
   const cell=(k,v,u)=>'<div><small>'+k+'</small><b>'+v+'<u>'+u+'</u></b></div>';
@@ -4314,7 +4321,7 @@ function lookRender(t){const p=planOf(t),D=dDiff(t.start,t.end)+1,nm=tNames(t),W
   $('lkDate').onclick=()=>{planSolo=false;$('plan').hidden=true;EDIT=t;SEL=null;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender();$('calFoot').scrollIntoView({block:'nearest'})};
   $('lkDel').onclick=async()=>{if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')}}
 function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);if(p.look||planLook){lookRender(t);return}
-  const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),f0=open[0]&&open[0].id,isG=x=>x.kind==='guard'||/留守/.test(x.txt);
+  const todo=p.todo.slice().sort(todoSort(t)),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),f0=open[0]&&open[0].id,isG=x=>x.kind==='guard'||/留守/.test(x.txt);
   const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>dueTxt(t,x);
   let h='<div class="pg tp"><header class="tph"><p class="pge"><b>登山計劃</b><span>'+(n>0?'還有 '+n+' 天':n===0?'今天出發':t.end>=T?'第 '+(1-n)+' 天':'已經結束')+'</span></p><h2 id="planT"'+(nm.length>9?' class="xs"':nm.length>6?' class="s"':'')+'>'+esc(nm)+'</h2><p>'+W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':'・當天來回')+(t.route&&t.route.p?'・'+t.route.p+' 人':'')+'</p></header>';
   if(goOn(t))h+=goBox(t);
@@ -4325,8 +4332,8 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
     row=x=>'<div class="tpr'+(x.done?' on':'')+(!x.done&&dueLate(t,x)?' late':'')+'"><div>'+ck(x)+'<button type="button" class="tpt" data-nt="'+x.id+'" aria-expanded="'+(planNote===x.id)+'"><span><b>'+esc(x.txt)+'</b>'+(x.note&&planNote!==x.id?'<small>'+esc(x.note.split('\n')[0])+'</small>':'')+'</span>'+(x.done||planEditing?'':'<em>'+due(x)+'</em>')+'</button>'+del(x)+'</div>'+note(x)+'</div>';
   h+='<section class="pgg g1"><div class="pgk hh"><h3>準備</h3><span>完成 '+dn.length+' / '+todo.length+'</span></div>'+(todo.length&&todo.length<=14?'<div class="pgs" aria-hidden="true">'+todo.map((x,i)=>'<i'+(i<dn.length?' class="y"':'')+'></i>').join('')+'</div>':'');
   const f=open[0];
-  if(f){const g=isG(f)&&t.end>=T;h+='<div class="tpf'+(dueLate(t,f)?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(todoTip(t,f)?'<p>'+todoTip(t,f)+'</p>':'')+todoLnk(t,f)+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
-      (g?'<button type="button" class="pgb" data-gd="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5"/></svg>把計劃傳給留守人</button>':'<button type="button" class="pgb" data-tg="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>這件做好了</button>')+'</div>'+open.slice(1).map(row).join('')}
+  if(f){const g=isG(f)&&t.end>=T,fq=permOf(t,f),fu=fq&&todoUrl(t,f);h+='<div class="tpf'+(dueLate(t,f)?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(todoTip(t,f)?'<p>'+todoTip(t,f)+'</p>':'')+(fu?'':todoLnk(t,f))+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
+      (g?'<button type="button" class="pgb" data-gd="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5"/></svg>把計劃傳給留守人</button>':fq?(!fu?'':'<a class="pgb" href="'+fu[0]+'" target="_blank" rel="noopener">'+fu[1]+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7v7M12 2 3 11"/></svg></a><button type="button" class="tplk tpap" data-tg="'+f.id+'">'+(f.txt.startsWith('確認')?'我確認過了':'我申請好了')+'</button>'):'<button type="button" class="pgb" data-tg="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>這件做好了</button>')+'</div>'+open.slice(1).map(row).join('')}
   else if(todo.length)h+='<h2>都準備好了</h2><p class="tpok">'+(t.end>=T?'出發前再看一次天氣。':'')+'</p>';
   if(dn.length)h+='<button type="button" class="pgt tpb" id="plDone" aria-expanded="'+(planDone||planEditing)+'"><span>已完成 '+dn.length+' 件</span><i aria-hidden="true"></i></button>'+(planDone||planEditing?dn.map(row).join(''):'');
   h+=planAdd?'<div class="tpadd"><input type="text" id="plNew" aria-label="要準備的事" placeholder="例如 借冰爪" maxlength="20" enterkeyhint="done"><button type="button" class="tplk" id="plAdd">加入</button></div>':'';
@@ -4842,7 +4849,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   const more=up.filter(x=>!t||x.id!==t.id).slice(0,3).map((x,i)=>'<button type="button" class="pgr" data-trip="'+x.id+'"><span><small>'+(x.start<=T?(t?'同時段':'現在'):i||!t?W1(x.start):'再下一趟')+'</small><b>'+esc(tNames(x,2))+'</b></span><em>'+(x.start<=T?trTxt(x)+'・進行中':(i||!t?'':mdTxt(x.start)+'・')+'還有 '+dDiff(T,x.start)+' 天')+'</em></button>').join('');
   if(st.k==='due'){h+=hero('平安下山了嗎',trTxt(st.t)+' 的行程',tNames(st.t,2),'','')+'<section class="pgg g1"><h2>上傳這次的軌跡</h2><p>記得跟留守人說一聲。把手錶的 GPX 傳上來，通過就拿金章。</p>'+go('pvGpx','上傳 GPX')+'<div class="pvdue"><button type="button" class="tplk" id="pvSelf">爬完了，沒有軌跡</button><button type="button" class="tplk q" id="pvNo">這趟沒去成</button></div>'+more+'</section>'}
   else if(!t){h+=nx?hero('推薦你下一座','難度 '+(nx.grade||1)+'・'+fmt(nx.h)+' 公尺',nx.name,'','還沒排行程')+'<section class="pgg g1"><h2>排一趟'+esc(nx.name)+'</h2><p>路線、出發時間、天黑前來不來得及，都會幫你算好。</p>'+go('pvSug','開始排',' data-rank="'+nx.rank+'"')+'</section>':hero('行前','','想去哪座山？','','')}
-  else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0],days=dDiff(t.start,t.end)+1;
+  else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort(todoSort(t))[0],days=dDiff(t.start,t.end)+1;
     h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':'第 '+(1-n)+' 天',n>0?'天後出發':n===0?'出發':'注意安全');
     if(!pl.look&&goOn(t)&&n>0)h+=goBox(t);
     if(st.k==='on')h+='<section class="pgg g1"><h2>平安下山最重要</h2><p>到山頂可以打卡，下山後再上傳軌跡拿金章。</p>'+go('pvRec','記錄登頂')+'<button type="button" class="pgr" id="pvPlan"><span><b>看計劃和準備清單</b></span><em>'+done+' / '+pl.todo.length+'</em></button>';
@@ -4965,12 +4972,17 @@ function rmStats(){const g=TG,p=RM.path,pc=rmPace();let km=0,u=0,d=0,h=0,top=-1,
   for(let i=1;i<p.length;i++){km+=tgW(p[i-1],p[i]);cum.push(km)}
   // 海拔去雜訊：前後 150m 內平均，再用 10m 門檻算爬升（不同來源的高度交錯會讓爬升灌水）
   const raw=p.map(i=>g.el[i]),E=raw.map((_,i)=>{let s=0,n=0;for(let j=i;j>=0&&cum[i]-cum[j]<=.15;j--){s+=raw[j];n++}for(let j=i+1;j<p.length&&cum[j]-cum[i]<=.15;j++){s+=raw[j];n++}return s/n});
+  if(E.length>1){E[0]=raw[0];E[E.length-1]=raw[raw.length-1]}
+  // 山頂用正式高度：地形資料會把尖的山頂磨平，爬升和時間會少算
+  for(let r=1;r<=100;r++){const q=byRank[r];if(!q||!q.h)continue;let b=-1,bd=.12;for(let i=0;i<p.length;i++){if(Math.abs(g.la[p[i]]-q.lat)>.002||Math.abs(g.lo[p[i]]-q.lon)>.002)continue;const d=hvKm(g.la[p[i]],g.lo[p[i]],q.lat,q.lon);if(d<bd){bd=d;b=p[i]}}
+    if(b>=0)for(let i=0;i<p.length;i++)if(p[i]===b&&q.h>E[i])E[i]=raw[i]=q.h}
   const hr=[0],prof=[[0,E[0]||0]];let ref=E[0]||0;
   for(let i=1;i<p.length;i++){const w=cum[i]-cum[i-1],dz=E[i]-E[i-1];h+=rmStd(w/4,(dz>0?dz/300:-dz/500))*pc.f;hr.push(h);prof.push([cum[i],E[i]]);const t=E[i]-ref;if(t>=10){u+=t;ref=E[i]}else if(t<=-10){d-=t;ref=E[i]}}
   for(let i=0;i<p.length;i++)if(raw[i]>top){top=raw[i];ti=i}
   let us=0,ds=0;for(let i=1;i<=ti;i++){const dz=prof[i][1]-prof[i-1][1];if(dz>0)us+=dz;else ds-=dz}
   const pk=[];if(p.length>1)for(let r=1;r<=100;r++){const q=byRank[r];if(!q)continue;for(let i=0;i<p.length;i++){if(Math.abs(g.la[p[i]]-q.lat)<.004&&Math.abs(g.lo[p[i]]-q.lon)<.004&&hvKm(g.la[p[i]],g.lo[p[i]],q.lat,q.lon)<.25){pk.push(r);break}}}
   const oneWay=p.length>1&&hvKm(g.la[p[0]],g.lo[p[0]],g.la[p[p.length-1]],g.lo[p[p.length-1]])>.5;
+  if(p.length>1){u=Math.max(u,top-raw[0]);d=Math.max(d,top-raw[raw.length-1])}
   return{km,up:Math.round(u),dn:Math.round(d),hrs:h,cum,hr,ti,prof,pk,top:Math.round(top),toTop:[cum[ti]||0,Math.round(us),Math.round(ds)],oneWay,pc}}
 /* 一般人走幾天：這條線（或經過的山）的常見天數。只算長度相近的走法，免得把大縱走的天數套到短程 */
 const pkDays=(ranks,km)=>(ranks||[]).reduce((m,rk)=>{const L=(PEAK_ROUTES[rk]||[]).map(k=>ROUTES[k]).filter(x=>x&&(+(x.rkm||x.km)||0)*(x.kt==='單程'?2:1)<=km*1.7).map(x=>rDays(x.d));return L.length?Math.max(m,Math.min(...L)):m},1);
@@ -5315,6 +5327,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.3',['準備清單先提醒會讓你去不成的申請，「去申請」變成大按鈕','難的山和要過夜的山，要有金章或銀章才會說適合你','排行程的山頂改用正式高度，爬升和時間不再少算']],
   ['2027.2.2',['修好網路慢的時候，剛加的紀錄或行程可能暫時從畫面上消失']],
   ['2027.2.1',['有上傳軌跡的山，可以「重飛你那天的路」：照你真正走過的路線飛，顯示當時幾點、幾點登頂、在哪裡休息']],
   ['2027.2.0',['在地圖頁再按一次「地圖」，回到看整個台灣','三叉山、向陽山改走嘉明湖步道，志佳陽大山改走單攻路線，天數和申請期限也會跟著對']],

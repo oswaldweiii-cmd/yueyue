@@ -4,7 +4,7 @@
 // 部署時請關掉「Verify JWT」：瀏覽器的預檢請求沒有登入憑證，身分改由下面的 getUser 檢查。
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ALLOW = ['https://oswaldweiii-cmd.github.io'];
+const ALLOW = ['https://oswaldweiii-cmd.github.io', 'capacitor://localhost', 'http://localhost'];
 
 Deno.serve(async (req) => {
   const origin = req.headers.get('Origin') || '';
