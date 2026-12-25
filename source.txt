@@ -1,0 +1,1 @@
+https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
