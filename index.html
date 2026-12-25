@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-rec="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1836,23 +1836,16 @@ body>.help.yrv{display:block;padding:0;overflow:hidden;background:linear-gradien
 @media (min-width:900px){.lh{min-height:0;padding:14px 14px 16px}.lset{display:none}.lh h1{font-size:38px}.lh .pgn b{font-size:64px}.pg.lb{padding-top:0}.cp .pgh{min-height:250px}.app[data-tab="map"] #lsky{display:block}}
 .lb+.pend,.pend{display:none}
 @media(prefers-reduced-motion:reduce){.yl,.yl.on{transition:none}.pgi,.lch>i{transition:none}}
-/* 記錄：三個版本（html[data-rec]） */
+/* 記錄：整排唯一實心的金色鈕，打開是一顆大光圈 */
 [data-rec] .tabrec{color:#F4C152}[data-rec] .tabs .tabrec i{color:#1B1304;background:linear-gradient(180deg,#FFDB86,#F4C152 55%,#E7A93A);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 22px rgba(244,193,82,.45)}[data-rec] .tabrec i svg path{stroke-width:2}
 [data-rec] .rcimg{display:block}.rcimg{display:none}
 [data-rec] .rcard{overflow-x:hidden}[data-rec] .rcimg{position:absolute;left:0;right:0;top:0;height:230px;background:linear-gradient(180deg,rgba(10,20,40,.1),rgba(14,27,52,.55) 60%,#13223F),var(--rim) 50% 40%/cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}[data-rec] .rcard>*:not(.rcimg){position:relative}
 [data-rec] #rcHere em{display:none}
-/* 1 山頂的光：浮起來的金色圓鈕 */
-@media (max-width:899px){[data-rec="1"] .tabs{overflow:visible}[data-rec="1"] .tabs .tabrec .ic{width:58px;height:30px;overflow:visible}[data-rec="1"] .tabs .tabrec i{position:relative;top:-24px;width:56px;height:56px;flex:none}[data-rec="1"] .tabrec i svg{width:24px;height:24px}[data-rec="1"] .tabs .tabrec i::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(circle,rgba(244,193,82,.35),transparent 70%);z-index:-1}}
-[data-rec="1"] .rcard .mkick{margin-top:96px}
-[data-rec="1"] #rcHere,[data-rec="3"] #rcHere{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;min-height:76px;margin:20px 0 10px;border-radius:38px;background:linear-gradient(180deg,#FFD679,#F4C152);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px rgba(244,193,82,.28);color:#1B1304;text-align:center}[data-rec="1"] #rcHere i,[data-rec="3"] #rcHere i{display:none}[data-rec="1"] #rcHere b,[data-rec="3"] #rcHere b{font:700 19px/1.4 var(--body)}[data-rec="1"] #rcHere span,[data-rec="3"] #rcHere span{color:rgba(27,19,4,.78)}[data-rec="1"] #rcHere .rcfill,[data-rec="3"] #rcHere .rcfill{background:rgba(255,255,255,.5)}
 /* 2 光圈：底部是金色長鈕，打開是一顆大光圈 */
 @media (max-width:899px){[data-rec="2"] .tabs .tabrec{flex:1.45;gap:0;font-size:0}[data-rec="2"] .tabs .tabrec .ic{width:100%;height:52px}[data-rec="2"] .tabs .tabrec i{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:92px;height:52px;border-radius:26px}[data-rec="2"] .tabs .tabrec i::after{content:"記錄";font:700 16px/1 var(--display)}[data-rec="2"] .tabrec i svg{width:16px;height:16px}}
 [data-rec="2"] .rcard{text-align:center}[data-rec="2"] .rcard .mkick{justify-content:center}[data-rec="2"] #rcHere{--k:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:196px;height:196px;min-height:0;margin:22px auto 20px;padding:0 24px;border-radius:50%;box-shadow:0 0 60px rgba(244,193,82,.28);background:radial-gradient(circle,#2A2B2E 0,#172744 66%,transparent 67%),conic-gradient(#FFF1C9 calc(var(--k)*360deg),#F4C152 0);color:#F4EFE6;text-align:center;overflow:visible}[data-rec="2"] #rcHere{background:radial-gradient(circle closest-side,#33332F 0,#15233E 92%,transparent 93.5%),conic-gradient(#FFF6DC calc(var(--k)*360deg),rgba(244,193,82,.55) 0)}[data-rec="2"] #rcHere i,[data-rec="2"] #rcHere .rcfill{display:none}[data-rec="2"] #rcHere b{font:700 22px/1.35 var(--display);color:#F4C152;max-width:5.1em}[data-rec="2"] #rcHere span{font-size:13px;line-height:1.5}
-[data-rec="2"] .rcgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}[data-rec="2"] .rcgr .rcopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 14px;border:0;border-radius:22px;background:rgba(170,196,236,.09);box-shadow:inset 0 0 0 1px rgba(170,196,236,.16);text-align:center}[data-rec="2"] .rcgr em{display:none}[data-rec="2"] .rcgr b{font-size:17px}[data-rec="2"] .rcgr span{font-size:13px}[data-rec="2"] .rcimg{opacity:.55}
-/* 3 整頁：跟行前、山頭同一種山景頁 */
-@media (max-width:899px){[data-rec="3"] .tabs .tabrec .ic{width:44px;height:30px;overflow:visible}[data-rec="3"] .tabs .tabrec i{width:46px;height:38px;flex:none;position:relative;top:-7px;border-radius:16px}[data-rec="3"] .tabrec i svg{width:20px;height:20px}
-[data-rec="3"] #recs{padding:0;background:#0A1424}[data-rec="3"] #recs .rcard{display:flex;flex-direction:column;max-width:none;height:100%;max-height:none;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 24px) 22px calc(env(safe-area-inset-bottom,0px) + 14px);background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}[data-rec="3"] .rcimg{height:64%;background:linear-gradient(180deg,rgba(8,18,38,.25),rgba(8,18,38,.1) 40%,rgba(10,20,36,.9)),var(--rim) 50% 50%/cover}[data-rec="3"] .rcard .mkick{margin-top:auto}[data-rec="3"] .rcard h2{font-size:42px;line-height:1.25}}
-[data-rec="3"] .rcgr{margin-top:6px;padding:4px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(24,42,74,.72),rgba(10,20,40,.82));box-shadow:inset 0 1px 0 rgba(244,227,180,.3),inset 0 0 0 1px rgba(170,196,236,.15)}[data-rec="3"] .rcgr .rcopt:first-child{border-top:0}[data-rec="3"] .rchow{border-top:0}
+[data-rec="2"] .rcgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}[data-rec="2"] .rcgr .rcopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 14px;border:0;border-radius:22px;background:rgba(170,196,236,.09);box-shadow:inset 0 0 0 1px rgba(170,196,236,.16);text-align:center}[data-rec="2"] .rcgr em{display:none}[data-rec="2"] .rcgr b{font-size:17px}[data-rec="2"] .rcgr span{font-size:13px}[data-rec="2"] .rcimg{opacity:.55}[data-rec="2"] .rcard .mkick::before{display:none}
+@media (max-height:740px){[data-rec="2"] #rcHere{width:164px;height:164px;margin:12px auto;padding:0 18px}[data-rec="2"] #rcHere b{font-size:19px}[data-rec="2"] .rcgr .rcopt{padding:12px 8px 10px;gap:3px}[data-rec="2"] .rcard{padding-top:20px}}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1980,7 +1973,7 @@ body>.help.yrv{display:block;padding:0;overflow:hidden;background:linear-gradien
       <p class="mkick">記錄登頂</p><h2 id="recsT">你想怎麼記錄？</h2>
       <button type="button" class="rcopt rchold" id="rcHere"><s class="rcfill" aria-hidden="true"></s><i class="ag">銀章</i><b>我在山頂，按住打卡</b><span id="rcHereS">按住不放，等金色跑滿</span><em aria-hidden="true">⦿</em></button>
       <div class="rcgr">
-      <button type="button" class="rcopt" id="rcGpx"><i class="au">金章</i><b>上傳軌跡檔</b><span>手錶或登山 App 的 .gpx 檔</span><em aria-hidden="true">›</em></button>
+      <button type="button" class="rcopt" id="rcGpx"><i class="au">金章</i><b>上傳軌跡檔</b><span>手錶或 App 的 GPX</span><em aria-hidden="true">›</em></button>
       <button type="button" class="rcopt" id="rcSelf"><i class="un">補登</i><b>補登以前爬的山</b><span>沒有軌跡也能先點亮</span><em aria-hidden="true">›</em></button>
       </div>
       <details class="rchow"><summary>怎麼拿到 GPX？</summary><ul>
@@ -3965,7 +3958,6 @@ function cleanTrip(t){if(!t||typeof t!=='object'||!RDATE.test(t.start||''))retur
   if(t.plan&&typeof t.plan==='object'){const p=t.plan,q={};if(Array.isArray(p.todo))q.todo=p.todo.map(cleanTodo).filter(Boolean).slice(0,60);if(/^\d{2}:\d{2}$/.test(p.go||''))q.go=p.go;if(RID.test(String(p.kit||'')))q.kit=String(p.kit);if(p.look===1)q.look=1;if(typeof p.sig==='string')q.sig=p.sig.slice(0,300);if(Array.isArray(p.off))q.off=p.off.filter(k=>/^[a-z]{1,8}$/.test(k)).slice(0,20);o.plan=q}
   const rt=t.route;if(rt&&typeof rt==='object'&&isFinite(+rt.km)&&+rt.km>0&&+rt.km<400&&Array.isArray(rt.line)){const n=v=>Math.max(0,+v||0);o.route={km:n(rt.km),up:n(rt.up),dn:n(rt.dn),ow:rt.ow?1:0,top:Array.isArray(rt.top)?rt.top.slice(0,3).map(n):[n(rt.km)/2,n(rt.up),0],line:rt.line.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,300).map(q=>[+q[0],+q[1]])};if(typeof rt.name==='string')o.route.name=rt.name.slice(0,30);if(+rt.p>0)o.route.p=Math.min(30,Math.round(+rt.p));if(rt.sl)o.route.sl=1;if(+rt.rd>1)o.route.rd=Math.min(8,Math.round(+rt.rd));if(rt.ds&&typeof rt.ds==='object'){const D={};for(let i=2;i<=8;i++){const L=rt.ds[i];if(Array.isArray(L)&&L.length===i)D[i]=L.map(q=>Array.isArray(q)?[String(q[0]||'').slice(0,24),n(q[1]),n(q[2]),Math.round(n(q[3])),q[4]?1:0,q[5]==null?null:n(q[5])]:['',0,0,0,0,null])}if(Object.keys(D).length)o.route.ds=D}if(/^(car|bus|tbd)$/.test(rt.tr||''))o.route.tr=rt.tr;if(Array.isArray(rt.h)&&rt.h.length===2&&rt.h.every(x=>isFinite(+x)&&+x>=0&&+x<300))o.route.h=rt.h.map(Number);if(Array.isArray(rt.pf))o.route.pf=rt.pf.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,64).map(q=>[+q[0],Math.round(+q[1])])}
   return o}
-{const v=/[?&]rec=([123])/.exec(location.search);if(v)document.documentElement.dataset.rec=v[1]}
 const CRW={on:false,rows:[],busy:false,again:false,t:0,fresh:{}};
 const TKEY='yueyue.trips.v1';let TRIPS=[];try{TRIPS=(JSON.parse(localStorage.getItem(TKEY)||'[]')||[]).map(cleanTrip).filter(Boolean)}catch(e){TRIPS=[]}
 TRIPS=TRIPS.filter(t=>t&&t.start).map(t=>({id:t.id,start:t.start,end:t.end||t.start,ranks:Array.isArray(t.ranks)?t.ranks:[t.rank],created:t.created,...(t.mod?{mod:t.mod}:{}),...(t.cid?{cid:t.cid}:{}),plan:t.plan,...(t.route?{route:t.route}:{})}));
@@ -5273,7 +5265,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
-  ['2027.1.9',['每座百岳可以「沿路線飛一遍」，看到哪裡陡上、哪裡陡下、還有多遠到山屋','高度圖會標出陡上和陡下的路段','可以邀朋友一起排行程：對方同意後，日期和路線大家看同一份，準備清單各自的','地圖上的「環繞看」會先把圖準備好再轉，山固定在畫面上，不再一直跳','傳給留守人的計劃會寫出同行的人']],
+  ['2027.1.9',['「記錄」換成金色大按鈕，打開是一顆光圈，在山頂按住就打卡','每座百岳可以「沿路線飛一遍」，看到哪裡陡上、哪裡陡下、還有多遠到山屋','高度圖會標出陡上和陡下的路段','可以邀朋友一起排行程：對方同意後，日期和路線大家看同一份，準備清單各自的','地圖上的「環繞看」會先把圖準備好再轉，山固定在畫面上，不再一直跳','傳給留守人的計劃會寫出同行的人']],
   ['2027.1.8',['排進行程後先看這趟多難、要走幾天、每天走到哪，覺得對了再開始準備','「山頭」和「數據」換成跟行前一樣的山景和玻璃面板，每座山都有自己的小山景','山頭頁按難度收合，不用再滑一百座','多天行程會寫出每天走到哪、住哪個山屋','準備清單照這座山、天數和季節長出來，直接寫哪天開放申請、哪天抽籤、最晚哪天','出發前三天，幫你看雨、風、氣溫和天黑，告訴你該不該去']],
   ['2027.1.7',['新增「年度回顧」：這一年爬了哪些山、走多遠、比標準時間快多少，一頁看完','年度回顧可以做成一張圖，分享到 IG 限動或 LINE','背景是立體的台灣：你爬過的山會照日期慢慢亮起來，最後天亮','從「數據」最上面，或「行前」的「走過的」進去','排行程更安全：會照這條線常見的天數排，不會再預設一天來回','「可以挑戰」改得更嚴格，只補登一座山不會再把深山全部打開','傳給留守人的計劃會列出每一座山的路線','行程在兩台手機之間會同步修改，不會再被舊的蓋掉','行程結束後可以選「爬完了，沒有軌跡」，選錯也能復原','排行程的地圖換成自己的，加上等高線、道路和湖泊','修正月曆在手機和電腦上跑版']],
   ['2027.1.6',['按鈕、彈窗和提示換成同一套玻璃設計：一個畫面只有一顆金色主按鈕','記錄登頂、登入、分享、帳號設定、登頂慶祝都換新','刪除行程前的確認寫得更清楚','提示不會再疊在文字上看不清楚']],
