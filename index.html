@@ -1652,7 +1652,7 @@ body.rmon{overflow:hidden}
 
 /* 首頁立體地圖 */
 .h3{position:absolute!important;inset:0;opacity:0;transition:opacity .7s;background:#081220}.is3 .h3{opacity:1}.is3 #cv,.is3 #st{visibility:hidden}.h3 canvas{outline:0}.is3 .vig{display:none}
-.is3 .markers{pointer-events:none}.is3 .markers .mk{pointer-events:auto}
+.mk .lb{transition:opacity .4s}.orb3 .mk:not(.sel) .lb{opacity:0}.is3 .markers{pointer-events:none}.is3 .markers .mk{pointer-events:auto}
 .h3c{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(var(--tabs-h) + 10px);padding:18px 20px 16px;border-radius:26px;color:#F4EFE6;background:linear-gradient(180deg,rgba(24,42,74,.70),rgba(10,20,40,.86));-webkit-backdrop-filter:blur(28px) saturate(1.9);backdrop-filter:blur(28px) saturate(1.9);box-shadow:inset 0 1px 0 rgba(244,227,180,.22),inset 0 0 0 1px rgba(170,196,236,.14),0 24px 60px rgba(0,0,0,.5);animation:frUp .3s cubic-bezier(.2,.8,.2,1)}.h3c[hidden]{display:none}
 .h3c h2{margin:0;padding-right:40px;font:700 26px/1.3 var(--display)}.h3c h2 small{margin-left:10px;font:500 15px var(--display);color:#A9BCD6}.h3c p{margin:4px 0 14px;font:400 15px/1.6 var(--body);color:#A9BCD6}.h3c p b{color:#F4C152;font-weight:600}
 .h3c>div{display:flex;align-items:center;gap:6px}.h3c>div button:not(.dbtn){min-height:48px;padding:0 12px;border:0;background:none;font:500 15px var(--body);color:#DCE4EE;white-space:nowrap;cursor:pointer}.h3c [aria-pressed=true]{color:#F4C152!important}.h3c .dbtn{flex:1;min-height:50px;margin:0;border:0;border-radius:25px;background:#F4C152;color:#0E1B31;font:700 16px var(--body)}
@@ -5043,7 +5043,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ---------- 首頁立體地圖：同一套曙光圖磚＋自己的高程圖磚（tiles/dem），不用外部地圖服務；載入失敗就留在平面地圖 ---------- */
 const h3Zk=()=>Math.log2(360*GEO.K*GEO.S/512),h3LL=(x,y)=>[119.95+x/(GEO.K*GEO.S),25.35-y/GEO.S];
 function h3XY(c){const p=c.m&&c.m.length===1?c.m[0]:null;return H3.map.project(p&&isFinite(p.lon)?[p.lon,p.lat]:h3LL(c.x,c.y))}
-function h3To(k,tx,ty,dur){const m=H3.map;m.easeTo({center:h3LL((V.w/2-tx)/k,(V.h/2-ty)/k),zoom:Math.log2(k)+h3Zk(),duration:dur})}
+function h3To(k,tx,ty,dur){const m=H3.map;h3Orbit(false);m.easeTo({center:h3LL((V.w/2-tx)/k,(V.h/2-ty)/k),zoom:Math.log2(k)+h3Zk(),duration:dur})}
 const h3Pad=()=>{const c=$('h3c'),t=isDesk()?0:(document.querySelector('.tabs')||{}).offsetHeight||90,b=c&&!c.hidden?c.offsetHeight+t+44:t+(isDesk()?60:84);return isDesk()?{top:90,bottom:b,left:70,right:110}:{top:168,bottom:b,left:34,right:c&&!c.hidden?84:40}};
 const h3P=(p,ex)=>[new maplibregl.LngLat(p.lon,p.lat),(p.h||0)*(ex==null?1.4:ex)];
 function h3Fit(ps,o){o=o||{};camFit(H3.map,H3,ps.map(p=>h3P(p)),h3Pad,o.pitch==null?Math.max(45,H3.map.getPitch()):o.pitch,o.brg==null?H3.map.getBearing():o.brg,true,o.max||13,o.dur)}
@@ -5078,15 +5078,29 @@ async function h3Start(){if(H3.map||H3.off||H3.busy)return;let no='';try{no=loca
   m.on('webglcontextlost',()=>setTimeout(kill,0));
   const slow=setTimeout(()=>{if(!H3.on)kill()},25000); // 網路太慢就留在平面地圖
   m.once('load',()=>{H3.on=true;h3Set();h3Home(0);const show=()=>{if(wrap.classList.contains('is3')||H3.map!==m)return;clearTimeout(slow);wrap.classList.add('is3');h3Sync(true);H3.busy=false;h3Hint()};m.once('idle',show);setTimeout(show,6000);h3Sync(true)});
-  m.on('move',()=>H3.on&&h3Sync(false));m.on('moveend',()=>H3.on&&h3Sync(true));m.on('idle',()=>{if(H3.on){positionMarkers();labelPass()}});
+  m.on('move',()=>{if(!H3.on)return;if(H3.orb){positionMarkers();return}h3Sync(false)});m.on('moveend',()=>H3.on&&!H3.orb&&h3Sync(true));m.on('idle',()=>{if(H3.on&&!H3.orb){positionMarkers();labelPass()}});
   m.on('zoomend',()=>{if(m.getZoom()>9.4&&!H3.tr){H3.tr=true;trailGraph().then(()=>{if(H3.map===m)m.getSource('trails').setData({type:'FeatureCollection',features:TG.geo.features.filter(f=>!f.properties.o)})}).catch(()=>{H3.tr=false})}});
   ['dragstart','touchstart','wheel'].forEach(e=>m.on(e,()=>h3Orbit(false)));
   m.on('click',e=>{if(S.set==='shan'&&H3.all&&m.getZoom()>9){const P0=e.point,f=m.queryRenderedFeatures([[P0.x-12,P0.y-12],[P0.x+12,P0.y+12]],{layers:['all']});if(f.length){h3Pick(OT[f[0].properties.i]);return}}if(H3.pick!=null)h3Unpick();if(S.sel!=null&&!isDesk())closeSheet()})}
 function h3Hint(){let n=0;try{n=+localStorage.getItem('yy-h3')||0;localStorage.setItem('yy-h3',n+1)}catch(e){}if(n<2)setTimeout(()=>{if(S.tab==='map'&&S.sel==null&&!PLAN&&$('cal').hidden&&!document.querySelector('.tdue,.help:not([hidden]),.rmap:not([hidden])'))say(isDesk()?'按住右鍵拖曳，可以轉動和傾斜地圖':'兩指一起上下滑可以傾斜，兩指轉動可以換方向')},900)}
 function h3Unpick(){if(H3.pick==null)return;H3.pick=null;h3Orbit(false);const c=$('h3c');if(c)c.hidden=true;wrap.classList.remove('pick3');const r=H3.map&&H3.map.getSource('route');if(r)r.setData({type:'FeatureCollection',features:[]});clusterK=-1;h3Sync(true)}
-function h3Orbit(on){const m=H3.map;if(!on){if(H3.orb){H3.orb=false;m&&m.stop();const b=$('h3o');if(b)b.setAttribute('aria-pressed','false')}return}
-  H3.orb=true;H3.fit++;$('h3o').setAttribute('aria-pressed','true');const t0=performance.now();m.easeTo({pitch:58,duration:900});
-  const spin=()=>{if(!H3.orb||H3.map!==m)return;m.easeTo({bearing:m.getBearing()+40,duration:5000,easing:t=>t});m.once('moveend',()=>{if(performance.now()-t0<45000)spin();else h3Orbit(false)})};m.once('moveend',spin)}
+/* 環繞看：鏡頭以山頂為軸心，45 秒慢慢轉一圈。先把一整圈會用到的地形圖抓好再轉，轉的時候高度固定，圖就不會一直重換 */
+function h3Orbit(on){const m=H3.map,b=$('h3o');if(!on){if(!H3.orb)return;H3.orb=false;cancelAnimationFrame(H3.oraf);wrap.classList.remove('orb3');if(b){b.setAttribute('aria-pressed','false');b.textContent='環繞看'}
+    if(m){m._elevationFreeze=false;try{m.transform.recalculateZoom(m.terrain)}catch(e){}delete m._requestedCameraState;h3Sync(true);m.triggerRepaint()}return}
+  const p=H3.pp;if(!m||!p||H3.orb)return;m.stop();const tk=H3.orb={},ft=++H3.fit;b.setAttribute('aria-pressed','true');b.textContent='準備中…';wrap.classList.add('orb3');
+  const T=m.transform,pd=h3Pad(),W=m.getContainer().clientWidth,H=m.getContainer().clientHeight,ll=new maplibregl.LngLat(p.lon,p.lat),e1=(p.h||0)*1.4,q0=m.project(ll);
+  const A={b:T.bearing,z:T.zoom,p:T.pitch,e:T.elevation,x:q0.x,y:q0.y},B={z:clamp(A.z,11.6,12.4),p:57,x:pd.left+(W-pd.left-pd.right)/2,y:pd.top+(H-pd.top-pd.bottom)*.52};
+  // 起點換成「以山頂高度為準」的同一個鏡頭位置，接上去才不會跳
+  const ang=A.p*Math.PI/180,alt=z=>Math.cos(ang)*T.cameraToCenterDistance*40075016*Math.cos(T.center.lat*Math.PI/180)/(512*2**z);{const a=alt(A.z)+A.e-e1;if(a>800)A.z+=Math.log2(alt(A.z)/a)}
+  const cam=(br,k)=>{const t=T.clone(),f=(a,c)=>a+(c-a)*k;t.zoom=f(A.z,B.z);t.pitch=f(A.p,B.p);t.bearing=br;t.elevation=e1;t.setLocationAtPoint(ll,new maplibregl.Point(f(A.x,B.x),f(A.y,B.y)));return t};
+  const urls=new Set(),src=['cine','dem'].map(n=>[m.getSource(n),n==='cine'?CINE_URL:CINE_URL.replace('cine/2/','dem/1/')]);
+  for(let a=0;a<360;a+=20){const t=cam(A.b+a,1);for(const[o,u]of src){try{t.coveringTiles({tileSize:o.tileSize,minzoom:o.minzoom,maxzoom:o.maxzoom,roundZoom:o.roundZoom,terrain:m.terrain}).forEach(({canonical:c})=>{if(!o.hasTile||o.hasTile({canonical:c}))urls.add(u.replace('{z}',c.z).replace('{x}',c.x).replace('{y}',c.y))})}catch(e){}}}
+  H3.ourl=urls.size;const L=[...urls],get=async()=>{for(let u;H3.orb===tk&&(u=L.pop());)try{await(await fetch(u)).arrayBuffer()}catch(e){}};
+  Promise.race([Promise.all(Array.from({length:8},get)),new Promise(r=>setTimeout(r,6000))]).then(()=>{if(H3.orb!==tk||H3.map!==m)return;b.textContent='停止環繞';let tm=0,last=0;
+    const step=now=>{if(H3.orb!==tk||H3.map!==m)return;if(S.tab!=='map'||H3.fit!==ft){h3Orbit(false);return}tm+=last?Math.min(now-last,50):0;last=now;const s=tm/1000;if(s>=47){h3Orbit(false);return}
+      const k=Math.min(1,s/2.4),kk=k*k*(3-2*k),u=clamp(s,0,47),r=2,turn=(u<r?u*u/(2*r):u>47-r?45-(47-u)**2/(2*r):u-r/2)*8,t=cam(A.b+turn,kk);
+      delete m._requestedCameraState;m._elevationFreeze=true;m.transform.elevation=e1;m.jumpTo({center:t.center,zoom:t.zoom,bearing:t.bearing,pitch:t.pitch});H3.oraf=requestAnimationFrame(step)};
+    H3.oraf=requestAnimationFrame(step)})}
 // 點一座山：飛過去、畫路線、下面出小卡片
 async function h3Pick(p){if(!p||!H3.on)return;h3Orbit(false);H3.pick=p.rank;H3.pp=p;let c=$('h3c');if(!c){c=document.createElement('div');c.id='h3c';c.className='h3c';c.hidden=true;wrap.appendChild(c)}
   const r=REC(p)||(p.set==='bai'?RECS[p.rank]:null),t=mainRoute(p,r),km=t?+(t.rkm||t.km)||0:0,up=t?+(t.rup||t.gain)||0:0,dy=t?(t.tm?String(t.tm).replace(/（官方）|登頂/g,'').trim():t.d+' 天'):'';
