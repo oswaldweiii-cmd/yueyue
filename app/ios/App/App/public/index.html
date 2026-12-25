@@ -3263,7 +3263,7 @@ function renderDPage(p){
     pf=t&&schedProf({},{r:t,p}),head=t&&t.ch&&t.ch[0]&&t.ch[0][1],
     stp=pf?profSteep(pf.P):[],stk=v=>stp.filter(x=>x.t===v).reduce((a,x)=>a+x.b-x.a,0),leg=v=>stk(v)>=.25?'<span><i style="background:'+FLC[v]+'"></i>'+FLT[v]+' '+stk(v).toFixed(1)+' 公里</span>':'',
     flyB=pf&&bai&&!H3.off?'<button type="button" class="pkfly" id="flyGo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M6 3.6v12.8L16.4 10Z" fill="currentColor"/></svg>沿路線飛一遍</button>':'',
-    guide=nums+(pf?profLine({...pf,steep:stp})+foot(head?'登山口 '+fmt(Math.round(pf.P[0][1]))+' 公尺':'',up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':'')+(leg(2)||leg(-2)?'<p class="pkst">'+leg(2)+leg(-2)+'</p>':'')+flyB:'')+'<p class="pks">'+(t?(bai?[{1:'路好走',2:'有一些上坡',3:'有一段陡坡',4:'路況比較險',5:'需要經驗和體力'}[p.grade],rDays(t.d)>=2?'通常要過夜':''].filter(Boolean).join('，')+'。':sh?'出發前先確認路況和交通。':oth?'':'郊山暖身，隨時可以去。')+(huts.length?'沿途有'+huts.map(esc).join('、')+'。':'')+(bai&&t.pk&&t.pk.length>1?'這條路線一趟會走 '+t.pk.length+' 座百岳。':''):'這座山的路線還在整理中。')+'</p>';
+    guide=nums+(pf?profLine({...pf,steep:stp})+foot(head?'登山口 '+fmt(Math.round(pf.P[0][1]))+' 公尺':'',up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':'')+(leg(2)||leg(-2)?'<p class="pkst">'+leg(2)+leg(-2)+'</p>':'')+(r?'':flyB):'')+'<p class="pks">'+(t?(bai?[{1:'路好走',2:'有一些上坡',3:'有一段陡坡',4:'路況比較險',5:'需要經驗和體力'}[p.grade],rDays(t.d)>=2?'通常要過夜':''].filter(Boolean).join('，')+'。':sh?'出發前先確認路況和交通。':oth?'':'郊山暖身，隨時可以去。')+(huts.length?'沿途有'+huts.map(esc).join('、')+'。':'')+(bai&&t.pk&&t.pk.length>1?'這條路線一趟會走 '+t.pk.length+' 座百岳。':''):'這座山的路線還在整理中。')+'</p>';
   // 每一站和說明
   const says='<p class="s-note">'+(bai?(p.park==='無'?'不在國家公園內':esc(p.park)+'國家公園')+'。難度依國家公園步道分級。':oth?'名單外的山頭，你上傳的軌跡經過這裡。名稱、海拔和座標來自 OpenStreetMap（志工編輯，少數可能不準）。':esc(p.area||p.route)+'。')+(r?'':'登頂可以拿 +'+xp+' 點'+(bai?'；建議第 '+SUGGEST_LV[p.grade]+' 級以上挑戰，你現在第 '+G.lv+' 級':'')+'。')+'</p>'+
     (!r&&isNext?'<h3 class="s-sub">為什麼推薦這座</h3><ul class="why">'+questWhy(p).map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
@@ -3287,6 +3287,7 @@ function renderDPage(p){
       (sm!=null?'<div class="pkd">'+(s0!=null&&!days2?cell(hm(s0),l0):'')+cell(hm(sm),'登頂',1)+(e0!=null&&!days2?cell(hm(e0),l1):'')+'</div>':'')+
       (multi?'<p class="pks">這是'+tripTitle(trp)+'的一段：'+(days2?'第 '+trp.dayN+' 天，當天出發後 ':'出發後 ')+durTxt(trp.atDay)+'登頂。</p>':'')+
       (mp?profLine(mp)+foot(dist?'走了 '+dist.toFixed(1)+' 公里':T?'':'路線 '+(km?km.toFixed(1)+' 公里':''),gain?'爬升 '+fmt(gain)+' 公尺':!T&&up?'爬升 '+fmt(Math.round(up/10)*10)+' 公尺':''):dist||gain?foot(dist?'走了 '+dist.toFixed(1)+' 公里':'',gain?'爬升 '+fmt(gain)+' 公尺':''):'');
+    h+=flyB;
     if(ph)h+='<a class="pkph" href="'+esc(ph)+'" target="_blank" rel="noopener" aria-label="看登頂照原圖"><img src="'+esc(ph)+'" alt="'+esc(p.name)+' 登頂照" loading="lazy" decoding="async"></a>';
     if(r.note){const n=String(r.note).split(/(?<=[。！？!?])/).filter(x=>!/\d{1,2}:\d{2}/.test(x)).join('').trim();if(n)h+='<p class="pkq">「'+esc(n)+'」</p>'}
     h+='<button type="button" class="pgb" id="shareBtn">'+ic('M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5')+'分享這次登頂</button>'+(multi?row('tripBtn','看整趟',trp.peaks.length+' 座'):'')+(ASSETS?row('upPh',ph?'換一張登頂照':'放一張登頂照')+'<input type="file" id="upIn" accept="image/*" hidden>':'');
