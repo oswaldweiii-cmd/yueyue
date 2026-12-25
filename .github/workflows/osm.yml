@@ -14,7 +14,8 @@ jobs:
       - run: |
           set -e
           sudo apt-get update -q && sudo apt-get install -yq osmium-tool
-          curl -fL -o /tmp/tw.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          for u in https://download.geofabrik.de/asia/taiwan-latest.osm.pbf https://download.openstreetmap.fr/extracts/asia/taiwan-latest.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf; do curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 20 -o /tmp/tw.pbf "$u" && { echo "$u" > source.txt; break; } || sleep 5; done
+          ls -la /tmp/tw.pbf
           osmium fileinfo -e -g data.timestamp.last /tmp/tw.pbf > stamp.txt
           osmium tags-filter /tmp/tw.pbf w/highway=motorway,trunk,primary,secondary,tertiary -o /tmp/r.pbf
           osmium tags-filter /tmp/tw.pbf wr/natural=water wr/waterway=riverbank wr/landuse=reservoir -o /tmp/w.pbf
@@ -23,4 +24,4 @@ jobs:
           osmium export /tmp/w.pbf -c /tmp/c.json --geometry-types=polygon -f geojsonseq -x print_record_separator=false -o /tmp/water.jsonl
           gzip -9 -c /tmp/roads.jsonl > roads.jsonl.gz; gzip -9 -c /tmp/water.jsonl > water.jsonl.gz; ls -la
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add stamp.txt roads.jsonl.gz water.jsonl.gz; git commit -m "開放街圖：道路與湖泊"; git push
+          git add source.txt stamp.txt roads.jsonl.gz water.jsonl.gz; git commit -m "開放街圖：道路與湖泊"; git push
