@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.1">
+<meta name="yy-ver" content="2027.2.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -4503,10 +4503,12 @@ async function wipeLocal(){const keep=new Set(['baiyue.guide','yy-verify-v1','yy
   try{for(const k of Object.keys(localStorage))if(/^(yueyue\.|yy-|baiyue\.)/.test(k)&&!keep.has(k))localStorage.removeItem(k)}catch(e){}
   await new Promise(r=>{try{const q=indexedDB.deleteDatabase('yueyue');q.onsuccess=q.onerror=q.onblocked=()=>r()}catch(e){r()}})}
 const hasLocal=()=>Object.keys(LDB.raw()).length>0||TRIPS.length>0||['yueyue.gear.v1','yueyue.kits.v1','yueyue.pack.v1'].some(k=>{try{return localStorage.getItem(k)!=null}catch(e){return false}}); /* 裝備也算：共用手機時不要把前一個人的裝備併進來 */
+/* 讀寫資料 30 秒沒回應就放棄、晚點重試，不讓一件卡住後面全部；傳照片不限時 */
+const sbFetch=(u,o)=>{const url=String(u&&u.url||u);if(!/\/rest\/v1\//.test(url)||(o&&o.signal)||!window.AbortController)return fetch(u,o);const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t))};
 async function cloudInit(){
   if(location.protocol==='file:')return;
   const ok=await sbLoad();if(!ok){CL.state='offline';return}
-  CL.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  CL.sb=window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:sbFetch},auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   CL.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user;const was=CL.user&&CL.user.id;CL.user=u||null;
     if(u&&was!==u.id)setTimeout(cloudLogin,0);if(!u){CL.state='off';CL.profile=null;cloudUI()}});
   const {data}=await CL.sb.auth.getSession();if(data&&data.session&&!CL.user){CL.user=data.session.user;cloudLogin()}else cloudUI();
@@ -4531,7 +4533,10 @@ function tripMerge(rows){const tw=synced('tsynced'),srv=new Set(rows.map(r=>r.id
     base[r.id]=sk}
   tBase(base);synced('tsynced',new Set([...srv,...[...tw].filter(x=>srv.has(x))]));
   if(ch){saveTrips();if(PLAN&&!$('plan').hidden)planRender()}if(clash)say('「'+tNames(clash,2)+'」在另一台裝置有比較新的修改，已經換成那一份。',true);return base}
-async function cloudPull(){await othReady;const sb=CL.sb,uid=CL.user.id;
+/* 讀雲端和傳雲端一次只做一件：同時跑的話，讀到的舊名單會把剛傳上去的紀錄當成「別台刪掉的」 */
+let cloudTail=Promise.resolve();const cloudTurn=fn=>{const p=cloudTail.then(fn);cloudTail=p.catch(()=>{});return p};
+const cloudPull=()=>cloudTurn(cloudPull1),cloudPushAll=force=>cloudTurn(()=>cloudPushAll1(force));
+async function cloudPull1(){if(!CL.user||!CL.sb)return;await othReady;const sb=CL.sb,uid=CL.user.id;
   const [{data:pf,error:e0},{data:rows,error:e1},{data:tr,error:e2},{data:gr,error:e3}]=await Promise.all([
     sb.from('profiles').select('*').eq('id',uid).maybeSingle(),sb.from('climbs').select('*').eq('user_id',uid),
     sb.from('trips').select('*').eq('user_id',uid),sb.from('gear').select('*').eq('user_id',uid).maybeSingle()]);
@@ -4558,7 +4563,7 @@ async function cloudPull(){await othReady;const sb=CL.sb,uid=CL.user.id;
       let wiped=false;try{wiped=!!sessionStorage.getItem('yy-wiped');sessionStorage.removeItem('yy-wiped')}catch(e){}
       if(diff){/* 跟遊戲一樣：登入後以帳號（雲端）的資料為準，不問 */for(const k of GEARK)if(gr.data[k])localStorage.setItem(k,gr.data[k]);CL.gearSent=JSON.stringify(gearNow());setTimeout(()=>location.reload(),300)}gearMetaSet(hsh(JSON.stringify(gearNow())),gr.updated_at)}
   }finally{CL.pulling=false}}
-async function cloudPushAll(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw=LDB.raw(),up=[],keys=Object.keys(raw);
+async function cloudPushAll1(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw=LDB.raw(),up=[],keys=Object.keys(raw);
   for(const k of keys){const r=raw[k];const row=rowOf(k,r),s=hsh(JSON.stringify(row));if(force||CL.sent[k]!==s)up.push([k,row,s])}
   // 刻意把章降下來（例如刪掉最好的那一次）：先刪雲端那列再重建，雲端才不會把舊章留著
   {let R=[];try{R=JSON.parse(localStorage.getItem('yy-redo')||'[]')}catch(e){}const redo=up.filter(x=>R.includes(x[0])).map(x=>x[0]);
@@ -4584,10 +4589,10 @@ async function cloudPushAll(force){if(!CL.user||!CL.sb)return;const sb=CL.sb,raw
     // 傳之前先看雲端現在的樣子，舊手機才不會把別台剛改的蓋回去
     const {data:rt,error:er}=await sb.from('trips').select('*').eq('user_id',CL.user.id);if(er||!Array.isArray(rt))throw er||new Error('trips');
     const had=synced('tsynced'),was=CL.pulling;CL.pulling=true;let base;try{base=tripMerge(rt)}finally{CL.pulling=was}
-    const dirty=TRIPS.filter(t=>force||base[t.id]!==tKey(t)),keep=new Set(TRIPS.map(t=>t.id));
+    const sent=JSON.stringify(TRIPS),dirty=TRIPS.filter(t=>force||base[t.id]!==tKey(t)).map(t=>JSON.parse(JSON.stringify(t))),keep=new Set(TRIPS.map(t=>t.id));
     if(dirty.length){const {error}=await sb.from('trips').upsert(dirty.map(t=>({id:t.id,user_id:CL.user.id,data:t})),{onConflict:'user_id,id'});if(error)throw error;dirty.forEach(t=>{base[t.id]=tKey(t)})}
     const del=rt.map(r=>r.id).filter(id=>!keep.has(id)&&had.has(id));if(del.length){const {error}=await sb.from('trips').delete().eq('user_id',CL.user.id).in('id',del);if(error)throw error;del.forEach(id=>delete base[id])}
-    tBase(base);synced('tsynced',keep);CL.tripSent=JSON.stringify(TRIPS)}
+    tBase(base);synced('tsynced',keep);CL.tripSent=sent} /* 記下「傳出去的那一份」，傳的途中又改的下次會再傳 */
   const gd={};for(const k of GEARK){const v=localStorage.getItem(k);if(v)gd[k]=v}const gs=JSON.stringify(gd);
   if(Object.keys(gd).length&&(force||CL.gearSent!==gs)){const {data:gu,error}=await sb.from('gear').upsert({user_id:CL.user.id,data:gd}).select('updated_at').maybeSingle();if(error)throw error;CL.gearSent=gs;gearMetaSet(hsh(gs),gu&&gu.updated_at)}
 }
@@ -5310,6 +5315,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.2',['修好網路慢的時候，剛加的紀錄或行程可能暫時從畫面上消失']],
   ['2027.2.1',['有上傳軌跡的山，可以「重飛你那天的路」：照你真正走過的路線飛，顯示當時幾點、幾點登頂、在哪裡休息']],
   ['2027.2.0',['在地圖頁再按一次「地圖」，回到看整個台灣','三叉山、向陽山改走嘉明湖步道，志佳陽大山改走單攻路線，天數和申請期限也會跟著對']],
   ['2027.1.9',['修好在某些手機上首頁地圖變成一片黑','「記錄」換成金色圓鈕，打開是整頁山景，在山頂按住就打卡','每座百岳可以「沿路線飛一遍」，看到哪裡陡上、哪裡陡下、還有多遠到山屋','高度圖會標出陡上和陡下的路段','可以邀朋友一起排行程：對方同意後，日期和路線大家看同一份，準備清單各自的','地圖上的「環繞看」會先把圖準備好再轉，山固定在畫面上，不再一直跳','傳給留守人的計劃會寫出同行的人']],

@@ -1,5 +1,5 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v45';
+const V='yy-v46';
 const CINE='yy-cine-2'; // 排行程的地形圖磚：看過才存，改版不用重抓；最多留 1200 張
 const CORE=['./','index.html','lit.jpg','veil.jpg',
 "manifest.webmanifest","legal.html","others.json","icon-180.png","icon-192.png","icon-512.png",
