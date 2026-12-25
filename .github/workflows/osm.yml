@@ -1,0 +1,26 @@
+name: osm-roads
+on:
+  push:
+    branches: [mapdata]
+    paths: ['.github/workflows/osm.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          sudo apt-get update -q && sudo apt-get install -yq osmium-tool
+          curl -fL -o /tmp/tw.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          osmium fileinfo -e -g data.timestamp.last /tmp/tw.pbf > stamp.txt
+          osmium tags-filter /tmp/tw.pbf w/highway=motorway,trunk,primary,secondary,tertiary -o /tmp/r.pbf
+          osmium tags-filter /tmp/tw.pbf wr/natural=water wr/waterway=riverbank wr/landuse=reservoir -o /tmp/w.pbf
+          printf '{"linear_tags":true,"area_tags":true,"include_tags":["highway","natural","water","name","ref","tunnel"]}' > /tmp/c.json
+          osmium export /tmp/r.pbf -c /tmp/c.json --geometry-types=linestring -f geojsonseq -x print_record_separator=false -o /tmp/roads.jsonl
+          osmium export /tmp/w.pbf -c /tmp/c.json --geometry-types=polygon -f geojsonseq -x print_record_separator=false -o /tmp/water.jsonl
+          gzip -9 -c /tmp/roads.jsonl > roads.jsonl.gz; gzip -9 -c /tmp/water.jsonl > water.jsonl.gz; ls -la
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add stamp.txt roads.jsonl.gz water.jsonl.gz; git commit -m "開放街圖：道路與湖泊"; git push
