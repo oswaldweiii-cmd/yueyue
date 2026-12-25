@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.5">
+<meta name="yy-ver" content="2027.2.6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1298,7 +1298,7 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 .s2lv{margin:0 0 12px;font:700 28px/1.3 var(--display)}
 .s2bar{height:8px;border-radius:4px;background:rgba(200,211,226,.14);overflow:hidden}.s2bar i{display:block;height:100%;border-radius:4px;background:#A9C3E6}
 .s2cap{margin:8px 0 0;display:flex;justify-content:space-between;font:400 14px var(--body);color:#8FA3BD;font-variant-numeric:tabular-nums}
-.sradar{display:block;width:100%;max-width:300px;margin:0 auto 6px;height:auto}.srl{font:500 14px var(--body);fill:#C8D3E2}
+.sradar{display:block;width:100%;max-width:340px;margin:0 auto 6px;height:auto}.srl{font:500 14px var(--body);fill:#C8D3E2}
 .s2ab,.s2gr{display:grid;gap:12px}
 .s2ab>div,.s2gr>button{display:grid;grid-template-columns:76px minmax(0,1fr) 54px;align-items:center;column-gap:12px;row-gap:3px;text-align:left;width:100%}
 .s2ab .k,.s2gr .k{font:500 14px var(--body);color:var(--ink)}.s2gr .k em{display:block;font:400 11px var(--body);font-style:normal;color:#8FA3BD}
@@ -1710,6 +1710,15 @@ body.rmon{overflow:hidden}
 .lkq{padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.lkq b{display:block;font:700 17px/1.6 var(--display)}.lkq span{display:block;font:400 15px/1.7 var(--body);color:var(--sub)}.lkq.off span,.lkq.back span{color:#FFC4A6}.tpn .tpnt{width:100%;margin:0 0 6px;font:400 15px/1.7 var(--body);color:var(--sub)}.tp a.tplk{text-decoration:none}
 .crw{--pin:#F4EFE6;--plab:#A9BCD6}.crw .frask{border-bottom:0;border-top:1px solid rgba(244,227,180,.13)}.crw .cra{display:flex;justify-content:space-between;margin-top:4px}.crq .pgb+.tplk{display:block;margin:4px auto 0}.frask em{flex:none;font:400 14px var(--body);color:var(--plab)}
 .tpfb .tplk+.tplk{margin-left:20px}.tp a.pgb{text-decoration:none}.tpap{display:flex;justify-content:center;width:100%;margin:-4px 0 10px}
+/* 我的頁、數據頁右上角頭像 */
+@media (min-width:900px){.mep .mp.pg{padding-top:72px}}
+.mep{z-index:29}.mphd{display:flex;align-items:center;gap:18px;padding:6px 14px 26px}.mphd img,.mphd .mei{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(244,193,82,.7)}.mphd h2{margin:0;font:700 34px/1.25 var(--display);color:#F4EFE6;word-break:break-word}.mphd p{margin:4px 0 0;font:400 15px/1.6 var(--body);color:#DCE4EE}
+.mphd .mei:not(.ini){background:radial-gradient(circle at 50% 38%,rgba(200,211,226,.55) 0 10px,transparent 10.5px),radial-gradient(circle at 50% 100%,rgba(200,211,226,.55) 0 22px,transparent 22.5px)}
+.mei.ini,.avb .mei.ini{display:grid;place-items:center;background:rgba(20,36,64,.7);font:700 17px/1 var(--display);font-style:normal;color:#F4E3B4}.mphd .mei.ini{font-size:30px}
+.mp .mpsay{margin:0 0 14px;font:400 16px/1.7 var(--body);color:var(--sub)}.mp .gbtn{margin:0}.mp .lterms{margin:2px 0 8px;text-align:center;color:var(--sub)}.mp .mecnt{margin:0;border-top:0}.mp .mest{margin:14px 0 0;line-height:1.6}.mp .dpair{margin-top:16px}.mp .merow{margin-top:0}
+.cpme{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 22px);right:14px;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:64px;min-height:60px;padding:0;border:0;background:none;color:#DCE4EE;cursor:pointer}.cpme img,.cpme .mei{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(244,193,82,.75)}.cpme .mei:not(.ini){background:rgba(20,36,64,.6) radial-gradient(circle at 50% 38%,rgba(200,211,226,.75) 0 6px,transparent 6.5px)}.cpme span{font:500 13px/1.3 var(--body);text-shadow:0 1px 6px rgba(6,12,24,.8)}.cpme b{position:absolute;top:0;right:12px;width:11px;height:11px;border-radius:50%;background:#8FA3BD}.cpme .mewarn{background:#F2A37B}.cpme .meask,.avb .meask{background:#F4C152}
+.cp .pgh{position:relative}.cplv{max-width:300px;margin-top:14px}.cplv p{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:400 14px/1.5 var(--body);color:#DCE4EE}.cplv p b{font:700 17px/1.5 var(--display);color:#F4EFE6}
+.srv{font-weight:700;fill:#F4C152}.cp details .cab{padding-bottom:10px}.atlmo{margin-top:16px}.atlmo .atlls{margin-top:0;padding-top:0}
 .pkst{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0!important;font:400 14px/1.6 var(--body);color:var(--sub)}.pkst i,.flt i{display:inline-block;width:14px;height:4px;margin-right:7px;border-radius:2px;vertical-align:middle}
 .pkfly{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:14px 0 4px;border:0;border-radius:26px;background:rgba(170,196,236,.12);box-shadow:inset 0 0 0 1px rgba(170,196,236,.28);font:500 16px/1 var(--body);color:#F4EFE6;cursor:pointer}.pkfly svg{color:#F4C152}.pkfly:disabled{opacity:.7}
 .flying .tabs,.flying #sheet,.flying .player,.flying .settitle,.flying .quest,.flying .trip,.flying .me,.flying .h3c,.flying .zoom,.flying .markers,.flying #zfit,.flying #zhelp,.flying #zin,.flying #zout,.flying #meBtn{visibility:hidden!important}
@@ -1974,14 +1983,14 @@ html:not([data-kb]) :focus-visible:not(input):not(textarea):not(select),.rcard:f
       <button type="button" class="mlater" id="recsX">之後再說</button>
     </div>
   </div>
-  <div class="help" id="meS" role="dialog" aria-modal="true" aria-labelledby="meT" hidden><div class="hcard mcard mecard" id="meIn"></div></div>
+  <div class="plan mep" id="meS" role="dialog" aria-modal="true" aria-labelledby="meT" hidden><button type="button" class="calx" id="meX" aria-label="返回"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><div class="planin" id="meIn"></div></div>
   <div class="help" id="loginS" role="dialog" aria-modal="true" aria-labelledby="loginT" hidden>
     <div class="hcard mcard lcard">
       <p class="mkick" id="loginK">帳號</p><h2 id="loginT">登入月岳</h2>
       <p class="mbig" id="loginB">紀錄和照片存到雲端，換手機登入就回來。</p>
-      <p>之後還能看到，誰也爬過同一座山。</p>
+      <p>還能加朋友，看彼此爬過哪些山。</p>
       <button type="button" class="gbtn" id="loginGo"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button>
-      <p class="lterms">登入即表示你同意<a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a>和<a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a>。</p>
+      <p class="lterms">登入即表示你同意<a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a>和<a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a></p>
       <button type="button" class="mlater" id="loginX">之後再說</button>
     </div>
   </div>
@@ -2743,7 +2752,7 @@ $('quest').onclick=()=>{const n=nextList()[0];if(n)openPeak(n.rank,true)};
 /* ---------- sheet ---------- */
 const sheet=$('sheet');let lastFocus=null;
 function dur(min){const h=Math.floor(min/60),m=Math.round(min%60);return h+'<u>小時</u> '+m+'<u>分</u>'}
-function openPeak(rank,fly){hintOff();
+function openPeak(rank,fly){hintOff();{const m=$('meS');if(m)m.hidden=true}
   const p=byRank[rank];if(!p)return;if(p.set!==S.set)setSet(p.set,true);
   if(S.sel==null)lastFocus=document.activeElement;
   S.sel=rank;renderSheet();frPeak();sheet.classList.add('open');sheet.scrollTop=0;
@@ -3507,15 +3516,7 @@ function cumChart(list){
     (n<=40?pts.map((t,i)=>'<circle cx="'+x(t).toFixed(1)+'" cy="'+y(i+1).toFixed(1)+'" r="2.6" fill="#f4c152"/>').join(''):'')+
     '<text x="'+ml+'" y="'+(Hd-6)+'" '+F+'>'+ymd(t0)+'</text><text x="'+(Wd-mr)+'" y="'+(Hd-6)+'" text-anchor="end" '+F+'>'+ymd(t1)+'</text></svg></div>';
 }
-function wireData(){cloudUI();frWire();frLoad();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a.onclick=()=>pickGPX(f=>importGPX(f));if(b)b.onclick=exportBackup;if(c)c.onclick=()=>pickFile('.json,application/json',importBackup)}
-function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
-  const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
-  return '<section class="pgg g2" id="dsec"><div class="pgk hh"><h3>我的紀錄</h3><span>'+(CL.user?'手機和雲端':'存在這支手機')+'</span></div><p class="csay">共 '+n+' 筆。'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在登入，或在頁面最下面備份一份。</b>':'')+'</p>'+
-    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="chint">軌跡經過山頂 100 公尺內、速度像走路，就算登頂，拿金章。舊的軌跡也可以傳。</p><div id="acct">'+cloudBlock()+'</div></section>'}
-/* 備份和頁尾放在數據頁最下面：放中間會讓人以為已經到底 */
-function dataFoot(){return '<section class="pgg g3"><div class="pgk hh"><h3>備份</h3><span>存一份到這支手機</span></div>'+
-    '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div>'+
-    '<details class="chgs"><summary>更新紀錄<small>版本 '+esc(VER)+'</small></summary>'+changesHTML()+'</details><p class="dfoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a></p></section>'}
+function wireData(){cloudUI();frLoad();const c=$('cpMe');if(c)c.onclick=()=>meOpen()}
 function statTrail(fr){const W=334,pts=[];for(let i=0;i<=40;i++){const x=i/40*W;pts.push([x,52-30*Math.pow(i/40,1.4)+3*Math.sin(i/40*9)])}
   const k=Math.round(clamp(fr,0,1)*40),d=pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),dn=pts.slice(0,k+1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),me=pts[k];
   return '<svg class="strail" viewBox="-8 -18 '+(W+16)+' 84" aria-hidden="true"><polyline points="'+d+'" fill="none" stroke="#8FA3BD" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round"/>'+
@@ -3540,12 +3541,12 @@ function statGrid(){let g='<svg class="sgrid" viewBox="0 0 334 300" aria-hidden=
     else g+='<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="1.8" fill="#A9B8CC" opacity=".55"/>'});
   return g+'</svg>'}
 function statRadar(ab,n){const R=78,pt=(i,v)=>{const t=-Math.PI/2+i*Math.PI/3;return[Math.cos(t)*R*v,Math.sin(t)*R*v]},f=q=>q.map(v=>v.toFixed(1)).join(',');
-  let g='<svg class="sradar" viewBox="-130 -108 260 220" role="img" aria-label="能力雷達圖：'+ab.map(x=>x.k+' '+Math.round(x.s)).join('、')+'">';
+  let g='<svg class="sradar" viewBox="-152 -108 304 220" role="img" aria-label="能力雷達圖：'+ab.map(x=>x.k+' '+Math.round(x.s)).join('、')+'">';
   [1,.75,.5,.25].forEach(s=>g+='<polygon points="'+ab.map((_,i)=>f(pt(i,s))).join(' ')+'" fill="none" stroke="rgba(200,211,226,.14)"/>');
   ab.forEach((_,i)=>g+='<line x1="0" y1="0" x2="'+pt(i,1)[0].toFixed(1)+'" y2="'+pt(i,1)[1].toFixed(1)+'" stroke="rgba(200,211,226,.10)"/>');
   if(n){g+='<polygon class="s2poly" pathLength="1" points="'+ab.map((x,i)=>f(pt(i,Math.max(.04,x.s/100)))).join(' ')+'" fill="rgba(169,195,230,.22)" stroke="#A9C3E6" stroke-width="1.6" stroke-linejoin="round"/>';
     ab.forEach((x,i)=>{const q=pt(i,Math.max(.04,x.s/100));g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3" fill="#EEF1EC"/>'})}
-  ab.forEach((x,i)=>{const l=pt(i,1.2),anc=Math.abs(l[0])<5?'middle':l[0]>0?'start':'end';g+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+4).toFixed(1)+'" text-anchor="'+anc+'" class="srl">'+x.k+'</text>'});
+  ab.forEach((x,i)=>{const l=pt(i,1.2),anc=Math.abs(l[0])<5?'middle':l[0]>0?'start':'end';g+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+4).toFixed(1)+'" text-anchor="'+anc+'" class="srl">'+x.k+(n?'<tspan class="srv" dx="5">'+Math.round(x.s)+'</tspan>':'')+'</text>'});
   return g+'</svg>'}
 function s2Count(){const els=[...document.querySelectorAll('.ckpi b')];const vals=els.map(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return null;const v=parseFloat(n.textContent.replace(/,/g,''));return isFinite(v)?{n,v,dec:(n.textContent.split('.')[1]||'').length,comma:/,/.test(n.textContent)}:null});
   const t0=performance.now(),D=800;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);vals.forEach(o=>{if(!o)return;const x=o.v*e;o.n.textContent=o.comma?fmt(Math.round(x)):x.toFixed(o.dec)});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -3580,9 +3581,9 @@ function atlSec(){const k=atlPick(),a=ATLAS.find(x=>x.k===k),cnt=x=>atlDone(x).f
   return '<section class="pgg g2" id="atlSec"><div class="pgk hh"><h3>星座圖鑑</h3><span>點亮中 '+lit+'・共 8</span></div>'+
     '<div class="atlplate">'+atlSVG(a,pk)+'</div>'+
     '<div class="atlhd"><div><small>'+esc(a.reg)+'山域的代表</small><b>'+esc(a.name)+'</b></div><p><b>'+n+'</b><span>/ '+N+'</span></p></div>'+info+
-    '<ul class="atlls">'+ATLAS.filter(x=>x.k!==k).map(x=>{const c=cnt(x);return'<li><button type="button" data-atl="'+x.k+'"><span><b'+(c?'':' class="z"')+'>'+esc(x.name)+'</b><small>'+esc(x.reg)+'</small></span><em>'+(c?c+' / '+x.st.length:'還沒開始')+'</em></button></li>'}).join('')+'</ul></section>'}
-function wireAtl(){const sec=$('atlSec');if(!sec)return;const re=()=>{sec.outerHTML=atlSec();wireAtl()};
-  sec.querySelectorAll('[data-atl]').forEach(b=>b.onclick=()=>{S.atl=b.dataset.atl;S.atlStar=null;re();const n=$('atlSec');n&&n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+    '<details class="pgd atlmo"'+(S.atlOpen?' open':'')+'><summary><span>其他 7 個星座</span><em>'+ATLAS.filter(x=>x.k!==k&&cnt(x)>0).length+' 個點亮中</em><i aria-hidden="true"></i></summary><ul class="atlls">'+ATLAS.filter(x=>x.k!==k).map(x=>{const c=cnt(x);return'<li><button type="button" data-atl="'+x.k+'"><span><b'+(c?'':' class="z"')+'>'+esc(x.name)+'</b><small>'+esc(x.reg)+'</small></span><em>'+(c?c+' / '+x.st.length:'還沒開始')+'</em></button></li>'}).join('')+'</ul></details></section>'}
+function wireAtl(){const sec=$('atlSec');if(!sec)return;const re=()=>{sec.outerHTML=atlSec();wireAtl()};{const d=sec.querySelector('.atlmo');if(d)d.ontoggle=()=>{S.atlOpen=d.open}}
+  sec.querySelectorAll('[data-atl]').forEach(b=>b.onclick=()=>{S.atl=b.dataset.atl;S.atlStar=null;S.atlOpen=false;re();const n=$('atlSec');n&&n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
   sec.querySelectorAll('.atlhit').forEach(c=>{const go=()=>{const r=+c.dataset.ar;S.atlStar=S.atlStar===r?null:r;re();const f=$('atlSec').querySelector('[data-ar="'+r+'"]');f&&f.focus&&f.focus()};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
   sec.querySelectorAll('[data-aopen]').forEach(b=>b.onclick=()=>openPeak(+b.dataset.aopen,true));
   sec.querySelectorAll('[data-aplan]').forEach(b=>b.onclick=()=>mapOpen({peak:byRank[+b.dataset.aplan]}))}
@@ -3591,20 +3592,18 @@ function renderChar(){
   const ab=abilities(),a=LV[G.lv-1]||0,b=LV[G.lv],n=G.n,top=b==null||n>=P.length,fr=top?1:clamp((G.xp-a)/(b-a),0,1);
   const list=Object.keys(RECS).map(k=>({p:byRank[k],r:RECS[k]})).sort((x,y)=>String(y.r.date||'').localeCompare(String(x.r.date||''))||x.p.rank-y.p.rank);
   const all=[...Object.values(RECS),...Object.values(XRECS),...Object.values(SRECS)],allA=all.flatMap(x=>[x,...(x.hist||[])]),trips=(()=>{const seen=new Set();return allA.filter(x=>{if(!(+x.distanceKm))return true;const k=x.tripKey||((x.source||'')+'|'+x.distanceKm+'|'+(x.durationMin||''));if(seen.has(k))return false;seen.add(k);return true})})(),sum=f=>trips.reduce((s,x)=>s+(+x[f]||0),0),km=sum('distanceKm'),gain=sum('gainM'),mins=sum('durationMin');
-  let h='<div class="pg cp"><section class="pgh"><p class="pge"><b>你的紀錄</b><span>第 '+G.lv+' 級</span></p><h1>'+titleOf(G.lv)+'</h1><p class="pgn"><b>'+n+'</b><span>/ 100 座百岳</span></p><p class="pgq">小百岳 '+G.xn+' 座・郊山 '+G.sn+' 座</p></section>';
-  h+='<section class="pgg g1"><div class="pgk hh"><h3>走過的路</h3></div><div class="pgx ckpi">'+[['總距離',km?km.toFixed(1):'—','公里'],['總爬升',gain?fmt(Math.round(gain)):'—','公尺'],['總時間',mins?(mins/60).toFixed(1):'—','小時'],['登頂',String(n+G.xn+G.sn),'座']]
+  let h='<div class="pg cp"><section class="pgh"><button type="button" class="cpme" id="cpMe"></button><p class="pge"><b>你的紀錄</b></p><h1>'+titleOf(G.lv)+'</h1><p class="pgn"><b>'+n+'</b><span>/ 100 座百岳</span></p><p class="pgq">小百岳 '+G.xn+' 座・郊山 '+G.sn+' 座</p>'+(all.length?'<div class="cplv"><p><b>第 '+G.lv+' 級</b><span>'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升級')+'</span></p>'+lbar(fr*100,100)+'</div>':'')+'</section>';
+  if(!all.length)h+='<section class="pgg g1"><h2>記下第一座山</h2><p>爬過的山都可以補登。有手錶軌跡的話，傳上來還能看到走多遠、爬多高。</p><button type="button" class="pgb" id="cpRec">開始記錄</button></section>';
+  if(km||gain||mins)h+='<section class="pgg g1"><div class="pgk hh"><h3>走過的路</h3></div><div class="pgx ckpi">'+[['總距離',km?km.toFixed(1):'—','公里'],['總爬升',gain?fmt(Math.round(gain)):'—','公尺'],['總時間',mins?(mins/60).toFixed(1):'—','小時'],['登頂',String(n+G.xn+G.sn),'座']]
     .map(([k,v,u])=>'<div><small>'+k+'</small><b>'+v+'<u>'+u+'</u></b></div>').join('')+'</div></section>';
   {const y=yearNow();if(y){const R=yearOf(y);h+='<button type="button" class="yre" data-yv="'+y+'"><span><small>年度回顧</small><b>'+y+' 年，'+R.pk.length+' 座山</b></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>'}}
   h+='<section class="pgg g2"><div class="pgk hh"><h3>百岳進度</h3><span>依難度</span></div><div class="cgr">'+[1,2,3,4,5].map(g=>{const c=chState(g);return'<button type="button" data-gr="'+g+'"><span>'+CH[g]+'<small>難度 '+g+'</small></span>'+lbar(c.dn,c.all.length)+'<b><u>'+c.dn+'</u> / '+c.all.length+'</b></button>'}).join('')+'</div>'+
     (NXT[0]?'<button type="button" class="pgr" id="sNext"><span><small>下一座推薦</small><b>'+esc(NXT[0].name)+'</b></span><em class="y">看這座山</em></button>':'')+'</section>';
-  h+='<section class="pgg g2"><div class="pgk hh"><h3>能力</h3><span>'+(n?'依 '+n+' 筆紀錄・滿分 100':'還沒有紀錄')+'</span></div>'+statRadar(ab,n)+
-    '<div class="cab">'+ab.map(x=>'<div><b>'+x.k+'</b><span>'+(n?x.v:'—')+'</span><em>'+(n?Math.round(x.s):'–')+'</em>'+lbar(n?x.s:0,100)+'</div>').join('')+'</div></section>';
-  h+='<section class="pgg g2"><div class="pgk hh"><h3>等級</h3><span>'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升級')+'</span></div><p class="clv"><b>第 '+G.lv+' 級</b><span>'+fmt(G.xp)+(top?' 點':' / '+fmt(b)+' 點')+'</span></p>'+lbar(fr*100,100)+'<p class="chint">等級是遊戲規則，實際出發前，體能、天氣和路況還是要自己評估。</p></section>';
-  h+=dataSec();
-  h+=frSec();
+  if(n)h+='<section class="pgg g2"><div class="pgk hh"><h3>能力</h3><span>依 '+n+' 筆紀錄・滿分 100</span></div>'+statRadar(ab,n)+
+    '<details class="pgd"><summary><span>每一項看什麼</span><i aria-hidden="true"></i></summary><div class="cab">'+ab.map(x=>'<div><b>'+x.k+'</b><span>'+x.v+'</span><em>'+Math.round(x.s)+'</em>'+lbar(x.s,100)+'</div>').join('')+'</div></details></section>';
   h+=atlSec();
   // folded
-  let more='<h3 class="s-sub">登頂一座拿到的點數</h3><div class="xprule">'+[1,2,3,4,5].map(g=>'<div><small>難度 '+g+'</small><b>+'+XP_BY_GRADE[g]+'</b></div>').join('')+'</div>'+
+  let more='<p class="chint">等級是遊戲規則。實際出發前，體能、天氣和路況還是要自己評估。</p><h3 class="s-sub">登頂一座拿到的點數</h3><div class="xprule">'+[1,2,3,4,5].map(g=>'<div><small>難度 '+g+'</small><b>+'+XP_BY_GRADE[g]+'</b></div>').join('')+'</div>'+
     '<p class="hint">小百岳每座 +'+XP_XIAO+'，郊山每座 +40～80（看海拔），其他山頭每座 +'+XP_OTH+'。<b>有手錶軌跡（金章）再加：</b>每走 1 公里 +2、每爬升 100 公尺 +5，比標準時間快每 10% 再多 5%（最多 30%）；最後金章 ×1.5、銀章 ×1.25。點數來源：百岳 '+fmt(G.xpB)+'・小百岳 '+fmt(G.xpX)+'・郊山 '+fmt(G.xpS)+(G.xpO?'・其他山頭 '+fmt(G.xpO):'')+'。</p>';
   more+='<h3 class="s-sub">能力怎麼算</h3><div class="ab">'+ab.map(x=>'<div class="abr"><span>'+x.k+'</span><b>'+(n?Math.round(x.s):'–')+'</b><div class="bar"><i style="width:'+x.s+'%"></i></div><small>'+x.v+'</small><small class="r">'+x.full+'</small></div>').join('')+'</div>';
   more+='<h3 class="s-sub">名山成就</h3><div class="badges">'+BADGES.map(([nm,rs])=>{const d=rs.filter(r=>RECS[r]).length,on=d===rs.length;
@@ -3620,10 +3619,9 @@ function renderChar(){
     const got=last?al:G.lv>=m,cur=last?al:!al&&G.lv>=m&&(!nx||G.lv<nx[0]);
     return '<li class="'+(cur?'cur':got?'got':'')+'"><span class="num">'+(last?'100 座':'第 '+m+' 級')+'</span><span>'+t+'</span><small>'+(cur?'現在':got?'已達成':last?'完登全部百岳':fmt(LV[m-1])+' 點')+'</small></li>'}).join('')+'</ol>';
   h+='<section class="pgg g2 cmo"><details class="pgd"'+(S.statMore?' open':'')+' id="sMore"><summary><span>完整資料</span><em>成就、進度圖、紀錄、稱號</em><i aria-hidden="true"></i></summary><div>'+more+'</div></details></section>';
-  h+=dataFoot();
   h+='</div>';
   $('charBody').innerHTML=h;wireData();wireAtl();
-  {const x=$('sNext');if(x)x.onclick=()=>NXT[0]&&openPeak(NXT[0].rank,true);const m=$('sMore');if(m)m.ontoggle=()=>{S.statMore=m.open};
+  {const q=$('cpRec');if(q)q.onclick=()=>$('recFab').click();const x=$('sNext');if(x)x.onclick=()=>NXT[0]&&openPeak(NXT[0].rank,true);const m=$('sMore');if(m)m.ontoggle=()=>{S.statMore=m.open};
    $('charBody').querySelectorAll('[data-gr]').forEach(bt=>bt.onclick=()=>listGo(+bt.dataset.gr))}
 }
 
@@ -3808,7 +3806,7 @@ function homeGuide(force){if(standalone()||INAPP)return;if(!force){try{if(localS
   document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('[data-lg]')){w.remove();loginOpen();return}if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
 function backupNag(){try{const n=Object.keys(LDB.raw()).length;if(!n||!navigator.onLine)return;let t=+localStorage.getItem(BKEY)||0;
   if(!t){t=+localStorage.getItem('yy-first')||0;if(!t){localStorage.setItem('yy-first',String(Date.now()));return}} // 從沒備份過：從第一次有紀錄那天起算
-  if(Date.now()-t>3*864e5)setTimeout(()=>!CL.user&&say('紀錄只存在這支手機。登入，或到「數據」頁備份一份，換手機才不會不見。'),4000)}catch(e){}}
+  if(Date.now()-t>3*864e5)setTimeout(()=>!CL.user&&say('紀錄只存在這支手機。登入，或點右上角頭像備份一份，換手機才不會不見。'),4000)}catch(e){}}
 
 /* ---------- GPX: find every peak the track passes and record it ---------- */
 const hav=(a,b,c,d)=>{const t=Math.PI/180,x=Math.sin((c-a)*t/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
@@ -4401,7 +4399,7 @@ $('planX').onclick=planClose;
     [()=>document.body.classList.contains('bagopen'),()=>click('#gbX')],
     [()=>!!document.querySelector('.tdue:not(.out)'),()=>click('.tdue:not(.out) .calx')],
     [()=>H('gsum'),()=>click('#gsumOk')],
-    [()=>H('meS'),()=>{$('meS').hidden=true}],
+    [()=>H('meS'),()=>meClose()],
     [()=>H('loginS'),()=>{$('loginS').hidden=true}],
     [()=>H('recs'),()=>{$('recs').hidden=true}],
     TOPS[2],
@@ -4616,31 +4614,33 @@ if(NATIVE){try{const A=window.Capacitor.Plugins.App;A.addListener('appUrlOpen',e
 async function cloudSignIn(){if(NATIVE)return nativeSignIn();if(INAPP){inappAsk();return}S.leaving=true;setTimeout(()=>{S.leaving=false},8000);if(!navigator.onLine){say('現在沒有網路。紀錄已經存在手機裡，等有網路再登入就好。');return}try{sessionStorage.setItem('yy-back',JSON.stringify({tab:S.tab,hash:location.hash}))}catch(e){}if(!CL.sb){const ok=await sbLoad();if(!ok){say('現在連不上網路，等有網路再登入。',true);return}await cloudInit()}
   const {data,error}=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error||!data||!data.url){S.leaving=false;say('登入失敗'+(error?'：'+error.message:'，請再試一次。'),true);return}location.assign(data.url)}
 async function cloudSignOut(wipe){if(!CL.sb)return;try{const r=navigator.onLine?await CL.sb.auth.signOut():null;if(!r||r.error)await CL.sb.auth.signOut({scope:'local'})}catch(e){try{await CL.sb.auth.signOut({scope:'local'})}catch(_){}} /* 有網路：所有裝置一起登出 */try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}CL.user=null;CL.profile=null;CL.state='off';cloudUI();try{renderChar()}catch(e){}const m=$('meS');if(m)m.hidden=true;if(wipe){await wipeLocal();say('登出了，這支手機上的紀錄也清掉了。');setTimeout(()=>location.reload(),900);return}say('登出了。換別的帳號登入時，會先問你這支手機上的紀錄要怎麼處理。')}
-function cloudBlock(){const st=CL.state,u=CL.user,pf=CL.profile;
-  if(!u)return '<div class="acct"><p class="dk">帳號</p><p class="acsay">登入後，紀錄、照片、行程和裝備都會存到雲端，換手機登入就回來。</p><button type="button" class="gbtn" id="acIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button></div>';
-  const name=(pf&&pf.nickname)||(u.user_metadata&&u.user_metadata.name)||'山友',av=avUrl((pf&&pf.avatar_url)||(u.user_metadata&&u.user_metadata.avatar_url));
-  const tx=st==='sync'?'同步中…':st==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步'):st==='wait'?'沒有網路，等一下會自動同步':st==='err'?'同步失敗，等一下會再試':'';
-  return '<div class="acct on"><p class="dk">帳號</p><div class="acme">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i></i>')+'<div><b>'+esc(name)+'</b><span class="acst '+st+'">'+tx+'</span></div><button type="button" class="acout" id="acOut">帳號設定</button></div></div>'}
-function loginOpen(why){const m=$('loginS');if(!m)return;$('loginT').textContent=why==='first'?'第一座，存起來':'登入月岳';$('loginB').textContent=why==='first'?'登入後，這座山會存到雲端，換手機登入就回來。':'紀錄和照片存到雲端，換手機登入就回來。';m.hidden=false;try{$('loginGo').focus({preventScroll:true})}catch(e){}}
+const G_ICO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function loginOpen(why){const m=$('loginS');if(!m)return;$('meS').hidden=true;$('loginT').textContent=why==='first'?'第一座，存起來':'登入月岳';$('loginB').textContent=why==='first'?'登入後，這座山會存到雲端，換手機登入就回來。':'紀錄和照片存到雲端，換手機登入就回來。';m.hidden=false;try{$('loginGo').focus({preventScroll:true})}catch(e){}}
 {const m=$('loginS');$('loginGo').onclick=()=>{S.leaving=true;m.hidden=true;cloudSignIn()}; /* 要跳去 Google 登入了：返回鍵處理先停，不然會把跳轉取消掉 */$('loginX').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true})}
-$('meBtn').onclick=()=>{if(CL.user)meOpen();else loginOpen()};
-function meOpen(){try{$('toast').classList.add('hide')}catch(e){}const m=$('meS'),u=CL.user,pf=CL.profile||{},av=avUrl(pf.avatar_url||(u.user_metadata&&u.user_metadata.avatar_url)),raw=LDB.raw();
-  const cnt={gps:0,checkin:0,self:0};Object.values(raw).forEach(r=>{if(cnt[r.verified]!=null)cnt[r.verified]++});
-  const st=CL.state==='sync'?'同步中…':CL.state==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步'):CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
-  $('meIn').innerHTML='<div class="mehd">'+(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+'<div><h2 id="meT">'+esc(pf.nickname||(u.user_metadata&&u.user_metadata.name)||'山友')+'<button type="button" class="mered" id="meNick" aria-label="改暱稱">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p></div></div>'+
-    '<div class="mecnt"><div><b class="au">'+cnt.gps+'</b><span>金章</span></div><div><b class="ag">'+cnt.checkin+'</b><span>銀章</span></div><div><b class="un">'+cnt.self+'</b><span>補登</span></div></div>'+
-    '<p class="mest '+CL.state+'">'+st+'</p>'+
-    '<label class="mesw" style="display:none"><span><b>讓山友看到我</b><small>打開後，「也爬過這座山」會出現你的暱稱、大頭貼、等級、章別和登頂年月。軌跡、照片、定位不會公開。</small></span><input type="checkbox" id="mePub"'+(pf.is_public===true?' checked':'')+'><i aria-hidden="true"></i></label>'+
-    '<div class="merow"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><button type="button" class="meout" id="meOut">登出</button><button type="button" class="bad" id="meDel">刪除帳號</button></div>';
-  $('meIn').insertAdjacentHTML('afterbegin','<button type="button" class="mex" id="meX" aria-label="關閉">×</button>');
-  m.hidden=false;try{$('meX').focus({preventScroll:true})}catch(e){}
-  $('meX').onclick=()=>{m.hidden=true};
-  $('mePub').onchange=async e=>{const v=e.target.checked;try{const {error}=await CL.sb.from('profiles').update({is_public:v}).eq('id',u.id);if(error)throw error;if(CL.profile)CL.profile.is_public=v;say(v?'山友看得到你了':'已隱藏，山友看不到你')}catch(err){e.target.checked=!v;say('沒改成功，請再試一次。',true)}};
-  $('meDel').onclick=delAccount;$('meNick').onclick=()=>{m.hidden=true;nickOpen(true)};const o=$('meOut');o.onclick=()=>{if(o.dataset.sure){cloudSignOut(false);return}o.dataset.sure='1';o.textContent='確定登出？再按一次';o.classList.add('sure');setTimeout(()=>{if(o.isConnected){delete o.dataset.sure;o.textContent='登出';o.classList.remove('sure')}},4000)}}
-{const m=$('meS');m.addEventListener('click',e=>{if(e.target===m)m.hidden=true})}
-function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,pf=CL.profile,av=u&&avUrl((pf&&pf.avatar_url)||(u.user_metadata&&u.user_metadata.avatar_url));
-  b.classList.toggle('in',!!u);b.setAttribute('aria-label',u?'我的帳號：'+((pf&&pf.nickname)||'山友')+(CL.state==='err'?'，同步失敗':''):'登入');
-  b.innerHTML=u?(av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<i class="mei"></i>')+(CL.state==='sync'?'<b class="mesync" aria-hidden="true"></b>':CL.state==='err'||CL.state==='wait'?'<b class="mewarn" aria-hidden="true"></b>':''):'<i class="mei"></i><span>登入</span>'}
+$('meBtn').onclick=()=>meOpen();
+/* 「我」：帳號、朋友、備份、更新紀錄都在這裡；從地圖和數據頁右上角的頭像進來 */
+const meAv=()=>avUrl((CL.profile&&CL.profile.avatar_url)||(CL.user&&CL.user.user_metadata&&CL.user.user_metadata.avatar_url));
+const meName=()=>(CL.profile&&CL.profile.nickname)||(CL.user&&CL.user.user_metadata&&CL.user.user_metadata.name)||'山友';
+const meFace=()=>{const av=CL.user&&meAv();return av?'<img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':CL.user?'<i class="mei ini">'+frInit(meName())+'</i>':'<i class="mei"></i>'};
+const meSync=()=>CL.state==='sync'?'同步中…':CL.state==='ok'?(CL.bad&&CL.bad.size?'有 '+CL.bad.size+' 座山傳不上雲端，按「回報問題」告訴我們':'已同步到雲端，換手機登入就會回來'):CL.state==='wait'?'沒有網路，連上後會自動同步':CL.state==='err'?'同步失敗，等一下會再試':'';
+let meSig='';const meKey=()=>[CL.user&&CL.user.id,CL.state,meName(),meAv(),CL.bad&&CL.bad.size].join('|');
+function meFill(){const u=CL.user,raw=LDB.raw(),n=Object.keys(raw).length,cnt={gps:0,checkin:0,self:0};meSig=meKey();Object.values(raw).forEach(r=>{if(cnt[r.verified]!=null)cnt[r.verified]++});let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
+  let h='<div class="pg tp cp mp"><header class="mphd">'+meFace()+'<div>'+(u?'<h2 id="meT">'+esc(meName())+'<button type="button" class="mered" id="meNick" aria-label="改暱稱">改</button></h2><p>第 '+G.lv+' 級・'+esc(titleOf(G.lv))+'</p>':'<h2 id="meT">還沒登入</h2><p>紀錄只存在這支手機</p>')+'</div></header>';
+  if(!u)h+='<section class="pgg g1"><p class="mpsay">登入後，紀錄、照片和行程會存到雲端，換手機登入就回來。</p><button type="button" class="gbtn" id="acIn">'+G_ICO+'用 Google 登入</button><p class="lterms">登入即表示你同意<a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a>和<a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a></p></section>';
+  h+=frSec();
+  h+='<section class="pgg g2"><div class="pgk hh"><h3>我的紀錄</h3><span>共 '+n+' 筆</span></div><div class="mecnt"><div><b class="au">'+cnt.gps+'</b><span>金章</span></div><div><b class="ag">'+cnt.checkin+'</b><span>銀章</span></div><div><b class="un">'+cnt.self+'</b><span>補登</span></div></div>'+
+    (u?'<p class="mest '+CL.state+'">'+meSync()+'</p>':'')+'<div class="dpair"><button type="button" class="dghost" id="bkOut">備份到手機</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div><p class="chint">'+(t?'上次備份：'+new Date(t).toLocaleDateString('zh-TW'):'還沒備份過')+'</p></section>';
+  h+='<section class="pgg g3"><details class="chgs"><summary>更新紀錄<small>版本 '+esc(VER)+'</small></summary>'+changesHTML()+'</details><div class="merow"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a>'+(u?'<button type="button" class="meout" id="meOut">登出</button><button type="button" class="bad" id="meDel">刪除帳號</button>':'')+'</div></section></div>';
+  $('meIn').innerHTML=h;frWire();
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('acIn',cloudSignIn);on('bkOut',exportBackup);on('bkIn',()=>pickFile('.json,application/json',importBackup));on('meDel',delAccount);on('meNick',()=>nickOpen(true));
+  const o=$('meOut');if(o)o.onclick=()=>{if(o.dataset.sure){cloudSignOut(false);return}o.dataset.sure='1';o.textContent='確定登出？再按一次';o.classList.add('sure');setTimeout(()=>{if(o.isConnected){delete o.dataset.sure;o.textContent='登出';o.classList.remove('sure')}},4000)}}
+let meBack=null;function meOpen(){try{$('toast').classList.add('hide')}catch(e){}const m=$('meS');meBack=document.activeElement;m.style.setProperty('--im',peakImg(topPk()==='home'?0:topPk())+','+peakImg(0));meFill();frLoad();m.hidden=false;m.scrollTop=0;try{$('meX').focus({preventScroll:true})}catch(e){}}
+function meClose(){const m=$('meS');if(m.hidden)return;m.hidden=true;try{meBack&&meBack.isConnected&&meBack.focus({preventScroll:true})}catch(e){}}
+$('meX').onclick=meClose;
+function meUI(){const b=$('meBtn');if(!b)return;const u=CL.user,ask=(FR.list||[]).filter(x=>x.incoming).length,dot=ask?'<b class="meask" aria-hidden="true"></b>':CL.state==='sync'?'<b class="mesync" aria-hidden="true"></b>':u&&(CL.state==='err'||CL.state==='wait')?'<b class="mewarn" aria-hidden="true"></b>':'',lb=(u?'我的帳號和朋友：'+meName():'登入、朋友和備份')+(ask?'，有 '+ask+' 個朋友邀請':'')+(u&&CL.state==='err'?'，同步失敗':'');
+  b.classList.toggle('in',!!u);b.setAttribute('aria-label',lb);b.innerHTML=meFace()+dot+(u?'':'<span>登入</span>');
+  const c=$('cpMe');if(c){c.setAttribute('aria-label',lb);c.innerHTML=meFace()+dot+'<span>'+(ask?'朋友邀請':u?'朋友・帳號':'登入・朋友')+'</span>'}
+  if(!$('meS').hidden&&meSig!==meKey())meFill()}
 // 回報問題：打開信件，自動附上版本與手機資訊（不含紀錄內容）
 const REPORT='yueyue.mountain@gmail.com';
 /* ---------- 好友：用好友碼互加，雙方同意才看得到彼此的登頂（不含軌跡、照片、定位、心得） ---------- */
@@ -4698,7 +4698,7 @@ async function frPeak(){const el=$('dFr');if(!el||!CL.user||!CL.sb)return;if(!FR
   el.innerHTML='<button type="button" class="frpk"><span class="frst">'+L.slice(0,3).map(x=>frFace(x.f,'sm')).join('')+'</span><span><b>'+nm+'</b>'+(L.length>2?' 等 '+L.length+' 位登過這座山':' 登過這座山')+'</span><i aria-hidden="true">›</i></button>';
   el.firstChild.onclick=()=>{if(L.length===1){frOpen(L[0].f.id);return}
     frSheet('登過這座山的朋友','<p class="freye">'+esc(frName(k))+'</p><h2>'+L.length+' 位朋友登過</h2>'+L.map(x=>'<button type="button" class="fract" data-fr="'+x.f.id+'"><span><b>'+esc(x.f.nickname)+'</b>・'+frMedal(x.c.verified)+'</span><time>'+frDate(x.c.climbed_on)+'</time></button>').join(''))}}
-function frRender(){const b=$('frBody');if(!b)return;b.innerHTML=frInner();frWire()}
+function frRender(){try{meUI()}catch(e){}const b=$('frBody');if(!b)return;b.innerHTML=frInner();frWire()}
 async function frAddCode(code){code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){say('好友碼是 6 個英文字母或數字。',true);return false}
   const nk=await CL.sb.rpc('yy_friend_peek',{code});if(nk.error||!nk.data){say('找不到這組好友碼，請再確認一次。',true);return false}
   if(await askChoice('加 '+nk.data+' 為朋友？','對方同意之後，你們就看得到彼此爬了哪些山、等級和進度。軌跡、照片、心得都不會給對方看。',[['yes','送出邀請'],['no','先不要']])!=='yes')return false;
@@ -5317,6 +5317,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.6',['朋友、帳號和備份移到右上角的頭像，不用再往下找','「數據」變短：等級放到最上面，沒有資料的格子先不顯示']],
   ['2027.2.5',['第一次打開更快，之後更新只下載有改的檔案','地圖被蓋住時會停下動畫，比較省電','太大的軌跡檔會先提醒，不會卡住畫面']],
   ['2027.2.4',['過夜行程的時間加上休息和背重裝，不再太樂觀','每晚住宿旁邊會提醒先確認床位或營位、水源']],
   ['2027.2.3',['準備清單先提醒會讓你去不成的申請，「去申請」變成大按鈕','難的山和要過夜的山，要有金章或銀章才會說適合你','排行程的山頂改用正式高度，爬升和時間不再少算']],
@@ -5387,7 +5388,7 @@ function nickOpen(edit){if(!CL.user||document.getElementById('nickS'))return;con
     try{const {error}=await CL.sb.from('profiles').update({nickname:nick,is_public:pub}).eq('id',uid);if(error)throw error;CL.profile=Object.assign(CL.profile||{},{nickname:nick,is_public:pub});
       localStorage.setItem('yy-nick-'+uid,'1');w.remove();cloudUI();say('好的，'+nick+'。')}
     catch(e){ok.disabled=false;ok.textContent='好了';say('沒存成功，請再試一次。',true)}}}
-function cloudUI(){meUI();const el=$('acct');if(el)el.innerHTML=cloudBlock();const a=$('acIn');if(a)a.onclick=cloudSignIn;const o=$('acOut');if(o)o.onclick=()=>meOpen()}
+function cloudUI(){meUI()}
 async function load(){
   try{const all=await IDB.all();for(const [k,v] of Object.entries(all))PH[k]=URL.createObjectURL(v)}catch(e){}
   DBH=LDB;ASSETS=LASSETS;
