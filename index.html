@@ -1707,7 +1707,9 @@ body.rmon{overflow:hidden}
 .tpb{border-top:1px solid rgba(244,227,180,.13)}.tpe,.tpz{display:flex;align-items:center;justify-content:space-between}.tpe{min-height:54px;border-top:1px solid rgba(244,227,180,.13)}.tp .tpz{padding:7px 22px}
 .tpadd{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.tpadd input{flex:1;min-width:0;height:48px;box-sizing:border-box;padding:0 18px;border:0;border-radius:24px;background:rgba(6,13,26,.44);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);font:400 16px/1.5 var(--body);color:#F4EFE6}
 .tp .tps{padding-bottom:18px}.tpgo{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:rgba(6,13,26,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);cursor:pointer}.tpgo input{height:44px;min-width:0;padding:0;border:0;background:none;font:700 18px/1 var(--display);color:#F4C152;font-variant-numeric:tabular-nums}.tpgo:focus-within{box-shadow:inset 0 0 0 2px #F4C152}.tpgo input:focus{outline:0}.tpgo input{position:relative}.tpgo input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.pgh h1{text-wrap:balance}.tdin .dghost{margin-top:14px}.pvdue{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.tpfix{margin-left:14px}.tpfb>div:first-child{flex-wrap:wrap;gap:0 10px}.tpf h4{white-space:nowrap}.lk .rmstep{margin-right:-12px}
+.tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.pgh h1{text-wrap:balance}.tdin .dghost{margin-top:14px}.pvdue{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.gob .goh{margin:2px 0 6px;font:700 30px/1.4 var(--display);color:#9ED6B4}.gob .goh.mid{color:#FFD08A}.gob .goh.bad{color:#FFAE8C}.gol{margin:0;padding:0;list-style:none}.gol li{display:flex;gap:14px;padding:9px 0;border-top:1px solid rgba(244,227,180,.13);font:400 15px/1.6 var(--body)}.gol b{flex:none;width:2.4em;font:700 16px/1.5 var(--display)}.gol .l1 span{color:#FFD08A}.gol .l2 span{color:#FFBE9F}.pgg>.gos{margin:6px 0 0;font:400 14px/1.7 var(--body);color:var(--sub)}
+.lkq{padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.lkq b{display:block;font:700 17px/1.6 var(--display)}.lkq span{display:block;font:400 15px/1.7 var(--body);color:var(--sub)}.lkq.off span,.lkq.back span{color:#FFC4A6}.tpn .tpnt{width:100%;margin:0 0 6px;font:400 15px/1.7 var(--body);color:var(--sub)}.tp a.tplk{text-decoration:none}
+.tpfix{margin-left:14px}.tpfb>div:first-child{flex-wrap:wrap;gap:0 10px}.tpf h4{white-space:nowrap}.lk .rmstep{margin-right:-12px}
 .lkg{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}.lkg b{font:700 34px/1.4 var(--display)}.lkg span{display:flex;gap:7px}.lkg i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(195,209,230,.55)}.lkg i.y{background:#F4C152;box-shadow:0 0 12px rgba(244,193,82,.45)}
 .lk .lks{margin:4px 0 0;font:400 16px/1.7 var(--body);color:#F4EFE6}.lk .lkf{margin:2px 0 0;font:500 16px/1.7 var(--body);color:#9ED6B4}.lk .lkf.mid{color:#FFC98F}.lk .lkf.far{color:#FFBE96}.lkn{margin-top:14px;padding:12px 0 16px;border-top:1px solid rgba(244,227,180,.13)}
 .lk .rmstep button:disabled{opacity:.35}.lk .lkok{margin:8px 0 0;font:500 15px/1.7 var(--body);color:#9ED6B4}.lkc{padding-bottom:8px}.lkc h3{margin:0 0 12px;font:700 22px/1.5 var(--display)}.lkb{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
@@ -3922,7 +3924,7 @@ function cleanTodo(x){if(!x||typeof x!=='object'||!RID.test(String(x.id)))return
 function cleanTrip(t){if(!t||typeof t!=='object'||!RDATE.test(t.start||''))return null;
   const o={id:RID.test(String(t.id))?String(t.id):'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:t.start,end:RDATE.test(t.end||'')&&t.end>=t.start?t.end:t.start,
     ranks:(Array.isArray(t.ranks)?t.ranks:[t.rank]).map(r=>{const m=/^([xs])?(\d{1,4})$/.exec(String(r));return m?+m[2]+(m[1]==='x'?1000:m[1]==='s'?2000:0):0}).filter(r=>byRank[r]).slice(0,30),created:Number.isFinite(+t.created)?+t.created:Date.parse(t.created)||Date.now()};if(+t.mod>0)o.mod=+t.mod;
-  if(t.plan&&typeof t.plan==='object'){const p=t.plan,q={};if(Array.isArray(p.todo))q.todo=p.todo.map(cleanTodo).filter(Boolean).slice(0,60);if(/^\d{2}:\d{2}$/.test(p.go||''))q.go=p.go;if(RID.test(String(p.kit||'')))q.kit=String(p.kit);if(p.look===1)q.look=1;o.plan=q}
+  if(t.plan&&typeof t.plan==='object'){const p=t.plan,q={};if(Array.isArray(p.todo))q.todo=p.todo.map(cleanTodo).filter(Boolean).slice(0,60);if(/^\d{2}:\d{2}$/.test(p.go||''))q.go=p.go;if(RID.test(String(p.kit||'')))q.kit=String(p.kit);if(p.look===1)q.look=1;if(typeof p.sig==='string')q.sig=p.sig.slice(0,300);if(Array.isArray(p.off))q.off=p.off.filter(k=>/^[a-z]{1,8}$/.test(k)).slice(0,20);o.plan=q}
   const rt=t.route;if(rt&&typeof rt==='object'&&isFinite(+rt.km)&&+rt.km>0&&+rt.km<400&&Array.isArray(rt.line)){const n=v=>Math.max(0,+v||0);o.route={km:n(rt.km),up:n(rt.up),dn:n(rt.dn),ow:rt.ow?1:0,top:Array.isArray(rt.top)?rt.top.slice(0,3).map(n):[n(rt.km)/2,n(rt.up),0],line:rt.line.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,300).map(q=>[+q[0],+q[1]])};if(typeof rt.name==='string')o.route.name=rt.name.slice(0,30);if(+rt.p>0)o.route.p=Math.min(30,Math.round(+rt.p));if(rt.sl)o.route.sl=1;if(+rt.rd>1)o.route.rd=Math.min(8,Math.round(+rt.rd));if(rt.ds&&typeof rt.ds==='object'){const D={};for(let i=2;i<=8;i++){const L=rt.ds[i];if(Array.isArray(L)&&L.length===i)D[i]=L.map(q=>Array.isArray(q)?[String(q[0]||'').slice(0,24),n(q[1]),n(q[2]),Math.round(n(q[3])),q[4]?1:0,q[5]==null?null:n(q[5])]:['',0,0,0,0,null])}if(Object.keys(D).length)o.route.ds=D}if(/^(car|bus|tbd)$/.test(rt.tr||''))o.route.tr=rt.tr;if(Array.isArray(rt.h)&&rt.h.length===2&&rt.h.every(x=>isFinite(+x)&&+x>=0&&+x<300))o.route.h=rt.h.map(Number);if(Array.isArray(rt.pf))o.route.pf=rt.pf.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,64).map(q=>[+q[0],Math.round(+q[1])])}
   return o}
 const TKEY='yueyue.trips.v1';let TRIPS=[];try{TRIPS=(JSON.parse(localStorage.getItem(TKEY)||'[]')||[]).map(cleanTrip).filter(Boolean)}catch(e){TRIPS=[]}
@@ -4092,9 +4094,54 @@ $('calX').onclick=calClose;$('calPrev').onclick=()=>{calM=new Date(calM.getFullY
 function wireTrip(p){const ed=$('tEdit');if(!ed)return;ed.onclick=()=>{const t=tripOf(p.rank);if(t){planOpen(t.id);return}closeSheet();const m=navigator.onLine!==false&&(PEAK_ROUTES[p.rank]||[]).some(k=>ROUTES[k].rline||ROUTES[k].line);
   setTimeout(()=>{if(m){mapOpen({peak:p});return}calOpen({ranks:[p.rank]});say('在日曆上點出發日')},200)}}
 /* ---------- 登山計劃：準備清單（從出發日往回推）＋時程推算＋裝備套裝 ---------- */
-const TODO0=[['申請入山入園',30],['訂交通、住宿',14],['找留守人',3],['看天氣',2],['打包',1]];
-function planOf(t){if(!t.plan)t.plan={};const p=t.plan;if(!Array.isArray(p.todo))p.todo=TODO0.map((x,i)=>({id:'d'+i,txt:x[0],days:x[1],kind:x[2]||'',done:false}));
+/* ---------- 行前清單：照這趟的山、天數、季節長出來。申請期限依官方公告（2026-12 查證）：
+   玉山、雪霸、太魯閣入園＝入園日前 5 天到 2 個月；排雲山莊＝1 個月前抽籤；嘉明湖、天池、檜谷山屋＝住宿日前 5 到 60 天、30 天前抽籤；入山證線上＝3 到 124 天前 ---------- */
+const dMon=(d,m)=>{const x=pymd(d);return ymd(new Date(x.getFullYear(),x.getMonth()+m,x.getDate()))};
+const HIKE='https://hike.taiwan.gov.tw/',NPA='https://nv2.npa.gov.tw/NM107-604Client/';
+const FHUT={hj:['嘉明湖山屋','https://jmlnt.forest.gov.tw/room/',/向陽山屋|嘉明湖/],ht:['天池山莊','https://tconline.forest.gov.tw/room/',/天池山莊/],hk:['檜谷山莊','https://kgonline.forest.gov.tw/room/',/檜谷/]};
+function tripHuts(t){const D=dDiff(t.start,t.end)+1;if(D<2)return [];const ds=t.route&&t.route.ds&&t.route.ds[D];if(ds){const L=ds.filter(x=>x[4]).map(x=>x[0]);if(L.length)return L}
+  return [...new Set(t.ranks.map(k=>byRank[k]).filter(Boolean).flatMap(p=>{const m=mainRoute(p,null);return m?(m.rsk||m.ch||[]).map(c=>c[0]).filter(n=>/山莊|山屋|營地/.test(n)):[]}))]}
+/* 這趟要申請什麼：open 開放日、draw 抽籤日、last 線上最晚 */
+function permits(t){const S0=t.start,D=dDiff(t.start,t.end)+1,B=t.ranks.map(k=>byRank[k]).filter(p=>p&&p.set==='bai'),H=tripHuts(t),out=[],hut=re=>H.some(n=>re.test(n));if(!B.length)return out;
+  const jm=B.every(p=>/^(向陽山|三叉山)$/.test(p.name))&&(D<=3||hut(FHUT.hj[2])),free=p=>/^(合歡山|合歡山東峰|石門山)$/.test(p.name),half=p=>/^(北合歡山|西合歡山)$/.test(p.name);
+  const NP=jm?[]:[...new Set(B.filter(p=>p.park!=='無'&&!free(p)&&!half(p)).map(p=>p.park))];
+  for(const k of NP){const py=k==='玉山',lot=py&&D>1&&hut(/排雲山莊/),o={open:dMon(S0,-2),last:dAdd(S0,-5),url:HIKE,np:1};
+    if(lot)out.push({...o,k:'py',txt:'申請入園、抽排雲',draw:dMon(S0,-1),what:'玉山入園和排雲山莊'});
+    else out.push({...o,k:py?'py':k==='雪霸'?'ps':'pt',txt:'申請'+k+'入園',what:k+'國家公園入園',bed:D>1})}
+  for(const k in FHUT)if(D>1&&(hut(FHUT[k][2])||(k==='hj'&&jm)))out.push({k,txt:'抽'+FHUT[k][0],open:dAdd(S0,-60),draw:dAdd(S0,-30),last:dAdd(S0,k==='hj'?-4:-5),url:FHUT[k][1],what:FHUT[k][0]});
+  if(jm&&D===1)out.push({k:'hj',txt:'申請嘉明湖單日往返',open:dAdd(S0,-30),last:dAdd(S0,-1),url:FHUT.hj[1],what:'嘉明湖單日往返'});
+  if(!NP.length&&B.some(p=>!free(p)))out.push({k:'entry',txt:B.every(p=>free(p)||half(p))?'確認要不要入山證':'申請入山證',open:dAdd(S0,-124),last:dAdd(S0,-3),url:NPA,what:'入山證'});
+  return out}
+/* 現在該怎麼做：還沒開放、抽籤前、只能候補、來不及 */
+function permSt(q,T){T=T||todayS();return T>q.last?'off':T<q.open?'wait':q.draw&&T<q.draw?'draw':q.draw?'back':'go'}
+function permTip(q){const T=todayS(),st=permSt(q),L=mdTxt(q.last),np=q.np?'入山證在同一個網站一起辦。':'';
+  if(st==='off')return '最晚要在 '+L+' 前送件，線上已經截止。改個日期，或直接問管理單位。';
+  if(st==='wait')return mdTxt(q.open)+' 開放申請'+(q.draw?'，'+mdTxt(q.draw)+' 抽籤':'')+'，先記下來。'+np;
+  if(st==='draw')return '已經開放，'+mdTxt(q.draw)+' 抽籤，要在那之前送件。沒抽中還能排候補，到 '+L+'。'+np;
+  if(st==='back')return mdTxt(q.draw)+' 已經抽過籤，現在只能排候補，最晚 '+L+' 送件。'+np;
+  return '最晚 '+L+' 前送件。'+(q.bed?'床位照申請順序排，越早越好。':'')+np}
+const isSnowy=d=>{const m=+d.slice(5,7);return m===12||m<=3};
+function prepList(t){const D=dDiff(t.start,t.end)+1,PK=t.ranks.map(k=>byRank[k]).filter(Boolean),hi=PK.some(p=>p.set==='bai'),L=[];
+  for(const q of permits(t))L.push([q.k,q.txt,q.draw?dDiff(q.draw,t.start)+1:q.k==='entry'?7:q.bed?45:14]);
+  const forest=L.some(x=>/^h/.test(x[0])),np=L.some(x=>x[0]==='py'||x[0]==='ps'||x[0]==='pt');
+  if(D>1)L.push(['stay',np||forest?'確認每晚住哪、哪裡取水':'安排住宿和水源',21]);
+  if(hi)L.push(['ride',t.route&&t.route.tr==='car'?'確認停車和路況':'安排交通',14]);
+  if(hi&&isSnowy(t.start)&&PK.some(p=>p.h>=3000))L.push(['snow',PK.some(p=>p.park==='雪霸')&&+t.start.slice(5,7)<=3?'備齊雪攀裝備和檢查表':'查積雪，備好冰爪',10]);
+  L.push(['wx',hi?'看該不該去':'看天氣',hi?3:1],['guard',hi?'找留守人':'跟家人說一聲',hi?3:1],['pack','打包',1]);return L}
+const PREPK={entry:1,stay:1,ride:1,snow:1,wx:1,guard:1,pack:1,py:1,ps:1,pt:1,hj:1,ht:1,hk:1},isPerm=k=>/^(entry|p[yst]|h[jtk])$/.test(k||'');
+/* 日期、天數、山改了，清單跟著變：寫過的細節留著，日期變了申請要重新辦 */
+function prepSync(t,p){const rt=t.route,sig=[t.start,t.end,t.ranks.join('.'),rt?rt.km+'.'+(rt.tr||''):''].join('|');if(p.sig===sig&&Array.isArray(p.todo))return;
+  const old=Array.isArray(p.todo)?p.todo:[],same=!p.sig||p.sig.split('|').slice(0,2).join()===t.start+','+t.end,off=new Set(p.off||[]);
+  const was={};for(const x of old){let k=PREPK[x.kind]?x.kind:/^d[0-4]$/.test(x.id)?['perm','ride','guard','wx','pack'][+x.id[1]]:'';if(k&&!was[k])was[k]=x}
+  const gen=prepList(t).filter(x=>!off.has(x[0])).map(([k,txt,days])=>{const w=was[k]||(isPerm(k)&&was.perm);if(w===was.perm)was.perm=null;const o={id:'p-'+k,txt,days:Math.max(0,days),kind:k,done:!!(w&&w.done&&(same||!isPerm(k)))};if(w&&w.note)o.note=w.note;return o});
+  const used=new Set(gen.map(x=>x.kind)),keep=old.filter(x=>PREPK[x.kind]?!used.has(x.kind)&&x.note:!/^d[0-4]$/.test(x.id)||(x.note&&x===was.perm));
+  p.todo=gen.concat(keep.map(x=>PREPK[x.kind]||/^d[0-4]$/.test(x.id)?{...x,id:'k-'+x.id.slice(0,30),kind:''}:x));p.sig=sig}
+function planOf(t){if(!t.plan)t.plan={};const p=t.plan;prepSync(t,p);
   if(!p.go)p.go='05:00';if(!p.kit){const ks=(window.__gearKits&&window.__gearKits())||[],multi=dDiff(t.start,t.end)>0;p.kit=(ks.find(k=>k.name===(multi?'過夜':'單攻'))||ks[0]||{}).id||'k1'}return p}
+const permOf=(t,x)=>isPerm(x.kind)?permits(t).find(q=>q.k===x.kind):null;
+/* 清單右邊那行字 */
+function dueTxt(t,x){const T=todayS(),q=permOf(t,x),n=dDiff(T,t.start);if(q&&n>=0){const s=permSt(q);return s==='off'?'已截止':s==='wait'?mdTxt(q.open)+' 開放':s==='draw'?mdTxt(q.draw)+' 前送件':s==='back'?'候補到 '+mdTxt(q.last):'最晚 '+mdTxt(q.last)}const d=dueOf(t,x);return n<=0?'出發前':d<T?'該做了':d===T?'今天':mdTxt(d)+' 前'}
+function dueLate(t,x){const T=todayS(),q=permOf(t,x);if(dDiff(T,t.start)<=0)return false;if(q){const s=permSt(q);return s==='off'||s==='back'||(s==='go'&&dDiff(T,q.last)<=7)}return dueOf(t,x)<=T}
 const dueOf=(t,x)=>dAdd(t.start,-x.days);
 function todoDue(t){const p=planOf(t),T=todayS();if(p.look)return;return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort((a,b)=>b.days-a.days)[0]}
 function goPack(t){if(t)planOpen(t.id)} // 裝備頁已拿掉：打包改成行程裡的一般待辦
@@ -4135,12 +4182,36 @@ function dayPlan(t){const ms=mySched(t);if(!ms)return null;const p=tripPeak(t),s
   const rec=ms.s.custom?Math.max(+ms.s.custom.rd||1,pkDays(t.ranks,ms.s.km)):ms.s.days,note=!warn&&rec>1&&t.end===t.start?recMsg(rec,Math.round(hrs*2)/2):'';
   return{ms,sun,go,summit,back,set,late,long,turn,sug:ok,need,warn,note,fit:!warn||ok!=null}}
 let PLAN=null,planEditing=false,planNote=null,planDone=false,planAdd=false,planSolo=false;
-const NOTE_PH={'申請入山入園':'例如：排雲入園 11/12 抽籤、入山證已申請（申請編號、領隊）','訂交通、住宿':'例如：台中 06:10 豐原客運 → 環山\n住 ○○山莊／民宿，電話 04-2xxx-xxxx','找留守人':'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡','看天氣':'例如：中央氣象署 山區預報、windy 連結'};
+const NOTE_PH={ride:'例如：台中 06:10 豐原客運 → 環山\n前一晚住 ○○民宿，電話 04-2xxx-xxxx',stay:'例如：第 1 晚 排雲山莊，水源在山屋旁',guard:'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡',wx:'例如：windy 連結'};
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">打開連結</a>').replace(/(?<![\d-])(0\d{1,3}-?\d{3,4}-?\d{3,4})(?![\d-])/g,'<a href="tel:$1">打電話 $1</a>').split('\n').filter(l=>/<a /.test(l)).map(l=>l.match(/<a [^>]+>[^<]+<\/a>/g).join(' ')).join(' ')}
 let planLook=false;
 function planOpen(id){hintOff();planLook=false;const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
 function planClose(){$('plan').hidden=true;PLAN=null;if(planSolo){planSolo=false;calClose();if(S.sel!=null&&$('tEdit')){renderSheet();frPeak()}}else calRender()}
-const TODO_TIP={'申請入山入園':'先確認這條路線要不要申請，名額和期限每座山不一樣。','訂交通、住宿':'怎麼到登山口、前一晚住哪裡。','找留守人':'讓一個人知道你走哪條路、幾點該下山。','看天氣':'山上變天快，出發前再看一次預報。','打包':'頭燈、雨衣、保暖衣物、水和食物。'};
+function todoTip(t,x){const q=permOf(t,x),D=dDiff(t.start,t.end)+1,cold=isSnowy(t.start),hi=t.ranks.some(k=>byRank[k]&&byRank[k].set==='bai');if(q)return permTip(q);
+  return {stay:'把每晚的山屋或營地、哪裡有水寫下來，留守人也看得到。',ride:t.route&&t.route.tr==='car'?'登山口停車位、林道有沒有封，出發前再查一次。':'怎麼到登山口、前一晚住哪裡、下山怎麼回來。',
+    snow:PREP_SP(t)?'雪霸 1/1 到 3/31 是雪季，入園要附雪攀裝備檢查表。頭盔、冰爪、冰斧要會用。':'12 到 3 月高山會結冰下雪。先查最近的積雪，不會用冰爪就先別去。',
+    wx:hi?'出發前 3 天，這裡會幫你看雨、風、氣溫和日落。':'會下大雨或打雷就換一天。',guard:hi?'讓一個人知道你走哪條路、幾點該下山、幾點沒消息要報警。':'說一聲去哪座山、大概幾點回來。',pack:!hi?'水、點心、雨具、手機充飽電。':'頭燈、雨衣、保暖衣物、水和食物'+(D>1?'、睡袋、爐具、備用電池':'')+(cold?'、手套、毛帽':'')+'。'}[x.kind]||''}
+const PREP_SP=t=>t.ranks.some(k=>byRank[k]&&byRank[k].park==='雪霸')&&+t.start.slice(5,7)<=3;
+const todoUrl=(t,x)=>{const q=permOf(t,x);return q&&permSt(q)!=='wait'?[q.url,permSt(q)==='off'?'看官方說明':'去申請']:x.kind==='wx'?['https://www.cwa.gov.tw/','看氣象署警特報']:x.kind==='snow'?[HIKE,'看官方公告']:null};
+const todoLnk=(t,x)=>{const u=todoUrl(t,x);return u?'<a class="tplk" href="'+u[0]+'" target="_blank" rel="noopener">'+u[1]+'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7v7M12 2 3 11"/></svg></a>':''};
+/* 出發前 3 天：該不該去。門檻用氣象署的分級：大雨＝24 小時 80 毫米、陸上強風特報＝平均 6 級或陣風 8 級 */
+const bft=v=>[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>v>=x).length;
+function goJudge(t,W){const C=[],add=(l,k,b)=>C.push([l,k,b]),D=dDiff(t.start,t.end)+1,d1=D===1?dayPlan(t):null,dr=D>1?dayRows(t):null,p=planOf(t),un=p.todo.filter(x=>isPerm(x.kind)&&!x.done),hard=un.filter(x=>!/^確認/.test(x.txt));
+  if(W&&W.length&&W.every(w=>w.mm!=null&&w.gust!=null&&w.wind!=null)){const mx=f=>Math.max(...W.map(w=>+w[f]||0)),day=(f,v)=>mdTxt(W.find(w=>(+w[f]||0)===v).d),rn=mx('mm'),g=mx('gust'),wd=mx('wind'),lo=Math.min(...W.map(w=>w.lo==null?99:w.lo)),th=W.find(w=>w.code>=95),pr=mx('rain');
+    add(rn>=80?2:rn>=20||pr>=70||th?1:0,'雨',rn>=80?day('mm',rn)+' 預估下 '+Math.round(rn)+' 毫米，到大雨等級':th?mdTxt(th.d)+' 可能有雷雨，稜線上很危險':rn>=20||pr>=70?'會下雨，最多約 '+Math.round(rn)+' 毫米':'雨不多');
+    add(g>=75||wd>=50?2:g>=62||wd>=39?1:0,'風',g>=62||wd>=39?'陣風約 '+bft(g)+' 級，'+(g>=75||wd>=50?'走稜線會站不穩':'稜線上要小心'):'風不大，陣風約 '+bft(g)+' 級');
+    if(lo<99)add(lo<=-8?2:lo<=0?1:0,'冷',lo<=0?'山頂最低約 '+Math.round(lo)+' 度，會結冰':'山頂最低約 '+Math.round(lo)+' 度');
+    if(D>W.length)add(1,'後面','預報只看得到前 '+W.length+' 天，後面幾天要再查')}
+  if(d1)add(!d1.fit?2:d1.late?2:d1.set-d1.back<60?1:0,'天黑',!d1.fit?'一天走不完':d1.late?'照現在的時間會摸黑下山':'日落 '+hhmm(d1.set)+'，預計 '+hhmm(d1.back)+' 下山');
+  else if(dr)add(dr.bad.length?1:0,'天黑',dr.bad.length?'第 '+dr.bad.join('、')+' 天可能摸黑':'每天都能在天黑前到');
+  if(un.length)add(hard.length?2:1,'申請',un.map(x=>x.txt).join('、')+'還沒完成');
+  if(!p.todo.some(x=>x.kind==='guard'&&x.done))add(1,'留守','還沒把計劃傳給留守人');
+  return{C,l:Math.max(...C.map(x=>x[0])),w:Math.max(0,...C.filter(x=>x[1]!=='申請').map(x=>x[0]))}}
+const goOn=t=>{const n=dDiff(todayS(),t.start);return n<=3&&t.end>=todayS()&&t.ranks.some(k=>byRank[k]&&byRank[k].set==='bai')};
+const goBox=(t,cls)=>'<section class="pgg g1 gob '+(cls||'')+'" data-go-box="'+t.id+'"><div class="pgk hh"><h3>該不該去</h3><span>看天氣中…</span></div></section>';
+async function goFill(root,t){const box=root.querySelector('[data-go-box]');if(!box)return;const p=tripPeak(t),T=todayS(),a=t.start<T?T:t.start,b=t.end<dAdd(a,4)?t.end:dAdd(a,4);let W=null;if(p&&isFinite(p.lat))W=await wxGet(p,a,b);if(!box.isConnected)return;
+  const J=goJudge(t,W),off=!W||!W.length||W.some(w=>w.mm==null||w.gust==null||w.wind==null),h=J.w===2?['bad','建議改期']:J.l===2?['bad','申請還沒好，先別出發']:off?['mid','先看天氣再決定']:J.l===1?['mid','可以去，但要注意']:['ok','目前看起來可以去'];
+  box.innerHTML='<div class="pgk hh"><h3>該不該去</h3><span>'+(off?'拿不到預報':'山頂預報')+'</span></div><p class="goh '+h[0]+'">'+h[1]+'</p>'+(off?'<p class="gos">現在拿不到天氣預報，出發前一定要自己看一次。</p>':'')+'<ul class="gol">'+J.C.slice().sort((x,y)=>y[0]-x[0]).map(x=>'<li class="l'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></li>').join('')+'</ul><p class="gos">預報會變，這只是幫你先看一遍。颱風、豪雨特報和封山公告，出發當天早上要再看一次。</p><a class="tplk" href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">看氣象署警特報</a>'}
 const hmD=m=>(m>=1440?'隔天 ':'')+hhmm(m);
 // 傳給留守人的內容：純文字，收到的人不用裝月岳也看得懂
 function guardText(t){const W=d=>mdTxt(d)+'（'+WK[pymd(d).getDay()]+'）',multi=t.end>t.start,sc=schedOf(t),d=multi?null:dayPlan(t),q=t.route,L=['我要去爬'+tNames(t)+'，請幫我留守。','','日期：'+(multi?W(t.start)+' 到 '+W(t.end)+'，共 '+(dDiff(t.start,t.end)+1)+' 天':W(t.start)+'當天來回')];
@@ -4160,6 +4231,8 @@ function dayRows(t){const D=dDiff(t.start,t.end)+1,L=t.route&&t.route.ds&&t.rout
     return '<li'+(x[5]!=null?' class="top"':'')+'><time>第 '+(i+1)+' 天</time><b>'+(x[5]!=null?'登頂，':'')+(last?(t.route.ow?'走完全程':'回到登山口'):(x[4]?'住':'走到')+esc(x[0]))+'</b><span'+(late?' class="w"':'')+'>'+(Math.round(x[1]*2)/2)+' 小時・'+x[2].toFixed(1)+' 公里・爬升 '+fmt(x[3])+' 公尺</span></li>'}).join('')+'</ol>';
   return{html,bad}}
 /* 先看這趟：排進行程後的第一頁。多難、要多久、每天怎麼走，都對了才進準備清單 */
+// 最早來得及申請（要抽籤就算到抽籤前）的那個週六
+function lookMove(t,Q){const D=dDiff(t.start,t.end);let d=dAdd(todayS(),1);for(let i=0;i<200;i++,d=dAdd(d,1)){if(pymd(d).getDay()!==6)continue;const x={...t,start:d,end:dAdd(d,D)};if(permits(x).every(q=>{const s=permSt(q);return s!=='off'&&s!=='back'}))return d}return t.start}
 const FIT={done:['ok','你爬過這座了。'],ok:['ok','適合你現在的程度。'],stretch:['mid','對你有點吃力，先爬幾座簡單的比較穩。'],far:['far','以你目前的紀錄還太早，建議跟有經驗的人去，或先爬簡單一點的。']};
 function lookRender(t){const p=planOf(t),D=dDiff(t.start,t.end)+1,nm=tNames(t),W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],box=$('planIn'),first=!!p.look;
   const L=t.ranks.map(k=>byRank[k]).filter(Boolean),hard=L.filter(q=>q.set==='bai'&&q.grade).sort((a,b)=>b.grade-a.grade)[0],sc=schedOf(t),ms=mySched(t),dp=ms?dayPlan(t):null,q=t.route,km=sc?sc.km:0,up=sc?Math.round(sc.up):0,hrs=ms?(ms.upM+ms.dnM)/60:0,rec=!sc?1:q?Math.min(8,Math.max(+q.rd||1,pkDays(t.ranks,km))):sc.days;
@@ -4181,26 +4254,30 @@ function lookRender(t){const p=planOf(t),D=dDiff(t.start,t.end)+1,nm=tNames(t),W
     else if(dr)h+=dr.html;
     else if(D>1)h+='<ol class="tpl">'+li(0,'第 1 天',sc.trail+'出發',sc.huts[0]?'這條線上有 '+esc(sc.huts.slice(0,2).join('、')):'')+(D===2?'':li(1,'途中','登頂'+at,''))+li(D===2,'第 '+D+' 天',D===2?'登頂'+at+'，下山':sc.oneWay?'走完全程':'回到'+sc.trail,'')+'</ol>';
     h+='<p class="tpq">'+(ms&&ms.mp.n?'照你的速度估算':'照一般人的速度估算')+'，還要看體力和天氣。</p>'}
+  {const Q=permits(t);if(Q.length){const T=todayS(),bad=Q.filter(q=>permSt(q)==='off'),bk=Q.filter(q=>permSt(q)==='back');h+='</section><section class="pgg g2 lkp"><div class="pgk hh"><h3>要先申請</h3></div>'+Q.map(q=>'<div class="lkq '+permSt(q)+'"><b>'+esc(q.what)+'</b><span>'+permTip(q)+'</span></div>').join('');
+    if(bad.length||bk.length){const m=lookMove(t,Q);h+='<button type="button" class="tplk" id="lkMv" data-d="'+m+'">改到 '+mdTxt(m)+' 週'+WK[pymd(m).getDay()]+'，來得及'+(Q.some(q=>q.draw)?'抽籤':'申請')+'</button>'}}}
   h+='</section><section class="pgg g3 lkc"><h3>'+(first?'跟你想的一樣嗎？':'要改什麼嗎？')+'</h3><button type="button" class="pgb" id="lkGo">'+(first?'一樣，開始準備':'回準備清單')+'</button><div class="lkb">'+(L.length?'<button type="button" class="tplk" id="lkMap">換路線</button>':'')+'<button type="button" class="tplk q" id="lkDate">改日期、改山</button><button type="button" class="tplk r" id="lkDel">刪除行程</button></div></section></div>';
   const y=$('plan').scrollTop;box.innerHTML=h;$('plan').scrollTop=y;
   const save=()=>{const ok=tripStore();tripRender();try{cloudQueue()}catch(e){}if(S.tab==='plan')renderPlan();return ok};
   box.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const v=b.dataset.lk;t.end=dAdd(t.start,clamp(D+(+v),1,8)-1);save();lookRender(t);const e=box.querySelector('[data-lk="'+v+'"]');e&&!e.disabled&&e.focus({preventScroll:true})});
+  if($('lkMv'))$('lkMv').onclick=e=>{const d=e.currentTarget.dataset.d;t.end=dAdd(d,D-1);t.start=d;save();lookRender(t);say('改成 '+mdTxt(d)+' 出發')};
   $('lkGo').onclick=()=>{delete p.look;planLook=false;save();planRender();$('plan').scrollTop=0;try{$('planX').focus({preventScroll:true})}catch(e){}};
   if($('lkMap'))$('lkMap').onclick=()=>{const id=t.id,pk=L[0];planClose();if(!$('cal').hidden)calClose();mapOpen({peak:pk,edit:id,date:t.start})};
   $('lkDate').onclick=()=>{planSolo=false;$('plan').hidden=true;EDIT=t;SEL=null;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender();$('calFoot').scrollIntoView({block:'nearest'})};
   $('lkDel').onclick=async()=>{if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')}}
 function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);if(p.look||planLook){lookRender(t);return}
-  const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),isG=x=>/留守/.test(x.txt);
-  const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>{const d=dueOf(t,x);return n<=0?'出發前':d<T?mdTxt(d)+' 前・該做了':d===T?'今天':mdTxt(d)+' 前'};
+  const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),f0=open[0]&&open[0].id,isG=x=>x.kind==='guard'||/留守/.test(x.txt);
+  const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>dueTxt(t,x);
   let h='<div class="pg tp"><header class="tph"><p class="pge"><b>登山計劃</b><span>'+(n>0?'還有 '+n+' 天':n===0?'今天出發':t.end>=T?'第 '+(1-n)+' 天':'已經結束')+'</span></p><h2 id="planT"'+(nm.length>9?' class="xs"':nm.length>6?' class="s"':'')+'>'+esc(nm)+'</h2><p>'+W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':'・當天來回')+(t.route&&t.route.p?'・'+t.route.p+' 人':'')+'</p></header>';
+  if(goOn(t))h+=goBox(t);
   // 準備：第一件沒做完的放大，只有它有實心按鈕
   const ck=x=>'<button type="button" class="tpc" data-tg="'+x.id+'" aria-pressed="'+x.done+'" aria-label="'+(x.done?'取消勾選 ':'勾選 ')+esc(x.txt)+'"><i></i></button>',
     del=x=>planEditing?'<button type="button" class="tpdel" data-del="'+x.id+'" aria-label="刪除 '+esc(x.txt)+'">刪除</button>':'',
-    note=x=>planNote!==x.id?'':'<div class="tpn"><textarea id="plNt" rows="4" aria-label="'+esc(x.txt)+' 的細節" placeholder="'+esc(NOTE_PH[x.txt]||'寫下細節、連結或電話')+'">'+esc(x.note||'')+'</textarea>'+(x.note&&linkify(x.note)?'<div class="pllinks">'+linkify(x.note)+'</div>':'')+(isG(x)&&x.done?'<button type="button" class="tplk" data-gd="'+x.id+'">再傳一次計劃</button>':'')+'<button type="button" class="tplk" data-ntc="1">收起</button></div>',
-    row=x=>'<div class="tpr'+(x.done?' on':'')+(!x.done&&n>0&&dueOf(t,x)<=T?' late':'')+'"><div>'+ck(x)+'<button type="button" class="tpt" data-nt="'+x.id+'" aria-expanded="'+(planNote===x.id)+'"><span><b>'+esc(x.txt)+'</b>'+(x.note&&planNote!==x.id?'<small>'+esc(x.note.split('\n')[0])+'</small>':'')+'</span>'+(x.done||planEditing?'':'<em>'+due(x)+'</em>')+'</button>'+del(x)+'</div>'+note(x)+'</div>';
+    note=x=>planNote!==x.id?'':'<div class="tpn">'+(f0===x.id?'':(todoTip(t,x)?'<p class="tpnt">'+todoTip(t,x)+'</p>':'')+todoLnk(t,x))+'<textarea id="plNt" rows="4" aria-label="'+esc(x.txt)+' 的細節" placeholder="'+esc(isPerm(x.kind)?'例如：申請編號、領隊、繳費期限':NOTE_PH[x.kind]||'寫下細節、連結或電話')+'">'+esc(x.note||'')+'</textarea>'+(x.note&&linkify(x.note)?'<div class="pllinks">'+linkify(x.note)+'</div>':'')+(isG(x)&&x.done?'<button type="button" class="tplk" data-gd="'+x.id+'">再傳一次計劃</button>':'')+'<button type="button" class="tplk" data-ntc="1">收起</button></div>',
+    row=x=>'<div class="tpr'+(x.done?' on':'')+(!x.done&&dueLate(t,x)?' late':'')+'"><div>'+ck(x)+'<button type="button" class="tpt" data-nt="'+x.id+'" aria-expanded="'+(planNote===x.id)+'"><span><b>'+esc(x.txt)+'</b>'+(x.note&&planNote!==x.id?'<small>'+esc(x.note.split('\n')[0])+'</small>':'')+'</span>'+(x.done||planEditing?'':'<em>'+due(x)+'</em>')+'</button>'+del(x)+'</div>'+note(x)+'</div>';
   h+='<section class="pgg g1"><div class="pgk hh"><h3>準備</h3><span>完成 '+dn.length+' / '+todo.length+'</span></div>'+(todo.length&&todo.length<=14?'<div class="pgs" aria-hidden="true">'+todo.map((x,i)=>'<i'+(i<dn.length?' class="y"':'')+'></i>').join('')+'</div>':'');
   const f=open[0];
-  if(f){const g=isG(f)&&t.end>=T;h+='<div class="tpf'+(n>0&&dueOf(t,f)<=T?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(TODO_TIP[f.txt]?'<p>'+TODO_TIP[f.txt]+'</p>':'')+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
+  if(f){const g=isG(f)&&t.end>=T;h+='<div class="tpf'+(dueLate(t,f)?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(todoTip(t,f)?'<p>'+todoTip(t,f)+'</p>':'')+todoLnk(t,f)+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
       (g?'<button type="button" class="pgb" data-gd="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5"/></svg>把計劃傳給留守人</button>':'<button type="button" class="pgb" data-tg="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>這件做好了</button>')+'</div>'+open.slice(1).map(row).join('')}
   else if(todo.length)h+='<h2>都準備好了</h2><p class="tpok">'+(t.end>=T?'出發前再看一次天氣。':'')+'</p>';
   if(dn.length)h+='<button type="button" class="pgt tpb" id="plDone" aria-expanded="'+(planDone||planEditing)+'"><span>已完成 '+dn.length+' 件</span><i aria-hidden="true"></i></button>'+(planDone||planEditing?dn.map(row).join(''):'');
@@ -4221,14 +4298,14 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   h+='<button type="button" class="tplk tpgd" id="plLook">再看一次難度和路線</button>';
   {const gx=todo.find(isG);if(t.end>=T&&!(f&&isG(f)))h+='<button type="button" class="tplk tpgd" data-gd="'+(gx?gx.id:'')+'">把計劃傳給留守人</button>'}
   h+='</section><section class="pgg g3 tpz"><button type="button" class="tplk q" id="plDate">改日期、改山</button><button type="button" class="tplk r" id="plDel">刪除行程</button></section></div>';
-  const box=$('planIn');box.innerHTML=h;
+  const box=$('planIn');box.innerHTML=h;goFill(box,t);
   const save=()=>{const ok=tripStore();tripRender();try{cloudQueue()}catch(e){}if(S.tab==='plan')renderPlan();return ok},all=(q,fn)=>box.querySelectorAll(q).forEach(b=>b.onclick=()=>fn(b)),by=id=>p.todo.find(y=>y.id===id);
   all('[data-tg]',b=>{const x=by(b.dataset.tg);x.done=!x.done;if(x.done&&planNote===x.id)planNote=null;const ok=save();planRender();if(ok&&x.done)say(p.todo.every(y=>y.done)?'全部準備好了':'完成：'+x.txt)});
   all('[data-gd]',b=>guardShare(t,by(b.dataset.gd),save));
   all('[data-nt]',b=>{planNote=planNote===b.dataset.nt?null:b.dataset.nt;planRender();const ta=$('plNt');if(ta){ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollIntoView({block:'center',behavior:'smooth'})}});
   {const ta=$('plNt');if(ta){const x=by(planNote);let tm=0;ta.oninput=()=>{x.note=ta.value;clearTimeout(tm);tm=setTimeout(save,400)};ta.onblur=()=>{clearTimeout(tm);x.note=ta.value.trim();save()}}}
   all('[data-ntc]',()=>{planNote=null;planRender()});
-  all('[data-del]',b=>{p.todo=p.todo.filter(y=>y.id!==b.dataset.del);save();planRender()});
+  all('[data-del]',b=>{const y0=by(b.dataset.del);if(y0&&PREPK[y0.kind])p.off=[...(p.off||[]),y0.kind];p.todo=p.todo.filter(y=>y.id!==b.dataset.del);save();planRender()});
   if($('plDone'))$('plDone').onclick=()=>{planDone=!planDone;planRender()};
   if($('plEdit'))$('plEdit').onclick=()=>{planEditing=!planEditing;planRender()};
   if($('plAddOn'))$('plAddOn').onclick=()=>{planAdd=true;planRender();$('plNew').focus()};
@@ -4625,8 +4702,8 @@ function mySched(t){const s=schedOf(t);if(!s)return null;const mp=myPace(),oneWa
 const WXC=new Map();
 const WXT=c=>c==null?'':c===0?'晴':c<=2?'晴時多雲':c===3?'陰':c<=48?'起霧':c<=57?'毛毛雨':c<=67?'下雨':c<=77?'下雪':c<=82?'陣雨':c<=86?'陣雪':'雷雨';
 function wxGet(p,a,b){const key=p.rank+'|'+a+'|'+b;if(WXC.has(key))return WXC.get(key);
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+p.lat).toFixed(3)+'&longitude='+(+p.lon).toFixed(3)+'&elevation='+(p.h||0)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTaipei&start_date='+a+'&end_date='+b;
-  const pr=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const D=j&&j.daily;if(!D||!D.time)return null;return D.time.map((d,i)=>({d,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i],wind:D.wind_speed_10m_max[i]}))}).catch(()=>null);
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+p.lat).toFixed(3)+'&longitude='+(+p.lon).toFixed(3)+'&elevation='+(p.h||0)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max&timezone=Asia%2FTaipei&start_date='+a+'&end_date='+b;
+  const pr=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const D=j&&j.daily;if(!D||!D.time)return null;return D.time.map((d,i)=>({d,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i],wind:D.wind_speed_10m_max[i],mm:D.precipitation_sum?D.precipitation_sum[i]:null,gust:D.wind_gusts_10m_max?D.wind_gusts_10m_max[i]:null}))}).catch(()=>null);
   WXC.set(key,pr);pr.then(v=>{if(!v)setTimeout(()=>WXC.delete(key),60e3)});return pr}
 // 今年爬了哪裡：同一條軌跡（縱走）併成一趟，其他一筆一趟
 function climbLog(){const M=new Map();
@@ -4651,9 +4728,10 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   else if(!t){h+=nx?hero('推薦你下一座','難度 '+(nx.grade||1)+'・'+fmt(nx.h)+' 公尺',nx.name,'','還沒排行程')+'<section class="pgg g1"><h2>排一趟'+esc(nx.name)+'</h2><p>路線、出發時間、天黑前來不來得及，都會幫你算好。</p>'+go('pvSug','開始排',' data-rank="'+nx.rank+'"')+'</section>':hero('行前','','想去哪座山？','','')}
   else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0],days=dDiff(t.start,t.end)+1;
     h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':'第 '+(1-n)+' 天',n>0?'天後出發':n===0?'出發':'注意安全');
+    if(!pl.look&&goOn(t)&&n>0)h+=goBox(t);
     if(st.k==='on')h+='<section class="pgg g1"><h2>平安下山最重要</h2><p>到山頂可以打卡，下山後再上傳軌跡拿金章。</p>'+go('pvRec','記錄登頂')+'<button type="button" class="pgr" id="pvPlan"><span><b>看計劃和準備清單</b></span><em>'+done+' / '+pl.todo.length+'</em></button>';
     else h+='<section class="pgg g1"><div class="pgk"><span>'+(nd?'現在該做':'準備')+'</span><span>準備好 '+done+' / '+pl.todo.length+'</span></div>'+(pl.todo.length<=14?'<div class="pgs" aria-hidden="true">'+pl.todo.map((x,i)=>'<i'+(i<done?' class="y"':'')+'></i>').join('')+'</div>':'')+
-      '<h2>'+(pl.look?'先看看這趟適不適合你':nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(pl.look?'難度、天數和每天走多久，都對了再開始準備。':nd?(dueOf(t,nd)<T?'原本該在 '+mdTxt(dueOf(t,nd))+' 前完成，先處理這件。':dueOf(t,nd)===T?'今天要完成。':mdTxt(dueOf(t,nd))+'（週'+WK[pymd(dueOf(t,nd)).getDay()]+'）前完成就好。'):'出發前再看一次天氣。')+'</p>'+go('pvPlan',pl.look?'看這趟':nd?'去處理':'看準備清單');
+      '<h2>'+(pl.look?'先看看這趟適不適合你':nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(pl.look?'難度、天數和每天走多久，都對了再開始準備。':nd?(todoTip(t,nd)||dueTxt(t,nd)):'出發前再看一次天氣。')+'</p>'+go('pvPlan',pl.look?'看這趟':nd?'去處理':'看準備清單');
     // 時程和天氣：平常一行，點開看細節；會摸黑、天數不夠的提醒一直看得到
     const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;let sum='',det='',warn='';
     if(ms&&!ms.multi&&ms.s.days<3){const D1=dayPlan(t),g0=D1.go,sm=D1.summit,bk=D1.back,late=D1.late,sug=D1.sug;sum=hm(g0)+' 出發';
@@ -4695,6 +4773,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   const hr=(st.k==='none'?(nx?[nx.rank]:[]):st.t.ranks).find(r=>r>=1&&r<=100);planBg(hr||'home');
   el.innerHTML=h;
   // 天氣：出發前 14 天內才抓
+  if(t)goFill(el,t);
   if(t){const n=dDiff(T,t.start),p=tripPeak(t);if(p&&n<=14&&t.end>=T){const a=t.start<T?T:t.start;wxGet(p,a,t.end<dAdd(a,4)?t.end:dAdd(a,4)).then(W=>{const box=$('pvWx');if(!box)return;
     box.querySelectorAll('[data-wd]').forEach(x=>{const w=W&&W.find(v=>v.d===x.dataset.wd),b=x.querySelector('.wx');if(!b)return;if(!w){b.textContent=x.dataset.wd<T?'—':W?'—':'抓不到預報';return}
       b.innerHTML=esc(WXT(w.code))+' <span>'+Math.round(w.lo)+'–'+Math.round(w.hi)+'°</span>'+(w.rain!=null?'<em'+(w.rain>=60?' class="warn"':'')+'>降雨 '+w.rain+'%</em>':'')+(w.wind>=40?'<em class="warn">強風 '+Math.round(w.wind)+' km/h</em>':'')});
@@ -5022,7 +5101,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
-  ['2027.1.8',['排進行程後先看這趟多難、要走幾天、每天走到哪，覺得對了再開始準備','「山頭」和「數據」換成跟行前一樣的山景和玻璃面板，每座山都有自己的小山景','山頭頁按難度收合，不用再滑一百座','多天行程會寫出每天走到哪、住哪個山屋']],
+  ['2027.1.8',['排進行程後先看這趟多難、要走幾天、每天走到哪，覺得對了再開始準備','「山頭」和「數據」換成跟行前一樣的山景和玻璃面板，每座山都有自己的小山景','山頭頁按難度收合，不用再滑一百座','多天行程會寫出每天走到哪、住哪個山屋','準備清單照這座山、天數和季節長出來，直接寫哪天開放申請、哪天抽籤、最晚哪天','出發前三天，幫你看雨、風、氣溫和天黑，告訴你該不該去']],
   ['2027.1.7',['新增「年度回顧」：這一年爬了哪些山、走多遠、比標準時間快多少，一頁看完','年度回顧可以做成一張圖，分享到 IG 限動或 LINE','背景是立體的台灣：你爬過的山會照日期慢慢亮起來，最後天亮','從「數據」最上面，或「行前」的「走過的」進去','排行程更安全：會照這條線常見的天數排，不會再預設一天來回','「可以挑戰」改得更嚴格，只補登一座山不會再把深山全部打開','傳給留守人的計劃會列出每一座山的路線','行程在兩台手機之間會同步修改，不會再被舊的蓋掉','行程結束後可以選「爬完了，沒有軌跡」，選錯也能復原','排行程的地圖換成自己的，加上等高線、道路和湖泊','修正月曆在手機和電腦上跑版']],
   ['2027.1.6',['按鈕、彈窗和提示換成同一套玻璃設計：一個畫面只有一顆金色主按鈕','記錄登頂、登入、分享、帳號設定、登頂慶祝都換新','刪除行程前的確認寫得更清楚','提示不會再疊在文字上看不清楚']],
   ['2027.1.5',['修正改了山之後，路線和登山口還是舊的那座','修正小百岳從地圖排，只算了上山的時間和距離','修正爬完的行程收不掉，一直問「爬完了嗎」','一天走不完的行程，會先請你改天數，再傳給留守人','地圖、登山計劃、行前頁對同一趟的建議一致了','手機的返回鍵只會關掉最上面那一頁，不會跳出月岳','「把計劃傳給留守人」不用等前面的準備做完，隨時可以傳','修正登頂慶祝少了蓋章、山頭頁「每一站」排版跑掉']],
