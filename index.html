@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.1.7">
+<meta name="yy-ver" content="2027.1.8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1388,26 +1388,6 @@ body.dueexit .app{animation:dueBack 1s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.s2tw,.s2shoot,.s2glow,.s2bar i,.s2ab .bar i,.s2gr .bar i,.s2poly{animation:none}.s2shoot{display:none}}
 /* ---- 山頭清單：跟詳情、數據頁同一套語言 ---- */
 #listView{background:#0B1626}
-#listView .lhead{background:rgba(11,22,38,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,211,226,.14);padding-block:4px 0;gap:0 14px}
-#listView .sbox{margin:6px 0 2px}#listView .sbox svg{left:0}
-#listView .sbox input{height:46px;padding-left:28px;border:0;border-bottom:1px solid rgba(200,211,226,.24);border-radius:0;background:none;font:400 18px var(--body)}
-#listView .seg{padding:0;border:0;border-radius:0;background:none;gap:2px}
-#listView .seg button{min-height:42px;padding:0 10px;border-radius:0;font:500 14px/1 var(--body);color:#8FA3BD;border-bottom:2px solid transparent}
-#listView .seg button:first-child{padding-left:0}
-#listView .seg button[aria-pressed="true"]{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
-#listView .grp h3,#listView .chh .cht{font:700 18px/1.2 var(--display);letter-spacing:.04em}
-#listView .grp>h3:not(.chw){padding-bottom:10px;border-bottom:1px solid rgba(200,211,226,.14)}
-#listView .grp p{font:400 14px/1.5 var(--body);color:#8FA3BD;margin-top:8px}
-#listView .grp h3 .gc,#listView .chh .gc{font:600 14px var(--body);font-variant-numeric:tabular-nums}
-#listView .chn .dot{background:#0B1626;font-family:var(--display)}#listView .chn small{font-family:var(--body);font-size:11px}#listView .chn b{font:700 14px var(--display)}
-#listView .row{border-bottom:1px solid rgba(200,211,226,.1);min-height:62px}
-#listView .ri.qn{border:0;background:none;font:700 28px/1 var(--display);color:var(--ink)}
-#listView .rn{font:700 18px/1.25 var(--display);letter-spacing:.03em}
-#listView .rs{font-family:var(--body);font-size:14px;font-variant-numeric:tabular-nums}
-#listView .tag{padding:0;background:none!important;border-radius:0;font:600 14px/1 var(--body);display:inline-flex;align-items:center;gap:7px}
-#listView .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-#listView .tag.ok::before{box-shadow:0 0 6px rgba(94,158,120,.7)}
-#listView .chip{background:none;padding:0}
 /* ======== 字級系統（雜誌標準）：主數字 56/36 · 標題 28 · 名稱 18 · 內文 14 · 標籤 11 ======== */
 :root{--t1:rgba(238,241,236,.92);--t2:rgba(238,241,236,.55)}
 .gc i,.chn small i,.s2gr b i{font-style:normal;margin:0 .22em;color:var(--t2);font-weight:400}
@@ -1541,23 +1521,6 @@ body.rmon{overflow:hidden}
 .plgm{font:500 11px var(--body);letter-spacing:.1em;color:var(--t2)}.plgm.m3{color:var(--gold)}.plgm.m2{color:#C8D3E2}
 .plg:hover .plgn b{color:var(--gold)}
 .pgear{padding-top:32px!important}
-#listView .grp{padding-block:48px 0!important}
-#listView .grp h3,#listView .chh .cht{font:600 28px/1.2 var(--display)!important;letter-spacing:.04em!important}
-#listView .chh .cht{flex-direction:column;align-items:flex-start;gap:6px}
-#listView .chh .cht small{font:500 11px/1 var(--body);letter-spacing:.32em;color:var(--t2)}
-#listView .chn2{font:600 28px/1.1 var(--display);letter-spacing:.04em}
-#listView .grp h3 .gc,#listView .chh .gc{font:600 18px var(--display)!important;color:var(--t1)!important}
-#listView .chh .gc b{color:var(--gold);font-weight:600}
-#listView .chs{font:400 11px/1.5 var(--body)!important;color:var(--t2)!important}#listView .chs .chip{font:500 11px var(--body)!important;letter-spacing:.2em}
-#listView .grp p{font:400 14px/1.6 var(--body)!important;color:var(--t2)!important}
-#listView .row{grid-template-columns:40px minmax(0,1fr) auto!important;min-height:64px!important;padding:12px 0!important;gap:8px 12px!important}
-#listView .ri,#listView .ri.qn{width:auto;height:auto;border:0!important;background:none!important;font:600 18px/1 var(--display)!important;color:var(--t2)!important;letter-spacing:.02em}
-#listView .row.done .ri{color:var(--gold)!important}
-#listView .rn{font:600 18px/1.25 var(--display)!important;letter-spacing:.02em!important;color:var(--t1)}
-#listView .rs{font:400 14px/1.4 var(--body)!important;color:var(--t2)!important}#listView .rs em{color:var(--t2)!important;font-style:normal}
-#listView .tag{font:400 11px/1 var(--body)!important}
-#listView .chn small{font:400 11px var(--body)!important;color:var(--t2)}#listView .chn b{font:600 14px var(--display)!important}
-#listView .seg button{font-weight:400!important}#listView .seg button[aria-pressed="true"]{font-weight:500!important}
 
 .twk{position:absolute;display:none;pointer-events:none;overflow:hidden;z-index:30;contain:strict}
 .sky{position:absolute;background:#0B1626;contain:strict}.sky svg{position:absolute;inset:0;z-index:1}.sky .s2shoot{z-index:2}
@@ -1569,8 +1532,6 @@ body.rmon{overflow:hidden}
 .app[data-tab="gear"] .ridge{display:none}
 .app[data-tab="list"] .hdsky{background:linear-gradient(180deg,rgba(11,22,38,0) 0%,rgba(11,22,38,0) 30%,#0B1626 100%)!important}
 #listView{background:transparent!important;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent)}
-#listView .lhead{background:none!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#listView .lhead::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-44px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0B1626 0%,#0B1626 64%,rgba(11,22,38,0) 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 .app[data-tab="list"] .ridge{display:none}
 @media (prefers-reduced-motion:reduce){.lst{animation:none}}
 .twk i{position:absolute;border-radius:50%;animation:twk var(--d,5s) ease-in-out var(--o,0s) infinite}
@@ -1746,7 +1707,12 @@ body.rmon{overflow:hidden}
 .tpb{border-top:1px solid rgba(244,227,180,.13)}.tpe,.tpz{display:flex;align-items:center;justify-content:space-between}.tpe{min-height:54px;border-top:1px solid rgba(244,227,180,.13)}.tp .tpz{padding:7px 22px}
 .tpadd{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.tpadd input{flex:1;min-width:0;height:48px;box-sizing:border-box;padding:0 18px;border:0;border-radius:24px;background:rgba(6,13,26,.44);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);font:400 16px/1.5 var(--body);color:#F4EFE6}
 .tp .tps{padding-bottom:18px}.tpgo{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:rgba(6,13,26,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);cursor:pointer}.tpgo input{height:44px;min-width:0;padding:0;border:0;background:none;font:700 18px/1 var(--display);color:#F4C152;font-variant-numeric:tabular-nums}.tpgo:focus-within{box-shadow:inset 0 0 0 2px #F4C152}.tpgo input:focus{outline:0}.tpgo input{position:relative}.tpgo input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.pgh h1{text-wrap:balance}.tdin .dghost{margin-top:14px}.pvdue{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.tpfix{margin-left:14px}
+.tppf{display:block;width:100%;height:auto;margin:12px 0}.tps .pgw{margin:10px 0 4px}.pgh h1{text-wrap:balance}.tdin .dghost{margin-top:14px}.pvdue{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.gob .goh{margin:2px 0 6px;font:700 30px/1.4 var(--display);color:#9ED6B4}.gob .goh.mid{color:#FFD08A}.gob .goh.bad{color:#FFAE8C}.gol{margin:0;padding:0;list-style:none}.gol li{display:flex;gap:14px;padding:9px 0;border-top:1px solid rgba(244,227,180,.13);font:400 15px/1.6 var(--body)}.gol b{flex:none;width:2.4em;font:700 16px/1.5 var(--display)}.gol .l1 span{color:#FFD08A}.gol .l2 span{color:#FFBE9F}.pgg>.gos{margin:6px 0 0;font:400 14px/1.7 var(--body);color:var(--sub)}
+.lkq{padding:10px 0;border-top:1px solid rgba(244,227,180,.13)}.lkq b{display:block;font:700 17px/1.6 var(--display)}.lkq span{display:block;font:400 15px/1.7 var(--body);color:var(--sub)}.lkq.off span,.lkq.back span{color:#FFC4A6}.tpn .tpnt{width:100%;margin:0 0 6px;font:400 15px/1.7 var(--body);color:var(--sub)}.tp a.tplk{text-decoration:none}
+.tpfix{margin-left:14px}.tpfb>div:first-child{flex-wrap:wrap;gap:0 10px}.tpf h4{white-space:nowrap}.lk .rmstep{margin-right:-12px}
+.lkg{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}.lkg b{font:700 34px/1.4 var(--display)}.lkg span{display:flex;gap:7px}.lkg i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(195,209,230,.55)}.lkg i.y{background:#F4C152;box-shadow:0 0 12px rgba(244,193,82,.45)}
+.lk .lks{margin:4px 0 0;font:400 16px/1.7 var(--body);color:#F4EFE6}.lk .lkf{margin:2px 0 0;font:500 16px/1.7 var(--body);color:#9ED6B4}.lk .lkf.mid{color:#FFC98F}.lk .lkf.far{color:#FFBE96}.lkn{margin-top:14px;padding:12px 0 16px;border-top:1px solid rgba(244,227,180,.13)}
+.lk .rmstep button:disabled{opacity:.35}.lk .lkok{margin:8px 0 0;font:500 15px/1.7 var(--body);color:#9ED6B4}.lkc{padding-bottom:8px}.lkc h3{margin:0 0 12px;font:700 22px/1.5 var(--display)}.lkb{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
 .tpl{margin:12px 0 0;padding:0;list-style:none}.tpl li{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:30px;padding-bottom:16px}.tpl li:last-child{padding-bottom:4px}.tpl li::before{content:"";position:absolute;left:71px;top:10px;width:9px;height:9px;border-radius:50%;background:#DCE4EE}.tpl li:not(:last-child)::after{content:"";position:absolute;left:75px;top:22px;bottom:-7px;width:1px;background:rgba(244,193,82,.45)}.tpl li.top::before{background:#F4C152}.tpl time{font:700 17px/28px var(--display);font-variant-numeric:tabular-nums}.tpl li.top time{color:#F4C152}.tpl b{font:700 17px/28px var(--display)}.tpl span{grid-column:2;font:400 14px/22px var(--body);color:var(--sub)}.tpl .w{color:#FFD0AE}
 .pgg>.tpq{margin-top:12px;font-size:13px}
 @media (min-width:900px){.plan{background-image:linear-gradient(rgba(9,19,33,.6),rgba(9,19,33,.6)),linear-gradient(rgba(9,19,33,var(--dk)),rgba(9,19,33,var(--dk))),var(--im);background-position:center 30%}}
@@ -1766,7 +1732,7 @@ body.rmon{overflow:hidden}
 .pkhs{padding-top:18px!important}.pkhs .dhist{margin:0;padding:0;max-width:none}.pkhs .dhist .dk{text-align:left}
 .pkf .s-sub{font-size:14px;letter-spacing:.06em;line-height:1.5}.pkf .s-foot,.pkf .rsrc,.pkf .rnote,.pkf .shcard p{font-size:13px;color:#B4C4DB}.pkf .rtc,.pkf .shcard,.pkf .rtabs button{background:rgba(6,13,26,.44)}.pkf .rtc .rtc{background:none}
 .pkf .stn li{grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;padding:10px 0}.pkf .stn span{white-space:normal;font:400 14px/1.5 var(--body);color:#DCE4EE}.pkf .stn i{width:20px;height:20px;font:500 12px/20px var(--body)}.pkf .stn u,.pkf .stn b{font:400 13px/1.5 var(--body);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--sub)}.pkf .stn li.stp span,.pkf .stn li.stp b{color:#F4EFE6}.pkf .stn em{font-size:12px}
-.tpgd{margin-top:8px}
+.tpgd{display:flex;width:100%;margin-top:0;border-top:1px solid rgba(244,227,180,.13)}.tpq+.tpgd{margin-top:10px}
 .sh .shr{position:static;grid-template-columns:34px minmax(0,1fr) 38px;justify-items:stretch;font-size:13px}.sh .shr.ax em{font-size:12px}
 .pkf>div{padding:2px 0 18px}.pkf p.s-note{margin:10px 0 0}.pkf h3.s-sub{margin:20px 0 0}.pkf p.s-foot,.pkf p.rsrc,.pkf p.rnote,.pkf .shcard p,.pkf p.offs{margin-top:10px}.pkf p.gnote{margin:10px 0 0}
 .pkf .rfold{background:rgba(6,13,26,.44)}.pkf .rfold>summary{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;width:auto;min-height:0;padding:14px;font:400 13px/1.4 var(--body);color:#B4C4DB}.pkf .rfold>summary small{font-size:13px;color:#B4C4DB}
@@ -1821,7 +1787,40 @@ body>.help.yrv{display:block;padding:0;overflow:hidden;background:linear-gradien
 .yrsh.c{opacity:0;background:linear-gradient(180deg,transparent calc(var(--lt,50vh) - 28px),rgba(24,15,42,.36) calc(var(--lt,50vh) + 18px),rgba(24,15,42,.64) calc(var(--lt,50vh) + 64px),rgba(20,12,38,.72))}
 .yrbar{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 22px);pointer-events:none}.yrbar .pgb{max-width:472px;margin:0 auto;pointer-events:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 34px rgba(4,8,24,.5)}
 @media(min-width:900px){.yrsh.c{background:linear-gradient(90deg,rgba(20,13,38,.66),rgba(20,13,38,.5) 26%,rgba(20,13,38,.2) 46%,transparent 68%)}.yrsh.b{background:radial-gradient(56% 74% at 0 16%,rgba(14,14,42,.72),transparent),linear-gradient(180deg,transparent 74%,rgba(20,14,38,.6))}.yrt{left:6vw;right:6vw}.yrsc{padding:0 6vw}.yrsc section{max-width:none}.yrg,.yrp{max-width:560px}.yrp{margin-top:0}.yrbar{left:6vw;right:auto;width:420px;padding-left:0;padding-right:0}.yrr h3{font-size:46px}.yrr h3 b{font-size:84px}}
-@media(prefers-reduced-motion:reduce){.yl,.yl.on{transition:none}}
+/* 山頭、數據：跟行前頁同一片山景和玻璃 */
+#lsky,#csky{background:#09131F!important;--dk:0}#lsky>svg,#csky>svg{opacity:.4}#lsky::before,#lsky::after,#csky::before,#csky::after,#csky .s2shoot{display:none}
+#charView,#listView{-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:none}#charView .pin,#listView #listBody{padding:0!important}
+.app[data-tab="list"] .hdsky,.app[data-tab="char"] .hdsky,.app[data-tab="list"] .ridge{display:none}
+.pg.lhw{padding-top:0;padding-bottom:0}.lh{padding-bottom:18px}#listView .lhead.pin::before{content:"";position:absolute;z-index:-1;left:-14px;right:-14px;bottom:50%;height:calc(env(safe-area-inset-top,0px) + 90px);background:linear-gradient(180deg,#09131F 40%,rgba(9,19,33,0));opacity:0;transition:opacity .2s;pointer-events:none}#listView.stk .lhead.pin::before{opacity:.92}.lset{display:flex;gap:4px;margin:16px 0 0 -14px}.lset button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;font:500 16px/1 var(--body);color:#DCE4EE;text-shadow:inherit;cursor:pointer}.lset button[aria-pressed=true]{color:#F4C152;font-weight:700;background:rgba(20,36,64,.5);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,240,206,.3),inset 0 0 0 1px rgba(176,202,240,.16)}
+#listView .lhead.pin{position:sticky;z-index:6;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0;margin:0 14px 14px;padding:12px 16px 4px!important;border-radius:28px;background:linear-gradient(180deg,rgba(30,50,84,.72),rgba(12,24,46,.86))!important;-webkit-backdrop-filter:blur(26px) saturate(1.7)!important;backdrop-filter:blur(26px) saturate(1.7)!important;box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 14px 34px rgba(0,0,0,.34)}
+#listView .lhead .sbox{position:relative;flex:1 0 100%;margin:0}#listView .lhead .sbox>svg{left:18px;color:#F4C152}#listView .lhead .sbox input{width:100%;height:48px;padding:0 48px 0 48px;border:0!important;border-radius:24px;background:rgba(6,13,26,.44);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(176,202,240,.18);font:400 16px/1.5 var(--body);color:#F4EFE6}#listView .lhead .sbox input::placeholder{color:#A9BCD6;opacity:1}#listView .lhead .sbox .sx{position:absolute;inset:0 4px 0 auto;width:44px;height:48px;margin:0;display:grid;place-items:center;transform:none;background:none;border:0;color:#C6D3E7}#listView .lhead .sbox .sx[hidden]{display:none}
+#listView .lhead .seg{gap:0;padding:0;border:0;background:none}#listView .lhead .seg button{min-width:44px;min-height:46px;padding:0 9px;border:0;font:500 15px/1 var(--body)!important;color:#C6D3E7;background:none}#listView .lhead .seg button:first-child{padding-left:4px}#listView .lhead #gSeg button:last-child{padding-right:4px}#listView .lhead .seg button[aria-pressed=true]{color:#F4C152;font-weight:700!important}#listView .lhead .seg[hidden]{display:none}
+.lsay{padding:0 14px;font:400 15px/1.7 var(--body);color:#DCE4EE;text-shadow:0 1px 3px rgba(4,9,18,.6),0 0 18px rgba(4,9,18,.8)}
+.pg .lc{padding:18px 18px 8px 20px;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(27,45,77,.90),rgba(11,22,43,.93) 320px)}
+.lch{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;border:0;background:none;text-align:left;color:#F4EFE6}.lch.chh{cursor:pointer}.lch>span{flex:1;min-width:0}.lch h3{font:700 22px/1.5 var(--display)}.lch small{display:block;font:400 14px/1.6 var(--body);color:var(--sub)}.lch>b{flex:none;font:500 16px/1.5 var(--display);color:var(--sub);font-variant-numeric:lining-nums tabular-nums}.lch>b u{text-decoration:none;color:#F4C152;font-weight:700;font-size:20px}.lch>i{flex:none;width:8px;height:8px;margin:-4px 4px 0 2px;border:solid #A9BCD6;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}.lch[aria-expanded=true]>i{margin-top:4px;transform:rotate(225deg)}
+.lbar{height:3px;margin:8px 0 10px;border-radius:2px;background:rgba(176,202,240,.24);overflow:hidden}.lbar i{display:block;height:100%;border-radius:2px;background:#F4C152}
+.pkl{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:9px 0;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;color:#F4EFE6;text-align:left;cursor:pointer}.lbar+.pkl{border-top:0}.pkl .th{flex:none;width:54px;height:54px;border-radius:16px;background:var(--th) 0 0/1000% 1000% #16243F;box-shadow:inset 0 0 0 1px rgba(176,202,240,.2);filter:brightness(.62) saturate(.55) hue-rotate(-8deg)}.pkl .th.n{display:grid;place-items:center;background:rgba(6,13,26,.36);filter:none;color:#A9BCD6}
+.pkl.done .th{filter:none;box-shadow:0 0 0 2px #F4C152,0 0 16px rgba(244,193,82,.3)}.pkl.checkin .th{box-shadow:0 0 0 2px #D5DDE6}.pkl.self .th{box-shadow:0 0 0 2px #8FA3BD}.pkl.done .th.n{color:#F4C152}
+.pkl>span{flex:1;min-width:0}.pkl span b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 18px/28px var(--display)}.pkl span b u{margin-left:8px;font:400 13px/1 var(--body);text-decoration:none;color:var(--sub)}.pkl span small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/22px var(--body);color:var(--sub);font-variant-numeric:tabular-nums}
+.pkl em{flex:none;font:500 14px/1.5 var(--body);color:#9ED6B4}.pkl.done em{color:#F4C152}.pkl.done.checkin em{color:#E3E9F0}.pkl.done.self em{color:#B4C4DB}.pkl.stretch em{color:#FFC98F}.pkl.far em{color:#A9BCD6}.pkl:active{opacity:.7}
+.pg .lem{padding-bottom:14px;font:400 16px/1.7 var(--body);color:var(--sub)}
+.cp .pgh h1{font-size:44px}.cp .yre{width:100%;margin:0;min-height:80px;padding:0 22px;border-radius:28px;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,240,206,.34),inset 0 0 0 1px rgba(176,202,240,.14),0 22px 50px rgba(0,0,0,.38)}
+.cp .pgx>div:nth-last-child(-n+2){border-bottom:0}.cp .pgx{margin-top:4px}.cp .pgx b{font-size:28px}
+.cgr button{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;align-items:center;gap:12px;width:100%;min-height:50px;padding:0;border:0;border-top:1px solid rgba(244,227,180,.13);background:none;color:inherit;text-align:left;cursor:pointer}.cgr .lbar{margin:0}.cgr span{font:700 17px/1.4 var(--display)}.cgr small{margin-left:8px;font:400 13px/1 var(--body);color:var(--sub)}.cgr b{text-align:right;font:500 14px/1.5 var(--display);color:var(--sub);font-variant-numeric:lining-nums tabular-nums}.cgr u{text-decoration:none;font-weight:700;font-size:17px;color:#F4C152}
+.cab>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:10px 0 2px}.cab b{font:700 17px/1.5 var(--display)}.cab span{font:400 14px/1.5 var(--body);color:var(--sub)}.cab span .num{font-family:inherit}.cab em{font:700 18px/1.4 var(--display);font-style:normal;font-variant-numeric:lining-nums tabular-nums}.cab .lbar{grid-column:1/-1;margin:6px 0 4px}.cab .lbar i,.clv+.lbar i{background:#A9C3E6}
+.clv{display:flex;align-items:baseline;justify-content:space-between}.clv b{font:700 28px/1.4 var(--display)}.clv span{font:400 14px/1.5 var(--body);color:var(--sub);font-variant-numeric:tabular-nums}.pgg>.chint{margin-top:8px;padding-bottom:14px;font:400 13px/1.7 var(--body);color:var(--sub)}.pgg>.csay{font:400 16px/1.7 var(--body);color:#DCE4EE}.csay .dwarn{display:block;color:#FFC98F;font-weight:500}
+#charView .pgg .dbtn{margin-top:14px;background:rgba(6,13,26,.3)}.cp .acct{margin:4px 0 10px;padding:16px 0 6px;border-bottom:0;border-top:1px solid rgba(244,227,180,.13)}.cp .acct .dk{font:700 17px/1.6 var(--display);letter-spacing:0;color:#F4EFE6}.cp .acsay{font-size:15px;color:var(--sub)}.cp .dghost{background:rgba(6,13,26,.3);font:500 16px/1 var(--body)}.cp .chgs summary small,.cp .chgs li{font-size:14px;color:var(--sub)}
+.cp .frhd>i{display:none}.cp .atlhd small{font:400 14px/1.5 var(--body);letter-spacing:0;color:var(--sub);margin-bottom:2px}.cp .atlhd b{font-size:32px}.cp .atlhd p b{font-size:28px;color:#F4C152}.cp .atlls small,.cp .atlls em,.cp .atlls b.z{color:var(--sub)}.cp .atltip{font-size:15px;color:var(--sub)}.cp .atlls{margin-bottom:6px}
+.cmo{padding-bottom:4px}.cmo .pgd{border-top:0}.cmo summary span{font:700 20px/1.6 var(--display);color:#F4EFE6}.cmo .s-sub{margin:26px 0 10px;font:700 18px/1.5 var(--display);letter-spacing:0;color:#F4EFE6}.cmo .hint{font:400 14px/1.7 var(--body);color:var(--sub)}.cmo .hint b{color:#F4EFE6}
+.cmo .xprule{background:none;gap:0;border-radius:0}.cmo .xprule div{background:none;padding:4px 0}.cmo .xprule div+div{border-left:1px solid rgba(244,227,180,.13)}.cmo .xprule small{font:400 13px/1.5 var(--body);color:var(--sub)}.cmo .xprule b{font:700 17px/1.4 var(--display);font-variant-numeric:lining-nums}
+.cmo .ab small,.cmo .ab .r{font:400 13px/1.6 var(--body)!important;color:var(--sub)!important}.cmo .ab span{font-size:16px}.cmo .ab b{font-family:var(--display)}
+.cmo .badges{display:block}.cmo .bdg{padding:14px 0;border:0;border-top:1px solid rgba(244,227,180,.13);border-radius:0;background:none}.cmo .bdg .bh b{font:700 17px/1.5 var(--display);color:#F4EFE6}.cmo .bdg.on .bh b{color:#F4C152}.cmo .bdg .bh span{font:500 14px/1.5 var(--display);color:var(--sub)}.cmo .bdg ul{font:400 14px/1.7 var(--body);color:#A9BCD6}.cmo .bdg .bbar{height:3px;background:rgba(176,202,240,.24)}
+.cmo .seg{background:none;border:0;padding:0}.cmo .seg button{min-height:44px;font:500 15px/1 var(--body);background:none!important;color:var(--sub)}.cmo .seg button[aria-pressed=true]{color:#F4C152}.cmo .ur>span:first-child,.cmo .ur small{font:400 13px/1.5 var(--body);color:var(--sub)}
+.cmo .hrow{border-bottom:0;border-top:1px solid rgba(244,227,180,.13)}.cmo .hrow .hn{font:700 17px/1.5 var(--display)}.cmo .hrow .hn small,.cmo .hrow .hx,.cmo .hrow .hx small,.cmo .hrow .hm{font:400 13px/1.6 var(--body);color:var(--sub)}.cmo .hrow .hx{color:#F4C152;font-weight:500}.cmo .hrow .hx small{margin-left:8px}.cmo .cum p{font:400 14px/1.6 var(--body);color:var(--sub)}.cmo .hint{text-wrap:pretty}.cmo .ladder li{border-bottom:0;border-top:1px solid rgba(244,227,180,.13);min-height:46px;font-size:16px;color:#A9BCD6;grid-template-columns:72px minmax(0,1fr) auto}.cmo .ladder li .num,.cmo .ladder li small{font:400 13px/1.5 var(--body);color:var(--sub)}.cmo .ladder li.got{color:#F4EFE6}.cmo .ladder li.cur{color:#F4C152}
+@media (max-width:899px){.app[data-tab="list"] .player,.app[data-tab="char"] .player,.app[data-tab="list"] .settitle{display:none}#listView,#charView{inset:0!important}.lh{min-height:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 36px);}.pg.lb{padding-top:0}#listView.srch #listHero{display:none}#listView.srch .lhead.pin{margin-top:calc(env(safe-area-inset-top,0px) + 14px)}.cp .pgh{min-height:min(40vh,340px)}}
+@media (min-width:900px){.lh{min-height:0;padding:14px 14px 16px}.lset{display:none}.lh h1{font-size:38px}.lh .pgn b{font-size:64px}.pg.lb{padding-top:0}.cp .pgh{min-height:250px}.app[data-tab="map"] #lsky{display:block}}
+.lb+.pend,.pend{display:none}
+@media(prefers-reduced-motion:reduce){.yl,.yl.on{transition:none}.pgi,.lch>i{transition:none}}
 </style>
 
 <div class="app" id="app" data-tab="map">
@@ -1874,8 +1873,9 @@ body>.help.yrv{display:block;padding:0;overflow:hidden;background:linear-gradien
   </nav>
 
   <section class="panel" id="listView" aria-label="山頭清單">
+    <div id="listHero"></div>
     <div class="lhead pin">
-      <div class="sbox" role="search"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="M12 12l3.6 3.6"/></svg><input type="search" id="q" placeholder="搜尋山名、路線、國家公園、山屋" autocomplete="off" enterkeyhint="search" aria-label="搜尋百岳"><button type="button" class="sx" id="qx" aria-label="清除搜尋" hidden><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>
+      <div class="sbox" role="search"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="M12 12l3.6 3.6"/></svg><input type="search" id="q" placeholder="搜尋山名、路線或山屋" autocomplete="off" enterkeyhint="search" aria-label="搜尋百岳"><button type="button" class="sx" id="qx" aria-label="清除搜尋" hidden><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>
       <div class="seg" role="group" aria-label="篩選" id="fSeg">
         <button type="button" data-f="all" aria-pressed="true">全部</button>
         <button type="button" data-f="ok" aria-pressed="false">可挑戰</button>
@@ -2027,6 +2027,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
+const CINE_BB=[119.97,21.86,122.03,25.33]; // 曙光雲海：全島預先算好的地形圖磚（tools/cine/bake_all.py，內政部 20 m DTM）
+const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/')+'cine/2/{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
 const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
 const isDesk=()=>{try{return matchMedia('(min-width:900px)').matches}catch(e){return false}};
 
@@ -2338,6 +2340,7 @@ async function groupGPX(files){const items=[];for(const f of files){let txt='';t
     const segs=g.map(x=>(x.txt.match(/<trkseg[\s\S]*?<\/trkseg>/g)||[]).join('')).join('').replace(/<extensions>[\s\S]*?<\/extensions>/g,''); // 手錶的擴充欄位（心率等）有自己的命名空間，合併後會讀不出來，拿掉
     out.push(new File(['<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="yueyue" xmlns="http://www.topografix.com/GPX/1/1"><trk>'+segs+'</trk></gpx>'],'縱走（'+g.length+' 段）'+g[0].f.name,{type:'application/gpx+xml'}))}
   return out}
+const paceSay=v=>{const d=Math.round((v-1)*100);return d>0?'最好一次比標準時間多 '+d+'%':d<0?'最好一次比標準時間省 '+(-d)+'%':'最好一次剛好是標準時間'};
 function abilities(){
   const r=Object.entries(RECS).map(([k,x])=>Object.assign({},x,paceOf(x,byRank[k]))),n=r.length;
   const max=f=>r.reduce((m,x)=>Math.max(m,+x[f]||0),0);
@@ -2347,10 +2350,10 @@ function abilities(){
   const c=v=>clamp(v,0,100),N=v=>'<span class="num">'+v+'</span>',ex=n+G.sn*.5+G.xn*.3+G.on*.1;
   return [
     {k:'耐力',s:c(dur/60/16*100),v:dur?'最長一次 '+N((dur/60).toFixed(1))+' 小時':'還沒有紀錄',full:'滿分 16 小時',n:cnt('durationMin')},
-    {k:'爬升',s:c(gain/2500*100),v:gain?'單次最多 '+N(fmt(gain))+' m':'還沒有紀錄',full:'滿分 2,500 m',n:cnt('gainM')},
-    {k:'速度',s:sh<9?c((1.5-sh)/0.9*100):0,v:sh<9?'最佳上河速度 '+N(sh.toFixed(2)):'還沒有紀錄',full:'1.5 為 0 分，0.6 滿分',n:cnt('shanghe')},
-    {k:'下坡',s:sd<9?c((1.5-sd)/0.9*100):0,v:sd<9?'最佳下坡上河速度 '+N(sd.toFixed(2)):'還沒有紀錄',full:'1.5 為 0 分，0.6 滿分',n:cnt('shangheDown')},
-    {k:'高度',s:ele?c((ele-3000)/952*100):0,v:ele?'到過最高 '+N(fmt(ele))+' m':'還沒有紀錄',full:'3,000 m 起算，滿分 3,952 m',n:cnt('maxEle')},
+    {k:'爬升',s:c(gain/2500*100),v:gain?'單次最多 '+N(fmt(gain))+' 公尺':'還沒有紀錄',full:'滿分 2,500 公尺',n:cnt('gainM')},
+    {k:'速度',s:sh<9?c((1.5-sh)/0.9*100):0,v:sh<9?paceSay(sh):'還沒有紀錄',full:'標準時間的 1.5 倍是 0 分，0.6 倍滿分',n:cnt('shanghe')},
+    {k:'下坡',s:sd<9?c((1.5-sd)/0.9*100):0,v:sd<9?paceSay(sd):'還沒有紀錄',full:'標準時間的 1.5 倍是 0 分，0.6 倍滿分',n:cnt('shangheDown')},
+    {k:'高度',s:ele?c((ele-3000)/952*100):0,v:ele?'到過最高 '+N(fmt(ele))+' 公尺':'還沒有紀錄',full:'3,000 公尺起算，滿分 3,952 公尺',n:cnt('maxEle')},
     {k:'經驗',s:c(Math.sqrt(ex/100)*100),v:'百岳 '+N(n)+'・郊山 '+N(G.sn)+'・小百岳 '+N(G.xn)+(G.on?'・其他 '+N(G.on):''),full:'百岳 1 座＝1、郊山 0.5、小百岳 0.3、其他山頭 0.1；開根號計分，100 滿分',n:n+G.sn+G.xn+G.on},
   ];
 }
@@ -3312,50 +3315,45 @@ const SVG={
   chev:'<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg>'
 };
 const CH_TXT={clear:'全部登頂',open:'已開放',near:'快到了',lock:'未開放'};
-function row(p,n,badge,idx){
-  const st=statusOf(p),x=p.set!=='bai';
-  return '<button type="button" class="row '+st+'" data-rank="'+p.rank+'"><span class="ri'+(n||idx?' qn':'')+'">'+(n?String(n).padStart(2,'0'):idx?String(idx).padStart(2,'0'):p.set==='shan'?(st==='done'?ICO.srowDone:ICO.srow):x?(st==='done'?ICO.xrowDone:ICO.xrow):st==='done'?ICO.rowDone:ICO.rowPeak)+'</span>'+
-    '<span class="rt"><span class="rn">'+(badge?'<em class="sb">'+SETN[p.set]+'</em>':'')+esc(p.name)+'</span><span class="rs">'+fmt(p.h)+' m '+(x?'<em>'+esc(p.area)+'</em>':(S.group==='route'||n?pips(p.grade):'')+'<em>'+(S.group==='route'&&!n?'':esc(p.route))+'</em>')+'</span></span>'+
-    (()=>{const r=st==='done'&&REC(p),v=r&&r.verified;return '<span class="tag '+st+(v==='checkin'?' ag':v==='self'?' un':'')+'">'+(r?(v==='gps'?'金章':v==='checkin'?'銀章':'補登'):stTxt(p,st))+'</span></button>'})();
-}
-function renderList(){
+/* 一座山一列：小山景、山名、海拔。爬過的亮起來，沒爬的是夜色 */
+const THUMB=()=>CINE_URL.replace(/cine\/2\/.*$/,'peak/1/thumb.webp');
+function row(p,why,badge,tag){const st=statusOf(p),bai=p.set==='bai',r=st==='done'&&REC(p),v=r&&r.verified,k=p.rank-1;
+  const tx=r?(v==='gps'?'金章':v==='checkin'?'銀章':'補登'):st==='stretch'?'有點吃力':st==='far'?'還太早':tag?'適合你':'';
+  return '<button type="button" class="pkl '+st+(r?' '+(v||'self'):'')+'" data-rank="'+p.rank+'">'+(bai?'<i class="th" style="background-position:'+(k%10*100/9).toFixed(2)+'% '+(Math.floor(k/10)*100/9).toFixed(2)+'%"></i>':'<i class="th n">'+(p.set==='shan'?(st==='done'?ICO.srowDone:ICO.srow):st==='done'?ICO.xrowDone:ICO.xrow)+'</i>')+
+    '<span><b>'+esc(p.name)+(badge?'<u>'+SETN[p.set]+'</u>':'')+'</b><small>'+(why?esc(why):(p.h?fmt(p.h)+' 公尺':'')+(bai?(S.group==='route'||tag?'・難度 '+p.grade:'・'+esc(p.route)):p.area?'・'+esc(p.area):''))+'</small></span>'+(tx?'<em>'+tx+'</em>':'')+'</button>'}
+const lbar=(a,b)=>'<div class="lbar" aria-hidden="true"><i style="width:'+(b?a/b*100:0).toFixed(1)+'%"></i></div>';
+const lcard=(t,sub,dn,all,rows)=>'<section class="pgg g2 lc"><div class="lch"><span><h3>'+t+'</h3>'+(sub?'<small>'+sub+'</small>':'')+'</span><b><u>'+dn+'</u> / '+all+'</b></div>'+lbar(dn,all)+rows+'</section>';
+function listHero(){const n=S.set==='bai'?G.n:S.set==='xiao'?G.xn:shanN(),T=S.set==='bai'?100:S.set==='xiao'?100:shanT(),h=$('listHero');$('listView').classList.toggle('srch',!!S.q);setTimeout(lstk,60);
+  h.innerHTML='<div class="pg lhw"><div class="pgh lh"><p class="pge"><b>你收藏的山</b></p><h1>'+SETN[S.set]+'</h1><p class="pgn"><b>'+n+'</b><span>/ '+fmt(T)+' 座</span></p><div class="lset" role="group" aria-label="切換山系">'+SETS.map(k=>'<button type="button" data-set="'+k+'" aria-pressed="'+(k===S.set)+'">'+SETN[k]+'</button>').join('')+'</div></div></div>'}
+$('listHero').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b&&b.dataset.set!==S.set){setSet(b.dataset.set);const x=$('listHero').querySelector('[aria-pressed=true]');x&&x.focus({preventScroll:true})}});
+const lput=h=>{$('listBody').innerHTML='<div class="pg lb" style="--th:url(\''+THUMB()+'\')">'+h+'</div>'};
+const lempty=t=>'<section class="pgg g2"><p class="lem">'+t+'</p></section>';
+function renderList(){listHero();
   if(S.q){renderSearch();return}
   if(S.set!=='bai'){renderXList();return}
   const pass=p=>{const st=statusOf(p);return S.filter==='all'||(S.filter==='done'?st==='done':st==='ok')};
   let h='',shown=0;
   if(S.group==='grade'){
-    const cs=[1,2,3,4,5].map(chState);
-    if(S.filter==='all'){
-      // chapter track: five difficulty tiers as stops on one road
-      h+='<div class="chtrack" role="group" aria-label="章節進度">'+cs.map(c=>'<button type="button" class="chn '+c.st+'" data-go="'+c.g+'" aria-label="第 '+c.g+' 章 '+CH[c.g]+'，'+CH_TXT[c.st]+'，已登頂 '+c.dn+' / '+c.all.length+' 座">'+
-        '<span class="dot">'+(c.st==='clear'?SVG.check:c.st==='lock'?SVG.lock:c.g)+'</span><b>'+CH[c.g]+'</b><small>'+(c.dn?'<u>'+c.dn+'</u>':'0')+'<i>/</i>'+c.all.length+'</small></button>').join('')+'</div>';
-      const nx=NXT.slice(0,3);
-      if(nx.length)h+='<div class="grp"><h3>接下來 '+nx.length+' 關</h3><p>'+(NEXT.some(r=>!RECS[r])?'照這個順序走，難度會一步一步往上。':'推薦路線走完了，先挑剩下難度最低的。')+'</p></div><div class="rows">'+nx.map((p,i)=>row(p,i+1)).join('')+'</div>'}
+    const cs=[1,2,3,4,5].map(chState),nx=NXT.slice(0,3);
+    if(S.filter==='all'&&nx.length)h+='<section class="pgg g1 lc"><div class="lch"><span><h3>接下來可以爬</h3><small>'+(NEXT.some(r=>!RECS[r])?'照順序走，難度會一步一步往上。':'推薦路線走完了，先挑剩下難度最低的。')+'</small></span></div>'+nx.map(p=>row(p,'',false,true)).join('')+'</section>';
     for(const c of cs){const items=c.all.filter(pass);if(!items.length)continue;shown+=items.length;
-      const open=S.filter!=='all'||(S.open[c.g]==null?c.st!=='lock':S.open[c.g]);
-      const sub=c.st==='clear'?'共獲得 '+fmt(c.all.length*XP_BY_GRADE[c.g])+' 點':c.st==='open'?'每座 +'+XP_BY_GRADE[c.g]+' 點':'建議第 '+c.s+' 級・再 '+fmt(LV[c.s-1]-G.xp)+' 點・每座 +'+XP_BY_GRADE[c.g]+' 點';
-      h+='<div class="grp ch'+(open?'':' shut')+'" id="ch'+c.g+'"><h3 class="chw"><button type="button" class="chh" data-ch="'+c.g+'" aria-expanded="'+open+'"'+(S.filter!=='all'?' disabled':'')+'>'+
-        '<span class="cht"><small>第 '+c.g+' 章・難度 '+c.g+'</small><span class="chn2">'+CH[c.g]+'</span></span><span class="gc"><b>'+c.dn+'</b><i>/</i>'+c.all.length+'</span>'+(S.filter==='all'?SVG.chev:'<span></span>')+
-        '<span class="chs"><span class="chip '+c.st+'">'+(c.st==='lock'?SVG.lock:'')+CH_TXT[c.st]+'</span>'+sub+'</span>'+
-        '<span class="gbar"><i style="width:'+(c.dn/c.all.length*100)+'%"></i></span></button></h3></div>'+
-        (open?'<div class="rows">'+items.map((p,i)=>row(p,null,false,i+1)).join('')+'</div>':'');
-    }
+      const fx=S.filter!=='all',open=fx||(S.open[c.g]==null?!!nx[0]&&nx[0].grade===c.g:S.open[c.g]);
+      const sub='難度 '+c.g+'・'+(c.st==='clear'?'全部爬完了':c.st==='open'?'每座 +'+XP_BY_GRADE[c.g]+' 點':'建議第 '+c.s+' 級以上');
+      h+='<section class="pgg g2 lc" id="ch'+c.g+'"><button type="button" class="lch chh" data-ch="'+c.g+'" aria-expanded="'+open+'"'+(fx?' disabled':'')+'><span><h3>'+CH[c.g]+'</h3><small>'+sub+'</small></span><b><u>'+c.dn+'</u> / '+c.all.length+'</b>'+(fx?'':'<i aria-hidden="true"></i>')+'</button>'+lbar(c.dn,c.all.length)+(open?items.map(p=>row(p)).join(''):'')+'</section>'}
   }else{
     const m=new Map();for(const p of P){if(!m.has(p.route))m.set(p.route,[]);m.get(p.route).push(p)}
     [...m.entries()].map(([t,all])=>({t,all,lat:all.reduce((s,p)=>s+p.lat,0)/all.length})).sort((a,b)=>b.lat-a.lat).forEach(g=>{
       const items=g.all.filter(pass);if(!items.length)return;shown+=items.length;const dn=g.all.filter(p=>RECS[p.rank]).length;
       const ps=[...new Set(g.all.map(p=>p.park))].filter(x=>x!=='無');
-      h+='<div class="grp"><h3>'+esc(g.t)+'<span class="gc"><b>'+dn+'</b> / '+g.all.length+'</span></h3>'+(ps.length?'<p>'+esc(ps.join('、'))+'國家公園</p>':'')+
-        '<div class="gbar"><i style="width:'+(dn/g.all.length*100)+'%"></i></div></div><div class="rows">'+items.map((p,i)=>row(p,null,false,i+1)).join('')+'</div>'});
-    if(shown&&S.filter==='all')h='<div class="grp"><p>由北到南排列。</p></div>'+h;
+      h+=lcard(esc(g.t),ps.length?esc(ps.join('、'))+'國家公園':'',dn,g.all.length,items.map(p=>row(p)).join(''))});
   }
-  if(!shown&&S.filter!=='all')h+='<div class="empty">'+(S.filter==='done'?'還沒有登頂紀錄。完成第一座之後，這裡會亮起來。':'目前沒有等級剛好的山，先看看下一關。')+'</div>';
-  $('listBody').innerHTML=h+'<div class="pend"></div>';
-}
+  if(!shown&&S.filter!=='all')h+=lempty(S.filter==='done'?'還沒有登頂紀錄。記下第一座之後，會出現在這裡。':'目前沒有難度剛好的山，先看看「接下來可以爬」。');
+  lput(h)}
 $('listBody').addEventListener('click',e=>{
-  const c=e.target.closest('.chh');if(c){const g=+c.dataset.ch;S.open[g]=c.getAttribute('aria-expanded')!=='true';renderList();return}
-  const go=e.target.closest('.chn');if(go){const g=+go.dataset.go;S.open[g]=true;renderList();const el=$('ch'+g);if(el){const v=$('listView');v.scrollTop=el.offsetTop-v.querySelector('.lhead').offsetHeight-4;try{el.querySelector('.chh').focus({preventScroll:true})}catch(_){}}return}
-  const b=e.target.closest('.row');if(b)openPeak(+b.dataset.rank,true)});
+  const c=e.target.closest('.chh');if(c){const g=+c.dataset.ch,y=$('listView').scrollTop;S.open[g]=c.getAttribute('aria-expanded')!=='true';renderList();$('listView').scrollTop=y;const n=$('ch'+g);n&&n.querySelector('.chh').focus({preventScroll:true});return}
+  const b=e.target.closest('.pkl');if(b)openPeak(+b.dataset.rank,true)});
+// 從數據頁點難度過來：打開那一段並捲過去
+function listGo(g){S.filter='all';S.group='grade';[...$('fSeg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));[...$('gSeg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==='grade'));S.open[g]=true;if(S.set!=='bai')setSet('bai',true);setTab('list');renderList();const el=$('ch'+g),v=$('listView');if(el)v.scrollTop=el.getBoundingClientRect().top-v.getBoundingClientRect().top+v.scrollTop-v.querySelector('.lhead').offsetHeight-22}
 /* ---------- 山系：百岳 / 小百岳 share one map, one list, one sheet ---------- */
 /* 全台山頭（4,000 多座）：不做成按鈕、不參與分群、不閃爍，只在地圖重畫時用一次 fill 畫成小點，只畫畫面內的。
    放大到 2.5 倍以上才變大、可以點；放大到 5 倍以上才寫山名（最多 60 個）。爬過的畫成金色。省電優先。 */
@@ -3380,13 +3378,11 @@ function paintOther(k){ // the collection you are not looking at stays as faint,
 function renderXList(){
   const pass=p=>{const st=statusOf(p);return S.filter==='all'||(S.filter==='done'?st==='done':st==='ok')};
   const sh=S.set==='shan',A=AP(),R=RS(S.set),xp=sh?'40～80':XP_XIAO;
-  let h=S.filter==='all'?'<div class="grp"><p>'+(sh?'郊山分兩種：精選的 '+SH.length+' 座熱門郊山和中級山，加上全台 '+fmt(OT.length||4314)+' 座有名字的山頭（地圖放大就看得到）。山頭不用標記，上傳 GPX 經過就會自動記下來，列在最下面。':'臺灣小百岳 100 座，多半是半天到一天的郊山。')+'每座 +'+xp+' XP，不上鎖，隨時可以去。</p></div>':'',shown=0;
-  (sh?['北部','宜蘭','中部','南部','東部']:['北部','中部','南部','東部','離島']).forEach(g=>{const all=A.filter(p=>p.route===g),items=all.filter(pass);if(!items.length)return;shown+=items.length;const dn=all.filter(p=>R[p.no]).length;
-    h+='<div class="grp"><h3>'+g+'<span class="gc"><b>'+dn+'</b> / '+all.length+'</span></h3><div class="gbar"><i style="width:'+(dn/all.length*100)+'%"></i></div></div><div class="rows">'+items.map(p=>row(p)).join('')+'</div>'});
-  if(sh&&S.filter!=='ok'){const os=Object.keys(ORECS).map(n=>byOsm[n]).filter(Boolean);if(os.length){shown+=os.length;h+='<div class="grp"><h3>全台山頭<span class="gc"><b>'+os.length+'</b> / '+fmt(OT.length)+'</span></h3><p>你上傳軌跡時經過的山頭（資料來源：OpenStreetMap）。</p></div><div class="rows">'+os.map(p=>row(p)).join('')+'</div>'}}
-  if(!shown)h+='<div class="empty">'+(S.filter==='done'?'還沒有'+SETN[S.set]+'紀錄。點一座山，按「標記登頂」就會亮起來。':'全部登頂了。')+'</div>';
-  $('listBody').innerHTML=h+'<div class="pend"></div>';
-}
+  let h=S.filter==='all'?'<p class="lsay">'+(sh?'精選 '+SH.length+' 座熱門郊山和中級山。全台另外 '+fmt(OT.length||4314)+' 座有名字的山頭，地圖放大就看得到，上傳 GPX 經過會自動記下來。':'臺灣小百岳 100 座，多半半天到一天走得完。')+'每座 +'+xp+' 點，出發前一樣要看天氣和路況。</p>':'',shown=0;
+  (sh?['北部','宜蘭','中部','南部','東部']:['北部','中部','南部','東部','離島']).forEach(g=>{const all=A.filter(p=>p.route===g),items=all.filter(pass);if(!items.length)return;shown+=items.length;h+=lcard(g,'',all.filter(p=>R[p.no]).length,all.length,items.map(p=>row(p)).join(''))});
+  if(sh&&S.filter!=='ok'){const os=Object.keys(ORECS).map(n=>byOsm[n]).filter(Boolean);if(os.length){shown+=os.length;h+=lcard('全台山頭','你上傳軌跡時經過的山頭（來源：OpenStreetMap）',os.length,fmt(OT.length),os.map(p=>row(p)).join(''))}}
+  if(!shown)h+=lempty(S.filter==='done'?'還沒有'+SETN[S.set]+'紀錄。點一座山，按「標記登頂」就會出現在這裡。':'全部登頂了。');
+  lput(h)}
 function renderXSheet(p){sheet.classList.remove('dpage');
   const no=p.no,sh=p.set==='shan',r=RS(p.set)[no],st=r?'done':'ok',xp=r?xpRec(p,r):baseXp(p),pre=preOf(p.set);sheet.classList.toggle('done',!!r);
   const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -3418,7 +3414,7 @@ function setSet(s,quiet){
   if(S.sel!=null&&byRank[S.sel]&&byRank[S.sel].set!==s)closeSheet();
   renderPlayer();renderList();layout(true);draw();
   if(changed&&!reduceMotion()){stIntro=performance.now();startStars();mkBox.classList.remove('sparkle');void mkBox.offsetWidth;mkBox.classList.add('sparkle');clearTimeout(setSet._t);setSet._t=setTimeout(()=>mkBox.classList.remove('sparkle'),1800)}
-  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){if(H3.on){h3Unpick();h3Set();h3Home(700)}else{const f=fitView();flyTo(f.k,f.tx,f.ty)}}say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100')+' 座已登頂')}
+  if(changed&&!quiet){$('listView').scrollTop=0;if(V.w){if(H3.on){h3Unpick();h3Set();h3Home(700)}else{const f=fitView();flyTo(f.k,f.tx,f.ty)}}if(S.tab!=='list')say(SETN[s]+' '+(s==='xiao'?G.xn+' / 100':s==='shan'?shanN()+' / '+fmt(shanT()):G.n+' / 100')+' 座已登頂')}
 }
 $('sheetBody').addEventListener('click',e=>{const b=e.target.closest('.rtabs button');if(!b)return;const box=b.closest('.sheet,#sheetBody')||document;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('sheetBody').querySelectorAll('.rtc[data-rp]').forEach(x=>x.hidden=x.dataset.rp!==b.dataset.rt)});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSet(b.dataset.set)});
@@ -3441,12 +3437,8 @@ function searchPeaks(q){
     if(sc)out.push({p,sc,why})}
   return out.sort((a,b)=>(b.p.set===S.set)-(a.p.set===S.set)||b.sc-a.sc||b.p.h-a.p.h);
 }
-function renderSearch(){
-  const res=searchPeaks(S.q);
-  let h='<div class="grp"><p class="shit">'+(res.length?'找到 <b>'+res.length+'</b> 座符合「'+esc(S.q)+'」':'找不到「'+esc(S.q)+'」。試試山名的一部分，例如「南湖」「嘉明湖」「排雲」或「雪霸」。')+'</p></div>';
-  if(res.length)h+='<div class="rows">'+res.map(o=>row(o.p,0,true).replace('</span></span><span class="tag',(o.why?'<span class="why2">'+esc(o.why)+'</span>':'')+'</span></span><span class="tag')).join('')+'</div>';
-  $('listBody').innerHTML=h+'<div class="pend"></div>';
-}
+function renderSearch(){const res=searchPeaks(S.q);
+  lput(res.length?'<section class="pgg g2 lc"><div class="lch"><span><h3>找到 '+res.length+' 座</h3></span></div>'+res.slice(0,80).map(o=>row(o.p,o.why,true)).join('')+(res.length>80?'<p class="lem">還有 '+(res.length-80)+' 座，多打幾個字會更準。</p>':'')+'</section>':lempty('找不到「'+esc(S.q)+'」。試試山名的一部分，例如「南湖」「嘉明湖」「排雲」或「雪霸」。'))}
 {const qi=$('q'),qx=$('qx');let tm=0;
   const go=()=>{S.q=qi.value.trim();qx.hidden=!S.q;$('fSeg').hidden=!!S.q;$('gSeg').hidden=!!S.q||S.set!=='bai';renderList();$('listView').scrollTop=0};
   qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(go,120)});
@@ -3481,7 +3473,7 @@ function cumChart(list){
   const x=t=>ml+(t-t0)/(t1-t0)*(Wd-ml-mr),y=c=>mt+(1-c/n)*(Hd-mt-mb);
   let d='M'+x(t0).toFixed(1)+' '+y(0).toFixed(1);pts.forEach((t,i)=>{d+='H'+x(t).toFixed(1)+'V'+y(i+1).toFixed(1)});
   const ymd=t=>new Date(t).toISOString().slice(0,10),tick=[0,n];if(n>=4)tick.splice(1,0,Math.round(n/2));
-  const F='font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#93a3b8"';
+  const F='font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#C6D3E7"';
   return '<div class="cum"><p>累積登頂數</p><svg viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="累積登頂數，從 '+ymd(t0)+' 的 1 座到 '+ymd(t1)+' 的 '+n+' 座">'+
     tick.map(c=>'<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+y(c)+'" y2="'+y(c)+'" stroke="#27384f" stroke-width="1"/><text x="'+(ml-6)+'" y="'+(y(c)+3.5)+'" text-anchor="end" '+F+'>'+c+'</text>').join('')+
     '<path d="'+d+'" fill="none" stroke="#f4c152" stroke-width="2" stroke-linejoin="round"/>'+
@@ -3491,10 +3483,10 @@ function cumChart(list){
 function wireData(){cloudUI();frWire();frLoad();const a=$('gpxIn'),b=$('bkOut'),c=$('bkIn');if(a)a.onclick=()=>pickGPX(f=>importGPX(f));if(b)b.onclick=exportBackup;if(c)c.onclick=()=>pickFile('.json,application/json',importBackup)}
 function dataSec(){let t=0;try{t=+localStorage.getItem(BKEY)||0}catch(e){}
   const n=Object.keys(LDB.raw()).length,old=!t||Date.now()-t>30*864e5,when=t?new Date(t).toLocaleDateString('zh-TW'):'還沒備份過';
-  return '<div class="dsec"><div id="acct">'+cloudBlock()+'</div><h3 class="dh">我的紀錄</h3><p class="dsay">共 '+n+' 筆紀錄，'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在備份到 iCloud 雲碟。</b>':'')+'</p>'+
-    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="dnote">軌跡經過山頂 100 公尺內、速度像是走路，就算登頂，拿金章。舊的軌跡也可以傳。不在百岳、小百岳、郊山名單上的山也能傳，會記在「其他山頭」。</p></div>'}
+  return '<section class="pgg g2" id="dsec"><div class="pgk hh"><h3>我的紀錄</h3><span>'+(CL.user?'手機和雲端':'存在這支手機')+'</span></div><p class="csay">共 '+n+' 筆。'+(CL.user?(CL.state==='ok'&&!CL.bad.size?'已同步到雲端，換手機登入就會回來。':CL.bad.size?'有 '+CL.bad.size+' 筆傳不上雲端，先留在這支手機。':CL.state==='sync'?'正在同步到雲端…':'還沒傳到雲端，連上網路後會自動補傳。'):'上次備份：'+when+'。')+(!CL.user&&old&&n?'<b class="dwarn">建議現在登入，或在頁面最下面備份一份。</b>':'')+'</p>'+
+    '<button type="button" class="dbtn" id="gpxIn">上傳手錶 GPX 軌跡</button><p class="chint">軌跡經過山頂 100 公尺內、速度像走路，就算登頂，拿金章。舊的軌跡也可以傳。</p><div id="acct">'+cloudBlock()+'</div></section>'}
 /* 備份和頁尾放在數據頁最下面：放中間會讓人以為已經到底 */
-function dataFoot(){return '<section class="s2sec"><div class="s2hd"><h3>備份</h3><span>存一份到這支手機</span></div>'+
+function dataFoot(){return '<section class="pgg g3"><div class="pgk hh"><h3>備份</h3><span>存一份到這支手機</span></div>'+
     '<div class="dpair"><button type="button" class="dghost" id="bkOut">備份紀錄</button><button type="button" class="dghost" id="bkIn">匯入備份</button></div>'+
     '<details class="chgs"><summary>更新紀錄<small>版本 '+esc(VER)+'</small></summary>'+changesHTML()+'</details><p class="dfoot"><a href="'+reportUrl()+'">回報問題</a><a href="legal.html#privacy" target="_blank" rel="noopener">隱私權政策</a><a href="legal.html#terms" target="_blank" rel="noopener">使用條款</a></p></section>'}
 function statTrail(fr){const W=334,pts=[];for(let i=0;i<=40;i++){const x=i/40*W;pts.push([x,52-30*Math.pow(i/40,1.4)+3*Math.sin(i/40*9)])}
@@ -3528,7 +3520,7 @@ function statRadar(ab,n){const R=78,pt=(i,v)=>{const t=-Math.PI/2+i*Math.PI/3;re
     ab.forEach((x,i)=>{const q=pt(i,Math.max(.04,x.s/100));g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3" fill="#EEF1EC"/>'})}
   ab.forEach((x,i)=>{const l=pt(i,1.2),anc=Math.abs(l[0])<5?'middle':l[0]>0?'start':'end';g+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+4).toFixed(1)+'" text-anchor="'+anc+'" class="srl">'+x.k+'</text>'});
   return g+'</svg>'}
-function s2Count(){const els=[...document.querySelectorAll('.s2kpi b')];const vals=els.map(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return null;const v=parseFloat(n.textContent.replace(/,/g,''));return isFinite(v)?{n,v,dec:(n.textContent.split('.')[1]||'').length,comma:/,/.test(n.textContent)}:null});
+function s2Count(){const els=[...document.querySelectorAll('.ckpi b')];const vals=els.map(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return null;const v=parseFloat(n.textContent.replace(/,/g,''));return isFinite(v)?{n,v,dec:(n.textContent.split('.')[1]||'').length,comma:/,/.test(n.textContent)}:null});
   const t0=performance.now(),D=800;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);vals.forEach(o=>{if(!o)return;const x=o.v*e;o.n.textContent=o.comma?fmt(Math.round(x)):x.toFixed(o.dec)});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 /* ---------- 星座圖鑑：8 個山域各一隻台灣高山動物，一顆星＝一座百岳，登頂哪座就亮哪顆和它那段輪廓 ---------- */
 const ATLAS=[{"k":"bear","name":"台灣黑熊","latin":"Ursus thibetanus formosanus","reg":"玉山","t":"translate(-4.5,-18.2) scale(1.072)","gw":"1.49","g":"<path d=\"M160,58 C168,58 174,56 178,50 C186,46 198,48 197,57 C198,64 194,70 188,72 C196,82 198,96 194,108 C218,112 234,128 236,158 C238,184 236,210 228,228 C224,236 214,236 212,228 C214,210 212,192 208,178 C210,206 212,236 208,262 L210,276 C200,282 184,282 176,276 C176,262 172,250 160,246 L160,58 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M 160,58 C 152,58 146,56 142,50 C 134,46 122,48 123,57 C 122,64 126,70 132,72 C 124,82 122,96 126,108 C 102,112 86,128 84,158 C 82,184 84,210 92,228 C 96,236 106,236 108,228 C 106,210 108,192 112,178 C 110,206 108,236 112,262 L 110,276 C 120,282 136,282 144,276 C 144,262 148,250 160,246 L160,58 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M143,98 C143,90.8 150.6,85 160,85 C169.3,85 177,90.8 177,98 C177,105.1 169.3,111 160,111 C150.6,111 143,105.1 143,98 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M160,95 L160,104\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M154,104 C158,107 162,107 166,104\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M214,230 L214,236\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M220,231 L220,237\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M184,278 L184,283\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M196,279 L196,284\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M 106,230 L 106,236\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M 100,231 L 100,237\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M 136,278 L 136,283\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M 124,279 L 124,284\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.93\"/><path d=\"M160,58 C168,58 174,56 178,50 C186,46 198,48 197,57 C198,64 194,70 188,72 C196,82 198,96 194,108 C218,112 234,128 236,158 C238,184 236,210 228,228 C224,236 214,236 212,228 C214,210 212,192 208,178 C210,206 212,236 208,262 L210,276 C200,282 184,282 176,276 C176,262 172,250 160,246\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"0.93\"/><path d=\"M 160,58 C 152,58 146,56 142,50 C 134,46 122,48 123,57 C 122,64 126,70 132,72 C 124,82 122,96 126,108 C 102,112 86,128 84,158 C 82,184 84,210 92,228 C 96,236 106,236 108,228 C 106,210 108,192 112,178 C 110,206 108,236 112,262 L 110,276 C 120,282 136,282 144,276 C 144,262 148,250 160,246\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"0.93\"/><path d=\"M134,150 C142,176 152,186 160,188 C168,186 178,176 186,150\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"0.93\"/><path d=\"M172,80 C172,78.9 172.9,78 174,78 C175.1,78 176,78.9 176,80 C176,81.1 175.1,82 174,82 C172.9,82 172,81.1 172,80 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.07\"/><path d=\"M144,80 C144,78.9 144.9,78 146,78 C147.1,78 148,78.9 148,80 C148,81.1 147.1,82 146,82 C144.9,82 144,81.1 144,80 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.07\"/><path d=\"M156,92 C156,90.3 157.8,89 160,89 C162.2,89 164,90.3 164,92 C164,93.6 162.2,95 160,95 C157.8,95 156,93.6 156,92 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.07\"/><path d=\"M134,150 C142,176 152,186 160,188 C168,186 178,176 186,150 C176,168 168,176 160,178 C152,176 144,168 134,150 Z\" fill=\"rgba(244,227,180,.3)\" stroke=\"rgba(244,227,180,.65)\" stroke-width=\"0.93\"/>","segs":["M160,58 C168,58 174,56 178,50 C186,46 198,48 197,57 C198,64 194,70 188,72 C196,82 198,96 194,108 C218,112 234,128 236,158 C238,184 236,210 228,228 C224,236 214,236 212,228 C214,210 212,192 208,178 C210,206 212,236 208,262 L210,276 C200,282 184,282 176,276 C176,262 172,250 160,246","M 160,58 C 152,58 146,56 142,50 C 134,46 122,48 123,57 C 122,64 126,70 132,72 C 124,82 122,96 126,108 C 102,112 86,128 84,158 C 82,184 84,210 92,228 C 96,236 106,236 108,228 C 106,210 108,192 112,178 C 110,206 108,236 112,262 L 110,276 C 120,282 136,282 144,276 C 144,262 148,250 160,246","M134,150 C142,176 152,186 160,188 C168,186 178,176 186,150"],"st":[[71,197.4,33.4,2,0,6.43],[25,203.5,97.5,1,0,21.0],[1,248.5,151.7,1,0,35.76],[5,231.4,232.6,1,0,52.37],[3,202.1,282.5,1,0,88.89],[4,167.0,245.5,1,0,100.0],[9,136.6,33.4,2,1,6.43],[38,85.5,151.7,1,1,35.76],[100,102.6,232.6,1,1,52.37],[59,131.9,282.5,1,1,88.89],[91,167.0,183.3,2,2,50.0]]},{"k":"salmon","name":"櫻花鉤吻鮭","latin":"Oncorhynchus masou formosanus","reg":"雪山","t":"translate(4.1,8.6) scale(1.017)","gw":"1.57","g":"<path d=\"M286,150 C276,138 258,128 236,124 C204,114 156,118 110,128 C94,133 80,138 66,141 C52,134 42,126 34,120 C42,138 42,162 34,182 C42,174 54,167 66,161 C80,165 100,172 124,178 C160,186 210,184 244,174 C262,168 276,162 282,156 C285,154 287,152 286,150 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M182,117 C174,104 164,97 154,95 C151,104 148,112 146,120\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M98,131 C94,124 90,121 86,121 C86,127 86,132 86,135\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M232,175 C228,186 222,193 214,196 C214,188 212,182 208,178\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M162,184 C158,194 154,200 148,203 C148,196 146,190 142,184\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M110,175 C106,184 100,190 94,192 C94,185 92,178 88,170\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M248,128 C240,144 242,160 250,172\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M40,130 L52,146\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M40,172 L52,156\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M44,150 L58,151\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M91.5,151 C91.5,147.7 93.5,145 96,145 C98.4,145 100.5,147.7 100.5,151 C100.5,154.3 98.4,157 96,157 C93.5,157 91.5,154.3 91.5,151 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M228.5,151 C228.5,147.1 230.5,144 233,144 C235.4,144 237.5,147.1 237.5,151 C237.5,154.8 235.4,158 233,158 C230.5,158 228.5,154.8 228.5,151 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.98\"/><path d=\"M286,150 C276,138 258,128 236,124 C204,114 156,118 110,128 C94,133 80,138 66,141 C52,134 42,126 34,120 C42,138 42,162 34,182 C42,174 54,167 66,161 C80,165 100,172 124,178 C160,186 210,184 244,174 C262,168 276,162 282,156 C285,154 287,152 286,150 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"0.98\"/><path d=\"M284,153 C278,158 270,160 262,160\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.13\"/><path d=\"M263.6,143 C263.6,141.6 264.6,140.6 266,140.6 C267.3,140.6 268.4,141.6 268.4,143 C268.4,144.3 267.3,145.4 266,145.4 C264.6,145.4 263.6,144.3 263.6,143 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.13\"/>","segs":["M286,150 C276,138 258,128 236,124 C204,114 156,118 110,128 C94,133 80,138 66,141 C52,134 42,126 34,120 C42,138 42,162 34,182 C42,174 54,167 66,161 C80,165 100,172 124,178 C160,186 210,184 244,174 C262,168 276,162 282,156 C285,154 287,152 286,150 Z"],"st":[[54,294.9,161.1,2,0,0],[75,244.3,134.7,1,0,9.5],[2,196.7,128.8,1,0,17.34],[10,156.9,131.6,1,0,23.87],[24,115.3,138.9,1,0,30.76],[51,71.3,151.9,1,0,38.25],[48,39.2,130.9,2,0,44.53],[84,39.0,193.3,2,0,55.24],[29,71.0,172.4,1,0,61.5],[36,129.6,189.4,1,0,71.48],[52,191.2,194.4,1,0,81.58],[86,252.8,185.3,1,0,91.78],[50,225.8,161.1,0,-1,4.6,8.1],[26,207.5,162.1,0,-1,4.6,9.2],[23,190.2,160.1,0,-1,4.6,9.2],[79,170.9,161.1,0,-1,4.6,9.2],[18,152.6,162.1,0,-1,4.6,9.2],[49,135.3,160.1,0,-1,4.6,8.1],[64,117.0,161.1,0,-1,4.6,7.1]]},{"k":"serow","name":"長鬃山羊","latin":"Capricornis swinhoei","reg":"南湖","t":"translate(10.7,-12.4) scale(0.965)","gw":"1.66","g":"<path d=\"M262,132 C258,122 250,114 242,112 L232,106 C222,110 214,120 208,130 C190,136 162,128 136,132 C112,134 92,140 82,152 C76,164 78,180 86,194 C90,208 84,222 74,230 L70,262 L86,262 L88,236 C96,226 104,216 108,206 C130,214 152,212 170,204 C170,218 170,228 170,238 L168,262 L184,262 L186,238 C190,222 194,208 198,196 C210,184 218,170 224,156 C232,148 244,144 254,142 C260,140 264,136 262,132 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M240,112 C239,102 234,92 225,86 C229,94 232,103 233,112 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M231,112 C224,108 216,110 211,116 C218,119 226,118 231,112 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M246,112 C246,102 242,92 233,85 C237,93 239,103 240,112\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M231,112 C224,108 216,110 211,116 C218,119 226,118 231,112\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M152,212 C154,224 154,232 152,240 L150,262\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M118,210 C114,222 108,230 104,238 L100,262\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M82,150 L74,159\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M62,272 L80,262 L118,264 L150,262 L204,262 L226,252 L250,268\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M96,270 L130,270\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M170,268 L210,268\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.04\"/><path d=\"M262,132 C258,122 250,114 242,112 L232,106 C222,110 214,120 208,130 C190,136 162,128 136,132 C112,134 92,140 82,152 C76,164 78,180 86,194 C90,208 84,222 74,230 L70,262 L86,262 L88,236 C96,226 104,216 108,206 C130,214 152,212 170,204 C170,218 170,228 170,238 L168,262 L184,262 L186,238 C190,222 194,208 198,196 C210,184 218,170 224,156 C232,148 244,144 254,142 C260,140 264,136 262,132 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.04\"/><path d=\"M240,112 C239,102 234,92 225,86 C229,94 232,103 233,112\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.04\"/><path d=\"M218,121 L212,117\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.19\"/><path d=\"M215,126 L208,123\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.19\"/><path d=\"M212,131 L205,129\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.19\"/><path d=\"M246.4,124 C246.4,123.1 247.1,122.4 248,122.4 C248.8,122.4 249.6,123.1 249.6,124 C249.6,124.8 248.8,125.6 248,125.6 C247.1,125.6 246.4,124.8 246.4,124 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.19\"/><path d=\"M258,136 C256,138 254,139 252,139\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.19\"/>","segs":["M262,132 C258,122 250,114 242,112 L232,106 C222,110 214,120 208,130 C190,136 162,128 136,132 C112,134 92,140 82,152 C76,164 78,180 86,194 C90,208 84,222 74,230 L70,262 L86,262 L88,236 C96,226 104,216 108,206 C130,214 152,212 170,204 C170,218 170,228 170,238 L168,262 L184,262 L186,238 C190,222 194,208 198,196 C210,184 218,170 224,156 C232,148 244,144 254,142 C260,140 264,136 262,132 Z","M240,112 C239,102 234,92 225,86 C229,94 232,103 233,112"],"st":[[83,263.5,115.0,2,0,0],[22,243.7,95.3,1,0,4.25],[8,211.3,113.0,1,0,10.75],[14,175.1,114.4,1,0,16.11],[73,142.1,114.9,1,0,21.0],[27,89.6,134.7,1,0,29.49],[32,93.8,175.4,1,0,35.76],[11,82.7,209.0,1,0,41.26],[81,85.2,240.4,1,0,47.0],[31,145.4,191.2,1,0,61.69],[61,180.2,240.4,1,0,75.5],[80,201.6,177.2,1,0,86.26],[39,227.3,137.7,1,0,93.25],[96,227.8,70.6,2,1,53.25]]},{"k":"finch","name":"台灣朱雀","latin":"Carpodacus formosanus","reg":"合歡奇萊","t":"translate(-27.0,-46.3) scale(1.156)","gw":"1.38","g":"<path d=\"M250,119 C249,113 244,109 236,108 C230,98 216,92 204,96 C192,100 184,110 180,122 C164,132 146,146 134,164 C126,180 118,196 108,210 L84,244 L93,251 L86,259 L120,236 C138,242 160,240 176,230 C204,214 218,194 220,170 C222,152 226,140 235,129 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M178,136 C172,160 156,184 132,204 C154,200 174,186 188,162 C186,152 182,142 178,136 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M214,249 C222,238 234,236 242,240 C236,248 224,252 214,249 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M178,136 C172,160 156,184 132,204 C154,200 174,186 188,162 C186,152 182,142 178,136 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M172,152 C176,160 178,166 178,172\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M162,168 C166,176 168,180 167,186\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M150,184 C154,190 155,194 154,198\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M152,238 L157,254 L150,258\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M157,254 L164,258\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M164,234 L171,252 L164,256\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M171,252 L178,255\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M92,262 C140,252 190,256 250,242\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M214,249 C222,238 234,236 242,240 C236,248 224,252 214,249\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M214,249 L206,253\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"0.87\"/><path d=\"M250,119 C249,113 244,109 236,108 C230,98 216,92 204,96 C192,100 184,110 180,122 C164,132 146,146 134,164 C126,180 118,196 108,210 L84,244 L93,251 L86,259 L120,236 C138,242 160,240 176,230 C204,214 218,194 220,170 C222,152 226,140 235,129 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"0.87\"/><path d=\"M236,119 L249,119\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"0.99\"/><path d=\"M222.2,112 C222.2,111.0 223.0,110.2 224,110.2 C224.9,110.2 225.8,111.0 225.8,112 C225.8,112.9 224.9,113.8 224,113.8 C223.0,113.8 222.2,112.9 222.2,112 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"0.99\"/><path d=\"M209,107 C218,102 228,104 235,110 C227,108 218,107 209,107 Z\" fill=\"rgba(244,227,180,.3)\" stroke=\"rgba(244,227,180,.65)\" stroke-width=\"0.87\"/>","segs":["M250,119 C249,113 244,109 236,108 C230,98 216,92 204,96 C192,100 184,110 180,122 C164,132 146,146 134,164 C126,180 118,196 108,210 L84,244 L93,251 L86,259 L120,236 C138,242 160,240 176,230 C204,214 218,194 220,170 C222,152 226,140 235,129 Z"],"st":[[82,262.0,91.3,2,0,0],[34,208.5,64.8,2,0,11.0],[70,180.5,95.1,1,0,18.24],[37,148.3,119.5,1,0,25.09],[35,127.6,143.8,1,0,30.5],[67,97.9,196.4,1,0,40.75],[16,70.6,236.1,1,0,49.0],[21,111.8,226.5,1,0,61.25],[42,134.9,230.4,1,0,65.25],[76,157.1,227.8,1,0,69.04],[88,175.9,219.9,1,0,72.5],[55,209.8,192.6,1,0,79.9],[92,227.3,150.5,1,0,87.75],[89,244.8,102.7,1,0,96.5]]},{"k":"marten","name":"黃喉貂","latin":"Martes flavigula chrysospila","reg":"能高","t":"translate(22.7,1.4) scale(0.942)","gw":"1.70","g":"<path d=\"M278,128 C272,120 264,116 256,116 C256,108 250,102 245,107 C243,110 243,114 244,116 C234,120 226,128 220,138 C202,132 180,121 156,121 C130,122 110,134 98,150 C80,144 58,140 36,146 C24,150 20,160 28,166 C48,172 68,172 86,170 C88,180 88,188 87,198 L86,214 L98,214 L100,198 C104,188 110,178 118,170 C144,174 172,172 196,166 C197,176 199,188 199,198 L198,214 L210,214 L210,198 C212,186 216,176 224,166 C236,162 246,156 256,146 C266,142 276,136 278,128 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M180,170 C182,182 182,190 180,198 L179,214 L189,214\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M132,172 C130,184 126,192 124,198 L122,214 L132,214\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M52,218 C120,214 200,215 284,221 L278,231 C200,227 120,226 60,230 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M236,217 L243,206 L248,217\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M80,222 C100,221 118,221 134,222\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M168,222 C190,222 214,223 232,224\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M40,150 L52,160\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M48,146 L62,164\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M60,145 L74,166\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.06\"/><path d=\"M278,128 C272,120 264,116 256,116 C256,108 250,102 245,107 C243,110 243,114 244,116 C234,120 226,128 220,138 C202,132 180,121 156,121 C130,122 110,134 98,150 C80,144 58,140 36,146 C24,150 20,160 28,166 C48,172 68,172 86,170 C88,180 88,188 87,198 L86,214 L98,214 L100,198 C104,188 110,178 118,170 C144,174 172,172 196,166 C197,176 199,188 199,198 L198,214 L210,214 L210,198 C212,186 216,176 224,166 C236,162 246,156 256,146 C266,142 276,136 278,128 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.06\"/><path d=\"M260.2,125 C260.2,124.0 261.0,123.2 262,123.2 C262.9,123.2 263.8,124.0 263.8,125 C263.8,125.9 262.9,126.8 262,126.8 C261.0,126.8 260.2,125.9 260.2,125 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.22\"/><path d=\"M274,131 C272,133 270,134 268,134\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.22\"/><path d=\"M250,108 C248,110 248,113 249,115\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.22\"/><path d=\"M222,142 C232,157 249,155 259,144 C247,149 234,147 222,142 Z\" fill=\"rgba(244,227,180,.3)\" stroke=\"rgba(244,227,180,.65)\" stroke-width=\"1.06\"/>","segs":["M278,128 C272,120 264,116 256,116 C256,108 250,102 245,107 C243,110 243,114 244,116 C234,120 226,128 220,138 C202,132 180,121 156,121 C130,122 110,134 98,150 C80,144 58,140 36,146 C24,150 20,160 28,166 C48,172 68,172 86,170 C88,180 88,188 87,198 L86,214 L98,214 L100,198 C104,188 110,178 118,170 C144,174 172,172 196,166 C197,176 199,188 199,198 L198,214 L210,214 L210,198 C212,186 216,176 224,166 C236,162 246,156 256,146 C266,142 276,136 278,128 Z"],"st":[[44,284.5,122.0,2,0,0],[62,258.2,100.6,1,0,5.33],[43,229.3,131.2,1,0,11.98],[94,169.4,115.4,1,0,21.01],[87,115.4,142.1,1,0,30.01],[95,77.9,136.1,1,0,35.6],[56,45.2,150.0,2,0,41.14],[69,109.1,203.0,1,0,57.25],[63,171.4,163.2,1,0,70.33],[40,215.0,203.0,1,0,83.0]]},{"k":"pheasant","name":"帝雉","latin":"Syrmaticus mikado","reg":"丹大馬博","t":"translate(24.6,10.9) scale(0.907)","gw":"1.76","g":"<path d=\"M292,110 L282,104 C278,96 270,92 262,96 C256,100 252,110 250,124 C244,135 232,142 216,146 C196,150 176,152 160,154 C120,158 70,172 24,180 C20,182 20,186 24,186 C70,184 120,180 150,172 C164,180 180,188 196,190 C216,196 238,190 252,176 C270,160 272,146 272,134 C272,124 276,117 283,114 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M236,144 C226,162 208,174 186,176 C206,186 232,180 246,160 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M236,144 C226,162 208,174 186,176 C206,186 232,180 246,160 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M212,192 L210,224 L198,230\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M210,224 L222,230\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M210,214 L204,211\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M228,191 L232,224 L222,230\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M232,224 L244,230\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M232,214 L226,211\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M150,234 C196,228 240,228 282,234\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M282,109 L290,110\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.10\"/><path d=\"M292,110 L282,104 C278,96 270,92 262,96 C256,100 252,110 250,124 C244,135 232,142 216,146 C196,150 176,152 160,154 C120,158 70,172 24,180 C20,182 20,186 24,186 C70,184 120,180 150,172 C164,180 180,188 196,190 C216,196 238,190 252,176 C270,160 272,146 272,134 C272,124 276,117 283,114 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.10\"/><path d=\"M142,158.8 L139,172.1\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M138,159.3 L135,172.1\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M124,162.1 L121,174.0\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M120,162.7 L117,174.0\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M107,165.3 L104,175.8\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M103,165.9 L100,175.8\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M91,168.3 L88,177.5\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M87,168.9 L84,177.5\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M76,171.1 L73,179.1\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M72,171.7 L69,179.1\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M63,173.6 L60,180.5\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M59,174.2 L56,180.5\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M51,175.8 L48,181.8\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M47,176.4 L44,181.8\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M41,177.7 L38,182.9\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M37,178.3 L34,182.9\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M232,156 C224,166 212,172 200,174\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M238,165 C230,173 220,178 208,180\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.27\"/><path d=\"M268,102 C268,100.0 269.8,98.4 272,98.4 C274.2,98.4 276,100.0 276,102 C276,103.9 274.2,105.6 272,105.6 C269.8,105.6 268,103.9 268,102 Z\" fill=\"rgba(244,227,180,.3)\" stroke=\"rgba(244,227,180,.65)\" stroke-width=\"1.10\"/>","segs":["M292,110 L282,104 C278,96 270,92 262,96 C256,100 252,110 250,124 C244,135 232,142 216,146 C196,150 176,152 160,154 C120,158 70,172 24,180 C20,182 20,186 24,186 C70,184 120,180 150,172 C164,180 180,188 196,190 C216,196 238,190 252,176 C270,160 272,146 272,134 C272,124 276,117 283,114 Z"],"st":[[99,289.5,110.7,2,0,0],[47,262.0,98.2,1,0,5.72],[58,251.0,124.1,1,0,10.74],[65,220.1,143.5,1,0,17.25],[30,169.1,150.7,1,0,26.24],[15,107.6,161.6,1,0,37.12],[68,44.0,176.4,2,0,48.59],[97,105.8,175.7,1,0,59.87],[7,160.4,167.0,1,0,69.52],[20,202.8,183.4,1,0,77.5],[33,239.4,180.3,1,0,84.05],[60,271.3,133.0,1,0,94.53]]},{"k":"deer","name":"水鹿","latin":"Rusa unicolor swinhoii","reg":"南二段","t":"translate(29.4,47.4) scale(0.809)","gw":"1.98","g":"<path d=\"M272,98 C268,90 260,82 250,78 L244,70 C236,80 224,96 214,110 C204,122 188,126 168,124 C138,120 110,122 92,130 C78,137 70,150 70,164 C70,178 76,190 84,200 C88,214 82,226 72,234 L76,270 L86,270 L84,238 C92,228 100,216 104,204 C126,214 152,210 172,198 C172,214 176,226 176,240 L173,270 L183,270 L188,240 C190,224 194,208 198,192 C216,180 230,166 236,150 C242,132 252,120 264,114 C270,110 274,104 272,98 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M 243.2,71.0 C 237.6,54.2 240.4,37.4 251.6,22.0 L 246.0,8.0 L 255.8,19.2 L 269.8,13.6 L 258.6,26.2 C 248.8,38.8 247.4,54.2 250.2,65.4 C 257.2,58.4 264.2,52.8 271.2,48.6 C 264.2,57.0 257.2,64.0 251.6,72.4 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M242,72 C234,65 225,66 219,73 C227,77 236,77 242,72 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M 251.2,73.0 C 245.6,56.2 248.4,39.4 259.6,24.0 L 254.0,10.0 L 263.8,21.2 L 277.8,15.6 L 266.6,28.2 C 256.8,40.8 255.4,56.2 258.2,67.4 C 265.2,60.4 272.2,54.8 279.2,50.6 C 272.2,59.0 265.2,66.0 259.6,74.4 Z\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M242,72 C234,65 225,66 219,73 C227,77 236,77 242,72\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M154,208 C158,224 160,232 158,244 L156,270\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M116,210 C114,222 106,230 100,236 L103,270\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M71,150 L62,160\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M214,116 L208,113\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M218,124 L211,122\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M222,132 L215,131\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.24\"/><path d=\"M272,98 C268,90 260,82 250,78 L244,70 C236,80 224,96 214,110 C204,122 188,126 168,124 C138,120 110,122 92,130 C78,137 70,150 70,164 C70,178 76,190 84,200 C88,214 82,226 72,234 L76,270 L86,270 L84,238 C92,228 100,216 104,204 C126,214 152,210 172,198 C172,214 176,226 176,240 L173,270 L183,270 L188,240 C190,224 194,208 198,192 C216,180 230,166 236,150 C242,132 252,120 264,114 C270,110 274,104 272,98 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.24\"/><path d=\"M 243.2,71.0 C 237.6,54.2 240.4,37.4 251.6,22.0 L 246.0,8.0 L 255.8,19.2 L 269.8,13.6 L 258.6,26.2 C 248.8,38.8 247.4,54.2 250.2,65.4 C 257.2,58.4 264.2,52.8 271.2,48.6 C 264.2,57.0 257.2,64.0 251.6,72.4 Z\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.24\"/><path d=\"M256.2,92 C256.2,91.0 257.0,90.2 258,90.2 C258.9,90.2 259.8,91.0 259.8,92 C259.8,92.9 258.9,93.8 258,93.8 C257.0,93.8 256.2,92.9 256.2,92 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.42\"/><path d=\"M268,102 C266,104 264,105 262,105\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.42\"/>","segs":["M272,98 C268,90 260,82 250,78 L244,70 C236,80 224,96 214,110 C204,122 188,126 168,124 C138,120 110,122 92,130 C78,137 70,150 70,164 C70,178 76,190 84,200 C88,214 82,226 72,234 L76,270 L86,270 L84,238 C92,228 100,216 104,204 C126,214 152,210 172,198 C172,214 176,226 176,240 L173,270 L183,270 L188,240 C190,224 194,208 198,192 C216,180 230,166 236,150 C242,132 252,120 264,114 C270,110 274,104 272,98 Z","M 243.2,71.0 C 237.6,54.2 240.4,37.4 251.6,22.0 L 246.0,8.0 L 255.8,19.2 L 269.8,13.6 L 258.6,26.2 C 248.8,38.8 247.4,54.2 250.2,65.4 C 257.2,58.4 264.2,52.8 271.2,48.6 C 264.2,57.0 257.2,64.0 251.6,72.4 Z"],"st":[[46,249.4,126.7,2,0,0],[6,231.6,110.4,1,0,3.75],[13,202.0,137.0,1,0,11.24],[74,165.6,147.7,1,0,17.24],[93,104.0,152.5,1,0,26.76],[57,88.2,236.2,1,0,41.5],[19,95.3,265.8,1,0,46.75],[41,141.6,216.7,1,0,60.51],[28,174.1,265.8,1,0,74.5],[17,220.0,169.4,1,0,91.76],[45,228.5,53.9,2,1,30.25],[98,248.7,86.7,2,1,82.25]]},{"k":"eagle","name":"熊鷹","latin":"Nisaetus nipalensis","reg":"南一段","t":"translate(38.4,38.0) scale(0.800)","gw":"2.00","g":"<path d=\"M158,74 C166,72 174,76 178,84 L189,90 C185,92 181,92 178,94 C179,98 182,102 188,103 C206,96 226,86 250,82 C266,80 280,84 290,92 C300,92 312,94 318,100 C310,102 300,102 292,100 C302,104 312,112 316,120 C306,118 296,114 290,110 C298,118 306,128 308,138 C300,134 290,128 284,120 C290,130 296,142 296,152 C288,148 280,138 276,128 C280,138 282,150 280,160 C274,156 268,146 266,134 C268,144 268,154 264,160 C258,154 254,146 252,140 C242,146 232,142 222,146 C212,142 202,144 194,148 C188,158 184,170 182,180 L198,222 C186,232 172,236 160,236 L160,74 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M158,74 C150,74 144,80 144,90 C142,98 138,104 134,104 C 114,96 94,86 70,82 C 54,80 40,84 30,92 C 20,92 8,94 2,100 C 10,102 20,102 28,100 C 18,104 8,112 4,120 C 14,118 24,114 30,110 C 22,118 14,128 12,138 C 20,134 30,128 36,120 C 30,130 24,142 24,152 C 32,148 40,138 44,128 C 40,138 38,150 40,160 C 46,156 52,146 54,134 C 52,144 52,154 56,160 C 62,154 66,146 68,140 C 78,146 88,142 98,146 C 108,142 118,144 126,148 C 132,158 136,170 138,180 L 122,222 C 134,232 148,236 160,236 L160,74 Z\" fill=\"rgba(34,52,82,.38)\"/><path d=\"M210,102 C216,118 218,132 216,144\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M236,90 C244,108 246,126 244,142\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M262,84 C270,98 272,114 268,130\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M 110,102 C 104,118 102,132 104,144\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M 84,90 C 76,108 74,126 76,142\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M 58,84 C 50,98 48,114 52,130\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M176,198 C168,203 152,203 144,198\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M184,214 C172,221 148,221 136,214\" fill=\"none\" stroke=\"rgba(180,194,212,.42)\" stroke-width=\"1.25\"/><path d=\"M158,74 C166,72 174,76 178,84 L189,90 C185,92 181,92 178,94 C179,98 182,102 188,103 C206,96 226,86 250,82 C266,80 280,84 290,92 C300,92 312,94 318,100 C310,102 300,102 292,100 C302,104 312,112 316,120 C306,118 296,114 290,110 C298,118 306,128 308,138 C300,134 290,128 284,120 C290,130 296,142 296,152 C288,148 280,138 276,128 C280,138 282,150 280,160 C274,156 268,146 266,134 C268,144 268,154 264,160 C258,154 254,146 252,140 C242,146 232,142 222,146 C212,142 202,144 194,148 C188,158 184,170 182,180 L198,222 C186,232 172,236 160,236\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.25\"/><path d=\"M158,74 C150,74 144,80 144,90 C142,98 138,104 134,104 C 114,96 94,86 70,82 C 54,80 40,84 30,92 C 20,92 8,94 2,100 C 10,102 20,102 28,100 C 18,104 8,112 4,120 C 14,118 24,114 30,110 C 22,118 14,128 12,138 C 20,134 30,128 36,120 C 30,130 24,142 24,152 C 32,148 40,138 44,128 C 40,138 38,150 40,160 C 46,156 52,146 54,134 C 52,144 52,154 56,160 C 62,154 66,146 68,140 C 78,146 88,142 98,146 C 108,142 118,144 126,148 C 132,158 136,170 138,180 L 122,222 C 134,232 148,236 160,236\" fill=\"none\" stroke=\"rgba(200,211,226,.5)\" stroke-width=\"1.25\"/><path d=\"M150,77 L139,69\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.44\"/><path d=\"M147,81 L135,75\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.44\"/><path d=\"M145,86 L133,83\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.44\"/><path d=\"M168.2,83 C168.2,82.0 169.0,81.2 170,81.2 C170.9,81.2 171.8,82.0 171.8,83 C171.8,83.9 170.9,84.8 170,84.8 C169.0,84.8 168.2,83.9 168.2,83 Z\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.44\"/><path d=\"M178,86 L186,90\" fill=\"none\" stroke=\"rgba(214,224,236,.72)\" stroke-width=\"1.44\"/>","segs":["M158,74 C166,72 174,76 178,84 L189,90 C185,92 181,92 178,94 C179,98 182,102 188,103 C206,96 226,86 250,82 C266,80 280,84 290,92 C300,92 312,94 318,100 C310,102 300,102 292,100 C302,104 312,112 316,120 C306,118 296,114 290,110 C298,118 306,128 308,138 C300,134 290,128 284,120 C290,130 296,142 296,152 C288,148 280,138 276,128 C280,138 282,150 280,160 C274,156 268,146 266,134 C268,144 268,154 264,160 C258,154 254,146 252,140 C242,146 232,142 222,146 C212,142 202,144 194,148 C188,158 184,170 182,180 L198,222 C186,232 172,236 160,236","M158,74 C150,74 144,80 144,90 C142,98 138,104 134,104 C 114,96 94,86 70,82 C 54,80 40,84 30,92 C 20,92 8,94 2,100 C 10,102 20,102 28,100 C 18,104 8,112 4,120 C 14,118 24,114 30,110 C 22,118 14,128 12,138 C 20,134 30,128 36,120 C 30,130 24,142 24,152 C 32,148 40,138 44,128 C 40,138 38,150 40,160 C 46,156 52,146 54,134 C 52,144 52,154 56,160 C 62,154 66,146 68,140 C 78,146 88,142 98,146 C 108,142 118,144 126,148 C 132,158 136,170 138,180 L 122,222 C 134,232 148,236 160,236"],"st":[[77,189.1,110.2,2,0,5.26],[72,202.9,114.6,1,0,11.53],[85,237.9,103.7,1,0,17.99],[12,292.6,118.0,2,0,28.25],[78,166.4,226.8,1,0,100.0],[66,93.6,103.5,1,1,16.02],[53,40.1,117.8,2,1,26.26],[90,136.0,215.4,1,1,94.0]]}];
@@ -3558,7 +3550,7 @@ function atlSec(){const k=atlPick(),a=ATLAS.find(x=>x.k===k),cnt=x=>atlDone(x).f
   if(pp){const r=RECS[pp.rank];info='<div class="atlinfo"><b>'+esc(pp.name)+'</b><span>'+(r?'已登頂'+(r.date?'・'+esc(String(r.date).replace(/-/g,'.')):''):'還沒去')+'</span>'+
     '<span class="atlact"><button type="button" class="atlbtn" data-aopen="'+pp.rank+'">看這座山</button>'+(r?'':'<button type="button" class="atlbtn" data-aplan="'+pp.rank+'">排行程</button>')+'</span></div>'}
   else info='<p class="atltip">'+(n===N?'整個山域都登頂了，'+esc(a.name)+'完整了。':'每顆星是'+esc(a.reg)+'的一座百岳，點一下看是哪座山。'+(n?'還差 '+(N-n)+' 座。':''))+'</p>';
-  return '<section class="s2sec" id="atlSec"><div class="s2hd"><h3>星座圖鑑</h3><span>點亮中 '+lit+'・共 8</span></div>'+
+  return '<section class="pgg g2" id="atlSec"><div class="pgk hh"><h3>星座圖鑑</h3><span>點亮中 '+lit+'・共 8</span></div>'+
     '<div class="atlplate">'+atlSVG(a,pk)+'</div>'+
     '<div class="atlhd"><div><small>'+esc(a.reg)+'山域的代表</small><b>'+esc(a.name)+'</b></div><p><b>'+n+'</b><span>/ '+N+'</span></p></div>'+info+
     '<ul class="atlls">'+ATLAS.filter(x=>x.k!==k).map(x=>{const c=cnt(x);return'<li><button type="button" data-atl="'+x.k+'"><span><b'+(c?'':' class="z"')+'>'+esc(x.name)+'</b><small>'+esc(x.reg)+'</small></span><em>'+(c?c+' / '+x.st.length:'還沒開始')+'</em></button></li>'}).join('')+'</ul></section>'}
@@ -3572,30 +3564,21 @@ function renderChar(){
   const ab=abilities(),a=LV[G.lv-1]||0,b=LV[G.lv],n=G.n,top=b==null||n>=P.length,fr=top?1:clamp((G.xp-a)/(b-a),0,1);
   const list=Object.keys(RECS).map(k=>({p:byRank[k],r:RECS[k]})).sort((x,y)=>String(y.r.date||'').localeCompare(String(x.r.date||''))||x.p.rank-y.p.rank);
   const all=[...Object.values(RECS),...Object.values(XRECS),...Object.values(SRECS)],allA=all.flatMap(x=>[x,...(x.hist||[])]),trips=(()=>{const seen=new Set();return allA.filter(x=>{if(!(+x.distanceKm))return true;const k=x.tripKey||((x.source||'')+'|'+x.distanceKm+'|'+(x.durationMin||''));if(seen.has(k))return false;seen.add(k);return true})})(),sum=f=>trips.reduce((s,x)=>s+(+x[f]||0),0),km=sum('distanceKm'),gain=sum('gainM'),mins=sum('durationMin');
-  let h='<div class="dp sp2">'+[[8,12],[22,58],[71,9],[88,31],[46,22],[13,78],[64,66],[93,84],[33,90]].map(([x,y],i)=>'<i class="s2tw" style="left:'+x+'%;top:'+y+'%;--d:'+(3.6+i*.7).toFixed(1)+'s;--o:-'+i*.9+'s"></i>').join('')+'<i class="s2shoot"></i>';
-  // summary
-  h+='<div class="s2top"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="overflow:visible"><circle class="s2glow" cx="28" cy="28" r="28" fill="#F4E3B4"/><circle cx="28" cy="28" r="22" fill="#24344E"/><path d="'+moonPath(28,28,22,n/100)+'" fill="#F4E3B4"/></svg>'+
-    '<div><p class="s2lbl">百岳進度</p><p class="s2t"><b>'+n+'</b><span>/ 100</span></p><p class="s2s">月亮圓了 '+(n?Math.max(1,n):0)+'%・小百岳 '+G.xn+'・郊山 '+G.sn+'</p></div></div>';
-  h+='<div class="s2kpi">'+[['總距離',km?km.toFixed(1):'—','公里'],['總爬升',gain?fmt(Math.round(gain)):'—','公尺'],['總時間',mins?(mins/60).toFixed(1):'—','小時'],['登頂',String(n+G.xn+G.sn),'座']]
-    .map(([k,v,u])=>'<div><small>'+k+'</small><b>'+v+'<u>'+u+'</u></b></div>').join('')+'</div>';
+  let h='<div class="pg cp"><section class="pgh"><p class="pge"><b>你的紀錄</b><span>第 '+G.lv+' 級</span></p><h1>'+titleOf(G.lv)+'</h1><p class="pgn"><b>'+n+'</b><span>/ 100 座百岳</span></p><p class="pgq">小百岳 '+G.xn+' 座・郊山 '+G.sn+' 座</p></section>';
+  h+='<section class="pgg g1"><div class="pgk hh"><h3>走過的路</h3></div><div class="pgx ckpi">'+[['總距離',km?km.toFixed(1):'—','公里'],['總爬升',gain?fmt(Math.round(gain)):'—','公尺'],['總時間',mins?(mins/60).toFixed(1):'—','小時'],['登頂',String(n+G.xn+G.sn),'座']]
+    .map(([k,v,u])=>'<div><small>'+k+'</small><b>'+v+'<u>'+u+'</u></b></div>').join('')+'</div></section>';
   {const y=yearNow();if(y){const R=yearOf(y);h+='<button type="button" class="yre" data-yv="'+y+'"><span><small>年度回顧</small><b>'+y+' 年，'+R.pk.length+' 座山</b></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>'}}
-  // level
-  h+='<section class="s2sec"><div class="s2hd"><h3>等級</h3><span>'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升到第 '+(G.lv+1)+' 級')+'</span></div>'+
-    '<p class="s2lv"><small>第 '+G.lv+' 級</small>'+titleOf(G.lv)+'</p><div class="s2bar" role="img" aria-label="升級進度 '+Math.round(fr*100)+'%"><i style="width:'+(fr*100).toFixed(1)+'%"></i></div>'+
-    '<p class="s2cap"><span>'+fmt(G.xp)+' 點</span><span>'+(top?'':fmt(b)+' 點')+'</span></p></section>';
-  // abilities
-  h+='<section class="s2sec"><div class="s2hd"><h3>能力</h3><span>'+(n?'依 '+n+' 筆紀錄・每項滿分 100':'還沒有紀錄')+'</span></div>'+statRadar(ab,n)+
-    '<div class="s2ab">'+ab.map(x=>'<div><span class="k">'+x.k+'</span><span class="bar"><i style="width:'+(n?x.s:0)+'%"></i></span><b>'+(n?Math.round(x.s):'–')+'</b><small>'+(n?x.v:'—')+'</small></div>').join('')+'</div></section>';
-  // progress by grade
-  h+='<section class="s2sec"><div class="s2hd"><h3>百岳進度</h3><span>依難度</span></div><div class="s2gr">'+[1,2,3,4,5].map(g=>{const c=chState(g);return'<button type="button" data-gr="'+g+'"><span class="k">'+CH[g]+'<em>第 '+g+' 章</em></span><span class="bar"><i style="width:'+(c.dn/c.all.length*100).toFixed(1)+'%"></i></span><b>'+c.dn+'<i>/</i>'+c.all.length+'</b></button>'}).join('')+'</div>'+
-    (NXT[0]?'<button type="button" class="dbtn" id="sNext">下一座推薦：'+esc(NXT[0].name)+'</button>':'')+'</section>';
-  // my data
-  h+=dataSec().replace('<div class="dsec">','<section class="s2sec">').replace('<h3 class="dh">我的紀錄</h3>','<div class="s2hd"><h3>我的紀錄</h3><span>'+(CL.user?'手機＋雲端':'存在這支手機')+'</span></div>').replace(/<\/div>$/,'</section>');
+  h+='<section class="pgg g2"><div class="pgk hh"><h3>百岳進度</h3><span>依難度</span></div><div class="cgr">'+[1,2,3,4,5].map(g=>{const c=chState(g);return'<button type="button" data-gr="'+g+'"><span>'+CH[g]+'<small>難度 '+g+'</small></span>'+lbar(c.dn,c.all.length)+'<b><u>'+c.dn+'</u> / '+c.all.length+'</b></button>'}).join('')+'</div>'+
+    (NXT[0]?'<button type="button" class="pgr" id="sNext"><span><small>下一座推薦</small><b>'+esc(NXT[0].name)+'</b></span><em class="y">看這座山</em></button>':'')+'</section>';
+  h+='<section class="pgg g2"><div class="pgk hh"><h3>能力</h3><span>'+(n?'依 '+n+' 筆紀錄・滿分 100':'還沒有紀錄')+'</span></div>'+statRadar(ab,n)+
+    '<div class="cab">'+ab.map(x=>'<div><b>'+x.k+'</b><span>'+(n?x.v:'—')+'</span><em>'+(n?Math.round(x.s):'–')+'</em>'+lbar(n?x.s:0,100)+'</div>').join('')+'</div></section>';
+  h+='<section class="pgg g2"><div class="pgk hh"><h3>等級</h3><span>'+(top?'已滿級':'再 '+fmt(b-G.xp)+' 點升級')+'</span></div><p class="clv"><b>第 '+G.lv+' 級</b><span>'+fmt(G.xp)+(top?' 點':' / '+fmt(b)+' 點')+'</span></p>'+lbar(fr*100,100)+'<p class="chint">等級是遊戲規則，實際出發前，體能、天氣和路況還是要自己評估。</p></section>';
+  h+=dataSec();
   h+=frSec();
   h+=atlSec();
   // folded
   let more='<h3 class="s-sub">登頂一座拿到的點數</h3><div class="xprule">'+[1,2,3,4,5].map(g=>'<div><small>難度 '+g+'</small><b>+'+XP_BY_GRADE[g]+'</b></div>').join('')+'</div>'+
-    '<p class="hint">小百岳每座 +'+XP_XIAO+'，郊山每座 +40～80（看海拔），其他山頭每座 +'+XP_OTH+'。<b>有手錶軌跡（金章）再加：</b>每走 1 公里 +2、每爬升 100 公尺 +5，比標準時間快每 10% 再多 5%（最多 30%）；最後金章 ×1.5、銀章 ×1.25。點數來源：百岳 '+fmt(G.xpB)+'・小百岳 '+fmt(G.xpX)+'・郊山 '+fmt(G.xpS)+(G.xpO?'・其他山頭 '+fmt(G.xpO):'')+'。等級是遊戲規則，實際出發前，體能、天氣和路況還是要自己評估。</p>';
+    '<p class="hint">小百岳每座 +'+XP_XIAO+'，郊山每座 +40～80（看海拔），其他山頭每座 +'+XP_OTH+'。<b>有手錶軌跡（金章）再加：</b>每走 1 公里 +2、每爬升 100 公尺 +5，比標準時間快每 10% 再多 5%（最多 30%）；最後金章 ×1.5、銀章 ×1.25。點數來源：百岳 '+fmt(G.xpB)+'・小百岳 '+fmt(G.xpX)+'・郊山 '+fmt(G.xpS)+(G.xpO?'・其他山頭 '+fmt(G.xpO):'')+'。</p>';
   more+='<h3 class="s-sub">能力怎麼算</h3><div class="ab">'+ab.map(x=>'<div class="abr"><span>'+x.k+'</span><b>'+(n?Math.round(x.s):'–')+'</b><div class="bar"><i style="width:'+x.s+'%"></i></div><small>'+x.v+'</small><small class="r">'+x.full+'</small></div>').join('')+'</div>';
   more+='<h3 class="s-sub">名山成就</h3><div class="badges">'+BADGES.map(([nm,rs])=>{const d=rs.filter(r=>RECS[r]).length,on=d===rs.length;
     return '<div class="bdg'+(on?' on':'')+'"><div class="bh"><b>'+nm+'</b><span>'+d+' / '+rs.length+'</span></div><div class="bbar"><i style="width:'+(d/rs.length*100)+'%"></i></div><ul>'+rs.map(r=>'<li'+(RECS[r]?' class="d"':'')+'>'+esc(byRank[r].name)+'</li>').join('')+'</ul></div>'}).join('')+'</div>';
@@ -3603,18 +3586,18 @@ function renderChar(){
   more+='<h3 class="s-sub">百岳進度圖</h3><div class="seg" role="group" aria-label="分組方式">'+seg.map(([k,t])=>'<button type="button" data-uc="'+k+'" aria-pressed="'+(S.uc===k)+'">'+t+'</button>').join('')+'</div>'+unitChart();
   if(n){more+='<h3 class="s-sub">百岳登頂紀錄 '+n+' 筆</h3>'+cumChart(list);
     const show=S.histAll?list:list.slice(0,5);
-    more+='<div class="hist">'+show.map(({p,r})=>{const m=[];if(r.style)m.push(esc(r.style));if(+r.durationMin)m.push(durTxt(+r.durationMin));if(+r.distanceKm)m.push((+r.distanceKm).toFixed(1)+' km');if(+r.gainM)m.push('爬升 '+fmt(+r.gainM)+' m');
+    more+='<div class="hist">'+show.map(({p,r})=>{const m=[];if(r.style)m.push(esc(r.style));if(+r.durationMin)m.push(durTxt(+r.durationMin));if(+r.distanceKm)m.push((+r.distanceKm).toFixed(1)+' 公里');if(+r.gainM)m.push('爬升 '+fmt(+r.gainM)+' 公尺');
       return '<button type="button" class="hrow" data-rank="'+p.rank+'"><span class="hn">'+esc(p.name)+'<small>'+esc(r.date||'')+'</small></span><span class="hx">+'+xpRec(p,r)+(r.verified==='self'?'<small>補登</small>':'')+'</span>'+(m.length?'<span class="hm">'+m.join(' · ')+'</span>':'')+'</button>'}).join('')+'</div>';
     if(list.length>5)more+='<button type="button" class="more" id="histMore">'+(S.histAll?'只看最近 5 筆':'看全部 '+list.length+' 筆')+'</button>'}
   more+='<h3 class="s-sub">稱號</h3><ol class="ladder">'+TITLES.map(([m,t],i)=>{const last=i===TITLES.length-1,nx=TITLES[i+1],al=n>=P.length;
     const got=last?al:G.lv>=m,cur=last?al:!al&&G.lv>=m&&(!nx||G.lv<nx[0]);
     return '<li class="'+(cur?'cur':got?'got':'')+'"><span class="num">'+(last?'100 座':'第 '+m+' 級')+'</span><span>'+t+'</span><small>'+(cur?'現在':got?'已達成':last?'完登全部百岳':fmt(LV[m-1])+' 點')+'</small></li>'}).join('')+'</ol>';
-  h+='<details class="dmore"'+(S.statMore!==false?' open':'')+' id="sMore"><summary>完整資料<small>成就、進度圖、紀錄、稱號</small></summary><div class="dmore-b">'+more+'</div></details>';
+  h+='<section class="pgg g2 cmo"><details class="pgd"'+(S.statMore?' open':'')+' id="sMore"><summary><span>完整資料</span><em>成就、進度圖、紀錄、稱號</em><i aria-hidden="true"></i></summary><div>'+more+'</div></details></section>';
   h+=dataFoot();
-  h+='<div class="s2end">'+DPA.dawn+'</div></div>';
+  h+='</div>';
   $('charBody').innerHTML=h;wireData();wireAtl();
   {const x=$('sNext');if(x)x.onclick=()=>NXT[0]&&openPeak(NXT[0].rank,true);const m=$('sMore');if(m)m.ontoggle=()=>{S.statMore=m.open};
-   $('charBody').querySelectorAll('[data-gr]').forEach(bt=>bt.onclick=()=>{setTab('list')})}
+   $('charBody').querySelectorAll('[data-gr]').forEach(bt=>bt.onclick=()=>listGo(+bt.dataset.gr))}
 }
 
 
@@ -3638,11 +3621,15 @@ $('charBody').addEventListener('click',e=>{
 
 /* ---------- tabs ---------- */
 const HASH={map:'map',list:'peaks',char:'stats',plan:'plan',gear:'gear'};
+// 背景用自己的山：山頭頁是最近爬的那座，數據頁是爬過最高的那座
+const lastPk=()=>{let b='home',d='';for(const k in RECS){const x=String(RECS[k].date||'');if(byRank[k]&&x>=d){d=x;b=k}}return b};
+const topPk=()=>{const L=Object.keys(RECS).filter(k=>byRank[k]).map(Number);return L.length?Math.min(...L):'home'};
 function setTab(t,fromHash){hintOff();if(t==='gear')t='plan'; // 裝備頁已拿掉
   S.tab=t;$('app').dataset.tab=t;$('app').scrollTop=0;
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
   if(t==='plan')renderPlan();
+  if(t==='list')skyBg('lsky',lastPk());if(t==='char')skyBg('csky',topPk());
   if(t==='map'){requestAnimationFrame(resize);startStars();setTimeout(h3Start,400)}
   if(t==='char'&&!reduceMotion())requestAnimationFrame(s2Count);
   if(!fromHash){try{if(location.hash.slice(1)!==HASH[t])history.replaceState(null,'','#'+HASH[t])}catch(e){}}
@@ -3937,8 +3924,8 @@ function cleanTodo(x){if(!x||typeof x!=='object'||!RID.test(String(x.id)))return
 function cleanTrip(t){if(!t||typeof t!=='object'||!RDATE.test(t.start||''))return null;
   const o={id:RID.test(String(t.id))?String(t.id):'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:t.start,end:RDATE.test(t.end||'')&&t.end>=t.start?t.end:t.start,
     ranks:(Array.isArray(t.ranks)?t.ranks:[t.rank]).map(r=>{const m=/^([xs])?(\d{1,4})$/.exec(String(r));return m?+m[2]+(m[1]==='x'?1000:m[1]==='s'?2000:0):0}).filter(r=>byRank[r]).slice(0,30),created:Number.isFinite(+t.created)?+t.created:Date.parse(t.created)||Date.now()};if(+t.mod>0)o.mod=+t.mod;
-  if(t.plan&&typeof t.plan==='object'){const p=t.plan,q={};if(Array.isArray(p.todo))q.todo=p.todo.map(cleanTodo).filter(Boolean).slice(0,60);if(/^\d{2}:\d{2}$/.test(p.go||''))q.go=p.go;if(RID.test(String(p.kit||'')))q.kit=String(p.kit);o.plan=q}
-  const rt=t.route;if(rt&&typeof rt==='object'&&isFinite(+rt.km)&&+rt.km>0&&+rt.km<400&&Array.isArray(rt.line)){const n=v=>Math.max(0,+v||0);o.route={km:n(rt.km),up:n(rt.up),dn:n(rt.dn),ow:rt.ow?1:0,top:Array.isArray(rt.top)?rt.top.slice(0,3).map(n):[n(rt.km)/2,n(rt.up),0],line:rt.line.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,300).map(q=>[+q[0],+q[1]])};if(typeof rt.name==='string')o.route.name=rt.name.slice(0,30);if(+rt.p>0)o.route.p=Math.min(30,Math.round(+rt.p));if(rt.sl)o.route.sl=1;if(+rt.rd>1)o.route.rd=Math.min(8,Math.round(+rt.rd));if(/^(car|bus|tbd)$/.test(rt.tr||''))o.route.tr=rt.tr;if(Array.isArray(rt.h)&&rt.h.length===2&&rt.h.every(x=>isFinite(+x)&&+x>=0&&+x<300))o.route.h=rt.h.map(Number);if(Array.isArray(rt.pf))o.route.pf=rt.pf.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,64).map(q=>[+q[0],Math.round(+q[1])])}
+  if(t.plan&&typeof t.plan==='object'){const p=t.plan,q={};if(Array.isArray(p.todo))q.todo=p.todo.map(cleanTodo).filter(Boolean).slice(0,60);if(/^\d{2}:\d{2}$/.test(p.go||''))q.go=p.go;if(RID.test(String(p.kit||'')))q.kit=String(p.kit);if(p.look===1)q.look=1;if(typeof p.sig==='string')q.sig=p.sig.slice(0,300);if(Array.isArray(p.off))q.off=p.off.filter(k=>/^[a-z]{1,8}$/.test(k)).slice(0,20);o.plan=q}
+  const rt=t.route;if(rt&&typeof rt==='object'&&isFinite(+rt.km)&&+rt.km>0&&+rt.km<400&&Array.isArray(rt.line)){const n=v=>Math.max(0,+v||0);o.route={km:n(rt.km),up:n(rt.up),dn:n(rt.dn),ow:rt.ow?1:0,top:Array.isArray(rt.top)?rt.top.slice(0,3).map(n):[n(rt.km)/2,n(rt.up),0],line:rt.line.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,300).map(q=>[+q[0],+q[1]])};if(typeof rt.name==='string')o.route.name=rt.name.slice(0,30);if(+rt.p>0)o.route.p=Math.min(30,Math.round(+rt.p));if(rt.sl)o.route.sl=1;if(+rt.rd>1)o.route.rd=Math.min(8,Math.round(+rt.rd));if(rt.ds&&typeof rt.ds==='object'){const D={};for(let i=2;i<=8;i++){const L=rt.ds[i];if(Array.isArray(L)&&L.length===i)D[i]=L.map(q=>Array.isArray(q)?[String(q[0]||'').slice(0,24),n(q[1]),n(q[2]),Math.round(n(q[3])),q[4]?1:0,q[5]==null?null:n(q[5])]:['',0,0,0,0,null])}if(Object.keys(D).length)o.route.ds=D}if(/^(car|bus|tbd)$/.test(rt.tr||''))o.route.tr=rt.tr;if(Array.isArray(rt.h)&&rt.h.length===2&&rt.h.every(x=>isFinite(+x)&&+x>=0&&+x<300))o.route.h=rt.h.map(Number);if(Array.isArray(rt.pf))o.route.pf=rt.pf.filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).slice(0,64).map(q=>[+q[0],Math.round(+q[1])])}
   return o}
 const TKEY='yueyue.trips.v1';let TRIPS=[];try{TRIPS=(JSON.parse(localStorage.getItem(TKEY)||'[]')||[]).map(cleanTrip).filter(Boolean)}catch(e){TRIPS=[]}
 TRIPS=TRIPS.filter(t=>t&&t.start).map(t=>({id:t.id,start:t.start,end:t.end||t.start,ranks:Array.isArray(t.ranks)?t.ranks:[t.rank],created:t.created,...(t.mod?{mod:t.mod}:{}),plan:t.plan,...(t.route?{route:t.route}:{})}));
@@ -4058,8 +4045,8 @@ function calList(){const T=todayS(),up=TRIPS.filter(t=>t.end>=T).sort((a,b)=>a.s
   $('calList').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>planOpen(b.dataset.id));
   const cp=$('calPick');if(cp)cp.onclick=()=>{SEL={start:null,end:null,ranks:[]};EDIT=null;pickOpen([])};
 }
-function tripCommit(){const old=EDIT,t={id:old?old.id:'t'+Date.now().toString(36),start:SEL.start,end:SEL.end&&SEL.end>SEL.start?SEL.end:SEL.start,ranks:SEL.ranks.slice(),created:old?old.created:new Date().toISOString(),plan:old?old.plan:undefined};const key=a=>a.map(Number).sort((x,y)=>x-y).join(),swap=!!(old&&old.route)&&key(old.ranks)!==key(t.ranks);if(old&&old.route&&!swap)t.route=old.route;if(!old&&PENDROUTE){t.route=PENDROUTE;PENDROUTE=null}
-  TRIPS=TRIPS.filter(x=>x.id!==t.id);TRIPS.push(t);SEL=null;EDIT=t;const ok=saveTrips(),n=dDiff(todayS(),t.start);if(ok)say(swap?'山換了，路線和時間也重新算過。':'排好了'+(n>0?'，還有 '+n+' 天':''));if(!old)setTimeout(()=>planOpen(t.id),450);
+function tripCommit(){const old=EDIT,t={id:old?old.id:'t'+Date.now().toString(36),start:SEL.start,end:SEL.end&&SEL.end>SEL.start?SEL.end:SEL.start,ranks:SEL.ranks.slice(),created:old?old.created:new Date().toISOString(),plan:old?old.plan:{look:1}};const key=a=>a.map(Number).sort((x,y)=>x-y).join(),swap=!!(old&&old.route)&&key(old.ranks)!==key(t.ranks);if(old&&old.route&&!swap)t.route=old.route;if(old&&key(old.ranks)!==key(t.ranks)&&t.plan)t.plan.look=1;if(!old&&PENDROUTE){t.route=PENDROUTE;PENDROUTE=null}
+  TRIPS=TRIPS.filter(x=>x.id!==t.id);TRIPS.push(t);SEL=null;EDIT=t;const ok=saveTrips(),n=dDiff(todayS(),t.start);if(ok&&old)say(swap?'山換了，路線和時間也重新算過。':'改好了'+(n>0?'，還有 '+n+' 天':''));if(!old)setTimeout(()=>planOpen(t.id),450);
   const g=$('calGr').querySelector('[data-d="'+t.start+'"]');if(g){g.classList.add('pop')}}
 function calDay(s){ // 點一下：有行程就打開，沒有就開始選日期；已選一天再點後面的日子 = 選範圍
   if(SEL&&SEL.start&&(!SEL.end||SEL.end===SEL.start)&&s>SEL.start){SEL.end=s;calRender();return}
@@ -4107,11 +4094,56 @@ $('calX').onclick=calClose;$('calPrev').onclick=()=>{calM=new Date(calM.getFullY
 function wireTrip(p){const ed=$('tEdit');if(!ed)return;ed.onclick=()=>{const t=tripOf(p.rank);if(t){planOpen(t.id);return}closeSheet();const m=navigator.onLine!==false&&(PEAK_ROUTES[p.rank]||[]).some(k=>ROUTES[k].rline||ROUTES[k].line);
   setTimeout(()=>{if(m){mapOpen({peak:p});return}calOpen({ranks:[p.rank]});say('在日曆上點出發日')},200)}}
 /* ---------- 登山計劃：準備清單（從出發日往回推）＋時程推算＋裝備套裝 ---------- */
-const TODO0=[['申請入山入園',30],['訂交通、住宿',14],['找留守人',3],['看天氣',2],['打包',1]];
-function planOf(t){if(!t.plan)t.plan={};const p=t.plan;if(!Array.isArray(p.todo))p.todo=TODO0.map((x,i)=>({id:'d'+i,txt:x[0],days:x[1],kind:x[2]||'',done:false}));
+/* ---------- 行前清單：照這趟的山、天數、季節長出來。申請期限依官方公告（2026-12 查證）：
+   玉山、雪霸、太魯閣入園＝入園日前 5 天到 2 個月；排雲山莊＝1 個月前抽籤；嘉明湖、天池、檜谷山屋＝住宿日前 5 到 60 天、30 天前抽籤；入山證線上＝3 到 124 天前 ---------- */
+const dMon=(d,m)=>{const x=pymd(d);return ymd(new Date(x.getFullYear(),x.getMonth()+m,x.getDate()))};
+const HIKE='https://hike.taiwan.gov.tw/',NPA='https://nv2.npa.gov.tw/NM107-604Client/';
+const FHUT={hj:['嘉明湖山屋','https://jmlnt.forest.gov.tw/room/',/向陽山屋|嘉明湖/],ht:['天池山莊','https://tconline.forest.gov.tw/room/',/天池山莊/],hk:['檜谷山莊','https://kgonline.forest.gov.tw/room/',/檜谷/]};
+function tripHuts(t){const D=dDiff(t.start,t.end)+1;if(D<2)return [];const ds=t.route&&t.route.ds&&t.route.ds[D];if(ds){const L=ds.filter(x=>x[4]).map(x=>x[0]);if(L.length)return L}
+  return [...new Set(t.ranks.map(k=>byRank[k]).filter(Boolean).flatMap(p=>{const m=mainRoute(p,null);return m?(m.rsk||m.ch||[]).map(c=>c[0]).filter(n=>/山莊|山屋|營地/.test(n)):[]}))]}
+/* 這趟要申請什麼：open 開放日、draw 抽籤日、last 線上最晚 */
+function permits(t){const S0=t.start,D=dDiff(t.start,t.end)+1,B=t.ranks.map(k=>byRank[k]).filter(p=>p&&p.set==='bai'),H=tripHuts(t),out=[],hut=re=>H.some(n=>re.test(n));if(!B.length)return out;
+  const jm=B.every(p=>/^(向陽山|三叉山)$/.test(p.name))&&(D<=3||hut(FHUT.hj[2])),free=p=>/^(合歡山|合歡山東峰|石門山)$/.test(p.name),half=p=>/^(北合歡山|西合歡山)$/.test(p.name);
+  const NP=jm?[]:[...new Set(B.filter(p=>p.park!=='無'&&!free(p)&&!half(p)).map(p=>p.park))];
+  for(const k of NP){const py=k==='玉山',lot=py&&D>1&&hut(/排雲山莊/),o={open:dMon(S0,-2),last:dAdd(S0,-5),url:HIKE,np:1};
+    if(lot)out.push({...o,k:'py',txt:'申請入園、抽排雲',draw:dMon(S0,-1),what:'玉山入園和排雲山莊'});
+    else out.push({...o,k:py?'py':k==='雪霸'?'ps':'pt',txt:'申請'+k+'入園',what:k+'國家公園入園',bed:D>1})}
+  for(const k in FHUT)if(D>1&&(hut(FHUT[k][2])||(k==='hj'&&jm)))out.push({k,txt:'抽'+FHUT[k][0],open:dAdd(S0,-60),draw:dAdd(S0,-30),last:dAdd(S0,k==='hj'?-4:-5),url:FHUT[k][1],what:FHUT[k][0]});
+  if(jm&&D===1)out.push({k:'hj',txt:'申請嘉明湖單日往返',open:dAdd(S0,-30),last:dAdd(S0,-1),url:FHUT.hj[1],what:'嘉明湖單日往返'});
+  if(!NP.length&&B.some(p=>!free(p)))out.push({k:'entry',txt:B.every(p=>free(p)||half(p))?'確認要不要入山證':'申請入山證',open:dAdd(S0,-124),last:dAdd(S0,-3),url:NPA,what:'入山證'});
+  return out}
+/* 現在該怎麼做：還沒開放、抽籤前、只能候補、來不及 */
+function permSt(q,T){T=T||todayS();return T>q.last?'off':T<q.open?'wait':q.draw&&T<q.draw?'draw':q.draw?'back':'go'}
+function permTip(q){const T=todayS(),st=permSt(q),L=mdTxt(q.last),np=q.np?'入山證在同一個網站一起辦。':'';
+  if(st==='off')return '最晚要在 '+L+' 前送件，線上已經截止。改個日期，或直接問管理單位。';
+  if(st==='wait')return mdTxt(q.open)+' 開放申請'+(q.draw?'，'+mdTxt(q.draw)+' 抽籤':'')+'，先記下來。'+np;
+  if(st==='draw')return '已經開放，'+mdTxt(q.draw)+' 抽籤，要在那之前送件。沒抽中還能排候補，到 '+L+'。'+np;
+  if(st==='back')return mdTxt(q.draw)+' 已經抽過籤，現在只能排候補，最晚 '+L+' 送件。'+np;
+  return '最晚 '+L+' 前送件。'+(q.bed?'床位照申請順序排，越早越好。':'')+np}
+const isSnowy=d=>{const m=+d.slice(5,7);return m===12||m<=3};
+function prepList(t){const D=dDiff(t.start,t.end)+1,PK=t.ranks.map(k=>byRank[k]).filter(Boolean),hi=PK.some(p=>p.set==='bai'),L=[];
+  for(const q of permits(t))L.push([q.k,q.txt,q.draw?dDiff(q.draw,t.start)+1:q.k==='entry'?7:q.bed?45:14]);
+  const forest=L.some(x=>/^h/.test(x[0])),np=L.some(x=>x[0]==='py'||x[0]==='ps'||x[0]==='pt');
+  if(D>1)L.push(['stay',np||forest?'確認每晚住哪、哪裡取水':'安排住宿和水源',21]);
+  if(hi)L.push(['ride',t.route&&t.route.tr==='car'?'確認停車和路況':'安排交通',14]);
+  if(hi&&isSnowy(t.start)&&PK.some(p=>p.h>=3000))L.push(['snow',PK.some(p=>p.park==='雪霸')&&+t.start.slice(5,7)<=3?'備齊雪攀裝備和檢查表':'查積雪，備好冰爪',10]);
+  L.push(['wx',hi?'看該不該去':'看天氣',hi?3:1],['guard',hi?'找留守人':'跟家人說一聲',hi?3:1],['pack','打包',1]);return L}
+const PREPK={entry:1,stay:1,ride:1,snow:1,wx:1,guard:1,pack:1,py:1,ps:1,pt:1,hj:1,ht:1,hk:1},isPerm=k=>/^(entry|p[yst]|h[jtk])$/.test(k||'');
+/* 日期、天數、山改了，清單跟著變：寫過的細節留著，日期變了申請要重新辦 */
+function prepSync(t,p){const rt=t.route,sig=[t.start,t.end,t.ranks.join('.'),rt?rt.km+'.'+(rt.tr||''):''].join('|');if(p.sig===sig&&Array.isArray(p.todo))return;
+  const old=Array.isArray(p.todo)?p.todo:[],same=!p.sig||p.sig.split('|').slice(0,2).join()===t.start+','+t.end,off=new Set(p.off||[]);
+  const was={};for(const x of old){let k=PREPK[x.kind]?x.kind:/^d[0-4]$/.test(x.id)?['perm','ride','guard','wx','pack'][+x.id[1]]:'';if(k&&!was[k])was[k]=x}
+  const gen=prepList(t).filter(x=>!off.has(x[0])).map(([k,txt,days])=>{const w=was[k]||(isPerm(k)&&was.perm);if(w===was.perm)was.perm=null;const o={id:'p-'+k,txt,days:Math.max(0,days),kind:k,done:!!(w&&w.done&&(same||!isPerm(k)))};if(w&&w.note)o.note=w.note;return o});
+  const used=new Set(gen.map(x=>x.kind)),keep=old.filter(x=>PREPK[x.kind]?!used.has(x.kind)&&x.note:!/^d[0-4]$/.test(x.id)||(x.note&&x===was.perm));
+  p.todo=gen.concat(keep.map(x=>PREPK[x.kind]||/^d[0-4]$/.test(x.id)?{...x,id:'k-'+x.id.slice(0,30),kind:''}:x));p.sig=sig}
+function planOf(t){if(!t.plan)t.plan={};const p=t.plan;prepSync(t,p);
   if(!p.go)p.go='05:00';if(!p.kit){const ks=(window.__gearKits&&window.__gearKits())||[],multi=dDiff(t.start,t.end)>0;p.kit=(ks.find(k=>k.name===(multi?'過夜':'單攻'))||ks[0]||{}).id||'k1'}return p}
+const permOf=(t,x)=>isPerm(x.kind)?permits(t).find(q=>q.k===x.kind):null;
+/* 清單右邊那行字 */
+function dueTxt(t,x){const T=todayS(),q=permOf(t,x),n=dDiff(T,t.start);if(q&&n>=0){const s=permSt(q);return s==='off'?'已截止':s==='wait'?mdTxt(q.open)+' 開放':s==='draw'?mdTxt(q.draw)+' 前送件':s==='back'?'候補到 '+mdTxt(q.last):'最晚 '+mdTxt(q.last)}const d=dueOf(t,x);return n<=0?'出發前':d<T?'該做了':d===T?'今天':mdTxt(d)+' 前'}
+function dueLate(t,x){const T=todayS(),q=permOf(t,x);if(dDiff(T,t.start)<=0)return false;if(q){const s=permSt(q);return s==='off'||s==='back'||(s==='go'&&dDiff(T,q.last)<=7)}return dueOf(t,x)<=T}
 const dueOf=(t,x)=>dAdd(t.start,-x.days);
-function todoDue(t){const p=planOf(t),T=todayS();return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort((a,b)=>b.days-a.days)[0]}
+function todoDue(t){const p=planOf(t),T=todayS();if(p.look)return;return p.todo.filter(x=>!x.done&&x.kind!=='pack'&&dueOf(t,x)<=T).sort((a,b)=>b.days-a.days)[0]}
 function goPack(t){if(t)planOpen(t.id)} // 裝備頁已拿掉：打包改成行程裡的一般待辦
 const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const toMin=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
@@ -4150,11 +4182,36 @@ function dayPlan(t){const ms=mySched(t);if(!ms)return null;const p=tripPeak(t),s
   const rec=ms.s.custom?Math.max(+ms.s.custom.rd||1,pkDays(t.ranks,ms.s.km)):ms.s.days,note=!warn&&rec>1&&t.end===t.start?recMsg(rec,Math.round(hrs*2)/2):'';
   return{ms,sun,go,summit,back,set,late,long,turn,sug:ok,need,warn,note,fit:!warn||ok!=null}}
 let PLAN=null,planEditing=false,planNote=null,planDone=false,planAdd=false,planSolo=false;
-const NOTE_PH={'申請入山入園':'例如：排雲入園 11/12 抽籤、入山證已申請（申請編號、領隊）','訂交通、住宿':'例如：台中 06:10 豐原客運 → 環山\n住 ○○山莊／民宿，電話 04-2xxx-xxxx','找留守人':'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡','看天氣':'例如：中央氣象署 山區預報、windy 連結'};
+const NOTE_PH={ride:'例如：台中 06:10 豐原客運 → 環山\n前一晚住 ○○民宿，電話 04-2xxx-xxxx',stay:'例如：第 1 晚 排雲山莊，水源在山屋旁',guard:'例如：留守人 小凱 0912-xxx-xxx，17:00 沒回報就聯絡',wx:'例如：windy 連結'};
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">打開連結</a>').replace(/(?<![\d-])(0\d{1,3}-?\d{3,4}-?\d{3,4})(?![\d-])/g,'<a href="tel:$1">打電話 $1</a>').split('\n').filter(l=>/<a /.test(l)).map(l=>l.match(/<a [^>]+>[^<]+<\/a>/g).join(' ')).join(' ')}
-function planOpen(id){hintOff();const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
+let planLook=false;
+function planOpen(id){hintOff();planLook=false;const t=TRIPS.find(x=>x.id===id);if(!t)return;PLAN=id;planEditing=planDone=planAdd=false;planNote=null;planOf(t);if($('cal').hidden){planSolo=true;calFocus=document.activeElement;$('cal').hidden=false;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender()}$('plan').hidden=false;$('plan').scrollTop=0;planRender();try{$('planX').focus({preventScroll:true})}catch(e){}}
 function planClose(){$('plan').hidden=true;PLAN=null;if(planSolo){planSolo=false;calClose();if(S.sel!=null&&$('tEdit')){renderSheet();frPeak()}}else calRender()}
-const TODO_TIP={'申請入山入園':'先確認這條路線要不要申請，名額和期限每座山不一樣。','訂交通、住宿':'怎麼到登山口、前一晚住哪裡。','找留守人':'讓一個人知道你走哪條路、幾點該下山。','看天氣':'山上變天快，出發前再看一次預報。','打包':'頭燈、雨衣、保暖衣物、水和食物。'};
+function todoTip(t,x){const q=permOf(t,x),D=dDiff(t.start,t.end)+1,cold=isSnowy(t.start),hi=t.ranks.some(k=>byRank[k]&&byRank[k].set==='bai');if(q)return permTip(q);
+  return {stay:'把每晚的山屋或營地、哪裡有水寫下來，留守人也看得到。',ride:t.route&&t.route.tr==='car'?'登山口停車位、林道有沒有封，出發前再查一次。':'怎麼到登山口、前一晚住哪裡、下山怎麼回來。',
+    snow:PREP_SP(t)?'雪霸 1/1 到 3/31 是雪季，入園要附雪攀裝備檢查表。頭盔、冰爪、冰斧要會用。':'12 到 3 月高山會結冰下雪。先查最近的積雪，不會用冰爪就先別去。',
+    wx:hi?'出發前 3 天，這裡會幫你看雨、風、氣溫和日落。':'會下大雨或打雷就換一天。',guard:hi?'讓一個人知道你走哪條路、幾點該下山、幾點沒消息要報警。':'說一聲去哪座山、大概幾點回來。',pack:!hi?'水、點心、雨具、手機充飽電。':'頭燈、雨衣、保暖衣物、水和食物'+(D>1?'、睡袋、爐具、備用電池':'')+(cold?'、手套、毛帽':'')+'。'}[x.kind]||''}
+const PREP_SP=t=>t.ranks.some(k=>byRank[k]&&byRank[k].park==='雪霸')&&+t.start.slice(5,7)<=3;
+const todoUrl=(t,x)=>{const q=permOf(t,x);return q&&permSt(q)!=='wait'?[q.url,permSt(q)==='off'?'看官方說明':'去申請']:x.kind==='wx'?['https://www.cwa.gov.tw/','看氣象署警特報']:x.kind==='snow'?[HIKE,'看官方公告']:null};
+const todoLnk=(t,x)=>{const u=todoUrl(t,x);return u?'<a class="tplk" href="'+u[0]+'" target="_blank" rel="noopener">'+u[1]+'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7v7M12 2 3 11"/></svg></a>':''};
+/* 出發前 3 天：該不該去。門檻用氣象署的分級：大雨＝24 小時 80 毫米、陸上強風特報＝平均 6 級或陣風 8 級 */
+const bft=v=>[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>v>=x).length;
+function goJudge(t,W){const C=[],add=(l,k,b)=>C.push([l,k,b]),D=dDiff(t.start,t.end)+1,d1=D===1?dayPlan(t):null,dr=D>1?dayRows(t):null,p=planOf(t),un=p.todo.filter(x=>isPerm(x.kind)&&!x.done),hard=un.filter(x=>!/^確認/.test(x.txt));
+  if(W&&W.length&&W.every(w=>w.mm!=null&&w.gust!=null&&w.wind!=null)){const mx=f=>Math.max(...W.map(w=>+w[f]||0)),day=(f,v)=>mdTxt(W.find(w=>(+w[f]||0)===v).d),rn=mx('mm'),g=mx('gust'),wd=mx('wind'),lo=Math.min(...W.map(w=>w.lo==null?99:w.lo)),th=W.find(w=>w.code>=95),pr=mx('rain');
+    add(rn>=80?2:rn>=20||pr>=70||th?1:0,'雨',rn>=80?day('mm',rn)+' 預估下 '+Math.round(rn)+' 毫米，到大雨等級':th?mdTxt(th.d)+' 可能有雷雨，稜線上很危險':rn>=20||pr>=70?'會下雨，最多約 '+Math.round(rn)+' 毫米':'雨不多');
+    add(g>=75||wd>=50?2:g>=62||wd>=39?1:0,'風',g>=62||wd>=39?'陣風約 '+bft(g)+' 級，'+(g>=75||wd>=50?'走稜線會站不穩':'稜線上要小心'):'風不大，陣風約 '+bft(g)+' 級');
+    if(lo<99)add(lo<=-8?2:lo<=0?1:0,'冷',lo<=0?'山頂最低約 '+Math.round(lo)+' 度，會結冰':'山頂最低約 '+Math.round(lo)+' 度');
+    if(D>W.length)add(1,'後面','預報只看得到前 '+W.length+' 天，後面幾天要再查')}
+  if(d1)add(!d1.fit?2:d1.late?2:d1.set-d1.back<60?1:0,'天黑',!d1.fit?'一天走不完':d1.late?'照現在的時間會摸黑下山':'日落 '+hhmm(d1.set)+'，預計 '+hhmm(d1.back)+' 下山');
+  else if(dr)add(dr.bad.length?1:0,'天黑',dr.bad.length?'第 '+dr.bad.join('、')+' 天可能摸黑':'每天都能在天黑前到');
+  if(un.length)add(hard.length?2:1,'申請',un.map(x=>x.txt).join('、')+'還沒完成');
+  if(!p.todo.some(x=>x.kind==='guard'&&x.done))add(1,'留守','還沒把計劃傳給留守人');
+  return{C,l:Math.max(...C.map(x=>x[0])),w:Math.max(0,...C.filter(x=>x[1]!=='申請').map(x=>x[0]))}}
+const goOn=t=>{const n=dDiff(todayS(),t.start);return n<=3&&t.end>=todayS()&&t.ranks.some(k=>byRank[k]&&byRank[k].set==='bai')};
+const goBox=(t,cls)=>'<section class="pgg g1 gob '+(cls||'')+'" data-go-box="'+t.id+'"><div class="pgk hh"><h3>該不該去</h3><span>看天氣中…</span></div></section>';
+async function goFill(root,t){const box=root.querySelector('[data-go-box]');if(!box)return;const p=tripPeak(t),T=todayS(),a=t.start<T?T:t.start,b=t.end<dAdd(a,4)?t.end:dAdd(a,4);let W=null;if(p&&isFinite(p.lat))W=await wxGet(p,a,b);if(!box.isConnected)return;
+  const J=goJudge(t,W),off=!W||!W.length||W.some(w=>w.mm==null||w.gust==null||w.wind==null),h=J.w===2?['bad','建議改期']:J.l===2?['bad','申請還沒好，先別出發']:off?['mid','先看天氣再決定']:J.l===1?['mid','可以去，但要注意']:['ok','目前看起來可以去'];
+  box.innerHTML='<div class="pgk hh"><h3>該不該去</h3><span>'+(off?'拿不到預報':'山頂預報')+'</span></div><p class="goh '+h[0]+'">'+h[1]+'</p>'+(off?'<p class="gos">現在拿不到天氣預報，出發前一定要自己看一次。</p>':'')+'<ul class="gol">'+J.C.slice().sort((x,y)=>y[0]-x[0]).map(x=>'<li class="l'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></li>').join('')+'</ul><p class="gos">預報會變，這只是幫你先看一遍。颱風、豪雨特報和封山公告，出發當天早上要再看一次。</p><a class="tplk" href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">看氣象署警特報</a>'}
 const hmD=m=>(m>=1440?'隔天 ':'')+hhmm(m);
 // 傳給留守人的內容：純文字，收到的人不用裝月岳也看得懂
 function guardText(t){const W=d=>mdTxt(d)+'（'+WK[pymd(d).getDay()]+'）',multi=t.end>t.start,sc=schedOf(t),d=multi?null:dayPlan(t),q=t.route,L=['我要去爬'+tNames(t)+'，請幫我留守。','','日期：'+(multi?W(t.start)+' 到 '+W(t.end)+'，共 '+(dDiff(t.start,t.end)+1)+' 天':W(t.start)+'當天來回')];
@@ -4168,18 +4225,59 @@ async function guardShare(t,x,save){const gd=t.end>t.start?null:dayPlan(t);if(gd
   try{await navigator.clipboard.writeText(text);say('計劃複製好了，貼給留守人就可以。')}catch(e){say('沒辦法複製，請再按一次。',true)}}
 function plBg(t){$('plan').style.setProperty('--im',peakImg(+t.ranks.find(r=>r>=1&&r<=100)||0)+','+peakImg(0))}
 const askTripDel=async t=>await askChoice('刪除這趟行程？',tNames(t,3)+'，'+trTxt(t)+'。準備清單和寫的細節也會一起刪掉。',[['no','先不要'],['yes','刪除行程']])==='yes';
-function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);
-  const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),isG=x=>/留守/.test(x.txt);
-  const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>{const d=dueOf(t,x);return n<=0?'出發前':d<T?mdTxt(d)+' 前・該做了':d===T?'今天':mdTxt(d)+' 前'};
+/* 多天行程每天走到哪：地圖排的才有；太長或會摸黑的那天標出來 */
+function dayRows(t){const D=dDiff(t.start,t.end)+1,L=t.route&&t.route.ds&&t.route.ds[D];if(!L)return null;const go=toMin(planOf(t).go),pk=tripPeak(t),bad=[];
+  const html='<ol class="tpl tpd">'+L.map((x,i)=>{const s=pk&&isFinite(pk.lat)?sunOf(dAdd(t.start,i),pk.lat,pk.lon):null,end=go+x[1]*60,late=x[1]>9.5||(s&&end>s.set-30);if(late)bad.push(i+1);const last=i===L.length-1;
+    return '<li'+(x[5]!=null?' class="top"':'')+'><time>第 '+(i+1)+' 天</time><b>'+(x[5]!=null?'登頂，':'')+(last?(t.route.ow?'走完全程':'回到登山口'):(x[4]?'住':'走到')+esc(x[0]))+'</b><span'+(late?' class="w"':'')+'>'+(Math.round(x[1]*2)/2)+' 小時・'+x[2].toFixed(1)+' 公里・爬升 '+fmt(x[3])+' 公尺</span></li>'}).join('')+'</ol>';
+  return{html,bad}}
+/* 先看這趟：排進行程後的第一頁。多難、要多久、每天怎麼走，都對了才進準備清單 */
+// 最早來得及申請（要抽籤就算到抽籤前）的那個週六
+function lookMove(t,Q){const D=dDiff(t.start,t.end);let d=dAdd(todayS(),1);for(let i=0;i<200;i++,d=dAdd(d,1)){if(pymd(d).getDay()!==6)continue;const x={...t,start:d,end:dAdd(d,D)};if(permits(x).every(q=>{const s=permSt(q);return s!=='off'&&s!=='back'}))return d}return t.start}
+const FIT={done:['ok','你爬過這座了。'],ok:['ok','適合你現在的程度。'],stretch:['mid','對你有點吃力，先爬幾座簡單的比較穩。'],far:['far','以你目前的紀錄還太早，建議跟有經驗的人去，或先爬簡單一點的。']};
+function lookRender(t){const p=planOf(t),D=dDiff(t.start,t.end)+1,nm=tNames(t),W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],box=$('planIn'),first=!!p.look;
+  const L=t.ranks.map(k=>byRank[k]).filter(Boolean),hard=L.filter(q=>q.set==='bai'&&q.grade).sort((a,b)=>b.grade-a.grade)[0],sc=schedOf(t),ms=mySched(t),dp=ms?dayPlan(t):null,q=t.route,km=sc?sc.km:0,up=sc?Math.round(sc.up):0,hrs=ms?(ms.upM+ms.dnM)/60:0,rec=!sc?1:q?Math.min(8,Math.max(+q.rd||1,pkDays(t.ranks,km))):sc.days;
+  const cell=(k,v,u)=>'<div><small>'+k+'</small><b>'+v+'<u>'+u+'</u></b></div>';
+  let h='<div class="pg tp lk"><header class="tph"><p class="pge"><b>先看這趟</b><span>'+W1(t.start)+(D>1?'–'+mdTxt(t.end):'')+'</span></p><h2 id="planT"'+(nm.length>9?' class="xs"':nm.length>6?' class="s"':'')+'>'+esc(nm)+'</h2></header><section class="pgg g1"><div class="pgk hh"><h3>多難</h3></div>';
+  if(hard){const st=FIT[statusOf(hard)]||FIT.ok;h+='<div class="lkg"><b>難度 '+hard.grade+'</b><span role="img" aria-label="滿分 5">'+[1,2,3,4,5].map(i=>'<i'+(i<=hard.grade?' class="y"':'')+'></i>').join('')+'</span></div><p class="lks">'+(L.length>1?esc(hard.name)+'最難：':'')+((L.length>1?pkDays([hard.rank],99):rec)>1&&hard.grade<4?'路不算短，通常會在山上過夜':GRADE_SAY[hard.grade])+'。</p><p class="lkf '+st[0]+'">'+st[1]+'</p>'}
+  else h+='<p class="lks">'+(hrs?(hrs<4?'半天左右走得完，路不長。':hrs<8?'要走大半天。':'要走一整天，路程不短。'):'這座山沒有難度分級，出發前多查一點資料。')+'</p>';
+  if(sc)h+='<div class="pkn lkn">'+cell(sc.oneWay?'全程':'來回',km.toFixed(1),'公里')+cell('爬升',fmt(up),'公尺')+(hrs?cell('總共走',Math.round(hrs*2)/2,'小時'):'')+'</div>';
+  h+='</section><section class="pgg g2 tps"><div class="pgk hh"><h3>走幾天</h3><div class="rmstep"><button type="button" data-lk="-1" aria-label="少一天"'+(D<2?' disabled':'')+'>−</button><b aria-live="polite">'+D+' 天</b><button type="button" data-lk="1" aria-label="多一天"'+(D>7?' disabled':'')+'>＋</button></div></div>';
+  const dr=D>1?dayRows(t):null,li=(c,tm,b,x)=>'<li'+(c?' class="top"':'')+'><time>'+tm+'</time><b>'+esc(b)+'</b>'+(x?'<span>'+x+'</span>':'')+'</li>',at=sc&&sc.p?sc.p.name:'最高點';
+  if(!sc)h+='<p class="pgw">'+(splitTrip(t)?'這幾座不在同一條路線上，要分開走。建議一座排一趟，或用「換路線」在地圖上畫出完整路線。':'這座山還沒有路線資料，天數和時間要自己抓。')+'</p>';
+  else{
+    if(D===1&&dp&&(dp.warn||dp.note))h+='<p class="pgw">'+(dp.warn||dp.note)+'</p>';
+    else if(D>1&&dr&&dr.bad.length)h+='<p class="pgw">第 '+dr.bad.join('、')+' 天要走很久，可能會摸黑。多排一天比較好。</p>';
+    else if(D<rec)h+='<p class="pgw">這條線多數人排 '+rec+' 天，你排了 '+D+' 天，會比較趕。</p>';
+    else h+='<p class="lkok">'+(D===rec?(rec>1?'跟多數人排的天數一樣。':'一天走得完。'):rec>1?'多數人排 '+rec+' 天，你排得比較寬。':'一天就走得完，你排得比較寬。')+'</p>';
+    const pf=schedProf(t,sc);if(pf)h+=profLine(pf);
+    if(D===1&&dp&&dp.fit)h+='<ol class="tpl">'+li(0,hhmm(dp.go),sc.trail+'出發','')+(ms.dnM>0?li(1,hmD(dp.summit),'登頂'+at,''):'')+li(0,hmD(dp.back),sc.oneWay?'走完全程':'回到'+sc.trail,'日落 '+hhmm(dp.set))+'</ol>';
+    else if(dr)h+=dr.html;
+    else if(D>1)h+='<ol class="tpl">'+li(0,'第 1 天',sc.trail+'出發',sc.huts[0]?'這條線上有 '+esc(sc.huts.slice(0,2).join('、')):'')+(D===2?'':li(1,'途中','登頂'+at,''))+li(D===2,'第 '+D+' 天',D===2?'登頂'+at+'，下山':sc.oneWay?'走完全程':'回到'+sc.trail,'')+'</ol>';
+    h+='<p class="tpq">'+(ms&&ms.mp.n?'照你的速度估算':'照一般人的速度估算')+'，還要看體力和天氣。</p>'}
+  {const Q=permits(t);if(Q.length){const T=todayS(),bad=Q.filter(q=>permSt(q)==='off'),bk=Q.filter(q=>permSt(q)==='back');h+='</section><section class="pgg g2 lkp"><div class="pgk hh"><h3>要先申請</h3></div>'+Q.map(q=>'<div class="lkq '+permSt(q)+'"><b>'+esc(q.what)+'</b><span>'+permTip(q)+'</span></div>').join('');
+    if(bad.length||bk.length){const m=lookMove(t,Q);h+='<button type="button" class="tplk" id="lkMv" data-d="'+m+'">改到 '+mdTxt(m)+' 週'+WK[pymd(m).getDay()]+'，來得及'+(Q.some(q=>q.draw)?'抽籤':'申請')+'</button>'}}}
+  h+='</section><section class="pgg g3 lkc"><h3>'+(first?'跟你想的一樣嗎？':'要改什麼嗎？')+'</h3><button type="button" class="pgb" id="lkGo">'+(first?'一樣，開始準備':'回準備清單')+'</button><div class="lkb">'+(L.length?'<button type="button" class="tplk" id="lkMap">換路線</button>':'')+'<button type="button" class="tplk q" id="lkDate">改日期、改山</button><button type="button" class="tplk r" id="lkDel">刪除行程</button></div></section></div>';
+  const y=$('plan').scrollTop;box.innerHTML=h;$('plan').scrollTop=y;
+  const save=()=>{const ok=tripStore();tripRender();try{cloudQueue()}catch(e){}if(S.tab==='plan')renderPlan();return ok};
+  box.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const v=b.dataset.lk;t.end=dAdd(t.start,clamp(D+(+v),1,8)-1);save();lookRender(t);const e=box.querySelector('[data-lk="'+v+'"]');e&&!e.disabled&&e.focus({preventScroll:true})});
+  if($('lkMv'))$('lkMv').onclick=e=>{const d=e.currentTarget.dataset.d;t.end=dAdd(d,D-1);t.start=d;save();lookRender(t);say('改成 '+mdTxt(d)+' 出發')};
+  $('lkGo').onclick=()=>{delete p.look;planLook=false;save();planRender();$('plan').scrollTop=0;try{$('planX').focus({preventScroll:true})}catch(e){}};
+  if($('lkMap'))$('lkMap').onclick=()=>{const id=t.id,pk=L[0];planClose();if(!$('cal').hidden)calClose();mapOpen({peak:pk,edit:id,date:t.start})};
+  $('lkDate').onclick=()=>{planSolo=false;$('plan').hidden=true;EDIT=t;SEL=null;const d=pymd(t.start);calM=new Date(d.getFullYear(),d.getMonth(),1);calRender();$('calFoot').scrollIntoView({block:'nearest'})};
+  $('lkDel').onclick=async()=>{if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')}}
+function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();return}const p=planOf(t),T=todayS(),n=dDiff(T,t.start),days=dDiff(t.start,t.end)+1,nm=tNames(t);plBg(t);if(p.look||planLook){lookRender(t);return}
+  const todo=p.todo.slice().sort((a,b)=>b.days-a.days),open=todo.filter(x=>!x.done),dn=todo.filter(x=>x.done),f0=open[0]&&open[0].id,isG=x=>x.kind==='guard'||/留守/.test(x.txt);
+  const W1=d=>mdTxt(d)+' 週'+WK[pymd(d).getDay()],due=x=>dueTxt(t,x);
   let h='<div class="pg tp"><header class="tph"><p class="pge"><b>登山計劃</b><span>'+(n>0?'還有 '+n+' 天':n===0?'今天出發':t.end>=T?'第 '+(1-n)+' 天':'已經結束')+'</span></p><h2 id="planT"'+(nm.length>9?' class="xs"':nm.length>6?' class="s"':'')+'>'+esc(nm)+'</h2><p>'+W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':'・當天來回')+(t.route&&t.route.p?'・'+t.route.p+' 人':'')+'</p></header>';
+  if(goOn(t))h+=goBox(t);
   // 準備：第一件沒做完的放大，只有它有實心按鈕
   const ck=x=>'<button type="button" class="tpc" data-tg="'+x.id+'" aria-pressed="'+x.done+'" aria-label="'+(x.done?'取消勾選 ':'勾選 ')+esc(x.txt)+'"><i></i></button>',
     del=x=>planEditing?'<button type="button" class="tpdel" data-del="'+x.id+'" aria-label="刪除 '+esc(x.txt)+'">刪除</button>':'',
-    note=x=>planNote!==x.id?'':'<div class="tpn"><textarea id="plNt" rows="4" aria-label="'+esc(x.txt)+' 的細節" placeholder="'+esc(NOTE_PH[x.txt]||'寫下細節、連結或電話')+'">'+esc(x.note||'')+'</textarea>'+(x.note&&linkify(x.note)?'<div class="pllinks">'+linkify(x.note)+'</div>':'')+(isG(x)&&x.done?'<button type="button" class="tplk" data-gd="'+x.id+'">再傳一次計劃</button>':'')+'<button type="button" class="tplk" data-ntc="1">收起</button></div>',
-    row=x=>'<div class="tpr'+(x.done?' on':'')+(!x.done&&n>0&&dueOf(t,x)<=T?' late':'')+'"><div>'+ck(x)+'<button type="button" class="tpt" data-nt="'+x.id+'" aria-expanded="'+(planNote===x.id)+'"><span><b>'+esc(x.txt)+'</b>'+(x.note&&planNote!==x.id?'<small>'+esc(x.note.split('\n')[0])+'</small>':'')+'</span>'+(x.done||planEditing?'':'<em>'+due(x)+'</em>')+'</button>'+del(x)+'</div>'+note(x)+'</div>';
+    note=x=>planNote!==x.id?'':'<div class="tpn">'+(f0===x.id?'':(todoTip(t,x)?'<p class="tpnt">'+todoTip(t,x)+'</p>':'')+todoLnk(t,x))+'<textarea id="plNt" rows="4" aria-label="'+esc(x.txt)+' 的細節" placeholder="'+esc(isPerm(x.kind)?'例如：申請編號、領隊、繳費期限':NOTE_PH[x.kind]||'寫下細節、連結或電話')+'">'+esc(x.note||'')+'</textarea>'+(x.note&&linkify(x.note)?'<div class="pllinks">'+linkify(x.note)+'</div>':'')+(isG(x)&&x.done?'<button type="button" class="tplk" data-gd="'+x.id+'">再傳一次計劃</button>':'')+'<button type="button" class="tplk" data-ntc="1">收起</button></div>',
+    row=x=>'<div class="tpr'+(x.done?' on':'')+(!x.done&&dueLate(t,x)?' late':'')+'"><div>'+ck(x)+'<button type="button" class="tpt" data-nt="'+x.id+'" aria-expanded="'+(planNote===x.id)+'"><span><b>'+esc(x.txt)+'</b>'+(x.note&&planNote!==x.id?'<small>'+esc(x.note.split('\n')[0])+'</small>':'')+'</span>'+(x.done||planEditing?'':'<em>'+due(x)+'</em>')+'</button>'+del(x)+'</div>'+note(x)+'</div>';
   h+='<section class="pgg g1"><div class="pgk hh"><h3>準備</h3><span>完成 '+dn.length+' / '+todo.length+'</span></div>'+(todo.length&&todo.length<=14?'<div class="pgs" aria-hidden="true">'+todo.map((x,i)=>'<i'+(i<dn.length?' class="y"':'')+'></i>').join('')+'</div>':'');
   const f=open[0];
-  if(f){const g=isG(f)&&t.end>=T;h+='<div class="tpf'+(n>0&&dueOf(t,f)<=T?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(TODO_TIP[f.txt]?'<p>'+TODO_TIP[f.txt]+'</p>':'')+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
+  if(f){const g=isG(f)&&t.end>=T;h+='<div class="tpf'+(dueLate(t,f)?' late':'')+'"><div>'+ck(f)+'<div class="tpfb"><div><h4>'+esc(f.txt)+'</h4><em>'+due(f)+'</em></div>'+(todoTip(t,f)?'<p>'+todoTip(t,f)+'</p>':'')+todoLnk(t,f)+(planNote===f.id?'':'<button type="button" class="tplk" data-nt="'+f.id+'" aria-expanded="false">'+(f.note?esc(f.note.split('\n')[0]):'寫細節')+'</button>')+'</div>'+del(f)+'</div>'+note(f)+
       (g?'<button type="button" class="pgb" data-gd="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V3M6.5 6 10 2.8 13.5 6M4 10.5V17h12v-6.5"/></svg>把計劃傳給留守人</button>':'<button type="button" class="pgb" data-tg="'+f.id+'"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>這件做好了</button>')+'</div>'+open.slice(1).map(row).join('')}
   else if(todo.length)h+='<h2>都準備好了</h2><p class="tpok">'+(t.end>=T?'出發前再看一次天氣。':'')+'</p>';
   if(dn.length)h+='<button type="button" class="pgt tpb" id="plDone" aria-expanded="'+(planDone||planEditing)+'"><span>已完成 '+dn.length+' 件</span><i aria-hidden="true"></i></button>'+(planDone||planEditing?dn.map(row).join(''):'');
@@ -4192,20 +4290,22 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   else if(d&&d.note)h+='<p class="pgw">'+d.note+'</p><button type="button" class="tplk tpfix" id="plFix">改日期</button>';
   if(pf)h+=profLine(pf);
   if(d&&!d.fit);else if(d){const ow=d.ms.dnM<=0,ok=!d.late,left=d.set-d.back;h+='<ol class="tpl">'+li(0,hhmm(d.go),sc.trail+'出發','')+(ow?'':li(1,hmD(d.summit),'登頂'+at,ok?'最晚 '+hhmm(d.turn)+' 要到，沒到就下撤。':'')) +li(0,hmD(d.back),sc.oneWay?'走完全程':'回到'+sc.trail,ok?'離日落還有 '+dur(left)+'。':left>0?'只剩 '+(dur(left)||'不到 5 分鐘')+'就日落。':'天已經黑了（日落 '+hhmm(d.set)+'）。',!ok)+'</ol>'}
+  else if(dayRows(t))h+=dayRows(t).html;
   else if(sc){h+='<ol class="tpl">'+li(0,'第 1 天',hhmm(sc.go)+' '+sc.trail+'出發',sc.huts[0]?'這條線上有 '+esc(sc.huts.slice(0,2).join('、')):'')+(days===2?'':li(1,'途中','登頂'+at,''))+li(days===2,'第 '+days+' 天',days===2?'登頂'+at+'，下山':sc.oneWay?'走完全程':'回到'+sc.trail,'')+'</ol>'+(!sc.custom&&sc.days>days?'<p class="pgw">這條線一般走 '+sc.days+' 天，你排了 '+days+' 天，記得確認住宿和撤退點。</p>':'')}
   else if(splitTrip(t))h+='<p class="pgw">這幾座不在同一條路線上，時間要分開算。建議一座排一趟，或到「想爬哪座山」用地圖畫出完整路線。</p>';
   else h+='<p>這座山還沒有路線資料，時間先自己抓。</p>';
   if(sc)h+='<p class="tpq">'+sc.km.toFixed(1)+' 公里・爬升 '+fmt(Math.round(sc.up))+' 公尺。'+(d&&d.ms.mp.n&&!sc.custom?'照你的速度估算':'時間是估算')+'，要看體力和天氣。</p>';
+  h+='<button type="button" class="tplk tpgd" id="plLook">再看一次難度和路線</button>';
   {const gx=todo.find(isG);if(t.end>=T&&!(f&&isG(f)))h+='<button type="button" class="tplk tpgd" data-gd="'+(gx?gx.id:'')+'">把計劃傳給留守人</button>'}
   h+='</section><section class="pgg g3 tpz"><button type="button" class="tplk q" id="plDate">改日期、改山</button><button type="button" class="tplk r" id="plDel">刪除行程</button></section></div>';
-  const box=$('planIn');box.innerHTML=h;
+  const box=$('planIn');box.innerHTML=h;goFill(box,t);
   const save=()=>{const ok=tripStore();tripRender();try{cloudQueue()}catch(e){}if(S.tab==='plan')renderPlan();return ok},all=(q,fn)=>box.querySelectorAll(q).forEach(b=>b.onclick=()=>fn(b)),by=id=>p.todo.find(y=>y.id===id);
   all('[data-tg]',b=>{const x=by(b.dataset.tg);x.done=!x.done;if(x.done&&planNote===x.id)planNote=null;const ok=save();planRender();if(ok&&x.done)say(p.todo.every(y=>y.done)?'全部準備好了':'完成：'+x.txt)});
   all('[data-gd]',b=>guardShare(t,by(b.dataset.gd),save));
   all('[data-nt]',b=>{planNote=planNote===b.dataset.nt?null:b.dataset.nt;planRender();const ta=$('plNt');if(ta){ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollIntoView({block:'center',behavior:'smooth'})}});
   {const ta=$('plNt');if(ta){const x=by(planNote);let tm=0;ta.oninput=()=>{x.note=ta.value;clearTimeout(tm);tm=setTimeout(save,400)};ta.onblur=()=>{clearTimeout(tm);x.note=ta.value.trim();save()}}}
   all('[data-ntc]',()=>{planNote=null;planRender()});
-  all('[data-del]',b=>{p.todo=p.todo.filter(y=>y.id!==b.dataset.del);save();planRender()});
+  all('[data-del]',b=>{const y0=by(b.dataset.del);if(y0&&PREPK[y0.kind])p.off=[...(p.off||[]),y0.kind];p.todo=p.todo.filter(y=>y.id!==b.dataset.del);save();planRender()});
   if($('plDone'))$('plDone').onclick=()=>{planDone=!planDone;planRender()};
   if($('plEdit'))$('plEdit').onclick=()=>{planEditing=!planEditing;planRender()};
   if($('plAddOn'))$('plAddOn').onclick=()=>{planAdd=true;planRender();$('plNew').focus()};
@@ -4213,7 +4313,7 @@ function planRender(){const t=TRIPS.find(x=>x.id===PLAN);if(!t){planClose();retu
   const setGo=v=>{if(/^\d{2}:\d{2}$/.test(v)){p.go=v;save();planRender()}},date=()=>{planSolo=false;$('plan').hidden=true;EDIT=t;SEL=null;calM=new Date(pymd(t.start).getFullYear(),pymd(t.start).getMonth(),1);calRender();$('calFoot').scrollIntoView({block:'nearest'})};
   $('plGo').onchange=e=>setGo(e.target.value);
   if($('plFix'))$('plFix').onclick=e=>{const v=e.currentTarget.dataset.go;v?setGo(v):date()};
-  $('plDate').onclick=date;
+  $('plDate').onclick=date;$('plLook').onclick=()=>{planLook=true;planRender();$('plan').scrollTop=0};
   $('plDel').onclick=async()=>{if(!await askTripDel(t))return;TRIPS=TRIPS.filter(x=>x.id!==t.id);EDIT=null;saveTrips();planClose();say('行程刪除了')};
 }
 $('plan').addEventListener('scroll',()=>$('plan').style.setProperty('--dk',Math.min(.42,$('plan').scrollTop/900).toFixed(2)),{passive:true});
@@ -4510,7 +4610,7 @@ const frFace=(x,c)=>'<span class="fav '+(c||'')+'" style="--p:'+(x.n_bai?Math.ma
 const frMedal=v=>v==='gps'?'金章':v==='checkin'?'銀章':v==='self'?'補登':'驗證中';
 const frAct=x=>{const p=peakOfKey(x.peak_key);return '<button type="button" class="fract"'+(p?' data-rank="'+p.rank+'"':' disabled')+'><span><b>'+esc(x.nickname)+'</b> 登頂 <strong>'+esc(frName(x.peak_key))+'</strong></span><time>'+frDate(x.climbed_on)+'</time></button>'};
 const FR_PLUS='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>';
-function frSec(){return '<section class="s2sec frsec" id="frSec"><div id="frBody">'+frInner()+'</div></section>'}
+function frSec(){return '<section class="pgg g2 frsec" id="frSec"><div id="frBody">'+frInner()+'</div></section>'}
 function frInner(){const code=CL.user&&CL.profile&&CL.profile.friend_code,L=FR.list,fr=frPals(),inc=L?L.filter(x=>x.incoming):[];
   let h='<div class="frhd"><h3>朋友</h3><i></i>'+(fr.length?'<span>'+fr.length+' 位</span>':'')+(code?'<button type="button" class="frplus" id="frPlus" aria-label="加朋友">'+FR_PLUS+'</button>':'')+'</div>';
   if(!CL.user)return h+'<p class="frsay">看看一起爬山的朋友，最近登了哪座山。</p><button type="button" class="frlink" id="frLogin">登入後加朋友 ›</button>';
@@ -4602,8 +4702,8 @@ function mySched(t){const s=schedOf(t);if(!s)return null;const mp=myPace(),oneWa
 const WXC=new Map();
 const WXT=c=>c==null?'':c===0?'晴':c<=2?'晴時多雲':c===3?'陰':c<=48?'起霧':c<=57?'毛毛雨':c<=67?'下雨':c<=77?'下雪':c<=82?'陣雨':c<=86?'陣雪':'雷雨';
 function wxGet(p,a,b){const key=p.rank+'|'+a+'|'+b;if(WXC.has(key))return WXC.get(key);
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+p.lat).toFixed(3)+'&longitude='+(+p.lon).toFixed(3)+'&elevation='+(p.h||0)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTaipei&start_date='+a+'&end_date='+b;
-  const pr=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const D=j&&j.daily;if(!D||!D.time)return null;return D.time.map((d,i)=>({d,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i],wind:D.wind_speed_10m_max[i]}))}).catch(()=>null);
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+p.lat).toFixed(3)+'&longitude='+(+p.lon).toFixed(3)+'&elevation='+(p.h||0)+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max&timezone=Asia%2FTaipei&start_date='+a+'&end_date='+b;
+  const pr=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const D=j&&j.daily;if(!D||!D.time)return null;return D.time.map((d,i)=>({d,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i],wind:D.wind_speed_10m_max[i],mm:D.precipitation_sum?D.precipitation_sum[i]:null,gust:D.wind_gusts_10m_max?D.wind_gusts_10m_max[i]:null}))}).catch(()=>null);
   WXC.set(key,pr);pr.then(v=>{if(!v)setTimeout(()=>WXC.delete(key),60e3)});return pr}
 // 今年爬了哪裡：同一條軌跡（縱走）併成一趟，其他一筆一趟
 function climbLog(){const M=new Map();
@@ -4628,9 +4728,10 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   else if(!t){h+=nx?hero('推薦你下一座','難度 '+(nx.grade||1)+'・'+fmt(nx.h)+' 公尺',nx.name,'','還沒排行程')+'<section class="pgg g1"><h2>排一趟'+esc(nx.name)+'</h2><p>路線、出發時間、天黑前來不來得及，都會幫你算好。</p>'+go('pvSug','開始排',' data-rank="'+nx.rank+'"')+'</section>':hero('行前','','想去哪座山？','','')}
   else{const n=dDiff(T,t.start),p=tripPeak(t),pl=planOf(t),done=pl.todo.filter(x=>x.done).length,nd=pl.todo.filter(x=>!x.done).sort((a,b)=>b.days-a.days)[0],days=dDiff(t.start,t.end)+1;
     h+=hero(st.k==='on'?'出發中':'下一趟',W1(t.start)+(days>1?'–'+mdTxt(t.end)+'・'+days+' 天':''),t.ranks.length>2&&byRank[t.ranks[0]]?byRank[t.ranks[0]].name+'等 '+t.ranks.length+' 座':tNames(t,2),n>0?n:n===0?'今天':'第 '+(1-n)+' 天',n>0?'天後出發':n===0?'出發':'注意安全');
+    if(!pl.look&&goOn(t)&&n>0)h+=goBox(t);
     if(st.k==='on')h+='<section class="pgg g1"><h2>平安下山最重要</h2><p>到山頂可以打卡，下山後再上傳軌跡拿金章。</p>'+go('pvRec','記錄登頂')+'<button type="button" class="pgr" id="pvPlan"><span><b>看計劃和準備清單</b></span><em>'+done+' / '+pl.todo.length+'</em></button>';
     else h+='<section class="pgg g1"><div class="pgk"><span>'+(nd?'現在該做':'準備')+'</span><span>準備好 '+done+' / '+pl.todo.length+'</span></div>'+(pl.todo.length<=14?'<div class="pgs" aria-hidden="true">'+pl.todo.map((x,i)=>'<i'+(i<done?' class="y"':'')+'></i>').join('')+'</div>':'')+
-      '<h2>'+(nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(nd?(dueOf(t,nd)<T?'原本該在 '+mdTxt(dueOf(t,nd))+' 前完成，先處理這件。':dueOf(t,nd)===T?'今天要完成。':mdTxt(dueOf(t,nd))+'（週'+WK[pymd(dueOf(t,nd)).getDay()]+'）前完成就好。'):'出發前再看一次天氣。')+'</p>'+go('pvPlan',nd?'去處理':'看準備清單');
+      '<h2>'+(pl.look?'先看看這趟適不適合你':nd?esc(nd.txt):'都準備好了')+'</h2><p>'+(pl.look?'難度、天數和每天走多久，都對了再開始準備。':nd?(todoTip(t,nd)||dueTxt(t,nd)):'出發前再看一次天氣。')+'</p>'+go('pvPlan',pl.look?'看這趟':nd?'去處理':'看準備清單');
     // 時程和天氣：平常一行，點開看細節；會摸黑、天數不夠的提醒一直看得到
     const ms=mySched(t),sun=p&&isFinite(p.lat)?sunOf(t.start,p.lat,p.lon):null;let sum='',det='',warn='';
     if(ms&&!ms.multi&&ms.s.days<3){const D1=dayPlan(t),g0=D1.go,sm=D1.summit,bk=D1.back,late=D1.late,sug=D1.sug;sum=hm(g0)+' 出發';
@@ -4672,6 +4773,7 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
   const hr=(st.k==='none'?(nx?[nx.rank]:[]):st.t.ranks).find(r=>r>=1&&r<=100);planBg(hr||'home');
   el.innerHTML=h;
   // 天氣：出發前 14 天內才抓
+  if(t)goFill(el,t);
   if(t){const n=dDiff(T,t.start),p=tripPeak(t);if(p&&n<=14&&t.end>=T){const a=t.start<T?T:t.start;wxGet(p,a,t.end<dAdd(a,4)?t.end:dAdd(a,4)).then(W=>{const box=$('pvWx');if(!box)return;
     box.querySelectorAll('[data-wd]').forEach(x=>{const w=W&&W.find(v=>v.d===x.dataset.wd),b=x.querySelector('.wx');if(!b)return;if(!w){b.textContent=x.dataset.wd<T?'—':W?'—':'抓不到預報';return}
       b.innerHTML=esc(WXT(w.code))+' <span>'+Math.round(w.lo)+'–'+Math.round(w.hi)+'°</span>'+(w.rain!=null?'<em'+(w.rain>=60?' class="warn"':'')+'>降雨 '+w.rain+'%</em>':'')+(w.wind>=40?'<em class="warn">強風 '+Math.round(w.wind)+' km/h</em>':'')});
@@ -4679,8 +4781,13 @@ function renderPlan(){const el=$('planBody');if(!el)return;try{
 }catch(e){console.error(e);el.innerHTML='<p class="pns" style="padding:24px">行前頁出了點問題，請重新整理。</p>'}}
 $('planBody').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('pgd'))PV.open=d.open?d.dataset.tid:null},true);
 // 背景：下一趟那座山的晨光（用自家立體地圖拍的，每次只載一張）；往下捲會暗一點，字比較好讀
-let pgKey=null;function planBg(k){const w=$('psky');if(!w||pgKey===k)return;pgKey=k;const im=new Image(),u=CINE_URL.replace(/cine\/2\/.*$/,'peak/1/'+k+'.webp');
-  im.onload=()=>{if(pgKey!==k)return;const o=w.querySelectorAll('.pgi'),n=document.createElement('div');n.className='pgi';n.style.backgroundImage='url("'+u+'")';w.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),900)};im.onerror=()=>{if(pgKey===k)pgKey=null;if(k!=='home'&&navigator.onLine!==false)planBg('home')};im.src=u}
+const pgKey={};
+/* 山頭、數據、行前共用：玻璃面板後面的山景 */
+function skyBg(id,k){const w=$(id);if(!w||pgKey[id]===k)return;pgKey[id]=k;const im=new Image(),u=CINE_URL.replace(/cine\/2\/.*$/,'peak/1/'+k+'.webp');
+  im.onload=()=>{if(pgKey[id]!==k)return;const o=w.querySelectorAll('.pgi'),n=document.createElement('div');n.className='pgi';n.style.backgroundImage='url("'+u+'")';w.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),900)};im.onerror=()=>{if(pgKey[id]===k)pgKey[id]=null;if(k!=='home'&&navigator.onLine!==false)skyBg(id,'home')};im.src=u}
+const planBg=k=>skyBg('psky',k);
+function lstk(){const v=$('listView');v.classList.toggle('stk',v.scrollTop>Math.max(8,$('listHero').offsetHeight-4))}
+for(const [v,k] of [['listView','lsky'],['charView','csky']])$(v).addEventListener('scroll',()=>{const w=$(k);if(w)w.style.setProperty('--dk',Math.min(.5,$(v).scrollTop/700).toFixed(2));if(v==='listView')lstk()},{passive:true});
 $('planView').addEventListener('scroll',()=>{const w=$('psky');if(w)w.style.setProperty('--dk',Math.min(.42,$('planView').scrollTop/900).toFixed(2))},{passive:true});
 $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=todayS(),st=tripState();
   if(b.id==='pvPrev'||b.id==='pvNext'){PV.m=new Date(PV.m.getFullYear(),PV.m.getMonth()+(b.id==='pvNext'?1:-1),1);PV.day=null;renderPlan();try{$(b.id).focus({preventScroll:true})}catch(_){}return}
@@ -4701,8 +4808,6 @@ $('planBody').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- 地圖排行程：找山 → 自動畫常走路線（或自己點步道）→ 時程、日落、幾天 → 三個問題 → 排進行程 ---------- */
 const ML_V='4.7.1';
 /* 光影地形底圖：不用衛星照片，用海拔算明暗，配月岳的夜空色＋月光色 */
-const CINE_BB=[119.97,21.86,122.03,25.33]; // 曙光雲海：全島預先算好的地形圖磚（tools/cine/bake_all.py，內政部 20 m DTM）
-const CINE_URL=(/^https?:$/.test(location.protocol)&&!(location.hostname==='localhost'&&!location.port)?new URL('tiles/',location.href.split('#')[0].split('?')[0]).href:'https://oswaldweiii-cmd.github.io/yueyue/tiles/')+'cine/2/{z}/{x}/{y}.webp'; // 手機 App 版不內建，直接從網站拿
 const DEM_URL=CINE_URL.replace('cine/2/','dem/1/'),DEM_SRC={type:'raster-dem',tiles:[DEM_URL],tileSize:256,minzoom:7,maxzoom:11,bounds:CINE_BB,encoding:'mapbox'};
 /* 等高線：不用外部服務，手機拿自己的高度圖（內政部 20 m DTM）在背景算 */
 let CTD=null;function ctUrl(){try{if(!CTD){CTD=new mlcontour.DemSource({url:DEM_URL,encoding:'mapbox',maxzoom:11,worker:true,cacheSize:60});CTD.setupMaplibre(maplibregl)}return CTD.contourProtocolUrl({overzoom:1,thresholds:{11:[100,500],13:[50,500]},elevationKey:'e',levelKey:'l',contourLayer:'contour'})}catch(e){return ''}}
@@ -4757,10 +4862,15 @@ const recMsg=(d,h)=>'這條線多數人排 '+d+' 天，會在山上過夜。一�
 const rmRec=st=>Math.min(8,Math.max(RM.rec||1,pkDays(st.pk,st.km)));
 function rmAutoDays(st){return Math.max(rmRec(st),st.hrs<=13?1:Math.min(8,Math.ceil(st.hrs/7.5)))}
 // 分天：照時間平均切，盡量停在山屋或營地
-function rmSplit(st,days){const p=RM.path,n=p.length,cuts=[];let last=0;
-  for(let k=1;k<days;k++){const tg=st.hrs*k/days;let best=-1,bs=1e9;for(let i=last+1;i<n-1;i++){const dt=Math.abs(st.hr[i]-tg),hut=TG.huts.get(p[i]);if(dt>st.hrs/days*.45&&!(hut&&dt<st.hrs/days*.6))continue;const sc=dt-(hut?(hut.hut?2:1.5):0);if(sc<bs){bs=sc;best=i}}
+/* 路線旁 200 公尺內的山屋和營地：山屋的點不一定剛好在步道的節點上 */
+function rmHuts(p){const g=TG,o=new Map(),seen=(RM.hk===p?RM.hv:null);if(seen)return seen;for(const [k,h] of g.huts){const on=[];for(let i=0;i<p.length;i++){if(Math.abs(g.la[p[i]]-g.la[k])>.003||Math.abs(g.lo[p[i]]-g.lo[k])>.003)continue;const d=p[i]===k?0:hvKm(g.la[p[i]],g.lo[p[i]],g.la[k],g.lo[k]);if(d<.2)on.push([i,d])}
+    // 來回會經過兩次：每一段連續的點只留最近的那個
+    let run=[];const put=()=>{if(!run.length)return;const m=run.reduce((a,b)=>b[1]<a[1]?b:a);const q=o.get(m[0]);if(!q||(h.hut&&!q.hut))o.set(m[0],h);run=[]};on.forEach((x,i)=>{if(run.length&&x[0]-run[run.length-1][0]>3)put();run.push(x)});put()}
+  RM.hk=p;RM.hv=o;return o}
+function rmSplit(st,days){const p=RM.path,n=p.length,cuts=[],HT=rmHuts(p);let last=0;
+  for(let k=1;k<days;k++){const tg=st.hrs*k/days;let best=-1,bs=1e9;for(let i=last+1;i<n-1;i++){const dt=Math.abs(st.hr[i]-tg),hut=HT.get(i);if(dt>st.hrs/days*.45&&!(hut&&dt<st.hrs/days*.6))continue;const sc=dt-(hut?(hut.hut?2:1.5):0);if(sc<bs){bs=sc;best=i}}
     if(best<0){best=st.hr.findIndex(x=>x>=tg);if(best<=last)best=Math.min(n-2,last+1)}cuts.push(best);last=best}
-  const ix=[0,...cuts,n-1];return ix.slice(1).map((b,k)=>{const a=ix[k],h=TG.huts.get(p[b]);return{a,b,km:st.cum[b]-st.cum[a],h:st.hr[b]-st.hr[a],up:(()=>{let s=0;for(let i=a+1;i<=b;i++){const dz=st.prof[i][1]-st.prof[i-1][1];if(dz>0)s+=dz}return Math.round(s)})(),to:k===ix.length-2?'終點':h?h.n:'約第 '+st.cum[b].toFixed(1)+' 公里（找營地）',hut:!!h,top:a<=st.ti&&st.ti<=b?st.hr[st.ti]-st.hr[a]:null}})}
+  const ix=[0,...cuts,n-1];return ix.slice(1).map((b,k)=>{const a=ix[k],h=HT.get(b);return{a,b,km:st.cum[b]-st.cum[a],h:st.hr[b]-st.hr[a],up:(()=>{let s=0;for(let i=a+1;i<=b;i++){const dz=st.prof[i][1]-st.prof[i-1][1];if(dz>0)s+=dz}return Math.round(s)})(),to:k===ix.length-2?'終點':h?h.n:'約第 '+st.cum[b].toFixed(1)+' 公里（找營地）',hut:!!h,top:a<=st.ti&&st.ti<=b?st.hr[st.ti]-st.hr[a]:null}})}
 function rmProfile(st){const P2=st.prof;if(P2.length<2)return '';const W=320,Hh=56,mx=P2[P2.length-1][0]||1,lo2=Math.min(...P2.map(x=>x[1])),hi=Math.max(...P2.map(x=>x[1])),sy=v=>Hh-4-(v-lo2)/((hi-lo2)||1)*(Hh-10);
   const d='M'+P2.map(x=>(x[0]/mx*W).toFixed(1)+','+sy(x[1]).toFixed(1)).join('L');return '<svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'L'+W+','+Hh+'L0,'+Hh+'Z" fill="rgba(244,193,82,.18)"/><path d="'+d+'" fill="none" stroke="#F4C152" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="rmax"><span>'+Math.round(lo2)+' m</span><span>最高 '+Math.round(hi)+' m</span></div>'}
 const rmGo=()=>{const [h,m]=(RM.go||'05:00').split(':').map(Number);return h*60+(m||0)};
@@ -4876,7 +4986,7 @@ async function mapOpen(o){hintOff();o=o||{};let ov=$('rmap');
     ov.innerHTML='<div id="rmMap" class="rmmap"></div><div class="rmtop"><button type="button" class="rmx" id="rmX" aria-label="關閉">✕</button><div class="rmsearch"><input id="rmQ" type="search" placeholder="要爬哪座山？例如 志佳陽" autocomplete="off" aria-label="找山"><ul id="rmSug" role="listbox" hidden></ul></div></div>'+
       '<div class="rmbar" id="rmBar" data-h="peek"><button type="button" class="rmgrab" id="rmGrab" aria-expanded="false" aria-label="展開設定"><i></i></button><div id="rmInfo"></div><div class="rmbtn"><button type="button" class="dbtn" id="rmUse" disabled>排進行程</button></div><div class="rmsub"><button type="button" id="rmUndo" hidden>復原上一步</button><button type="button" id="rmClear" hidden>重畫</button><button type="button" id="rm3d" aria-pressed="false">立體地形</button></div></div>';
     document.body.appendChild(ov);
-    $('rmX').onclick=mapClose;
+    $('rmX').onclick=()=>{const e=RM&&RM.edit;if(RM)RM.edit=null;mapClose();if(e)planOpen(e)};
     $('rmQ').addEventListener('input',rmSug);$('rmQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=$('rmSug').querySelector('[data-k]');if(li){e.preventDefault();li.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}}else if(e.key==='Escape')$('rmSug').hidden=true});
     $('rmQ').addEventListener('blur',()=>setTimeout(()=>{$('rmSug').hidden=true},150));
     $('rmSug').addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(!li)return;e.preventDefault();const p=rmAll().find(x=>x.rank==li.dataset.k);$('rmQ').value=p.name;$('rmSug').hidden=true;$('rmQ').blur();rmPick(p)});
@@ -4894,6 +5004,7 @@ async function mapOpen(o){hintOff();o=o||{};let ov=$('rmap');
     ov.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rmSug').hidden)mapClose()})}
   ov.hidden=false;document.body.classList.add('rmon');
   if(!RM)RM={wps:[],legs:[],path:[],date:dAdd(todayS(),((6-new Date().getDay()+7)%7)||7),go:'05:00',days:1,ppl:1,slow:false,tr:'tbd',name:''};
+  RM.edit=o.edit||null;{const et=o.edit&&TRIPS.find(x=>x.id===o.edit);if(et){RM.go=planOf(et).go;if(et.route&&et.route.p)RM.ppl=et.route.p}}
   if(o.date&&RDATE.test(o.date))RM.date=o.date<todayS()?todayS():o.date;
   $('rmInfo').innerHTML='<p class="rmlead">載入地圖中…</p>';
   if(CL.user&&CL.sb)CL.sb.rpc('yy_ai_used').then(r=>{if(!r.error&&typeof r.data==='number'){RM.left=Math.max(0,5-r.data);if(RM.st)rmDraw()}}).catch(()=>{});
@@ -4919,11 +5030,14 @@ async function mapOpen(o){hintOff();o=o||{};let ov=$('rmap');
     m.on('click',e=>rmTap(e.lngLat.lat,e.lngLat.lng));
     m.on('mousemove',()=>{m.getCanvas().style.cursor='crosshair'})}
   else{RM.map.resize();after()}}
+/* 2 到 8 天各怎麼走：[到哪裡, 走幾小時, 公里, 爬升, 有沒有山屋或營地, 幾小時後登頂] */
+function rmDs(st){const o={},mx=Math.min(8,Math.max(rmRec(st),RM.days,Math.ceil(st.hrs/3)));for(let d=2;d<=mx&&d<RM.path.length;d++)o[d]=rmSplit(st,d).map(x=>[x.to,+x.h.toFixed(2),+x.km.toFixed(2),x.up,x.hut?1:0,x.top==null?null:+x.top.toFixed(2)]);return o}
 function rmSave(){const st=RM.st,g=TG;if(!st||RM.path.length<2)return;const step=Math.max(1,Math.ceil(RM.path.length/250));
-  const route={km:+st.km.toFixed(2),up:st.up,dn:st.dn,top:st.toTop.map(x=>+(+x).toFixed(2)),ow:st.oneWay?1:0,rd:rmRec(st),name:(RM.name||'自訂路線').slice(0,30),p:RM.ppl,sl:RM.slow?1:0,tr:RM.tr,h:[+st.hr[st.ti].toFixed(2),+st.hrs.toFixed(2)],pf:pfThin(st.prof),line:RM.path.filter((_,i)=>i%step===0||i===RM.path.length-1).map(i=>[+g.la[i].toFixed(5),+g.lo[i].toFixed(5)])};
-  const t=cleanTrip({id:'t'+Date.now().toString(36),start:RM.date,end:dAdd(RM.date,RM.days-1),ranks:[...new Set([...(RM.name&&RM.pk?[RM.pk]:[]),...st.pk])],created:Date.now(),plan:{go:RM.go},route});if(!t)return;
+  const route={km:+st.km.toFixed(2),up:st.up,dn:st.dn,top:st.toTop.map(x=>+(+x).toFixed(2)),ow:st.oneWay?1:0,rd:rmRec(st),ds:rmDs(st),name:(RM.name||'自訂路線').slice(0,30),p:RM.ppl,sl:RM.slow?1:0,tr:RM.tr,h:[+st.hr[st.ti].toFixed(2),+st.hrs.toFixed(2)],pf:pfThin(st.prof),line:RM.path.filter((_,i)=>i%step===0||i===RM.path.length-1).map(i=>[+g.la[i].toFixed(5),+g.lo[i].toFixed(5)])};
+  const od=RM.edit&&TRIPS.find(x=>x.id===RM.edit),op=od?planOf(od):null;RM.edit=null;
+  const t=cleanTrip({id:od?od.id:'t'+Date.now().toString(36),start:RM.date,end:dAdd(RM.date,RM.days-1),ranks:[...new Set([...(RM.name&&RM.pk?[RM.pk]:[]),...st.pk])],created:od?od.created:Date.now(),plan:Object.assign({},op||{},{go:RM.go,look:1}),route});if(!t)return;
   TRIPS=TRIPS.filter(x=>x.id!==t.id);TRIPS.push(t);const ok=saveTrips();RM.wps=[];RM.legs=[];RM.name='';RM.daysSet=false;rmRebuild();mapClose();
-  const n=dDiff(todayS(),t.start);if(ok)say('排好了'+(n>0?'，還有 '+n+' 天':''));setTimeout(()=>planOpen(t.id),450)}
+  if(ok&&od)say('路線換好了');setTimeout(()=>planOpen(t.id),450)}
 // 山頭頁的小地圖：點了直接飛到立體地圖上的這座山，畫好目前選的那條走法；關掉回到原本看的位置
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.locb');if(!b)return;const p=byRank[b.dataset.loc];if(!p)return;const box=b.closest('.dp')||sheet,t=box.querySelector('[data-rt][aria-selected="true"]');mapOpen({peak:p,route:(PEAK_ROUTES[p.rank]||[])[t?+t.dataset.rt:0]})});
 /* ---------- 首頁立體地圖：同一套曙光圖磚＋自己的高程圖磚（tiles/dem），不用外部地圖服務；載入失敗就留在平面地圖 ---------- */
@@ -4987,6 +5101,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.1.8',['排進行程後先看這趟多難、要走幾天、每天走到哪，覺得對了再開始準備','「山頭」和「數據」換成跟行前一樣的山景和玻璃面板，每座山都有自己的小山景','山頭頁按難度收合，不用再滑一百座','多天行程會寫出每天走到哪、住哪個山屋','準備清單照這座山、天數和季節長出來，直接寫哪天開放申請、哪天抽籤、最晚哪天','出發前三天，幫你看雨、風、氣溫和天黑，告訴你該不該去']],
   ['2027.1.7',['新增「年度回顧」：這一年爬了哪些山、走多遠、比標準時間快多少，一頁看完','年度回顧可以做成一張圖，分享到 IG 限動或 LINE','背景是立體的台灣：你爬過的山會照日期慢慢亮起來，最後天亮','從「數據」最上面，或「行前」的「走過的」進去','排行程更安全：會照這條線常見的天數排，不會再預設一天來回','「可以挑戰」改得更嚴格，只補登一座山不會再把深山全部打開','傳給留守人的計劃會列出每一座山的路線','行程在兩台手機之間會同步修改，不會再被舊的蓋掉','行程結束後可以選「爬完了，沒有軌跡」，選錯也能復原','排行程的地圖換成自己的，加上等高線、道路和湖泊','修正月曆在手機和電腦上跑版']],
   ['2027.1.6',['按鈕、彈窗和提示換成同一套玻璃設計：一個畫面只有一顆金色主按鈕','記錄登頂、登入、分享、帳號設定、登頂慶祝都換新','刪除行程前的確認寫得更清楚','提示不會再疊在文字上看不清楚']],
   ['2027.1.5',['修正改了山之後，路線和登山口還是舊的那座','修正小百岳從地圖排，只算了上山的時間和距離','修正爬完的行程收不掉，一直問「爬完了嗎」','一天走不完的行程，會先請你改天數，再傳給留守人','地圖、登山計劃、行前頁對同一趟的建議一致了','手機的返回鍵只會關掉最上面那一頁，不會跳出月岳','「把計劃傳給留守人」不用等前面的準備做完，隨時可以傳','修正登頂慶祝少了蓋章、山頭頁「每一站」排版跑掉']],
