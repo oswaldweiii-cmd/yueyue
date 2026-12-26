@@ -9,15 +9,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.8">
+<meta name="yy-ver" content="2027.2.9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>月岳</title>
 <script>/* 整頁不放大：兩指只給地圖用（地圖自己處理觸控，不受影響） */['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}))</script>
 <style>html,body{margin:0;padding:0;background:#0B1626}
-/* 整頁不能被兩指或點兩下放大；只留捲動。:where 不加權重，各元件自己的設定照舊 */
-:where(html,body,body :not(input)){touch-action:pan-x pan-y}
+/* 整頁不能點兩下放大；兩指放大由上面那段擋掉。只設在最外層，不要套到每個元件（iPhone 上選單會畫不出來） */
+html,body{touch-action:manipulation}
 /* 星座圖鑑 */
 .atlplate{max-width:360px;margin:4px auto 0}.atlsvg{display:block;width:100%;height:auto;overflow:visible}
 .atlhit{cursor:pointer;outline:none}.atlhit:focus-visible{stroke:#F4E3B4;stroke-width:1.2}
@@ -941,7 +941,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
     -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
   .ridge svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;max-height:300px;display:block}
   .app:not([data-tab="map"]) .ridge{height:calc(var(--tabs-h) + 24px)}
-  .tabs{left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:66px;padding:5px;gap:2px;border-radius:33px;background:rgba(16,28,46,.78);border:1px solid rgba(200,211,226,.16);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+  .tabs{left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:66px;padding:5px;gap:2px;border-radius:33px;background:rgba(14,25,43,.95);border:1px solid rgba(200,211,226,.16);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
   .tabs button{align-content:center;gap:4px;border-radius:28px;color:#A3B2C6;font:600 14px/1 var(--display);letter-spacing:.06em;transition:background .2s,color .2s}
   .tabs .ic{width:26px;height:26px}.tabs .ic svg{width:24px;height:24px}
   .tabs button[aria-selected="true"]{color:var(--ink)}
@@ -984,9 +984,10 @@ html.cov .mapwrap *,html.cov .mapwrap *::before,html.cov .mapwrap *::after,html.
 @media (max-width:899px){
   .player,.settitle,.radio,.hdsky,.ctrl,.quest,.tabs,.ridge{transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .16s}
   .app.panning .player,.app.panning .settitle,.app.panning .radio,.app.panning .hdsky,.app.panning .ctrl,.app.panning .quest,.app.panning .tabs,.app.panning .ridge{transition-duration:.28s,.22s}
-  .app.panning .player,.app.panning .settitle,.app.panning .radio,.app.panning .hdsky,.app.panning .ctrl{transform:translateY(calc(-100% - var(--top) - 160px));opacity:0;pointer-events:none}
+  /* 選單、等級、山影不滑出畫面：iPhone 會把滑出去的圖層丟掉，回來時字和圖示沒重畫，只剩一塊玻璃 */
+  .app.panning .settitle,.app.panning .radio,.app.panning .hdsky,.app.panning .ctrl{transform:translateY(calc(-100% - var(--top) - 160px));opacity:0;pointer-events:none}
   .app.panning .settitle{transform:translate(-50%,calc(-100% - var(--top) - 160px))}
-  .app.panning .quest,.app.panning .tabs,.app.panning .ridge{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
+  .app.panning .quest{opacity:.25;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.app.panning .player,.app.panning .settitle,.app.panning .radio,.app.panning .hdsky,.app.panning .ctrl,.app.panning .quest,.app.panning .tabs,.app.panning .ridge{transform:none}}
 
@@ -3676,7 +3677,10 @@ $('radio').onclick=()=>say('這是無線電廣播的範例。之後登入帳號�
   mw.addEventListener('pointermove',e=>{if(pts.size&&(pts.size>1||Math.hypot(e.clientX-sx,e.clientY-sy)>8))on()},{passive:true});
   const up=e=>{pts.delete(e.pointerId);if(!pts.size)off(0)};
   addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});
-  mw.addEventListener('wheel',()=>{on();off(220)},{passive:true});}
+  mw.addEventListener('wheel',()=>{on();off(220)},{passive:true});
+  // 從背景回到 App：拖曳狀態歸零，上下的按鈕強制重畫一次
+  const redraw=()=>{if(document.hidden)return;pts.clear();off(0);for(const e of app.querySelectorAll('.tabs,.player,.settitle,.ctrl,.ridge')){e.style.display='none';void e.offsetHeight;e.style.display=''}};
+  document.addEventListener('visibilitychange',()=>setTimeout(redraw,60));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(redraw,60)});}
 $('setT').onclick=e=>{const k=e.target.closest('[data-k]');setSet(k?k.dataset.k:SETS[(SETS.indexOf(S.set)+1)%3])}; // 點下面的「百岳・小百岳・郊山」直接跳過去；點標題照順序換
 $('player').onclick=()=>{if(S.sel!=null&&!isDesk())closeSheet();setTab(S.tab==='char'?(isDesk()?'list':'map'):'char')};
 function readHash(){if(S.histQuiet){S.histQuiet=false;try{history.replaceState(history.state,'','#'+HASH[S.tab])}catch(e){}return}const h=(location.hash||'').slice(1);const t=Object.keys(HASH).find(k=>HASH[k]===h);if(t&&t!==S.tab)setTab(t,true)}
@@ -5321,6 +5325,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.9',['修正 iPhone 上底部選單只剩一塊模糊、按鈕不見的問題']],
   ['2027.2.8',['修正碰到畫面邊緣時，整個畫面被放大、按不到按鈕的問題']],
   ['2027.2.7',['修正部分步道的高度，新康山、能高山、塔芬山等路線的爬升更準']],
   ['2027.2.6',['朋友、帳號和備份移到右上角的頭像，不用再往下找','「數據」變短：等級放到最上面，沒有資料的格子先不顯示']],
