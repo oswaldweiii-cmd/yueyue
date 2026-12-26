@@ -123,8 +123,8 @@ const CORE=/*LIST*/{
 const LAZY=/*LAZY*/{
 "trails.json":"7476f9f5eb542682",
 "lib/three-0.170.0.js":"08fd7545d13d2c7f",
-"lib/deer-1.js":"483aa43569412c03",
-"lib/deer-room-1.js":"f8e211afff0ed47a"}/*END2*/; // 用到才下載；更新時沒變就沿用
+"lib/deer-1.js":"65f8d9e2c47d56fe",
+"lib/deer-room-1.js":"2f54e885d33df28f"}/*END2*/; // 用到才下載；更新時沒變就沿用
 const FONT='https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap';
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
 /* 從舊版的快取找同一個檔案，內容指紋一樣才沿用 */
