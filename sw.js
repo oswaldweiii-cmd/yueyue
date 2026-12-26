@@ -1,5 +1,5 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v54';
+const V='yy-v55';
 const CINE='yy-cine-2'; // 排行程的地形圖磚：看過才存，改版不用重抓；最多留 1200 張
 /* 檔案清單和指紋由 tools/swlist.mjs 產生（npm run sync 會自動跑），不要手改 */
 const CORE=/*LIST*/{
@@ -121,7 +121,10 @@ const CORE=/*LIST*/{
 "lib/maplibre-4.7.1.css":"576b085fdd9487a6",
 "lib/contour-0.2.0.js":"1d033eb2af0a08da"}/*END*/;
 const LAZY=/*LAZY*/{
-"trails.json":"7476f9f5eb542682"}/*END2*/; // 用到才下載；更新時沒變就沿用
+"trails.json":"7476f9f5eb542682",
+"lib/three-0.170.0.js":"08fd7545d13d2c7f",
+"lib/deer-1.js":"483aa43569412c03",
+"lib/deer-room-1.js":"f8e211afff0ed47a"}/*END2*/; // 用到才下載；更新時沒變就沿用
 const FONT='https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap';
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
 /* 從舊版的快取找同一個檔案，內容指紋一樣才沿用 */

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.10">
+<meta name="yy-ver" content="2027.2.11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1870,6 +1870,24 @@ html:not([data-kb]) :focus-visible:not(input):not(textarea):not(select),.rcard:f
 [data-rec] .rcgr{margin-top:6px;padding:4px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(24,42,74,.72),rgba(10,20,40,.82));box-shadow:inset 0 1px 0 rgba(244,227,180,.3),inset 0 0 0 1px rgba(170,196,236,.15)}[data-rec] .rcgr .rcopt:first-child{border-top:0}[data-rec] .rchow{border-top:0}
 </style>
 
+<style>
+/* 小水鹿：地圖角落是拍好的小圖，點進去才是 3D */
+.deer{position:absolute;right:10px;bottom:calc(var(--tabs-h) + 50px);z-index:7;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .16s}
+.deer[hidden],.deer span[hidden]{display:none}.deer canvas{display:block;width:calc(var(--dh,90px)*.78125);height:var(--dh,90px);transform-origin:50% 95%;animation:deerbr 3.4s ease-in-out infinite}
+.deer.hop canvas{animation:deerhop .62s ease-in-out}@keyframes deerbr{50%{transform:scaleY(1.014)}}@keyframes deerhop{0%{transform:scale(1.04,.94)}45%{transform:translateY(-12px) scale(.97,1.04)}80%{transform:scale(1.04,.95)}}
+.deer span{position:absolute;right:4px;bottom:100%;white-space:nowrap;font:500 14px/1.3 var(--body);color:#FFE3A0;text-shadow:0 1px 6px #050C18,0 0 2px #050C18}
+.app.panning .deer{opacity:.25;pointer-events:none}.flying .deer,.pick3 .deer{display:none!important}
+@media (min-width:900px){.deer{right:auto;left:300px;bottom:10px}}
+.droom{position:fixed;inset:0;z-index:64;overflow:hidden;background:linear-gradient(#0b1530,#1c2f57 46%,#33456b 62%,#101b2e);color:#F3EDE2}
+.drst{position:absolute;inset:0}.drst canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;animation:fadeUpD .5s both}@keyframes fadeUpD{from{opacity:0}}
+.drx{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:#F3EDE2;cursor:pointer}
+.drw{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#C8D3E2;font:400 16px/1.5 var(--body);pointer-events:none}
+.drp{position:absolute;left:0;right:0;bottom:0;padding:84px 24px calc(env(safe-area-inset-bottom,0px) + 22px);background:linear-gradient(transparent,rgba(8,16,31,.9) 46%);pointer-events:none}.drp>div{max-width:480px;margin:auto;pointer-events:auto}
+.drn{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.drn b{font:700 28px/1.3 var(--display)}.drn span{font:400 16px/1.4 var(--body);color:#C8D3E2}.drn strong{font:700 28px/1 var(--display);color:#F4C152}
+.drp p{margin:4px 0 12px;font:400 16px/1.5 var(--body);color:#DBE3F0}.drb{height:4px;border-radius:2px;background:#33456B;overflow:hidden}.drb i{display:block;height:100%;border-radius:2px;background:#F4C152;transition:width .8s}
+.dra{display:flex;gap:10px;margin-top:18px}.dra button{flex:1;min-height:52px;border-radius:26px;border:1px solid #4B5D80;background:rgba(20,34,60,.72);color:#F3EDE2;font:500 16px/1 var(--body);cursor:pointer}.dra button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.deer canvas,.deer.hop canvas,.drst canvas{animation:none}}
+</style>
 <div class="app" id="app" data-tab="map">
   <div class="mapwrap" id="mapwrap">
     <canvas id="cv" aria-hidden="true"></canvas>
@@ -1883,6 +1901,7 @@ html:not([data-kb]) :focus-visible:not(input):not(textarea):not(select),.rcard:f
       <span class="qt"><small>下一關<em class="tag ok" id="qSt"></em></small><b id="qName"></b><span class="qm" id="qMeta"></span></span>
       <svg class="qc" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l4 4-4 4"/></svg>
     </button>
+    <button class="deer" id="deerB" type="button" hidden><span id="deerT" hidden></span><canvas id="deerC" width="300" height="384"></canvas></button>
     <div class="trip" id="trip" aria-live="polite"></div>
     <div class="ctrl">
       <button type="button" id="zsearch" aria-label="搜尋百岳"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="M12 12l3.6 3.6"/></svg></button>
@@ -2725,7 +2744,7 @@ function openCluster(c){
 /* pointer: drag to pan, pinch to zoom, wheel to zoom */
 const ptr=new Map();let dragging=false,suppressClick=false,pinch=null;
 wrap.addEventListener('pointerdown',e=>{
-  if(H3.on||e.target.closest('.ctrl,.quest'))return;
+  if(H3.on||e.target.closest('.ctrl,.quest,.deer'))return;
   cancelAnimationFrame(flyRaf);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});
   if(ptr.size===1){dragging=false;suppressClick=false}
   if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:V.k};dragging=true;suppressClick=true}
@@ -3340,7 +3359,7 @@ function renderSetT(){const s=S.set||'bai',c=s==='xiao'?G.xn+' / 100':s==='shan'
   const nx=SETS[(SETS.indexOf(s)+1)%3];$('setT').setAttribute('aria-label','目前顯示'+SETN[s]+'，已登頂 '+c.replace(' / ',' 座，共 ')+' 座。點一下切換成'+SETN[nx])}
 function renderPlayer(){
   const a=LV[G.lv-1]||0,b=LV[G.lv],top=b==null||G.n>=P.length;
-  $('pLv').textContent=G.lv;$('pTitle').textContent=titleOf(G.lv);$('pDone').textContent=G.n;
+  $('pLv').textContent=G.lv;$('pTitle').textContent=titleOf(G.lv);$('pDone').textContent=G.n;try{deerSync()}catch(e){}
   const fr=top?1:clamp((G.xp-a)/(b-a),0,1);$('pRing').setAttribute('stroke-dasharray',(fr*188.5).toFixed(1)+' 188.5');
   $('pMoon').setAttribute('d',moonPath(36,36,23,G.n/100));
   $('pXpTxt').textContent=top?fmt(G.xp)+' XP':fmt(G.xp)+' / '+fmt(b)+' XP';
@@ -4427,6 +4446,7 @@ $('planX').onclick=planClose;
     TOPS[0],TOPS[1],
     [()=>!!document.querySelector('.cele.in'),()=>click('.cele.in #ceMap')],
     [()=>!!document.getElementById('nickS'),()=>{}],
+    [()=>!!document.getElementById('deerR'),()=>deerClose()],
     [()=>H('gedit'),()=>click('#gedit .ge-x')],
     [()=>document.body.classList.contains('bagopen'),()=>click('#gbX')],
     [()=>!!document.querySelector('.tdue:not(.out)'),()=>click('.tdue:not(.out) .calx')],
@@ -5349,6 +5369,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.11',['地圖角落多了一隻小水鹿，你每登頂一座百岳，牠就長大一點','點牠可以進去摸牠、靠近看，還會告訴你再幾座會變成什麼樣子']],
   ['2027.2.10',['切換下面的選單時，選到的底色會像水滴一樣滑過去']],
   ['2027.2.9',['修正 iPhone 上底部選單只剩一塊模糊、按鈕不見的問題']],
   ['2027.2.8',['修正碰到畫面邊緣時，整個畫面被放大、按不到按鈕的問題']],
@@ -5467,6 +5488,35 @@ $('helpOk').onclick=closeHelp;$('zhelp').onclick=openHelp;
 help.addEventListener('click',e=>{if(e.target===help)closeHelp()});
 help.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('helpOk').focus()}});
 {let seen=false;try{seen=localStorage.getItem('baiyue.guide')==='1'}catch(e){}if(!seen)openHelp()}
+
+/* ---------- 小水鹿：登頂幾座，牠就長多大。地圖角落輪流換幾張小圖（幾乎不耗電），點進去才開 3D ---------- */
+const DEER={n:-1,f:null,mod:null,room:null,t:0,job:0,key:'yy-deer-seen'};
+const deerMod=()=>DEER.mod||(DEER.mod=import('./lib/deer-room-1.js').catch(e=>{DEER.mod=null;throw e}));
+const deerDB=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('yueyue-deer',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onerror=()=>rej(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>{db.close();res(r.result)};t.onerror=t.onabort=()=>{db.close();rej(t.error)}}});
+const deerSeen=()=>{let v=null;try{v=localStorage.getItem(DEER.key)}catch(e){}return v==null?null:Math.min(+v||0,G.n)};
+function deerDraw(i){const c=$('deerC'),x=c.getContext('2d');if(!DEER.f)return;x.clearRect(0,0,300,384);x.drawImage(DEER.f[i],0,0)}
+/* 眨眼、看你、動耳朵：每隔幾秒換一張；手機放著不動 20 秒，牠就趴下睡覺，完全不重畫 */
+function deerIdle(){clearTimeout(DEER.t);if(!DEER.f)return;if(document.documentElement.classList.contains('zz')){deerDraw(5);return}
+  deerDraw(0);if(reduceMotion())return;DEER.t=setTimeout(()=>{if(S.tab!=='map'&&!isDesk()||DEER.room||document.hidden){deerIdle();return}const k=Math.random(),i=k<.5?1:k<.75?2:3;deerDraw(i);DEER.t=setTimeout(deerIdle,i===1?130:i===2?1500:220)},2200+Math.random()*2600)}
+function deerSay(){const s=deerSeen(),t=$('deerT'),m=s==null?'你的小水鹿':G.n>s?'我長大了':'';t.textContent=m;t.hidden=!m;$('deerB').setAttribute('aria-label','你的小水鹿，'+(m&&s!=null?'牠長大了，':'')+'登頂 '+G.n+' 座。點一下去看牠')}
+async function deerBake(){const n=Math.min(100,G.n),job=++DEER.job;if(DEER.n===n)return;
+  try{if(localStorage.getItem('yy-2d')==='1')return}catch(e){}
+  try{let d=null;const k='v1-'+n;try{d=await deerDB('readonly',s=>s.get(k))}catch(e){}
+    if(!d){const m=await deerMod();if(job!==DEER.job)return;d=await m.bake(n);try{await deerDB('readwrite',s=>{s.clear();return s.put(d,k)})}catch(e){}}
+    if(job!==DEER.job)return;const f=await Promise.all(d.f.map(b=>createImageBitmap(b)));if(DEER.f)DEER.f.forEach(b=>b.close&&b.close());
+    DEER.f=f;DEER.n=n;const b=$('deerB');b.style.setProperty('--dh',Math.round(74+58*clamp((d.h-.9)/2.4,0,1))+'px');b.hidden=false;deerSay();deerIdle()}
+  catch(e){}} // 沒網路又沒存過：先不出現，不影響其他功能
+function deerSync(){if(!DEER.on)return;clearTimeout(DEER.w);DEER.w=setTimeout(()=>{if(DEER.n!==Math.min(100,G.n))deerBake();else deerSay()},900)}
+async function deerOpen(){if(document.getElementById('deerR'))return;const n=Math.min(100,G.n),s=deerSeen(),w=document.createElement('div');w.id='deerR';w.className='droom';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','你的小水鹿');
+  w.innerHTML='<div class="drst"></div><p class="drw">小鹿走過來了…</p><button type="button" class="drx" aria-label="回地圖"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><div class="drp"><div><div class="drn"><b data-e="nm"></b><span>登頂 <strong data-e="ct">'+n+'</strong> 座</span></div><p data-e="nx" aria-live="polite"></p><div class="drb"><i data-e="bar"></i></div><div class="dra"><button type="button" data-e="pet">摸牠</button><button type="button" data-e="near">靠近</button><button type="button" data-e="slp">睡覺</button></div></div></div>';
+  document.body.appendChild(w);w.querySelector('.drx').onclick=deerClose;w.querySelector('.drx').focus({preventScroll:true});const el={};w.querySelectorAll('[data-e]').forEach(e=>el[e.dataset.e]=e);
+  try{const m=await deerMod();await new Promise(r=>setTimeout(r,60));if(!w.isConnected)return;DEER.room=m.room(w.querySelector('.drst'),el,{n,from:s==null?n:s});w.querySelector('.drw').remove();try{localStorage.setItem(DEER.key,n)}catch(e){}deerSay()}
+  catch(e){deerClose();say('小鹿還在路上，有網路時再點一次。',true)}}
+function deerClose(){const w=document.getElementById('deerR');if(!w)return;if(DEER.room){DEER.room.close();DEER.room=null}w.remove();deerIdle();try{$('deerB').focus({preventScroll:true})}catch(e){}}
+$('deerB').onclick=()=>{const b=$('deerB');clearTimeout(DEER.t);deerDraw(4);b.classList.add('hop');setTimeout(()=>{b.classList.remove('hop');deerOpen()},reduceMotion()?0:380)};
+new MutationObserver(()=>{const z=document.documentElement.classList.contains('zz');if(z!==DEER.z){DEER.z=z;deerIdle()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+/* 等地圖先出來，手機閒下來才拍小圖 */
+setTimeout(()=>{const go=()=>{DEER.on=true;deerBake()};(window.requestIdleCallback||(f=>setTimeout(f,400)))(go,{timeout:6000})},5000);
 
 /* ---------- boot ---------- */
 derive();renderPlayer();renderList();renderChar();
