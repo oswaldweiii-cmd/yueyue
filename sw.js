@@ -1,5 +1,5 @@
 /* 月岳離線快取：第一次有網路打開時把整個 App 存進手機，山上沒網路也能開 */
-const V='yy-v51';
+const V='yy-v52';
 const CINE='yy-cine-2'; // 排行程的地形圖磚：看過才存，改版不用重抓；最多留 1200 張
 /* 檔案清單和指紋由 tools/swlist.mjs 產生（npm run sync 會自動跑），不要手改 */
 const CORE=/*LIST*/{

@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://oswaldweiii-cmd.github.io https://vqaacvacjlzecfuaoges.supabase.co https://lh3.googleusercontent.com; connect-src 'self' data: blob: https://oswaldweiii-cmd.github.io https://vqaacvacjlzecfuaoges.supabase.co wss://vqaacvacjlzecfuaoges.supabase.co https://api.open-meteo.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.7">
+<meta name="yy-ver" content="2027.2.8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>月岳</title>
+<script>/* 整頁不放大：兩指只給地圖用（地圖自己處理觸控，不受影響） */['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}))</script>
 <style>html,body{margin:0;padding:0;background:#0B1626}
+/* 整頁不能被兩指或點兩下放大；只留捲動。:where 不加權重，各元件自己的設定照舊 */
+:where(html,body,body :not(input)){touch-action:pan-x pan-y}
 /* 星座圖鑑 */
 .atlplate{max-width:360px;margin:4px auto 0}.atlsvg{display:block;width:100%;height:auto;overflow:visible}
 .atlhit{cursor:pointer;outline:none}.atlhit:focus-visible{stroke:#F4E3B4;stroke-width:1.2}
@@ -5318,6 +5321,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.8',['修正碰到畫面邊緣時，整個畫面被放大、按不到按鈕的問題']],
   ['2027.2.7',['修正部分步道的高度，新康山、能高山、塔芬山等路線的爬升更準']],
   ['2027.2.6',['朋友、帳號和備份移到右上角的頭像，不用再往下找','「數據」變短：等級放到最上面，沒有資料的格子先不顯示']],
   ['2027.2.5',['第一次打開更快，之後更新只下載有改的檔案','地圖被蓋住時會停下動畫，比較省電','太大的軌跡檔會先提醒，不會卡住畫面']],
