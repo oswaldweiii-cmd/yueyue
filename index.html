@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="月岳">
 <meta name="theme-color" content="#0B1626">
-<meta name="yy-ver" content="2027.2.9">
+<meta name="yy-ver" content="2027.2.10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -154,6 +154,7 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
 .pcount small{font:500 11px/1 var(--body);color:var(--mute);white-space:nowrap}
 
 /* ---------- tabs ---------- */
+.tabdrop{display:none}
 .tabs{position:absolute;z-index:7;left:0;right:0;bottom:0;height:var(--tabs-h);display:grid;grid-template-columns:repeat(5,1fr);
   padding-left:var(--gl);padding-right:var(--gr);background:rgba(8,15,27,.94);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tabs button{display:grid;place-items:center;align-content:center;gap:4px;color:var(--dim);font:700 11px/1 var(--body);letter-spacing:.1em;position:relative}
@@ -946,7 +947,10 @@ body>.toast.err{color:#FFE2D2;background:rgba(60,26,16,.94);box-shadow:inset 0 1
   .tabs .ic{width:26px;height:26px}.tabs .ic svg{width:24px;height:24px}
   .tabs button[aria-selected="true"]{color:var(--ink)}
   .tabs button[aria-selected="true"]::before{display:none}
-  .tabs button[aria-selected="true"]{background:rgba(238,241,236,.13);box-shadow:inset 0 0 0 1px rgba(238,241,236,.10)}
+  /* 選到的底色是一顆「水滴」，切頁時滑過去；JS 還沒量好位置之前先用原本的底色 */
+  .tabs:not(.drop) button[aria-selected="true"]{background:rgba(238,241,236,.13);box-shadow:inset 0 0 0 1px rgba(238,241,236,.10)}
+  .tabs button{z-index:1}
+  .tabs.drop .tabdrop{display:block;position:absolute;z-index:0;left:0;top:0;border-radius:28px;background:rgba(238,241,236,.13);box-shadow:inset 0 0 0 1px rgba(238,241,236,.10);pointer-events:none}
   .quest{left:0;right:0;max-width:none;bottom:calc(var(--tabs-h) + 2px);z-index:7;min-height:52px;padding:0 22px;gap:10px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .quest .qi,.quest .qm,.quest small .tag{display:none}
   .qdot{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--far)}
@@ -1909,6 +1913,7 @@ html:not([data-kb]) :focus-visible:not(input):not(textarea):not(select),.rcard:f
   <div class="sets" id="sets" role="group" aria-label="切換山系"><button type="button" data-set="bai" aria-pressed="true"><i></i>百岳 <u id="cBai">0/100</u></button><button type="button" data-set="xiao" aria-pressed="false"><i class="cir"></i>小百岳 <u id="cXiao">0/100</u></button><button type="button" data-set="shan" aria-pressed="false"><i class="dia"></i>郊山 <u id="cShan">0/38</u></button></div>
 
   <nav class="tabs" role="tablist" aria-label="畫面切換">
+    <i class="tabdrop" id="tabDrop" aria-hidden="true"></i>
     <button type="button" role="tab" id="tabMap" data-tab="map" aria-selected="true"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg></span>地圖</button>
     <button type="button" role="tab" id="tabList" data-tab="list" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 20l7.5-11.5 4 6 2-3 5.5 8.5z"></path><path d="M10 8.5V3l5 1.8-5 1.8"></path></svg></span>山頭</button>
     <button type="button" class="tabrec" id="recFab" aria-label="記錄登頂"><span class="ic"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></span>記錄</button>
@@ -3654,10 +3659,30 @@ const HASH={map:'map',list:'peaks',char:'stats',plan:'plan',gear:'gear'};
 // 背景用自己的山：山頭頁是最近爬的那座，數據頁是爬過最高的那座
 const lastPk=()=>{let b='home',d='';for(const k in RECS){const x=String(RECS[k].date||'');if(byRank[k]&&x>=d){d=x;b=k}}return b};
 const topPk=()=>{const L=Object.keys(RECS).filter(k=>byRank[k]).map(Number);return L.length?Math.min(...L):'home'};
+/* 底部選單的水滴：往前的那一邊先走、後面的那一邊慢半拍，中間自然被拉長，到了再收回來 */
+const tabDrop={el:null,x:0,a:null,
+  put(anim){const nav=document.querySelector('.tabs'),d=$('tabDrop'),b=nav&&nav.querySelector('button[aria-selected="true"]');if(!d||!b)return;
+    if(isDesk()){nav.classList.remove('drop');this.el=null;return}
+    const w=b.offsetWidth,h=b.offsetHeight,to=b.offsetLeft;if(!w)return;
+    let L=this.x,R=this.x+w;if(this.a){const m=new DOMMatrix(getComputedStyle(d).transform);const c=m.e+w/2,s=w*m.a/2;L=c-s;R=c+s;this.a.cancel();this.a=null} // 還在滑就再點：從現在的位置接著滑
+    d.style.width=w+'px';d.style.height=h+'px';d.style.top=b.offsetTop+'px';d.style.transform='translateX('+to+'px)';nav.classList.add('drop');
+    const first=this.el!==d;this.el=d;this.x=to;if(first||!anim||reduceMotion()||!d.animate||Math.abs(to-L)<2)return;
+    const dir=to>L?1:-1,far=Math.min(1,Math.abs(to-L)/(w*4)),T=360+140*far,N=30,K=[],
+      spring=t=>t<=0?0:t>=1?1:1-Math.exp(-6.2*t)*Math.cos(t*Math.PI*1.5), // 稍微過頭再回來
+      gap=.13;
+    for(let i=0;i<=N;i++){const t=i/N,f=spring(Math.min(1,t/(1-gap*.6))),k=spring(Math.max(0,(t-gap)/(1-gap)));
+      const l=Math.max(2,L+(to-L)*(dir>0?k:f)),r=Math.min(nav.clientWidth-2,R+(to+w-R)*(dir>0?f:k)),sx=Math.max(.7,(r-l)/w),sy=i===N?1:Math.max(.72,1-(sx-1)*.22);
+      K.push({transform:'translateX('+((l+r)/2-w/2).toFixed(2)+'px) scale('+(i===N?1:sx).toFixed(4)+','+sy.toFixed(4)+')'})}
+    const a=this.a=d.animate(K,{duration:T,easing:'linear'});a.onfinish=()=>{if(this.a===a)this.a=null};
+    const ic=b.querySelector('.ic svg');if(ic)ic.animate([{transform:'scale(1)'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.09)',offset:.68},{transform:'scale(1)'}],{duration:T,easing:'ease-out'})}};
+addEventListener('resize',()=>tabDrop.put(false));
 function setTab(t,fromHash){hintOff();if(t==='gear')t='plan'; // 裝備頁已拿掉
+  const tabWas=S.tab;
   S.tab=t;$('app').dataset.tab=t;$('app').scrollTop=0;
   try{if(t==='gear')window.__gearOpen&&window.__gearOpen();else window.__gearClose&&window.__gearClose()}catch(_){}
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t||(t==='gear'&&b.dataset.tab==='plan')));
+  tabDrop.put(tabWas!==t);
+  if(tabWas!==t&&t!=='map'&&!isDesk()&&!reduceMotion()){const v=$({list:'listView',char:'charView',plan:'planView'}[t]);if(v&&v.animate)v.animate([{opacity:.25},{opacity:1}],{duration:170,easing:'ease-out'})} // 頁面內容輕輕淡入
   if(t==='plan'){renderPlan();if(Date.now()-CRW.t>30e3)crewSync()}
   if(t==='list')skyBg('lsky',lastPk());if(t==='char')skyBg('csky',topPk());
   if(t==='map'){requestAnimationFrame(resize);startStars();setTimeout(h3Start,400)}
@@ -5325,6 +5350,7 @@ function rmFresh(){if(!RM||!RM.name)return;RM.wps=[];RM.legs=[];RM.path=[];RM.na
 function mapClose(){const ov=$('rmap');if(ov)ov.hidden=true;if(H3.on&&RM&&RM.map){try{RM.map.remove()}catch(e){}RM.map=null;RM.mk=[];const d=$('rmMap');if(d)d.innerHTML=''}document.body.classList.remove('rmon');if(S.tab==='plan')renderPlan()}
 function tripPeak(t){const p=byRank[t.ranks[0]];if(p)return p;const L=t.route&&t.route.line;if(!L||!L.length)return null;const m=L[L.length>>1];return{rank:'r'+t.id,lat:m[0],lon:m[1],h:0,name:t.route.name||'自訂路線'}}
 const CHANGES=[
+  ['2027.2.10',['切換下面的選單時，選到的底色會像水滴一樣滑過去']],
   ['2027.2.9',['修正 iPhone 上底部選單只剩一塊模糊、按鈕不見的問題']],
   ['2027.2.8',['修正碰到畫面邊緣時，整個畫面被放大、按不到按鈕的問題']],
   ['2027.2.7',['修正部分步道的高度，新康山、能高山、塔芬山等路線的爬升更準']],
@@ -5364,13 +5390,15 @@ const CHANGES=[
 ];
 const VER=(document.querySelector('meta[name=yy-ver]')||{}).content||'';
 function changesHTML(n){return CHANGES.slice(0,n||CHANGES.length).map(c=>'<div class="chg"><p class="chv">'+c[0].replace(/-/g,'.')+'</p><ul>'+c[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')}
+/* 版本用數字比：2027.2.10 要比 2027.2.9 新 */
+const verCmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 function changesNag(){let seen='';try{seen=localStorage.getItem('yy-seen-ver')||''}catch(e){}const cur=CHANGES[0][0];
   try{localStorage.setItem('yy-seen-ver',cur)}catch(e){}
   if(!seen&&Object.keys(LDB.raw()).length)seen='2026.12.13'; // 這個功能上線前就在用的人：從上次的大更新之後開始給他看
-  if(!seen||seen>=cur||!Object.keys(LDB.raw()).length)return; // 第一次用的人不用看；看過的不再跳
+  if(!seen||verCmp(seen,cur)>=0||!Object.keys(LDB.raw()).length)return; // 第一次用的人不用看；看過的不再跳
   if(document.querySelector('.cele,[role=dialog]:not([hidden])'))return;
   const w=document.createElement('div');w.className='help';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-  w.innerHTML='<div class="hcard mcard"><p class="mkick">月岳更新了</p><h2>這次改了什麼</h2>'+changesHTML(CHANGES.findIndex(c=>c[0]<=seen)<0?CHANGES.length:Math.max(1,CHANGES.findIndex(c=>c[0]<=seen)))+'<div class="hokbar"><button type="button" class="dbtn hok" data-ok>知道了</button></div></div>';
+  w.innerHTML='<div class="hcard mcard"><p class="mkick">月岳更新了</p><h2>這次改了什麼</h2>'+changesHTML(CHANGES.findIndex(c=>verCmp(c[0],seen)<=0)<0?CHANGES.length:Math.max(1,CHANGES.findIndex(c=>verCmp(c[0],seen)<=0)))+'<div class="hokbar"><button type="button" class="dbtn hok" data-ok>知道了</button></div></div>';
   document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-ok]'))w.remove()})}
 function reportUrl(){const ver=(document.querySelector('meta[name=yy-ver]')||{}).content||'';const b='請描述遇到的問題（可以附上截圖）：\n\n\n——以下是自動附上的資訊，方便我們找問題——\n版本：'+ver+'\n裝置：'+navigator.userAgent+'\n畫面：'+innerWidth+'×'+innerHeight+'\n加到主畫面：'+(standalone()?'是':'否')+'\n登入：'+(CL.user?'是':'否');
   return 'mailto:'+REPORT+'?subject='+encodeURIComponent('月岳問題回報')+'&body='+encodeURIComponent(b)}
